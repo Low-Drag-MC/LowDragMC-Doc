@@ -174,6 +174,8 @@ public final class HeatBufferTrait extends RecipeCapabilityTrait {
 
 Trait 的 **Recipe Logics** 列表通过 `getRecipeLogicScope()` 传给机器，`RecipeCapabilityTrait` 和 `RecipeHandlerTrait` 已经提供了它。
 
+这些都不是必需的：为 21.1.2 编写的 Trait 照常工作，只是被搜索得更频繁。每个 hook 做出的承诺、线程问题以及继承内置 Trait 的注意事项，见[配方搜索与自定义扩展](./recipe-search.md)。
+
 ## 4. 添加到机器
 
 在编辑器中添加 **Heat Buffer**，设置稳定名称（如 `heat`）、配方 IO 和容量。Java 写法：

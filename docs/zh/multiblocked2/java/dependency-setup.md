@@ -79,6 +79,8 @@ dependencies {
 | Photon | `2.2.5`+——**可选**，只有[机器特效](../editor/machine-fx.md)需要 |
 | 模组 ID | `mbd2` |
 
+21.1.2 之后的版本需要 LDLib2 `2.2.46` 或更高版本，并内置 KilaGraph `21.1.0.16`；随之而来的 API 变化见[从 21.1.2 升级](../upgrading-from-21.1.2.md)。
+
 ```gradle
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)

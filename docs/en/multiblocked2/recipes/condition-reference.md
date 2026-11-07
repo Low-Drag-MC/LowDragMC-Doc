@@ -31,6 +31,9 @@ Ranges are inclusive. `machine_custom_data` performs a containment-style check b
 | `pneumatic_temperature` | PneumaticCraft | `pncTemperatureCondition(min, max)` | Pneumatic heat-exchanger temperature is within range |
 | `pneumatic_pressure` | PneumaticCraft | `pncPressureCondition(isAir, min, max)` | Selected air amount or pressure is within range |
 | `ars_source_nearby` | Ars Nouveau | `arsSourceNearbyCondition(radius, min, max)` | Source held by jars within `radius` is inside the range |
+| `astral_constellation` | Astral Sorcery, newer than 21.1.2 | `astralConstellationCondition(constellation, minDistribution)` | The constellation is active in the sky with a distribution of at least `minDistribution` (0 to 1) |
+| `astral_celestial_event` | Astral Sorcery, newer than 21.1.2 | `astralCelestialEventCondition(event, wholeDay)` | A solar or lunar eclipse is happening, or with `wholeDay` falls on the current day |
+| `astral_research` | Astral Sorcery, newer than 21.1.2 | `astralResearchCondition(minTier, attunement, discovered)` | The player bound by the machine's `astral_researcher` trait has reached the tier, attunement and discovery |
 
 A condition method for a mod that is not loaded **throws** when the script runs, so guard it in a pack where the mod is optional.
 

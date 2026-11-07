@@ -32,6 +32,7 @@ flowchart TD
 | 添加配方内容领域 | `RecipeCapability<T>` + `IContentSerializer<T>` | `RecipeCapability` 静态字段 |
 | 让 Trait 消耗/产出该内容 | `IRecipeHandlerTrait<T>` 或 `RecipeHandlerTrait<T>` | 由运行时 Trait 返回 |
 | 添加环境/运行时前置条件 | `RecipeCondition` | 在条件类上添加注解 |
+| 让自定义 capability 或 Trait 搜索得更快 | 可选的查找键与变化通知 hook | 无；见[配方搜索](./recipe-search.md) |
 | 添加蓝图节点 | KilaGraph 的 `Node` 子类 | `@NodeAttribute(graphTypes = MachineBlueprintGraph.class)` |
 
 请先完成 [Gradle 依赖配置](./dependency-setup.md)，再阅读[注册与生命周期](./registration-and-lifecycle.md)。确认工作区能解析 MBD2 与 LDLib2 后，再依次完成[自定义能力](./custom-recipe-capability.md)、[自定义 Trait](./custom-trait.md)和[自定义条件](./custom-condition.md)教程。

@@ -32,6 +32,7 @@ flowchart TD
 | Add a recipe content domain | `RecipeCapability<T>` + `IContentSerializer<T>` | `RecipeCapability` static field |
 | Let a trait consume/produce that content | `IRecipeHandlerTrait<T>` or `RecipeHandlerTrait<T>` | Returned by the runtime trait |
 | Add an environmental/runtime prerequisite | `RecipeCondition` | Annotation on the condition class |
+| Make a custom capability or trait fast to search | Optional lookup-key and change-notification hooks | None; see [Recipe search](./recipe-search.md) |
 | Add a blueprint node | A KilaGraph `Node` subclass | `@NodeAttribute(graphTypes = MachineBlueprintGraph.class)` |
 
 Start with [Gradle dependency setup](./dependency-setup.md), then read [registration and lifecycle](./registration-and-lifecycle.md). After the workspace resolves MBD2 and LDLib2, follow the complete [custom capability](./custom-recipe-capability.md), [custom trait](./custom-trait.md), and [custom condition](./custom-condition.md) tutorials.

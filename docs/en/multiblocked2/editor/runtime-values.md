@@ -66,13 +66,15 @@ Plus the trait's own settings:
 
 | Trait | Keys |
 | --- | --- |
-| `item_slot` | `allow_same_items`, `slot_limit`, `filter.enable` |
+| `item_slot` | `allow_same_items`, `slot_limit`, `ignore_item_stack_limit`, `filter.enable` |
 | `fluid_tank` | `allow_same_fluids`, `capacity`, `filter.enable` |
 | `forge_energy_storage` | `capacity`, `max_receive`, `max_extract` |
 | `entity_handler` | `area` |
 | `chemical_tank` | `allow_same_chemicals`, `capacity`, `filter.enable` |
 | `ars_source_storage` | `capacity`, `max_receive`, `max_extract`, `expose_to_devices` |
 | `ars_nearby_source` | `radius`, `scan_interval`, `particles` |
+| `astral_lumen_storage` (newer than 21.1.2) | `capacity`, `lumen_types`, `max_receive`, `max_extract`, `provide_to_network`, `draw_from_network`, `draw_interval` |
+| `astral_starlight_receiver` (newer than 21.1.2) | `capacity`, `constellations` |
 | `aura_handler` | `radius` |
 | `ae2_me_interface`, `ae2_me_pattern_provider` | `item_capacity`, `fluid_capacity` |
 | `pneumatic_pressure_air_handler` | `volume`, `max_pressure`, `danger_pressure`, `critical_pressure`, `connection_io.{...}` |

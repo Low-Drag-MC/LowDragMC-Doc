@@ -44,7 +44,7 @@ Entry nodes: On Load, Machine Removed, Machine Placed, Machine Tick, Client Tick
 | Is Runtime Value Overridden, Runtime Value Names | Clear Runtime Value, Clear All Runtime Values |
 | Auto IO Info, Auto World IO Info, Get Auto IO Side, Get Capability IO Side | Set Auto IO Enabled / Side / Interval, Set Auto World IO Enabled / Side / Interval / Speed / Range, Set Capability IO Side |
 
-Use **Merge Custom Data** rather than read-modify-write: the tag is change-tracked by content, so merging in place is both correct and cheaper.
+Use **Merge Custom Data** rather than read-modify-write: the tag is change-tracked by content, so merging in place is both correct and cheaper. Reading **Custom Data** gives the machine's own tag; newer than 21.1.2, turn on its `copy` input when the graph changes what it read and the machine's tag must stay as it is.
 
 ### `mbd2/machine/redstone`
 

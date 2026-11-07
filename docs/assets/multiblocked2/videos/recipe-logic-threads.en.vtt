@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:03.933
+One logic, main, with Threads set to 3: three copies of it share the same slots.
+
+00:00:03.933 --> 00:00:08.167
+Put in six stone. Each thread takes one and runs a recipe of its own.
+
+00:00:08.167 --> 00:00:11.700
+The threads are addressed main, main#1 and main#2; each can have its own progress bar.

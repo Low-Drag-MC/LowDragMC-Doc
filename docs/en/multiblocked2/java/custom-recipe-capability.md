@@ -114,7 +114,7 @@ The KubeJS call reaches `RecipeCapability#of`, which delegates to the serializer
 
 ## Recipe index keys
 
-Newer than 21.1.2, a recipe type indexes its recipes by what their inputs need, so a search skips the recipes a machine plainly cannot run without simulating them. A capability takes part by overriding `getLookupKeys(content)`: the keys an input `content` is filed under — holding any one of them may satisfy it, holding none never does. Items are filed under their `Item`s, fluids under their `Fluid`s. The default, `null`, means it cannot say exactly: such an input never rules a recipe out, which is always correct, only slower to search. Handlers report the other side through `getAvailableLookupKeys()`; see [Custom traits](./custom-trait.md#searching-and-several-recipe-logics).
+Newer than 21.1.2, a recipe type indexes its recipes by what their inputs need, so a search skips the recipes a machine plainly cannot run without simulating them. A capability takes part by overriding `getLookupKeys(content)`: the keys an input `content` is filed under — holding any one of them may satisfy it, holding none never does. Items are filed under their `Item`s, fluids under their `Fluid`s. The default, `null`, means it cannot say exactly: such an input never rules a recipe out, which is always correct, only slower to search. Handlers report the other side through `getAvailableLookupKeys()`; see [Recipe search and your extensions](./recipe-search.md#lookup-keys) for the rules both sides follow.
 
 ## 4. Complete the engine
 

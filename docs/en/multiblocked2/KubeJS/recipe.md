@@ -64,6 +64,8 @@ ServerEvents.recipes(event => {
 | Forge Energy | `inputFE(int)` | `outputFE(int)` | |
 | Nature's Aura | `inputAura(int)` | `outputAura(int)` | Requires `naturesaura` |
 | Ars Nouveau Source | `inputSource(int)` | `outputSource(int)` | Requires `ars_nouveau` |
+| Astral Sorcery lumen | `inputLumen(...)` | `outputLumen(...)` | `'500x astralsorcery:aevitas'`, or `'aevitas'` for 500; requires `astralsorcery`, newer than 21.1.2 |
+| Astral Sorcery starlight | `inputStarlight(...)` | — | `'100'` for any constellation, `'100x astralsorcery:armara'`; requires `astralsorcery`, newer than 21.1.2 |
 | Mekanism chemical | `inputChemicals(...)` | `outputChemicals(...)` | `'100x mekanism:hydrogen'`; requires `mekanism` |
 | Mekanism heat | `inputHeat(double)` | `outputHeat(double)` | Requires `mekanism` |
 | Create stress | `inputStress(float)` | `outputStress(float)` | Requires `create` |
@@ -135,7 +137,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-Optional integrations add `rotationCondition(minRPM, maxRPM, minStress, maxStress)`, `mekTemperatureCondition(min, max)`, `pncTemperatureCondition(min, max)`, `pncPressureCondition(isAir, min, max)` and `arsSourceNearbyCondition(radius, min, max)`. See the [condition reference](../recipes/condition-reference.md) for grouping and reverse semantics.
+Optional integrations add `rotationCondition(minRPM, maxRPM, minStress, maxStress)`, `mekTemperatureCondition(min, max)`, `pncTemperatureCondition(min, max)`, `pncPressureCondition(isAir, min, max)` and `arsSourceNearbyCondition(radius, min, max)`; versions newer than 21.1.2 add `astralConstellationCondition(constellation, minDistribution)`, `astralCelestialEventCondition(event, wholeDay)` and `astralResearchCondition(minTier, attunement, discovered)` for [Astral Sorcery](../integrations/astral-sorcery.md#conditions). See the [condition reference](../recipes/condition-reference.md) for grouping and reverse semantics.
 
 ## Custom capabilities
 

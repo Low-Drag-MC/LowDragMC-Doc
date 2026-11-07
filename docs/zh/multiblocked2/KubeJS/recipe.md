@@ -64,6 +64,8 @@ ServerEvents.recipes(event => {
 | Forge Energy | `inputFE(int)` | `outputFE(int)` | |
 | Nature's Aura | `inputAura(int)` | `outputAura(int)` | 需要 `naturesaura` |
 | Ars Nouveau Source | `inputSource(int)` | `outputSource(int)` | 需要 `ars_nouveau` |
+| Astral Sorcery 流明 | `inputLumen(...)` | `outputLumen(...)` | `'500x astralsorcery:aevitas'`，或 `'aevitas'` 表示 500；需要 `astralsorcery`，高于 21.1.2 的版本 |
+| Astral Sorcery 星能 | `inputStarlight(...)` | — | `'100'` 表示任意星座，`'100x astralsorcery:armara'`；需要 `astralsorcery`，高于 21.1.2 的版本 |
 | Mekanism 化学品 | `inputChemicals(...)` | `outputChemicals(...)` | `'100x mekanism:hydrogen'`；需要 `mekanism` |
 | Mekanism 热量 | `inputHeat(double)` | `outputHeat(double)` | 需要 `mekanism` |
 | Create 应力 | `inputStress(float)` | `outputStress(float)` | 需要 `create` |
@@ -135,7 +137,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-可选整合另外提供 `rotationCondition(minRPM, maxRPM, minStress, maxStress)`、`mekTemperatureCondition(min, max)`、`pncTemperatureCondition(min, max)`、`pncPressureCondition(isAir, min, max)` 和 `arsSourceNearbyCondition(radius, min, max)`。分组与反转语义见[条件参考](../recipes/condition-reference.md)。
+可选整合另外提供 `rotationCondition(minRPM, maxRPM, minStress, maxStress)`、`mekTemperatureCondition(min, max)`、`pncTemperatureCondition(min, max)`、`pncPressureCondition(isAir, min, max)` 和 `arsSourceNearbyCondition(radius, min, max)`；高于 21.1.2 的版本还为 [Astral Sorcery](../integrations/astral-sorcery.md#条件) 提供 `astralConstellationCondition(constellation, minDistribution)`、`astralCelestialEventCondition(event, wholeDay)` 和 `astralResearchCondition(minTier, attunement, discovered)`。分组与反转语义见[条件参考](../recipes/condition-reference.md)。
 
 ## 自定义 capability
 

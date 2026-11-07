@@ -2,6 +2,7 @@ title: Multiblocked2
 nav:
   - index.md
   - getting-started.md
+  - whats-new.md
   - tutorials
   - editor
   - recipes
@@ -9,4 +10,5 @@ nav:
   - integrations
   - KubeJS
   - java
+  - upgrading-from-21.1.2.md
   - migration-1.20.1.md

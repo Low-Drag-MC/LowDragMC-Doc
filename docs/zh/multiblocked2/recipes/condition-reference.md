@@ -31,6 +31,9 @@
 | `pneumatic_temperature` | PneumaticCraft | `pncTemperatureCondition(min, max)` | 气动工艺热交换器温度位于范围内 |
 | `pneumatic_pressure` | PneumaticCraft | `pncPressureCondition(isAir, min, max)` | 所选空气量或压力位于范围内 |
 | `ars_source_nearby` | Ars Nouveau | `arsSourceNearbyCondition(radius, min, max)` | `radius` 内源罐持有的 Source 位于范围内 |
+| `astral_constellation` | Astral Sorcery，高于 21.1.2 的版本 | `astralConstellationCondition(constellation, minDistribution)` | 该星座在天空中活跃，且分布不低于 `minDistribution`（0 到 1） |
+| `astral_celestial_event` | Astral Sorcery，高于 21.1.2 的版本 | `astralCelestialEventCondition(event, wholeDay)` | 日食或月食正在发生；开启 `wholeDay` 时，天象落在当天即可 |
+| `astral_research` | Astral Sorcery，高于 21.1.2 的版本 | `astralResearchCondition(minTier, attunement, discovered)` | 机器的 `astral_researcher` Trait 绑定的玩家已达到所需阶段、共鸣与发现 |
 
 对应模组未加载时调用条件方法会在脚本执行时**抛异常**，所以模组可选的整合包必须加判断。
 

@@ -45,6 +45,9 @@ A Trait named `input_items` can advertise slot names `primary` and `catalyst` wh
 | `pneumatic_pressure_air_handler` | `handler` | PNC air/pressure handler |
 | `pneumatic_heat_exchanger` | `handler` | PNC heat exchanger |
 | `ars_source_storage` | `storage` | Source buffer |
+| `astral_lumen_storage` | `storage` | Lumen per type: `getAmount`, `fill`, `drain` and `setAmount` take an Astral Sorcery `Lumen` object, not an ID; `getContents()` lists what is held |
+| `astral_starlight_receiver` | `buffer` | Starlight per constellation ID: `getAmount(id)`, `getTotal()`, `setAmount(id, amount)` |
+| `astral_researcher` | `snapshot` | The bound player's last seen progress: `isBound()`, `getOwnerName()`, `getTier()`. Bind with the trait's `bindTo(player)` |
 
 Exact methods come from the backing Java API and can change with an integration version. Call `insertItem` / `extractItem`, `fill` / `drain`, `receiveEnergy` / `extractEnergy` and respect their `simulate` argument; never edit a returned stack or tank object in place and expect the handler to notice.
 

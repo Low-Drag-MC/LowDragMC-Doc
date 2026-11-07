@@ -28,6 +28,7 @@ flowchart LR
 | PneumaticCraft | 压力/空气与热 | [PneumaticCraft](./pneumaticcraft.md) |
 | Nature's Aura | 世界灵气传输 | [Nature's Aura](./natures-aura.md) |
 | Ars Nouveau | Source 缓冲或附近源罐，以及一个条件 | [Ars Nouveau](./ars-nouveau.md) |
+| 星辉魔法（Astral Sorcery） | 流明与星能，以及天空与研究条件；高于 21.1.2 的版本 | [星辉魔法](./astral-sorcery.md) |
 | Applied Energistics 2 | ME 接口与样板供应器桥接 | [Applied Energistics 2](./applied-energistics-2.md) |
 
 Photon 不提供配方 capability，它提供[机器特效](../editor/machine-fx.md)。JEI/REI/EMI、Jade、GeckoLib、KubeJS 和休眠源码路径见[状态矩阵](./status.md)。

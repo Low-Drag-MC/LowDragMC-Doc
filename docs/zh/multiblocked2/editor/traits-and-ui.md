@@ -22,6 +22,7 @@ Trait 是可配置的机器组件。请区分三套 IO：配方 handler IO、分
 | GUI IO | 机器 UI 允许的操作 |
 | Auto IO | 定期与相邻方块 capability 传输 |
 | Filter/capacity/rate | Trait 特有存储限制 |
+| Keep data on drop | 掉落的机器物品是否带上该 Trait 的数据，见[下文](#掉落时保留数据) |
 
 ## 核心 Trait
 
@@ -32,7 +33,33 @@ Trait 是可配置的机器组件。请区分三套 IO：配方 handler IO、分
 | `forge_energy_storage` | Copiable energy storage | `forge_energy` | `Capabilities.EnergyStorage.BLOCK` |
 | `entity_handler` | 实体交互配置 | `entity` | 面向行为，并非常规物品栏存储 |
 
-可选 Trait 只在依赖存在时出现：`chemical_tank`、`mek_heat_container`、`pneumatic_pressure_air_handler`、`pneumatic_heat_exchanger`、`aura_handler`、`ars_source_storage`、`ars_nearby_source`、`ae2_me_interface`、`ae2_me_pattern_provider`。参见[集成](../integrations/)。
+可选 Trait 只在依赖存在时出现：`chemical_tank`、`mek_heat_container`、`pneumatic_pressure_air_handler`、`pneumatic_heat_exchanger`、`aura_handler`、`ars_source_storage`、`ars_nearby_source`、`ae2_me_interface`、`ae2_me_pattern_provider`、`astral_lumen_storage`、`astral_starlight_receiver`、`astral_researcher`。参见[集成](../integrations/)。
+
+## 超过一组的物品槽
+
+<VersionBadge version="after 21.1.2" label="Since" icon="tag" />
+
+`item_slot` Trait 的 **Slot Limit**（槽位限制）是一个槽位能放多少物品。21.1.2 及以前，一个槽位最多只能放到物品自身的堆叠上限，通常是 64。开启 **Ignore item stack limit**（忽略物品堆叠上限）后，它可以一直放到槽位限制，最多 2,147,483,647 个。
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/large-item-slots.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/large-item-slots.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/large-item-slots.zh.vtt" srclang="zh" label="中文" default>
+</video>
+<figcaption>两个最多各放 4096 个的槽位；随后开启 Keep data on drop，拆掉机器再放回去。</figcaption>
+</figure>
+
+- 不可堆叠的物品（如工具）每个槽位仍只放一个。
+- 1000 及以上的数量会缩写显示，悬停提示里是完整数量。
+- 点击每次最多取出一组。漏斗、管道和自动 IO 照常搬运，配方也能消耗和产出任意数量。
+- 机器被破坏时，物品按正常堆叠掉落。关闭 **Drop items**（掉落物品）则直接消失；开启 **Keep data on drop**（掉落时保留数据）则保存在机器物品里。
+- `slot_limit` 和 `ignore_item_stack_limit` 都是 [runtime value](./runtime-values.md)，单台机器可以各自修改。
+
+## 掉落时保留数据
+
+<VersionBadge version="after 21.1.2" label="Since" icon="tag" />
+
+每个 Trait 都有 **Keep data on drop**（掉落时保留数据）。开启后，破坏机器时会把这个 Trait 的数据——物品槽的内容、储罐的流体、能量存储的电量、Trait 的 runtime value——写进掉落的机器物品，放下这个物品时全部恢复。此时 Trait 自己不再掉落任何东西，除非机器根本不掉落物品。仍和新机器时一样的 Trait 不会往物品里写任何东西，所以空着拆下的机器照样可以堆叠。
 
 ::: tip 这里的每一项设置都能按机器覆盖
 Trait 的设置同时也是 [runtime value](./runtime-values.md)：配方 handler IO、distinct、slot names、capability IO、auto IO、容量和过滤器，都可以由蓝图或脚本在单台放置的机器上覆盖，而不动定义。

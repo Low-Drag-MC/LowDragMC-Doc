@@ -18,6 +18,7 @@ These add recipe capabilities and the Traits that handle them.
 | PneumaticCraft | `pneumatic_pressure_air`, `pneumatic_heat` | `pneumatic_pressure_air_handler`, `pneumatic_heat_exchanger` | `pneumatic_pressure`, `pneumatic_temperature` |
 | Nature's Aura | `natures_aura` | `aura_handler` | — |
 | Ars Nouveau | `ars_source` | `ars_source_storage`, `ars_nearby_source` | `ars_source_nearby` |
+| Astral Sorcery (newer than 21.1.2) | `astral_lumen`, `astral_starlight` | `astral_lumen_storage`, `astral_starlight_receiver`, `astral_researcher` | `astral_constellation`, `astral_celestial_event`, `astral_research` |
 | Applied Energistics 2 | — (uses `item` / `fluid`) | `ae2_me_interface`, `ae2_me_pattern_provider` | — |
 
 ## Non-resource integrations

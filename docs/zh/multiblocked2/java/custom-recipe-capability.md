@@ -110,7 +110,7 @@ KubeJS 调用最终进入 `RecipeCapability#of`，再委托给 serializer 的 `o
 
 ## 配方索引键
 
-21.1.2 之后的版本中，配方类型按输入所需的内容为配方建立索引，搜索时无需模拟就能跳过机器显然无法运行的配方。capability 通过重写 `getLookupKeys(content)` 参与其中：返回输入 `content` 归档所用的键——持有其中任意一个可能满足它，一个都不持有则一定不满足。物品按其 `Item` 归档，流体按其 `Fluid` 归档。默认值 `null` 表示无法确切说明：这样的输入永远不会排除配方，结果总是正确的，只是搜索慢一些。handler 通过 `getAvailableLookupKeys()` 报告另一侧，见[自定义 Trait](./custom-trait.md#搜索与多个配方逻辑)。
+21.1.2 之后的版本中，配方类型按输入所需的内容为配方建立索引，搜索时无需模拟就能跳过机器显然无法运行的配方。capability 通过重写 `getLookupKeys(content)` 参与其中：返回输入 `content` 归档所用的键——持有其中任意一个可能满足它，一个都不持有则一定不满足。物品按其 `Item` 归档，流体按其 `Fluid` 归档。默认值 `null` 表示无法确切说明：这样的输入永远不会排除配方，结果总是正确的，只是搜索慢一些。handler 通过 `getAvailableLookupKeys()` 报告另一侧；两侧都要遵守的规则见[配方搜索与自定义扩展](./recipe-search.md#查找键)。
 
 ## 4. 完成 engine
 

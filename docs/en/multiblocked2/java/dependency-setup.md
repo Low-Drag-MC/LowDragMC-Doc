@@ -79,6 +79,8 @@ dependencies {
 | Photon | `2.2.5`+ — **optional**, needed only for [machine effects](../editor/machine-fx.md) |
 | Mod ID | `mbd2` |
 
+Versions newer than 21.1.2 need LDLib2 `2.2.46` or newer and bundle KilaGraph `21.1.0.16`; see [Upgrading from 21.1.2](../upgrading-from-21.1.2.md) for the API changes that come with them.
+
 ```gradle
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)

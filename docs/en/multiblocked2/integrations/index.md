@@ -28,6 +28,7 @@ flowchart LR
 | PneumaticCraft | Pressure/air and heat | [PneumaticCraft](./pneumaticcraft.md) |
 | Nature's Aura | World aura transfer | [Nature's Aura](./natures-aura.md) |
 | Ars Nouveau | Source buffer or nearby jars, plus a condition | [Ars Nouveau](./ars-nouveau.md) |
+| Astral Sorcery | Lumen and starlight, sky and research conditions; newer than 21.1.2 | [Astral Sorcery](./astral-sorcery.md) |
 | Applied Energistics 2 | ME interface and pattern-provider bridges | [Applied Energistics 2](./applied-energistics-2.md) |
 
 Photon adds no recipe capability — it supplies [machine effects](../editor/machine-fx.md). JEI/REI/EMI, Jade, GeckoLib, KubeJS, and dormant source paths remain in the [status matrix](./status.md).

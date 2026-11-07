@@ -47,7 +47,7 @@ MBD2 自带十二张示范蓝图。最短的是 `redstone_control`——一个�
 
 ## 依赖
 
-蓝图需要 [KilaGraph](https://github.com/Low-Drag-MC/KilaGraph) `21.1.0.12` 或更高版本，MBD2 已经依赖它。节点面板包含 KilaGraph 约 300 个通用节点（数学、逻辑、字符串、列表、映射、流程、`mc.*`）以及 MBD2 的 235 个机器节点。
+蓝图需要 [KilaGraph](https://github.com/Low-Drag-MC/KilaGraph) `21.1.0.12` 或更高版本，MBD2 已经依赖它。节点面板包含 KilaGraph 约 300 个通用节点（数学、逻辑、字符串、列表、映射、流程、`mc.*`）以及 MBD2 的 235 个机器节点。21.1.2 之后的版本内置 KilaGraph `21.1.0.16`，纯节点的求值方式有所不同，见[从 21.1.2 升级](../upgrading-from-21.1.2.md#蓝图)。
 
 ::: info 蓝图存在哪里
 蓝图是编辑器蓝图资源库里的一个 `.bp` 资源，或者是 MBD2 在内存中提供的**内置**蓝图。绑定既可以按路径引用它，也可以[内嵌一份快照](./concepts.md#引用还是内嵌)到机器里。

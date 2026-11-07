@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.033
+These item slots hold up to 4096, and Ignore Item Stack Limit lets even diamonds go past 64.
+
+00:00:04.033 --> 00:00:11.100
+Counts of 1000 and more are shortened; the tooltip has the full count.
+
+00:00:11.100 --> 00:00:15.800
+With Keep data on drop, breaking the machine keeps the contents in its item.
+
+00:00:15.800 --> 00:00:21.833
+Placed again, it has everything back.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:03.933
+A machine's recipe logic is set up under Has Recipe Logic, in Basic Settings.
+
+00:00:03.933 --> 00:00:07.067
+Name is what slot traits, pattern predicates and blueprints call this logic.
+
+00:00:07.067 --> 00:00:11.200
+Threads runs that many copies of it side by side, each with a recipe of its own.
+
+00:00:11.200 --> 00:00:18.000
+At the bottom, Additional Recipe Logics adds logics with their own name, recipe type and settings.
+
+00:00:18.000 --> 00:00:23.133
+Name it, here smelt. Its own checkbox switches it off without deleting it.
+
+00:00:23.133 --> 00:00:30.833
+Switch Has Recipe Logic off and the machine has no recipe logic at all, additional ones included.

@@ -24,6 +24,7 @@ Multiblocked2（MBD2）让整合包作者在游戏内编辑器中创建单方块
 | 不写脚本给机器加行为 | [蓝图](./blueprints/) |
 | 用脚本写配方或机器行为 | [KubeJS](./KubeJS/) |
 | 从模组扩展 MBD2 | [Java 扩展](./java/) |
+| 了解 21.1.2 之后的变化 | [新内容](./whats-new.md)和[从 21.1.2 升级](./upgrading-from-21.1.2.md) |
 
 ## 各部分如何组合
 

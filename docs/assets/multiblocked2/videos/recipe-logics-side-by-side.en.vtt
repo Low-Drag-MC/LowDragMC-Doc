@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.433
+This machine has two recipe logics: press, its primary, and crush, an additional one.
+
+00:00:04.433 --> 00:00:08.567
+Each slot trait lists the logic it belongs to, so each logic has an input and an output of its own.
+
+00:00:08.567 --> 00:00:15.867
+Fill both inputs: press makes dirt from stone, crush makes gravel from cobblestone, at the same time.
+
+00:00:15.867 --> 00:00:19.467
+Each logic has its own progress bar: ui:progress_bar for the primary, ui:progress_bar@crush for crush.

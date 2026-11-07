@@ -29,6 +29,8 @@ Registry name 是 codec 和 `MBDRegistries.RECIPE_CAPABILITIES.get(name)` 使用
 | `pneumatic_heat` | PneumaticCraft | `pneumatic_heat_exchanger` | `inputPNCHeat`、`outputPNCHeat` | `double` 热量 |
 | `natures_aura` | Nature's Aura | `aura_handler` | `inputAura`、`outputAura` | 整数灵气量 |
 | `ars_source` | Ars Nouveau | `ars_source_storage` **或** `ars_nearby_source` | `inputSource`、`outputSource` | 整数 Source；两个 Trait 互斥 |
+| `astral_lumen` | Astral Sorcery，高于 21.1.2 的版本 | `astral_lumen_storage` | `inputLumen`、`outputLumen` | `LumenAmount`：一个流明类型 ID 和整数数量 |
+| `astral_starlight` | Astral Sorcery，高于 21.1.2 的版本 | `astral_starlight_receiver` | `inputStarlight` | `StarlightAmount`：一个星座 ID 或任意星座，以及小数数量；只能输入 |
 
 可选注册使用 `@LDLRegister(modID = "...")`，依赖未加载时该 capability 不存在——而且对应的 KubeJS builder 方法会**抛异常**。如果整合包允许缺少该模组，脚本必须加判断。
 

@@ -47,7 +47,7 @@ Bind it to a machine, set `requiresSignal` and `threshold` in the machine's Insp
 
 ## Requirements
 
-Blueprints need [KilaGraph](https://github.com/Low-Drag-MC/KilaGraph) `21.1.0.12` or newer, which MBD2 depends on. The palette is KilaGraph's ~300 generic nodes (math, logic, string, list, map, flow, `mc.*`) plus MBD2's 235 machine nodes.
+Blueprints need [KilaGraph](https://github.com/Low-Drag-MC/KilaGraph) `21.1.0.12` or newer, which MBD2 depends on. The palette is KilaGraph's ~300 generic nodes (math, logic, string, list, map, flow, `mc.*`) plus MBD2's 235 machine nodes. Versions newer than 21.1.2 bundle KilaGraph `21.1.0.16`, which evaluates pure nodes differently; see [Upgrading from 21.1.2](../upgrading-from-21.1.2.md#blueprints).
 
 ::: info Where the graphs live
 A blueprint is a `.bp` resource in the editor's blueprint library, or a **built-in** MBD2 ships in memory. A binding either references one by path or [inlines a snapshot](./concepts.md#reference-or-inline) into the machine.

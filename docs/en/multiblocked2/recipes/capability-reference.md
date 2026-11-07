@@ -29,6 +29,8 @@ An item-slot trait returns both item and durability handlers. A filter, side cap
 | `pneumatic_heat` | PneumaticCraft | `pneumatic_heat_exchanger` | `inputPNCHeat`, `outputPNCHeat` | Heat amount as `double` |
 | `natures_aura` | Nature's Aura | `aura_handler` | `inputAura`, `outputAura` | Aura amount as integer |
 | `ars_source` | Ars Nouveau | `ars_source_storage` **or** `ars_nearby_source` | `inputSource`, `outputSource` | Source amount as integer; the two traits are mutually exclusive |
+| `astral_lumen` | Astral Sorcery, newer than 21.1.2 | `astral_lumen_storage` | `inputLumen`, `outputLumen` | `LumenAmount`: a lumen type ID and a whole amount |
+| `astral_starlight` | Astral Sorcery, newer than 21.1.2 | `astral_starlight_receiver` | `inputStarlight` | `StarlightAmount`: a constellation ID or any constellation, and a decimal amount; input only |
 
 Optional registrations use `@LDLRegister(modID = "...")`, so the capability is absent when the dependency is not loaded — and the matching KubeJS builder method **throws**. Guard the call in a pack where the mod can be absent.
 

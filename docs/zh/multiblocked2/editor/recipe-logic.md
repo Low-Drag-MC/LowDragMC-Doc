@@ -49,11 +49,22 @@
 关闭 **Has Recipe Logic** 后，机器既没有额外逻辑，主逻辑也没有多余的线程；这样保存的工程不会保留它们的设置。
 
 <figure>
-<img src="/assets/multiblocked2/editor/additional-recipe-logics.png" alt="Has Recipe Logic 最下方的 Additional Recipe Logics 列表，其中有单线程的 smelt 与三线程的 alloy">
-<figcaption>主逻辑设置下方的两个额外逻辑：<code>smelt</code>，以及有三个线程的 <code>alloy</code>。</figcaption>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/recipe-logic-settings.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/recipe-logic-settings.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/recipe-logic-settings.zh.vtt" srclang="zh" label="中文" default>
+</video>
+<figcaption>Threads、添加一个额外逻辑，以及关闭 Has Recipe Logic。</figcaption>
 </figure>
 
 每个逻辑都有一个**地址**：第一个线程的地址就是逻辑名，其余线程依次为 `name#1`、`name#2`……。名字只能使用 `a-z`、`0-9` 和 `_`，且在一台机器上必须唯一；违反任一规则的额外逻辑会被跳过，名字不合法的主逻辑则以 `main` 运行，两者都会在日志中留下警告。
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/recipe-logic-threads.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/recipe-logic-threads.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/recipe-logic-threads.zh.vtt" srclang="zh" label="中文" default>
+</video>
+<figcaption><code>main</code> 的三个线程共用一个输入槽，各有自己的进度条。</figcaption>
+</figure>
 
 ### 谁用哪些槽位
 
@@ -64,6 +75,14 @@
 <figure>
 <img src="/assets/multiblocked2/editor/trait-recipe-logics.png" alt="一个物品槽 Trait，其 Recipe Logics 列表中有 smelt 和 alloy#1">
 <figcaption>这个物品槽只供 <code>smelt</code> 和 <code>alloy</code> 的第二个线程使用。</figcaption>
+</figure>
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/recipe-logics-side-by-side.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/recipe-logics-side-by-side.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/recipe-logics-side-by-side.zh.vtt" srclang="zh" label="中文" default>
+</video>
+<figcaption>两个逻辑各有限定给自己的输入槽和输出槽，并排运行。</figcaption>
 </figure>
 
 多方块部件的 handler 通过匹配到该部件的样式谓词遵循同样的规则：谓词的 **Recipe Logics** 限定控制器的哪些逻辑可以使用它们，部件自身 Trait 的列表也照样生效。见[多方块](./multiblocks.md#部件的配方逻辑)。

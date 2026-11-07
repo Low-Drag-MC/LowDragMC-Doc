@@ -24,6 +24,7 @@ This manual targets Minecraft `1.21.1` and MBD2 `21.1.1`. Older 1.20.1 examples 
 | Give a machine behaviour without scripting | [Blueprints](./blueprints/) |
 | Script recipes or machine behaviour | [KubeJS](./KubeJS/) |
 | Extend MBD2 from a mod | [Java extensions](./java/) |
+| See what changed after 21.1.2 | [What's new](./whats-new.md) and [Upgrading from 21.1.2](./upgrading-from-21.1.2.md) |
 
 ## How the parts fit together
 

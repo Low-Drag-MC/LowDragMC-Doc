@@ -44,7 +44,7 @@ MBD2 在 `mbd2/…` 下提供 235 个节点。它们和 KilaGraph 的通用节�
 | Is Runtime Value Overridden、Runtime Value Names | Clear Runtime Value、Clear All Runtime Values |
 | Auto IO Info、Auto World IO Info、Get Auto IO Side、Get Capability IO Side | Set Auto IO Enabled / Side / Interval、Set Auto World IO Enabled / Side / Interval / Speed / Range、Set Capability IO Side |
 
-改自定义数据请用 **Merge Custom Data**，而不是「读—改—写」：这个 tag 是按内容而非按引用做变更追踪的，就地合并既正确又更省。
+改自定义数据请用 **Merge Custom Data**，而不是「读—改—写」：这个 tag 是按内容而非按引用做变更追踪的，就地合并既正确又更省。读取 **Custom Data** 得到的是机器自己的 tag；21.1.2 之后的版本中，如果图要修改读到的内容、又不能改动机器的 tag，就开启它的 `copy` 输入。
 
 ### `mbd2/machine/redstone`
 

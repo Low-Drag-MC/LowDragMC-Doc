@@ -8,4 +8,5 @@ nav:
   - custom-trait.md
   - custom-recipe-capability.md
   - custom-condition.md
+  - recipe-search.md
   - testing.md

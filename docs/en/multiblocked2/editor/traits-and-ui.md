@@ -22,6 +22,7 @@ A trait is a configurable machine component. Keep three IO systems separate: rec
 | GUI IO | Which actions the machine UI permits |
 | Auto IO | Periodic transfer to/from adjacent block capabilities |
 | Filter/capacity/rate | Trait-specific storage constraints |
+| Keep data on drop | Whether the dropped machine item carries the trait's data, see [below](#keep-data-on-drop) |
 
 ## Core traits
 
@@ -32,7 +33,33 @@ A trait is a configurable machine component. Keep three IO systems separate: rec
 | `forge_energy_storage` | Copiable energy storage | `forge_energy` | `Capabilities.EnergyStorage.BLOCK` |
 | `entity_handler` | Entity interaction configuration | `entity` | Behaviour-oriented; not normal inventory storage |
 
-Optional traits appear only with their dependency: `chemical_tank`, `mek_heat_container`, `pneumatic_pressure_air_handler`, `pneumatic_heat_exchanger`, `aura_handler`, `ars_source_storage`, `ars_nearby_source`, `ae2_me_interface`, `ae2_me_pattern_provider`. See [Integrations](../integrations/).
+Optional traits appear only with their dependency: `chemical_tank`, `mek_heat_container`, `pneumatic_pressure_air_handler`, `pneumatic_heat_exchanger`, `aura_handler`, `ars_source_storage`, `ars_nearby_source`, `ae2_me_interface`, `ae2_me_pattern_provider`, `astral_lumen_storage`, `astral_starlight_receiver`, `astral_researcher`. See [Integrations](../integrations/).
+
+## Item slots past a stack
+
+<VersionBadge version="after 21.1.2" label="Since" icon="tag" />
+
+An `item_slot` trait's **Slot Limit** is how many items one slot holds. Up to 21.1.2 a slot never held more than the item's own max stack size, usually 64. Turn on **Ignore item stack limit** and it holds up to the slot limit instead, as many as 2,147,483,647.
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/large-item-slots.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/large-item-slots.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/large-item-slots.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Two slots holding up to 4096 each, then the machine broken and placed again with Keep data on drop on.</figcaption>
+</figure>
+
+- Items that do not stack, such as tools, still go one per slot.
+- The slot shows a count of 1000 or more shortened; its tooltip has the full count.
+- A click takes at most one stack out. Hoppers, pipes and auto IO move items as usual, and recipes consume and produce any amount.
+- A broken machine drops the items as normal stacks. Turn **Drop items** off and they are lost instead, or turn on **Keep data on drop** to keep them in the machine item.
+- `slot_limit` and `ignore_item_stack_limit` are [runtime values](./runtime-values.md), so one placed machine can change either.
+
+## Keep data on drop
+
+<VersionBadge version="after 21.1.2" label="Since" icon="tag" />
+
+Every trait has **Keep data on drop**. Turned on, breaking the machine writes the trait's data — an item slot's contents, a tank's fluid, an energy store's charge, the trait's runtime values — into the dropped machine item, and placing that item gives it all back. The trait then drops nothing of its own, unless the machine drops no item at all. A trait still as it was when the machine was new adds nothing to the item, so machines broken empty still stack.
 
 ::: tip Every setting here is overridable per machine
 Trait settings are also [runtime values](./runtime-values.md): recipe handler IO, distinct, slot names, capability IO, auto IO, capacities and filters can all be overridden on one placed machine by a blueprint or a script, without touching the definition.

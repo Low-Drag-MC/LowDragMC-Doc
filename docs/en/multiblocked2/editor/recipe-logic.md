@@ -49,11 +49,22 @@ A machine that should run several recipes at once — a furnace with three indep
 Switching **Has Recipe Logic** off leaves the machine without them and without the primary's threads, and a project saved that way keeps none of their settings.
 
 <figure>
-<img src="/assets/multiblocked2/editor/additional-recipe-logics.png" alt="Has Recipe Logic with the Additional Recipe Logics list at its bottom, holding smelt with one thread and alloy with three">
-<figcaption>Two additional logics below the primary's settings: <code>smelt</code>, and <code>alloy</code> with three threads.</figcaption>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/recipe-logic-settings.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/recipe-logic-settings.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/recipe-logic-settings.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Threads, an additional logic, and switching Has Recipe Logic off.</figcaption>
 </figure>
 
 Every logic has an **address**: its name for its first thread, and `name#1`, `name#2`… for the others. Names use only `a-z`, `0-9` and `_`, and must be unique on the machine; an additional logic breaking either rule is skipped and a primary with an invalid name runs as `main`, each with a warning in the log.
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/recipe-logic-threads.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/recipe-logic-threads.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/recipe-logic-threads.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Three threads of <code>main</code> sharing one input slot, each with a progress bar of its own.</figcaption>
+</figure>
 
 ### Who uses which slots
 
@@ -64,6 +75,14 @@ To keep a trait for some logics, list them in its **Recipe Logics**: a logic's n
 <figure>
 <img src="/assets/multiblocked2/editor/trait-recipe-logics.png" alt="An item slot trait whose Recipe Logics list holds smelt and alloy#1">
 <figcaption>This item slot is for <code>smelt</code> and the second thread of <code>alloy</code> only.</figcaption>
+</figure>
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/multiblocked2/videos/recipe-logics-side-by-side.webp" style="width: 100%">
+<source src="/assets/multiblocked2/videos/recipe-logics-side-by-side.mp4" type="video/mp4">
+<track kind="captions" src="/assets/multiblocked2/videos/recipe-logics-side-by-side.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Two logics, each with an input and an output slot scoped to it, running side by side.</figcaption>
 </figure>
 
 A multiblock part's handlers follow the same idea through the pattern predicate that matched the part: its **Recipe Logics** limits which of the controller's logics may use them, on top of the part's own trait lists. See [Multiblocks](./multiblocks.md#recipe-logics-of-parts).

@@ -50,6 +50,15 @@ ServerEvents.recipes(event => {
       .inputSource(250)
       .arsSourceNearbyCondition(8, 500, 10000)
   }
+
+  if (Platform.isLoaded('astralsorcery')) { // MBD2 newer than 21.1.2
+    event.recipes.example.integration_test()
+      .id('example:integration/astral_sorcery')
+      .duration(100)
+      .inputLumen('500x astralsorcery:aevitas')
+      .inputStarlight('100x astralsorcery:armara')
+      .astralConstellationCondition('armara', 0.5)
+  }
 })
 ```
 

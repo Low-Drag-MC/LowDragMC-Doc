@@ -45,6 +45,9 @@ MBDMachineEvents.onUseWithoutItem('example:crusher', wrapper => {
 | `pneumatic_pressure_air_handler` | `handler` | PNC 空气/压力 handler |
 | `pneumatic_heat_exchanger` | `handler` | PNC 热交换器 |
 | `ars_source_storage` | `storage` | Source 缓冲 |
+| `astral_lumen_storage` | `storage` | 按类型存放的流明：`getAmount`、`fill`、`drain` 和 `setAmount` 接受 Astral Sorcery 的 `Lumen` 对象而不是 ID；`getContents()` 列出存有的内容 |
+| `astral_starlight_receiver` | `buffer` | 按星座 ID 存放的星能：`getAmount(id)`、`getTotal()`、`setAmount(id, amount)` |
+| `astral_researcher` | `snapshot` | 绑定玩家最后一次的进度：`isBound()`、`getOwnerName()`、`getTier()`。用 Trait 的 `bindTo(player)` 绑定 |
 
 具体方法来自背后的 Java API，可能随整合模组版本变化。请调用 `insertItem` / `extractItem`、`fill` / `drain`、`receiveEnergy` / `extractEnergy` 并正确使用它们的 `simulate` 参数；绝不要就地修改返回的 stack 或罐子对象再指望 handler 能察觉。
 

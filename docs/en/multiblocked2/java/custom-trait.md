@@ -174,6 +174,8 @@ A trait that claims it but changes its contents somewhere without notifying leav
 
 The trait's **Recipe Logics** list reaches the machine through `getRecipeLogicScope()`, which `RecipeCapabilityTrait` and `RecipeHandlerTrait` already provide.
 
+None of this is required: a trait written for 21.1.2 still works, only searched more often. See [Recipe search and your extensions](./recipe-search.md) for the promises each hook makes, threading, and subclassing a built-in trait.
+
 ## 4. Add it to a machine
 
 In the editor, add **Heat Buffer**, set a stable trait name such as `heat`, select recipe IO, and set capacity. In Java:
