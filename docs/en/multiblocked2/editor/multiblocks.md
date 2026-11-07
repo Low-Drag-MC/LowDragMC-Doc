@@ -50,3 +50,9 @@ Parts keep their own traits. A part can also expose selected controller traits t
 - A merged wrapper when multiple matching traits/controllers contribute.
 
 Proxying exposes a view of controller storage; it does not duplicate it. A bad `merge` implementation in a custom trait can bypass IO or simulation rules, so cover this path with game tests.
+
+## Recipe logics of parts
+
+When the controller runs [several recipe logics](./recipe-logic.md#several-recipe-logics), a predicate's **Recipe Logics** decides which of them may use the recipe handlers of the parts it matches: logic names, or `name#thread` for a single thread. An empty list lets every logic use them. A part trait's own **Recipe Logics** still applies, so a handler is used only by the logics both allow.
+
+Give the hatches of each production line a predicate of their own, scoped to that line's logic, and the lines never take from each other's hatches.

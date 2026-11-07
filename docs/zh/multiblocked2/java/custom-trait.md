@@ -149,7 +149,30 @@ public final class HeatBufferTrait extends RecipeCapabilityTrait {
 - `simulate == true` 必须在不改变状态的情况下计算相同结果。
 - `simulate == false` 在权威路径运行，可以提交与模拟完全一致的操作。
 
-配方逻辑进入 working 时 MBD2 调用 `preWorking`，离开时调用 `postWorking`。只有预留或外部事务才需要重写它们；普通标量存储不需要。
+配方逻辑进入 working 时 MBD2 调用 `preWorking`，离开时调用 `postWorking`。只有预留或外部事务才需要重写它们；普通标量存储不需要。无论配方是完成、等待、被暂停或中断，还是机器卸载，每个 `preWorking` 都恰好对应一个 `postWorking`——即使此后该 handler 已不再被这个配方逻辑使用。
+
+### 搜索与多个配方逻辑
+
+几个可选的重写能让 handler 的搜索更省，并告诉运行[多个配方逻辑](../editor/recipe-logic.md#多个配方逻辑)的机器它能否共享。21.1.2 及以前它们都不存在。
+
+| 重写 | 默认值 | 何时返回其他值 |
+| --- | --- | --- |
+| Trait 上的 `notifiesAllChanges()` | `false` | Trait 所持内容的每一次变化都经过 `notifyListeners()`。空闲的配方逻辑于是只在变化后搜索，而不是每次五 tick 轮询都搜索 |
+| handler 上的 `getAvailableLookupKeys()` | `null` | handler 能以其 capability 的[索引键](./custom-recipe-capability.md#配方索引键)列出所持内容，让配方索引跳过它无法运行的配方。漏掉一个键会让配方被隐藏；不确定时返回 `null` |
+| handler 上的 `supportsMultipleRecipeLogics()` | `true` | handler 为它所服务的那一条配方保存状态。此时它只交给第一个被允许使用它的配方逻辑 |
+
+上面的 `HeatBufferTrait` 只通过会发出通知的 `setStored` 修改 `stored`，因此可以声明自己报告每一次变化：
+
+```java
+    @Override
+    public boolean notifiesAllChanges() {
+        return true;
+    }
+```
+
+如果 Trait 声明了这一点，却在某处修改内容而不通知，空闲的机器会一直沉睡到兜底搜索，最多晚 100 tick。
+
+Trait 的 **Recipe Logics** 列表通过 `getRecipeLogicScope()` 传给机器，`RecipeCapabilityTrait` 和 `RecipeHandlerTrait` 已经提供了它。
 
 ## 4. 添加到机器
 

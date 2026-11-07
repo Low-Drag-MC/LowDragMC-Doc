@@ -15,6 +15,7 @@ Trait 是可配置的机器组件。请区分三套 IO：配方 handler IO、分
 | --- | --- |
 | Trait name | KubeJS lookup 与生成 `ui:<name>` ID 使用的稳定名称 |
 | Recipe handler IO | 配方逻辑是否能从 Trait 消耗或向其中产出 |
+| Recipe logics | 机器的哪些[配方逻辑](./recipe-logic.md#谁用哪些槽位)可以使用该 Trait；为空表示全部 |
 | Distinct | capability 内容是否必须不跨 handler 合并处理 |
 | Slot names | 配方 `slotName` 引用的可选路由名 |
 | Capability IO | 相对机器正面，哪些世界侧允许插入/提取 |
@@ -44,7 +45,7 @@ Trait 的设置同时也是 [runtime value](./runtime-values.md)：配方 handle
 <figcaption>Machine UI 画布；它的添加按钮从已配置的 Trait 生成控件。</figcaption>
 </figure>
 
-实现 `IUIProviderTrait` 的 Trait 定义使用基于 `ui:<trait-name>` 的 ID 创建模板。`SLOT` 布局进入输入/输出列，`BAR` 布局位于其下方。UI 生成器还可添加配方进度、燃料进度、配方查看器查询和玩家物品栏。
+实现 `IUIProviderTrait` 的 Trait 定义使用基于 `ui:<trait-name>` 的 ID 创建模板。`SLOT` 布局进入输入/输出列，`BAR` 布局位于其下方。UI 生成器还可添加配方进度、燃料进度、配方查看器查询和玩家物品栏；有[多个配方逻辑](./recipe-logic.md#多个配方逻辑)的机器会为每个逻辑各提供一个进度条和燃料条。
 
 Trait 名称和数量稳定后再生成 UI。重命名 Trait 时，检查所有生成组件 ID、配方 `slotName`/`uiName` 和脚本。
 

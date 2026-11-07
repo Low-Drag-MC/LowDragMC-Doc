@@ -149,7 +149,30 @@ The return value is a protocol:
 - `simulate == true` must calculate the same result without changing state.
 - `simulate == false` runs on the authoritative path and may commit the exact simulated operation.
 
-MBD2 calls `preWorking` when recipe logic enters working and `postWorking` when it leaves. Override those on the handler for reservations or external transactions, not for ordinary scalar storage.
+MBD2 calls `preWorking` when recipe logic enters working and `postWorking` when it leaves. Override those on the handler for reservations or external transactions, not for ordinary scalar storage. Each `preWorking` gets exactly one `postWorking`, whether the recipe finishes, waits, is suspended or interrupted, or the machine unloads — even if the handler has stopped being one the recipe logic uses since.
+
+### Searching and several recipe logics
+
+A few optional overrides make a handler cheap to search, and tell a machine running [several recipe logics](../editor/recipe-logic.md#several-recipe-logics) what it may share. Up to 21.1.2 none of them existed.
+
+| Override | Default | Return something else when |
+| --- | --- | --- |
+| `notifiesAllChanges()` on the trait | `false` | Every change of what the trait holds goes through `notifyListeners()`. Idle recipe logics then search only after a change instead of on every five-tick poll |
+| `getAvailableLookupKeys()` on the handler | `null` | The handler can list what it holds as its capability's [lookup keys](./custom-recipe-capability.md#recipe-index-keys), so the recipe index can skip recipes it cannot run. A key left out hides recipes; return `null` when unsure |
+| `supportsMultipleRecipeLogics()` on the handler | `true` | The handler keeps state for the one recipe it serves. It is then given only to the first recipe logic allowed to use it |
+
+`HeatBufferTrait` above changes `stored` only through `setStored`, which notifies, so it can claim every change:
+
+```java
+    @Override
+    public boolean notifiesAllChanges() {
+        return true;
+    }
+```
+
+A trait that claims it but changes its contents somewhere without notifying leaves idle machines asleep until their safety-net search, up to 100 ticks later.
+
+The trait's **Recipe Logics** list reaches the machine through `getRecipeLogicScope()`, which `RecipeCapabilityTrait` and `RecipeHandlerTrait` already provide.
 
 ## 4. Add it to a machine
 

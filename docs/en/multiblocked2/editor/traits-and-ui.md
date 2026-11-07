@@ -15,6 +15,7 @@ A trait is a configurable machine component. Keep three IO systems separate: rec
 | --- | --- |
 | Trait name | Stable lookup name for KubeJS and generated `ui:<name>` IDs |
 | Recipe handler IO | Whether recipe logic may consume from or produce into the trait |
+| Recipe logics | Which of the machine's [recipe logics](./recipe-logic.md#who-uses-which-slots) may use the trait; empty for all |
 | Distinct | Whether capability content must be handled without combining across handlers |
 | Slot names | Optional routing names referenced by recipe `slotName` |
 | Capability IO | Which world-facing sides allow insertion/extraction, relative to machine front |
@@ -44,7 +45,7 @@ Trait settings are also [runtime values](./runtime-values.md): recipe handler IO
 <figcaption>The Machine UI canvas; its add button generates widgets from the configured Traits.</figcaption>
 </figure>
 
-Trait definitions implementing `IUIProviderTrait` create templates using IDs based on `ui:<trait-name>`. `SLOT` layouts flow into input/output columns; `BAR` layouts flow below them. The UI generator can also add recipe progress, fuel progress, recipe-viewer lookup, and player inventory.
+Trait definitions implementing `IUIProviderTrait` create templates using IDs based on `ui:<trait-name>`. `SLOT` layouts flow into input/output columns; `BAR` layouts flow below them. The UI generator can also add recipe progress, fuel progress, recipe-viewer lookup, and player inventory; a machine with [several recipe logics](./recipe-logic.md#several-recipe-logics) gets a progress and a fuel bar for each.
 
 Generate after trait names and counts are stable. If you rename a trait, verify all generated widget IDs, recipe `slotName`/`uiName`, and scripts.
 

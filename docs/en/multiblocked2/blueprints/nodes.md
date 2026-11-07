@@ -20,7 +20,7 @@ Every node carries a description in the editor, so this page is a map of the pal
 
 Several groups use a two-level shape. An **info node** — *Machine Info*, *Recipe Logic Info*, *Recipe Info* — takes a `target` and hosts **info blocks** added with its `Add Block` button; each block reads one property onto its own output pin.
 
-That is why `mbd2/machine` holds 38 entries: most are blocks of *Machine Info*, not standalone nodes. Leave `target` unwired and the node reads the blueprint's own machine, its recipe logic, or the event's recipe.
+That is why `mbd2/machine` holds 40 entries: most are blocks of *Machine Info*, not standalone nodes. Leave `target` unwired and the node reads the blueprint's own machine, its recipe logic, or the event's recipe.
 
 ## Groups
 
@@ -31,12 +31,12 @@ That is why `mbd2/machine` holds 38 entries: most are blocks of *Machine Info*, 
 Entry nodes: On Load, Machine Removed, Machine Placed, Machine Tick, Client Tick, Neighbor Changed, Machine Drops, Open UI, Build UI, Use Without Item, Use Item On, Use Catalyst, State Changed, Structure Formed, Structure Invalid, Custom Data Updated, Animation Keyframe, Recipe Status Changed, Recipe Modify (Before), Recipe Modify (After), Before Recipe Working, On Recipe Working, On Recipe Waiting, After Recipe Working, On Consume Inputs, On Recipe Finish, Fuel Recipe Modify, Fuel Burning Finish.
 
 ::: warning
-**Fuel Burning Finish** is never dispatched in `21.1.1`. **Use Item On** has no KubeJS equivalent — this is the only way to script it.
+**Fuel Burning Finish** is never dispatched up to 21.1.2; later versions dispatch it. **Use Item On** has no KubeJS equivalent — this is the only way to script it.
 :::
 
 ### `mbd2/machine` and `mbd2/machine/action`
 
-**38 and 27 nodes.** Reads and writes for the machine itself: state, tier, name, definition, position, front facing, level, block state, block entity, custom data, offset timer, `Is Client`, `Every N Ticks`, and the trait lookups. The action group holds the writes — **Set Machine State**, **Set Machine Tier**, **Set Custom Data**, **Merge Custom Data**, **Set Front Facing**, **Drop Item**, **Mark Dirty**, **Notify Block Update**, **Schedule Render Update**, **Play State Sound**, **Trigger Animation** — plus the whole [runtime value](../editor/runtime-values.md) surface:
+**40 and 27 nodes.** Reads and writes for the machine itself: state, tier, name, definition, position, front facing, level, block state, block entity, custom data, offset timer, `Is Client`, `Every N Ticks`, and the trait lookups. The action group holds the writes — **Set Machine State**, **Set Machine Tier**, **Set Custom Data**, **Merge Custom Data**, **Set Front Facing**, **Drop Item**, **Mark Dirty**, **Notify Block Update**, **Schedule Render Update**, **Play State Sound**, **Trigger Animation** — plus the whole [runtime value](../editor/runtime-values.md) surface:
 
 | Reads | Writes |
 | --- | --- |
@@ -62,7 +62,7 @@ To ask "what is the strongest signal reaching this block from any side", use Kil
 
 ### `mbd2/recipe` and `mbd2/recipe/logic`
 
-**40 and 26 nodes.** `mbd2/recipe` reads and **rewrites** a recipe: duration, priority, data, id, XEI visibility, per-tick flag, plus a full content CRUD — `Recipe Content Count`, `Recipe Content At`, `Add Recipe Content`, `Set Recipe Content`, `Remove Recipe Content`, `Clear Recipe Contents`, `Content Of`, `Content With`, `Content Value`, `Content Index Of Slot`, and an NBT path (`Content To Nbt` / `Content From Nbt`) for capabilities with no typed constructor node. `Scale Recipe` and the `Content Modifier` nodes apply amount/duration/parallel factors.
+**40 and 31 nodes.** `mbd2/recipe` reads and **rewrites** a recipe: duration, priority, data, id, XEI visibility, per-tick flag, plus a full content CRUD — `Recipe Content Count`, `Recipe Content At`, `Add Recipe Content`, `Set Recipe Content`, `Remove Recipe Content`, `Clear Recipe Contents`, `Content Of`, `Content With`, `Content Value`, `Content Index Of Slot`, and an NBT path (`Content To Nbt` / `Content From Nbt`) for capabilities with no typed constructor node. `Scale Recipe` and the `Content Modifier` nodes apply amount/duration/parallel factors.
 
 `mbd2/recipe/logic` is the scheduler: `Status`, `Progress`, `Progress Percent`, `Max Progress`, `Is Working` / `Waiting` / `Idle` / `Suspended` / `Active`, `Waiting Reason`, fuel state, `Running Recipe`, `Origin Recipe Id`, `Continuous Running Time` — and the writes `Set Progress`, `Set Recipe Duration`, `Set Recipe Status`, `Set Working Enabled`, `Set Waiting`, `Interrupt Recipe`, `Mark Recipe Dirty`, `Reset Recipe Logic`.
 
@@ -71,6 +71,15 @@ Only inside `Recipe Modify (Before/After)`, and only on a copy — use `Copy Rec
 :::
 
 Typed constructors for capability content live in per-mod subgroups: `mbd2/recipe/create` (Rotation), `mbd2/recipe/mekanism` (Chemical), `mbd2/recipe/pneumaticcraft` (Pressure/Air). Item, fluid and entity ingredient nodes are in `mbd2/recipe` itself.
+
+### Recipe logics
+
+Newer than 21.1.2, a machine can run [several recipe logics](../editor/recipe-logic.md#several-recipe-logics). The nodes keep working on one machine with one logic, and tell the logics apart when there are more:
+
+- Every recipe entry node — Recipe Status Changed, both Recipe Modify, Before / On / After Recipe Working, On Recipe Waiting, On Consume Inputs, On Recipe Finish, Fuel Recipe Modify, Fuel Burning Finish — has a `recipeLogic` output: the logic the event is about.
+- A `mbd2/recipe/logic` node with its logic input unwired acts on that same logic while it handles one of those events, and on every logic of the machine otherwise. **On Recipe Waiting → Interrupt Recipe** interrupts the logic that waits, not the primary; a redstone **Set Working Enabled** switches all the threads and logics off together.
+- *Machine Info* has **Recipe Logics**, every logic in tick order with the primary first, and **Recipe Logic At**, the logic at an `address` — a name such as `smelt`, or `alloy#2` for a single thread; empty for the primary — or nothing.
+- *Recipe Logic Info* has **Name**, **Address**, **Thread Index**, **Is Primary** and **Recipe Type**.
 
 ### `mbd2/trait` and its subgroups
 

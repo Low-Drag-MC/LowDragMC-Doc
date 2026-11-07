@@ -20,7 +20,7 @@ MBD2 在 `mbd2/…` 下提供 235 个节点。它们和 KilaGraph 的通用节�
 
 有几个分组用的是两层结构。**Info 节点**——*Machine Info*、*Recipe Logic Info*、*Recipe Info*——接受一个 `target`，并通过 `Add Block` 按钮容纳若干 **Info block**，每个 block 把一个属性读到自己的输出引脚上。
 
-这也是 `mbd2/machine` 有 38 个条目的原因：其中大多数是 *Machine Info* 的 block，而不是独立节点。`target` 不连线时，节点读取蓝图自己的机器、它的配方逻辑、或事件里的配方。
+这也是 `mbd2/machine` 有 40 个条目的原因：其中大多数是 *Machine Info* 的 block，而不是独立节点。`target` 不连线时，节点读取蓝图自己的机器、它的配方逻辑、或事件里的配方。
 
 ## 分组
 
@@ -31,12 +31,12 @@ MBD2 在 `mbd2/…` 下提供 235 个节点。它们和 KilaGraph 的通用节�
 入口节点：On Load、Machine Removed、Machine Placed、Machine Tick、Client Tick、Neighbor Changed、Machine Drops、Open UI、Build UI、Use Without Item、Use Item On、Use Catalyst、State Changed、Structure Formed、Structure Invalid、Custom Data Updated、Animation Keyframe、Recipe Status Changed、Recipe Modify (Before)、Recipe Modify (After)、Before Recipe Working、On Recipe Working、On Recipe Waiting、After Recipe Working、On Consume Inputs、On Recipe Finish、Fuel Recipe Modify、Fuel Burning Finish。
 
 ::: warning
-**Fuel Burning Finish** 在 `21.1.1` 中不会被派发。**Use Item On** 没有 KubeJS 对应项——这是唯一能脚本化它的途径。
+**Fuel Burning Finish** 在 21.1.2 及以前不会被派发，之后的版本会派发。**Use Item On** 没有 KubeJS 对应项——这是唯一能脚本化它的途径。
 :::
 
 ### `mbd2/machine` 与 `mbd2/machine/action`
 
-**分别 38 个和 27 个节点。**机器自身的读写：状态、tier、名称、定义、坐标、正面朝向、level、方块状态、方块实体、自定义数据、offset timer、`Is Client`、`Every N Ticks`，以及 Trait 查找。action 分组是写入侧——**Set Machine State**、**Set Machine Tier**、**Set Custom Data**、**Merge Custom Data**、**Set Front Facing**、**Drop Item**、**Mark Dirty**、**Notify Block Update**、**Schedule Render Update**、**Play State Sound**、**Trigger Animation**——外加完整的 [runtime value](../editor/runtime-values.md) 接口：
+**分别 40 个和 27 个节点。**机器自身的读写：状态、tier、名称、定义、坐标、正面朝向、level、方块状态、方块实体、自定义数据、offset timer、`Is Client`、`Every N Ticks`，以及 Trait 查找。action 分组是写入侧——**Set Machine State**、**Set Machine Tier**、**Set Custom Data**、**Merge Custom Data**、**Set Front Facing**、**Drop Item**、**Mark Dirty**、**Notify Block Update**、**Schedule Render Update**、**Play State Sound**、**Trigger Animation**——外加完整的 [runtime value](../editor/runtime-values.md) 接口：
 
 | 读 | 写 |
 | --- | --- |
@@ -62,7 +62,7 @@ MBD2 在 `mbd2/…` 下提供 235 个节点。它们和 KilaGraph 的通用节�
 
 ### `mbd2/recipe` 与 `mbd2/recipe/logic`
 
-**分别 40 个和 26 个节点。**`mbd2/recipe` 读取并**重写**配方：时长、优先级、data、id、XEI 可见性、per-tick 标记，以及完整的内容增删改查——`Recipe Content Count`、`Recipe Content At`、`Add Recipe Content`、`Set Recipe Content`、`Remove Recipe Content`、`Clear Recipe Contents`、`Content Of`、`Content With`、`Content Value`、`Content Index Of Slot`，还有给没有类型化构造节点的 capability 准备的 NBT 通道（`Content To Nbt` / `Content From Nbt`）。`Scale Recipe` 和 `Content Modifier` 系列节点施加数量、时长、并行倍率。
+**分别 40 个和 31 个节点。**`mbd2/recipe` 读取并**重写**配方：时长、优先级、data、id、XEI 可见性、per-tick 标记，以及完整的内容增删改查——`Recipe Content Count`、`Recipe Content At`、`Add Recipe Content`、`Set Recipe Content`、`Remove Recipe Content`、`Clear Recipe Contents`、`Content Of`、`Content With`、`Content Value`、`Content Index Of Slot`，还有给没有类型化构造节点的 capability 准备的 NBT 通道（`Content To Nbt` / `Content From Nbt`）。`Scale Recipe` 和 `Content Modifier` 系列节点施加数量、时长、并行倍率。
 
 `mbd2/recipe/logic` 是调度器：`Status`、`Progress`、`Progress Percent`、`Max Progress`、`Is Working` / `Waiting` / `Idle` / `Suspended` / `Active`、`Waiting Reason`、燃料状态、`Running Recipe`、`Origin Recipe Id`、`Continuous Running Time`——以及写入侧的 `Set Progress`、`Set Recipe Duration`、`Set Recipe Status`、`Set Working Enabled`、`Set Waiting`、`Interrupt Recipe`、`Mark Recipe Dirty`、`Reset Recipe Logic`。
 
@@ -71,6 +71,15 @@ MBD2 在 `mbd2/…` 下提供 235 个节点。它们和 KilaGraph 的通用节�
 :::
 
 各模组的类型化内容构造节点在子分组里：`mbd2/recipe/create`（Rotation）、`mbd2/recipe/mekanism`（Chemical）、`mbd2/recipe/pneumaticcraft`（Pressure/Air）。物品、流体、实体的 ingredient 节点在 `mbd2/recipe` 本体。
+
+### 配方逻辑
+
+21.1.2 之后的版本中，一台机器可以运行[多个配方逻辑](../editor/recipe-logic.md#多个配方逻辑)。只有一个逻辑时节点照常工作，有多个时也能区分它们：
+
+- 每个配方入口节点——Recipe Status Changed、两个 Recipe Modify、Before / On / After Recipe Working、On Recipe Waiting、On Consume Inputs、On Recipe Finish、Fuel Recipe Modify、Fuel Burning Finish——都有一个 `recipeLogic` 输出：事件所关于的逻辑。
+- `mbd2/recipe/logic` 节点的逻辑输入不连线时，在处理上述事件期间作用于同一个逻辑，其余时候作用于机器的所有逻辑。**On Recipe Waiting → Interrupt Recipe** 中断的是正在等待的那个逻辑，而不是主逻辑；红石控制的 **Set Working Enabled** 会把所有线程和逻辑一起关掉。
+- *Machine Info* 提供 **Recipe Logics**（按 tick 顺序排列的所有逻辑，主逻辑在前）和 **Recipe Logic At**（某个 `address` 上的逻辑——如 `smelt` 这样的名字，或用 `alloy#2` 指定单个线程，留空则为主逻辑——没有则为空）。
+- *Recipe Logic Info* 提供 **Name**、**Address**、**Thread Index**、**Is Primary** 与 **Recipe Type**。
 
 ### `mbd2/trait` 及其子分组
 

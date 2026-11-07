@@ -44,17 +44,19 @@ A UI that must **show** an override — the [auto IO panel](../blueprints/built-
 | `recipe_logic.always_search` | bool | Re-search after every completed recipe |
 | `recipe_logic.always_modify` | bool | Re-apply modifiers every cycle |
 | `recipe_logic.consume_inputs_after_working` | bool | Defer input consumption to completion |
+| `recipe_logic.<name>.{enable,damping,always_search,always_modify,consume_inputs_after_working}` | as above | The same, for the [additional recipe logic](./recipe-logic.md#several-recipe-logics) `<name>` and all its threads |
 | `multiblock.show_ui_when_click_structure` | bool | Multiblock controllers only |
 
 ## Trait slots
 
-Every trait carries the recipe-handler triple and, where the trait supports it, capability IO and auto IO:
+Every trait carries the recipe-handler keys and, where the trait supports it, capability IO and auto IO:
 
 | Key | Type | On |
 | --- | --- | --- |
 | `recipe_handler_io` | `IO` | Every recipe-capability trait |
 | `distinct` | bool | " |
 | `slot_names` | string list | " |
+| `recipe_logics` | string list | " — which [recipe logics](./recipe-logic.md#who-uses-which-slots) may use the trait |
 | `capability_io.{internal,front,back,left,right,top,bottom}` | `IO` | Traits exposing a block capability |
 | `auto_io.{enable,front,back,left,right,top,bottom,interval}` | bool / `IO` / int | Traits doing auto IO |
 | `auto_world_input.{enable,range,interval,speed}` | bool / box / int | Item and fluid traits |

@@ -2,9 +2,9 @@
 
 <VersionBadge version="21.1.1" label="MBD2" icon="tag" />
 
-`RecipeLogic` is the server-side scheduler for one machine. It decides when to search, validates and modifies candidates, simulates all handlers, acquires fuel, commits recipe IO, advances progress, waits or damps, completes outputs, and decides whether the same recipe can immediately run again.
+`RecipeLogic` is the server-side scheduler of a machine, running one recipe at a time; a machine has one, or [several](#several-recipe-logics). It decides when to search, validates and modifies candidates, simulates all handlers, acquires fuel, commits recipe IO, advances progress, waits or damps, completes outputs, and decides whether the same recipe can immediately run again.
 
-This page follows the actual 21.1.1 call order. Event names such as `onBeforeRecipeWorking` are easy to misread; use the injection table rather than inferring timing from the name.
+This page follows the actual call order of the versions after 21.1.2, and says where 21.1.2 and earlier differed. Event names such as `onBeforeRecipeWorking` are easy to misread; use the injection table rather than inferring timing from the name.
 
 ## State and persisted fields
 
@@ -49,16 +49,18 @@ These execution fields are persisted. Status, waiting reason, recipe progress, a
 ```mermaid
 stateDiagram-v2
     [*] --> IDLE
-    IDLE --> SEARCH: every 5 offset ticks, or immediately with cached recipe
+    IDLE --> SEARCH: immediately with cached recipe, else a 5-tick poll with a reason to search
     SEARCH --> SETUP: candidate passes modification, conditions, normal IO, tick IO
     SEARCH --> IDLE: no usable candidate
-    SETUP --> WORKING: fuel + before hook + preWorking + input commit
+    SETUP --> WORKING: fuel + before hook + input commit + preWorking
     SETUP --> IDLE: canceled or commit failed
     WORKING --> WORKING: conditions + fuel + tick IO + progress
     WORKING --> WAITING: condition, fuel, or tick IO unavailable
     WAITING --> WORKING: requirements return
     WAITING --> IDLE: deferred normal input disappears
     WORKING --> FINISH: progress reaches duration
+    FINISH --> WAITING: outputs do not fit yet
+    WAITING --> FINISH: at full progress, once they fit
     FINISH --> SETUP: same recipe can run again
     FINISH --> IDLE: dirty or no longer matches
     WORKING --> SUSPEND: disabled externally
@@ -69,7 +71,7 @@ stateDiagram-v2
 
 ## One server tick
 
-`MBDMachine#serverTick` first publishes the cancelable `MachineTickEvent`. If it is not canceled, `internalServerTick` runs `RecipeLogic#serverTick`, then every attached Trait's `serverTick`.
+`MBDMachine#serverTick` first publishes the cancelable `MachineTickEvent`. If it is not canceled, `internalServerTick` runs `serverTick` of every recipe logic allowed to run — the primary, its threads, then the additional logics — then every attached Trait's `serverTick`. The chart follows one logic.
 
 ```mermaid
 flowchart TD
@@ -82,12 +84,15 @@ flowchart TD
     C -->|WORKING or WAITING| W["handleRecipeWorking"]
     C -->|IDLE + cached recipe| R["findAndHandleRecipe immediately"]
     C -->|no cached recipe| O{"machine offset timer % 5 == 0?"}
-    O -->|yes| R
+    O -->|yes| N{"Reason to search?"}
+    N -->|yes| R
+    N -->|no| L["Retry lastFailedMatches only"]
     O -->|no| D["No recipe search this tick"]
     W --> Q{"progress >= duration?"}
     Q -->|yes| E["onRecipeFinish in the same tick"]
     Q -->|no| B["Continue"]
     R --> B
+    L --> B
     E --> B
     B --> G["Decrease fuelTime if above zero"]
     F --> G
@@ -109,23 +114,36 @@ Fuel countdown is outside the `SUSPEND` check. Existing fuel therefore burns dow
 
 If reuse fails or the recipe is dirty, the cached effective recipe and origin ID are cleared before a new search.
 
-### 2. Recipe-type search
+### 2. When an idle logic searches
 
-`MBDRecipeType#searchRecipe`:
+An idle logic with no cached recipe polls on the machine's staggered five-tick timer. Up to 21.1.2 every poll searched. Later versions search only with a reason:
 
-1. Returns no candidates if the holder has no recipe capability proxies.
-2. Reads every recipe of that exact `MBDRecipeType` from `RecipeManager`.
-3. Simulates normal IO through `matchRecipe`.
-4. Simulates per-tick IO through `matchTickRecipe`.
-5. Sorts candidates by ascending integer `priority`; lower numbers are tried first.
+- a handler the logic may use changed since its last search — item slots, fluid tanks, FE storages and Mekanism chemical tanks report every change;
+- one of its handlers cannot report changes — any other trait, or a custom handler not overriding `notifiesAllChanges()` — so every poll searches, as before;
+- a runtime value of the machine or one of its traits changed — a slot limit or a filter can decide whether a recipe fits;
+- recipes or tags were reloaded;
+- 20 polls passed without a search, as a safety net.
 
-Conditions and machine modifiers are not applied by `searchRecipe`; they belong to candidate validation.
+A poll without a reason only re-checks `lastFailedMatches`, the recipes that matched but could not start: a condition such as weather or redstone can come right without any handler changing.
+
+### 3. Recipe-type search
+
+A search goes through the recipe type's index, built once per recipe reload:
+
+1. No candidates if the logic has no recipe handlers.
+2. The index skips, without simulating them, the recipes needing an item or a fluid that none of the logic's input handlers holds. Custom ingredients, other capabilities, and handlers that cannot list what they hold never rule a recipe out, so the index only saves work: it never skips a recipe that could run.
+3. The rest are tried by ascending integer `priority` — lower numbers first — simulating normal IO through `matchRecipe` and per-tick IO through `matchTickRecipe`.
+4. The first candidate that passes validation starts and ends the search. Those that matched but could not start are kept in `lastFailedMatches`.
+
+Up to 21.1.2, `MBDRecipeType#searchRecipe` simulated every recipe of the type and sorted the matches by priority for validation to try in turn: the same choice, at the cost of simulating everything.
+
+Conditions and machine modifiers are not applied by the search; they belong to candidate validation.
 
 ::: warning Async searching
-When `ConfigHolder.ASYNC_RECIPE_SEARCHING` is enabled, the initial `searchRecipe` simulation runs on `Util.backgroundExecutor`. Custom handler simulation must be read-only and safe for this access pattern. When the future completes, the server thread rechecks candidates and performs all modification/setup commits.
+Up to 21.1.2, enabling `ConfigHolder.ASYNC_RECIPE_SEARCHING` ran the initial `searchRecipe` simulation on `Util.backgroundExecutor`. Later versions search on the server thread through the index, and the option only applies to a recipe logic whose class overrides `searchRecipe()`, or whose recipe type overrides `MBDRecipeType#searchRecipe` — an addon written against the old search keeps working as it did, and its recipe type is still handed the machine. A recipe type overriding `searchFuelRecipe` is likewise still asked for fuel. The option also applies to a logic that has to poll with an input the index cannot read, such as an ME interface: the index rules nothing out for it, so it matches in the background as before. Custom handler simulation must stay read-only and safe for that access pattern. When the future completes, the server thread rechecks candidates and performs all modification/setup commits.
 :::
 
-### 3. Candidate validation and modification
+### 4. Candidate validation and modification
 
 For every search match, `checkMatchedRecipeAvailable` performs:
 
@@ -140,7 +158,7 @@ origin recipe
   -> setupRecipe
 ```
 
-Returning/carrying `null` rejects that candidate. A candidate that matched the initial search but fails modification, conditions, or later revalidation is stored in `lastFailedMatches`. While idle with no active recipe, MBD2 searches on the machine's staggered five-tick interval and retries this cached set.
+Returning/carrying `null` rejects that candidate. A candidate that matched the initial search but fails modification, conditions, or later revalidation is stored in `lastFailedMatches`, which an idle poll without a reason to search retries.
 
 `lastOriginRecipe` is assigned only after setup produced a `WORKING` recipe. It preserves the original `RecipeManager` ID even when `lastRecipe` is a modified copy.
 
@@ -158,10 +176,11 @@ Output matching is capacity reservation by simulation, not an early output inser
 
 1. `handleFuelRecipe()` acquires fuel if required.
 2. `machine.beforeWorking(recipe)` publishes `onBeforeRecipeWorking`; cancellation aborts setup.
-3. `recipe.preWorking(machine)` calls `preWorking` on all relevant input/output handlers.
-4. Read the machine's `consumeInputsAfterWorking` setting.
-5. If inputs are not deferred, commit non-per-tick `IO.IN`.
-6. Store `lastRecipe`, set `status = WORKING`, reset `progress = 0`, and copy `duration`.
+3. Read the machine's `consumeInputsAfterWorking` setting.
+4. If inputs are not deferred, commit non-per-tick `IO.IN`.
+5. Store `lastRecipe`, set `status = WORKING` — which calls `preWorking` on the input and output handlers — reset `progress = 0`, and copy `duration`, at least 1 tick: a modifier rounding a short duration down to 0 left the recipe working forever up to 21.1.2.
+
+Up to 21.1.2 the handlers got `preWorking` as step 3, before the input commit, and also when that commit then failed.
 
 ::: warning Fuel precedes the before-working event
 Fuel can already be consumed before `onBeforeRecipeWorking` is canceled. Do not use that event as the normal eligibility check. Put eligibility in `RecipeCondition` or reject the candidate during recipe modification.
@@ -183,13 +202,15 @@ With `consumeInputsAfterWorking = true`, setup does not consume normal inputs. E
 8. If not canceled, increment `progress` and `totalContinuousRunningTime`.
 9. On a failed condition/fuel/tick check, set `WAITING`, store a reason, and publish `onRecipeWaiting`.
 10. If waiting damping is enabled, reduce progress by `recipeDampingValue` without going below zero.
-11. Run handler `postWorking` when leaving `WORKING`, or handler `preWorking` when entering/re-entering `WORKING`.
+11. Handlers get `postWorking` when the status leaves `WORKING`, and `preWorking` when it enters `WORKING` again.
 
 ::: warning `onRecipeWorking` is after tick IO
 Canceling `onRecipeWorking` interrupts the recipe, but that tick's per-tick inputs and outputs have already committed. Use a condition or handler simulation to prevent a tick from running; use this event for observation or a post-IO side effect.
 :::
 
-When a waiting recipe becomes available, it is retried every server tick. Its first successful resumed tick commits tick IO and increments progress; handler `preWorking` is called at the end of that transition.
+When a waiting recipe becomes available, it is retried every server tick. Its first successful resumed tick commits tick IO, returns to `WORKING` — handlers get `preWorking` here, before `onRecipeWorking` — and increments progress.
+
+Every `preWorking` is paired with exactly one `postWorking`, sent to the very handlers that got the `preWorking` even if the logic no longer uses them: waiting, suspension, interruption, completion and an unloading machine all end it, and a logic loaded mid-recipe starts its handlers again on its first tick. Up to 21.1.2 they were not paired: suspending never called `postWorking`, interrupting a waiting recipe called it twice, and a reload never called `preWorking`.
 
 ## Fuel engine
 
@@ -206,14 +227,14 @@ When fuel is required and `fuelTime == 0`, `handleFuelRecipe`:
 
 The current engine does not commit fuel-recipe outputs, and although tick contents participate in fuel matching, `handleFuelRecipe` only commits normal inputs. Author fuel recipes as duration plus normal inputs; do not rely on fuel outputs or per-tick fuel content.
 
-At the end of every valid server tick, positive `fuelTime` decreases by one. When it becomes zero, `MBDMachine#onFuelBurningFinish(lastFuelRecipe)` posts a `MachineFuelBurningFinishEvent` to the NeoForge event bus. That call omits `postCustomEvent()`, so in `21.1.1` neither the KubeJS `onFuelBurningFinish` handler nor the blueprint **Fuel Burning Finish** entry node receives it — only Java `NeoForge.EVENT_BUS` listeners do. A new fuel recipe is not searched until a main recipe setup or working tick calls `handleFuelRecipe` again.
+At the end of every valid server tick, positive `fuelTime` decreases by one. When it becomes zero, `MBDMachine#onFuelBurningFinish(lastFuelRecipe)` posts a `MachineFuelBurningFinishEvent`, which reaches Java `NeoForge.EVENT_BUS` listeners, the KubeJS `onFuelBurningFinish` handler and the blueprint **Fuel Burning Finish** entry node. Up to 21.1.2 the call omitted `postCustomEvent()`, so only the Java listeners received it. A new fuel recipe is not searched until a main recipe setup or working tick calls `handleFuelRecipe` again.
 
 ## Completion and the next execution
 
-When `progress >= duration`, completion happens in the same server tick:
+When `progress >= duration`, completion happens in the same server tick — once the outputs fit. Room for them was checked when the recipe started but not kept for it, so completion simulates the normal outputs first; if they no longer fit, the logic waits at full progress, with the reason, and tries again every tick. Up to 21.1.2 whatever did not fit was voided. With inputs deferred, it first checks they are all still there and interrupts the recipe if they are not. If the outputs do not fit, it takes those inputs before it waits: they are due, taking them may be what makes the room, and they cannot be taken back meanwhile. `onConsumeInputsAfterWorking` then fires before `onAfterRecipeWorking`, which waits for the room. If they cannot all be taken after all, the recipe goes `IDLE` without its outputs. Once the outputs fit:
 
 1. `machine.afterWorking()` publishes `onAfterRecipeWorking`.
-2. If inputs were deferred, commit normal `IO.IN`, clear the flag, then publish `onConsumeInputsAfterWorking`.
+2. If inputs are still deferred, commit normal `IO.IN`, clear the flag, then publish `onConsumeInputsAfterWorking`.
 3. Call handler `postWorking` for input and output handlers.
 4. Commit non-per-tick `IO.OUT`.
 5. Publish `onRecipeFinish`.
@@ -228,7 +249,7 @@ Next-run selection is controlled by two machine settings:
 | `alwaysSearchRecipe` | Marks the cached recipe dirty, forcing a fresh recipe-type search |
 | `alwaysModifyRecipe` | Reloads `lastOriginRecipe` from `RecipeManager` and reapplies machine modifiers |
 
-If the recipe is not dirty, MBD2 rechecks normal IO, tick IO, and conditions. A successful recipe calls `setupRecipe(lastRecipe)` immediately; its first progress tick occurs on the next server tick. Otherwise status becomes `IDLE`, progress/duration reset, and the next server tick either retries the cached recipe or begins a fresh search.
+If the recipe is not dirty, MBD2 rechecks normal IO, tick IO, and conditions. A successful recipe calls `setupRecipe(lastRecipe)` immediately; its first progress tick occurs on the next server tick. Otherwise status becomes `IDLE`, progress/duration reset, and the next server tick either retries the cached recipe or begins a fresh search. If the immediate setup fails after all — its inputs could not be taken — the logic goes `IDLE` the same way; up to 21.1.2 it stayed at full progress and finished again every tick, producing its outputs for nothing.
 
 Use `alwaysSearchRecipe` when another recipe with better priority may become available after each cycle. Use `alwaysModifyRecipe` when overclock, parallel, tier, or machine data can change the effective recipe between cycles. Leaving both disabled is fastest when the same effective recipe should repeat.
 
@@ -241,15 +262,19 @@ Use `alwaysSearchRecipe` when another recipe with better priority may become ava
 | `onAfterRecipeModify` | After modifiers/parallel, before conditions and final simulation | Mutable recipe | Observe/finalize an effective recipe; prefer configured modifiers for normal overclock |
 | `onFuelRecipeModify` | After fuel match, before condition and fuel input commit | Mutable/cancelable | Adjust fuel duration/input or reject a fuel candidate |
 | `onBeforeRecipeWorking` | After fuel acquisition, before handler `preWorking` and normal input commit | Cancel aborts setup | Setup notification; not eligibility or fuel-safe cancellation |
-| `onRecipeStatusChanged` | Whenever `setStatus` changes state | Read `oldStatus`/`newStatus` | Animation, sound, telemetry; do not infer from the logic's not-yet-assigned field |
+| `onRecipeStatusChanged` | Whenever a logic's `setStatus` changes its state | Read `oldStatus`/`newStatus` and `recipeLogic` | Animation, sound, telemetry; do not infer from the logic's not-yet-assigned field |
 | `onRecipeWorking` | After successful condition/fuel checks and per-tick IO commit, before progress increment | Cancel interrupts | Observe completed tick IO or trigger a post-IO effect |
 | `onRecipeWaiting` | After status/reason becomes waiting | Observation | UI, diagnostics, throttled feedback |
 | `onAfterRecipeWorking` | Completion before deferred inputs/outputs, and also interruption | Observation | Cleanup paired with setup; distinguish finish from interrupt if outputs matter |
 | `onConsumeInputsAfterWorking` | Deferred inputs were just committed at completion | Observation | Only fires when the machine defers inputs |
 | `onRecipeFinish` | After the outputs have been produced | Observation | "A craft completed" — bonus products, counters, sounds |
-| `onFuelBurningFinish` | Fuel counter reaches zero at end of server tick | Observation | **Java `NeoForge.EVENT_BUS` listeners only** — not delivered to KubeJS or blueprints in 21.1.1 |
+| `onFuelBurningFinish` | Fuel counter reaches zero at end of server tick | Observation | Fuel bookkeeping; up to 21.1.2 **Java `NeoForge.EVENT_BUS` listeners only** |
 
-Every row above except `onFuelBurningFinish` reaches both KubeJS and [blueprints](../blueprints/). If you need a reliable "fuel ran out" signal today, poll `machine.recipeLogic.fuelTime` or react to the `WAITING` status instead.
+Every row above reaches both KubeJS and [blueprints](../blueprints/), carrying the `recipeLogic` it is about — `onFuelBurningFinish` only after 21.1.2. On 21.1.2 and earlier, poll `machine.recipeLogic.fuelTime` or react to the `WAITING` status for a reliable "fuel ran out" signal.
+
+## Several recipe logics
+
+A machine with [several recipe logics](../editor/recipe-logic.md#several-recipe-logics) runs everything on this page once per logic: each has its own status, recipe, progress, fuel, search and failed matches, and sees only the handlers it may use. `internalServerTick` runs them one after another in a fixed order, and a logic simulates and commits a recipe's IO within its own turn, so two logics never both claim an input and nothing needs locking. The machine's status sums up its logics, while every event names the logic it is about.
 
 ## Where behavior belongs
 

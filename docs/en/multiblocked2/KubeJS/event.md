@@ -51,15 +51,18 @@ All of these live in `kubejs/server_scripts`. `wrapper.event.machine` is always 
 | `onAfterRecipeWorking` | `recipe` | no | Completion **or** interruption, before outputs |
 | `onConsumeInputsAfterWorking` | `recipe` | no | Deferred inputs were committed at completion |
 | `onRecipeFinish` | `recipe` | no | After the outputs exist |
+| `onRecipeStatusChanged` | `oldStatus`, `newStatus` | no | A recipe logic's status changed |
 | `onFuelRecipeModify` | mutable `recipe` | yes | A fuel candidate matched, before its inputs are taken |
-| `onFuelBurningFinish` | nullable `recipe` | no | Registered, but **not delivered** — see below |
+| `onFuelBurningFinish` | nullable `recipe` | no | The fuel ran out, at the end of a server tick. **Not delivered** up to 21.1.2 — see below |
+
+Each of these events also carries `recipeLogic`, the recipe logic it is about — which matters once a machine runs [several](#several-recipe-logics).
 
 `onAfterRecipeWorking` fires *before* outputs are produced; `onRecipeFinish` fires *after*. Use the latter for "a craft completed" bonuses, or a bonus item lands in the slot the recipe's own output still needs.
 
 `onConsumeInputsAfterWorking` only fires when the machine's **Consume inputs after working** setting is on — as a definition value, or as a per-machine [runtime value](../editor/runtime-values.md) override of `recipe_logic.consume_inputs_after_working`.
 
-::: warning `onFuelBurningFinish` never fires
-`MBDMachine#onFuelBurningFinish` posts its event to the NeoForge bus without `postCustomEvent()`, so neither the KubeJS handler nor the blueprint entry node receives it in `21.1.1`. Java `NeoForge.EVENT_BUS` listeners do work. Track fuel exhaustion through `onRecipeWaiting` or `machine.recipeLogic.fuelTime` instead.
+::: warning `onFuelBurningFinish` up to 21.1.2
+Up to 21.1.2, `MBDMachine#onFuelBurningFinish` posts its event to the NeoForge bus without `postCustomEvent()`, so neither the KubeJS handler nor the blueprint entry node receives it; Java `NeoForge.EVENT_BUS` listeners do. Later versions deliver it like every other event. On 21.1.2 and earlier, track fuel exhaustion through `onRecipeWaiting` or `machine.recipeLogic.fuelTime` instead.
 :::
 
 ::: info An event with no KubeJS handler
@@ -74,6 +77,42 @@ MBDMachineEvents.onRecipeWorking('example:crusher', wrapper => {
   }
 })
 ```
+
+## Several recipe logics
+
+Newer than 21.1.2, a machine can run [several recipe logics](../editor/recipe-logic.md#several-recipe-logics) side by side. Every recipe lifecycle event above then fires for each of them, and `wrapper.event.recipeLogic` says which. The machine gives the rest:
+
+| Member | Gives |
+| --- | --- |
+| `machine.recipeLogic` | The primary logic, as before |
+| `machine.recipeLogics` | Every logic in the order they tick: the primary and its threads, then the additional logics |
+| `machine.getRecipeLogic(address)` | The logic at an address — a name, or `name#thread` — or `null` |
+| `machine.aggregatedRecipeStatus` | The status the machine shows for all its logics together |
+
+A logic tells its `name`, `address`, `threadIndex`, whether it is `primary`, and its `recipeType`, beside the usual `status`, `progress`, `duration` and `lastRecipe`.
+
+```js
+// kubejs/server_scripts/mbd2_recipe_logics.js
+MBDMachineEvents.onRecipeFinish('example:alloy_smelter', wrapper => {
+  const { recipe, recipeLogic, machine } = wrapper.event
+  console.info(`${recipeLogic.address} finished ${recipe.id}`)
+  machine.recipeLogics.forEach(logic => {
+    console.info(`  ${logic.address}: ${logic.status} ${logic.progress}/${logic.duration}`)
+  })
+})
+
+MBDMachineEvents.onRecipeStatusChanged('example:alloy_smelter', wrapper => {
+  const { recipeLogic, newStatus, machine } = wrapper.event
+  if (!recipeLogic.primary) return
+  // the side line pauses while the main line works
+  const smelt = machine.getRecipeLogic('smelt')
+  if (smelt != null) {
+    smelt.setWorkingEnabled(`${newStatus}` !== 'WORKING')
+  }
+})
+```
+
+`onRecipeStatusChanged` follows one logic. The machine's `working` and `waiting` states follow `aggregatedRecipeStatus` instead: working if any logic works, else waiting if any waits, else suspended if all are, else idle.
 
 ## Cancelling
 

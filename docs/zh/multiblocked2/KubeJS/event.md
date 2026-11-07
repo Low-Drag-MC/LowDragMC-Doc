@@ -51,15 +51,18 @@ MBDMachineEvents.onAfterRecipeWorking('example:crusher', wrapper => {
 | `onAfterRecipeWorking` | `recipe` | 否 | 完成**或**中断，产出之前 |
 | `onConsumeInputsAfterWorking` | `recipe` | 否 | 完成时刚刚提交了延迟的输入 |
 | `onRecipeFinish` | `recipe` | 否 | 产出已经存在之后 |
+| `onRecipeStatusChanged` | `oldStatus`、`newStatus` | 否 | 某个配方逻辑的状态改变了 |
 | `onFuelRecipeModify` | 可改的 `recipe` | 是 | 燃料候选匹配后、扣除其输入之前 |
-| `onFuelBurningFinish` | 可空的 `recipe` | 否 | 已注册，但**不会送达**——见下 |
+| `onFuelBurningFinish` | 可空的 `recipe` | 否 | 燃料耗尽，在服务端 tick 末尾。21.1.2 及以前**不会送达**——见下 |
+
+这些事件都还带有 `recipeLogic`，即事件所关于的配方逻辑——机器运行[多个配方逻辑](#多个配方逻辑)时它就很重要。
 
 `onAfterRecipeWorking` 在产出生成*之前*触发，`onRecipeFinish` 在*之后*。「一次合成完成」的奖励要写在后者里，否则奖励物品会落进配方自己的产出正要用的槽位。
 
 `onConsumeInputsAfterWorking` 只有在机器打开了 **Consume inputs after working** 时才会触发——无论它来自定义值，还是来自 `recipe_logic.consume_inputs_after_working` 的单机 [runtime value](../editor/runtime-values.md) 覆盖。
 
-::: warning `onFuelBurningFinish` 从不触发
-`MBDMachine#onFuelBurningFinish` 把事件投递到 NeoForge 总线时没有调用 `postCustomEvent()`，所以在 `21.1.1` 中 KubeJS handler 和蓝图入口节点都收不到它。Java 的 `NeoForge.EVENT_BUS` 监听器是有效的。要跟踪燃料耗尽，请改用 `onRecipeWaiting` 或 `machine.recipeLogic.fuelTime`。
+::: warning 21.1.2 及以前的 `onFuelBurningFinish`
+在 21.1.2 及以前，`MBDMachine#onFuelBurningFinish` 把事件投递到 NeoForge 总线时没有调用 `postCustomEvent()`，所以 KubeJS handler 和蓝图入口节点都收不到它；Java 的 `NeoForge.EVENT_BUS` 监听器是有效的。之后的版本会像其他事件一样送达它。在 21.1.2 及以前，要跟踪燃料耗尽，请改用 `onRecipeWaiting` 或 `machine.recipeLogic.fuelTime`。
 :::
 
 ::: info 一个没有 KubeJS handler 的事件
@@ -74,6 +77,42 @@ MBDMachineEvents.onRecipeWorking('example:crusher', wrapper => {
   }
 })
 ```
+
+## 多个配方逻辑
+
+21.1.2 之后的版本中，一台机器可以并排运行[多个配方逻辑](../editor/recipe-logic.md#多个配方逻辑)。上面的每个配方生命周期事件都会为每个逻辑分别触发，`wrapper.event.recipeLogic` 指明是哪一个。机器本身提供其余信息：
+
+| 成员 | 得到 |
+| --- | --- |
+| `machine.recipeLogic` | 主逻辑，与以前相同 |
+| `machine.recipeLogics` | 按 tick 顺序排列的所有逻辑：先是主逻辑及其线程，再是额外逻辑 |
+| `machine.getRecipeLogic(address)` | 某个地址上的逻辑——逻辑名或 `name#thread`——没有则为 `null` |
+| `machine.aggregatedRecipeStatus` | 机器汇总所有逻辑后显示的状态 |
+
+逻辑本身提供 `name`、`address`、`threadIndex`、是否为主逻辑的 `primary` 以及 `recipeType`，此外还有常用的 `status`、`progress`、`duration` 与 `lastRecipe`。
+
+```js
+// kubejs/server_scripts/mbd2_recipe_logics.js
+MBDMachineEvents.onRecipeFinish('example:alloy_smelter', wrapper => {
+  const { recipe, recipeLogic, machine } = wrapper.event
+  console.info(`${recipeLogic.address} finished ${recipe.id}`)
+  machine.recipeLogics.forEach(logic => {
+    console.info(`  ${logic.address}: ${logic.status} ${logic.progress}/${logic.duration}`)
+  })
+})
+
+MBDMachineEvents.onRecipeStatusChanged('example:alloy_smelter', wrapper => {
+  const { recipeLogic, newStatus, machine } = wrapper.event
+  if (!recipeLogic.primary) return
+  // 主产线工作时，副产线暂停
+  const smelt = machine.getRecipeLogic('smelt')
+  if (smelt != null) {
+    smelt.setWorkingEnabled(`${newStatus}` !== 'WORKING')
+  }
+})
+```
+
+`onRecipeStatusChanged` 跟随单个逻辑；机器的 `working`、`waiting` 状态则跟随 `aggregatedRecipeStatus`：任一逻辑在工作即为工作，否则任一在等待即为等待，否则全部暂停才是暂停，其余为空闲。
 
 ## 取消
 

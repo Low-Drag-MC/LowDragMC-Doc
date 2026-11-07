@@ -44,17 +44,19 @@ flowchart LR
 | `recipe_logic.always_search` | bool | 每次配方结束后重新搜索 |
 | `recipe_logic.always_modify` | bool | 每轮重新应用修饰器 |
 | `recipe_logic.consume_inputs_after_working` | bool | 把输入消耗推迟到完成时 |
+| `recipe_logic.<name>.{enable,damping,always_search,always_modify,consume_inputs_after_working}` | 同上 | 同上，作用于名为 `<name>` 的[额外配方逻辑](./recipe-logic.md#多个配方逻辑)及其所有线程 |
 | `multiblock.show_ui_when_click_structure` | bool | 仅多方块控制器 |
 
 ## Trait 上的槽位
 
-每个 Trait 都带配方 handler 三件套；支持的 Trait 还带 capability IO 和 auto IO：
+每个 Trait 都带配方 handler 的几个键；支持的 Trait 还带 capability IO 和 auto IO：
 
 | 键 | 类型 | 出现在 |
 | --- | --- | --- |
 | `recipe_handler_io` | `IO` | 所有配方 capability Trait |
 | `distinct` | bool | 同上 |
 | `slot_names` | 字符串列表 | 同上 |
+| `recipe_logics` | 字符串列表 | 同上——哪些[配方逻辑](./recipe-logic.md#谁用哪些槽位)可以使用该 Trait |
 | `capability_io.{internal,front,back,left,right,top,bottom}` | `IO` | 暴露方块 capability 的 Trait |
 | `auto_io.{enable,front,back,left,right,top,bottom,interval}` | bool / `IO` / int | 支持 auto IO 的 Trait |
 | `auto_world_input.{enable,range,interval,speed}` | bool / 包围盒 / int | 物品与流体 Trait |
