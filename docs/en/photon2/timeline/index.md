@@ -40,6 +40,10 @@ The always-on FX root advances `TimelinePlayer` once per particle-engine tick. A
 
 <VersionBadge version="2.2.9" label="Since" icon="tag" /> An [FX instance](../fx-instances.md) plays its source's Timeline on a clock of its own, which the outer tracks start, pause, and speed up. See [FX Instances](./activator-control-and-speed.md#fx-instances).
 
+## Sections
+
+<VersionBadge version="2.2.11" label="Since" icon="tag" /> [Sections](./sections.md) name stretches of the Timeline that repeat, branch, and are switched from game code. A section can loop until the effect is moved on, and a release section plays when the effect is stopped, so one effect can have a start, a loop of unknown length, and an end.
+
 ## Empty Timelines
 
 Legacy and simple effects may have no Timeline data. An empty Timeline adds no playback work and the FX finishes according to its emitters exactly as before.
@@ -48,6 +52,7 @@ Legacy and simple effects may have no Timeline data. An empty Timeline adds no p
 
 - [Editor and Playback](./editor-and-playback.md)
 - [Tracks and Clips](./tracks-and-clips.md)
+- [Sections](./sections.md)
 - [Animation and Recording](./animation-and-recording.md)
 - [Activator, Control, and Speed](./activator-control-and-speed.md)
 - [Signals, Audio, Groups, and Post Process](./signals-audio-groups-and-post.md)

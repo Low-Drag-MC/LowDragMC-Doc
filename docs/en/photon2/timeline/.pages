@@ -3,6 +3,7 @@ nav:
   - index.md
   - editor-and-playback.md
   - tracks-and-clips.md
+  - sections.md
   - animation-and-recording.md
   - activator-control-and-speed.md
   - signals-audio-groups-and-post.md

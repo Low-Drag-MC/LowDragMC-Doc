@@ -75,6 +75,7 @@ An exported `.fx` stores the authored object tree and Timeline. FX instances are
 - **Kila Material:** an all-in-one VFX material with 27 presets that can be exported to a Shader Graph. See [Kila Material](./shaders-and-gpu/kila-material.md). <VersionBadge version="2.2.8" label="Since" icon="tag" />
 - **FX instances:** place one `.fx` inside another and save only what you change. See [FX Instances](./fx-instances.md). <VersionBadge version="2.2.9" label="Since" icon="tag" />
 - **Timeline:** animation, activation, control, speed, signal, audio, group, and post-process tracks.
+- **Timeline sections:** named stretches of the Timeline that loop, branch, and play a release section when the effect is stopped, for effects of unknown length such as charges, lasers, and magic circles. See [Sections](./timeline/sections.md). <VersionBadge version="2.2.11" label="Since" icon="tag" />
 - **Shader Graph:** visual vertex and fragment shaders with scene inputs, particle inputs, reusable functions, and live previews.
 - **GPU data:** per-emitter custom streams readable from Shader Graph or GLSL.
 - **Post-processing:** fullscreen passes composed in a Render Graph, including weighted blending, priorities, custom textures, mask groups, and custom depth.

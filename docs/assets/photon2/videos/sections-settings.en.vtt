@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:02.667
+Click a band to edit its section in the Inspector.
+
+00:00:02.667 --> 00:00:06.300
+Repeat: once, a number of times, or forever until something moves it on.
+
+00:00:06.300 --> 00:00:10.600
+Then: where it goes after its passes. Carry on, end the effect, or jump to another section.
+
+00:00:10.600 --> 00:00:13.367
+The amber edge marks the release section.
+
+00:00:13.367 --> 00:00:18.167
+Stopping the effect plays it first: at once, or after the current pass.
+
+00:00:18.167 --> 00:00:24.833
+A band's right-click menu has the same settings, plus copy command, rename and remove.

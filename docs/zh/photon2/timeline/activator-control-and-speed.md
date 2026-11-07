@@ -23,6 +23,46 @@ Control Clip 分别绑定 Target。进入或切换到 Control Clip 时：
 
 Control 适合在同一 Lane 中依次播放多个 One-shot Emitter，或使用明确 Seed 重放同一子树。
 
+### On Exit
+
+<VersionBadge version="2.2.11" label="自" icon="tag" />
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/photon2/videos/clip-exit-mode.webp" style="width: 100%">
+<source src="/assets/photon2/videos/clip-exit-mode.mp4" type="video/mp4">
+<track kind="captions" src="/assets/photon2/videos/clip-exit-mode.zh.vtt" srclang="zh" label="中文" default>
+</video>
+<figcaption>左边 Cut，右边 Drain：两个片段都在 1.5 秒处结束。</figcaption>
+</figure>
+
+片段 Inspector 或右键菜单里的 **On Exit** 决定离开 Control 片段时怎么处理它的对象：
+
+| On Exit | 离开片段时 |
+| --- | --- |
+| Cut: vanish（默认） | 立即停止并隐藏对象，和 2.2.11 之前一样。 |
+| Drain: fade out | 对象不再产生新内容，已有的粒子、拖尾等自然走完寿命。在那之前对象继续运行，之后自行停止。会自然消散的片段末尾带有渐暗标记。 |
+
+对象还在消散时再次进入片段，会重启对象，还没消散完的粒子会被切掉。正在消散的对象里不会再启动新内容：这期间开始的子对象片段既不会启动，也不会显示子对象。
+
+### On Section Loop
+
+<VersionBadge version="2.2.11" label="自" icon="tag" />
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/photon2/videos/clip-seam-mode.webp" style="width: 100%">
+<source src="/assets/photon2/videos/clip-seam-mode.mp4" type="video/mp4">
+<track kind="captions" src="/assets/photon2/videos/clip-seam-mode.zh.vtt" srclang="zh" label="中文" default>
+</video>
+<figcaption>左边 Auto 每次循环都接着播；右边 Restart 每一遍都从头开始。</figcaption>
+</figure>
+
+Timeline 有[区段](./sections.md)时才会显示。它决定跨过区段循环接缝或跳转、一直开着的 Control 片段怎么处理对象：
+
+| On Section Loop | 每次循环或跳转时 |
+| --- | --- |
+| Auto: carry on, restart if finished（默认） | 对象还在播放就继续，循环发射器不会卡顿；已经播完的会重启，一次性的爆发每一遍都会播放。 |
+| Restart every pass | 每次都重启对象。片段右上角会显示循环标记。 |
+
 ## 同时使用 Activator 与 Control
 
 `TimelineState.resolve` 会同时考虑两种控制是否存在、当前是否 Active。不能简单认为一个覆盖另一个。应预览实际组合；删除或 Mute 控制 Track 后，不再受控的对象会恢复状态。

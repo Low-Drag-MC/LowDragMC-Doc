@@ -101,7 +101,25 @@ export default defineConfig({
       };
     }
   },
+  vue: {
+    template: {
+      // the defaults plus <track>, so a video's caption files (.vtt) are bundled like its <source>
+      transformAssetUrls: {
+        video: ['src', 'poster'],
+        source: ['src'],
+        track: ['src'],
+        img: ['src'],
+        image: ['xlink:href', 'href'],
+        use: ['xlink:href', 'href']
+      }
+    }
+  },
   vite: {
+    assetsInclude: ['**/*.vtt'],
+    build: {
+      // a <track> does not load captions from a data: URL, so they stay files however small
+      assetsInlineLimit: (file: string) => (file.endsWith('.vtt') ? false : undefined)
+    },
     plugins: [legacyRootRedirectPlugin('/LowDragMC-Doc/')]
   },
   async buildEnd(siteConfig) {

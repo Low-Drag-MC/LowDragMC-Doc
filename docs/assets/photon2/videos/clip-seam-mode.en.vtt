@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.367
+With sections, On Section Loop decides what a clip that stays on across a loop does.
+
+00:00:06.367 --> 00:00:13.800
+Auto, on the left, keeps a running object going and restarts it only once it has finished. Restart, on the right, starts it over on every pass.

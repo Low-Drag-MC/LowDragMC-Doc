@@ -52,6 +52,7 @@ The entity root follows interpolated eye position every frame. Since 2.2.9 the e
 - **forcedDeath** controls anchor loss: `true` removes remnants immediately; `false` lets existing particles drain.
 - **allowMulti=false** deduplicates an equal effect on the same anchor: the same `FX` definition object or the same FX id.
 - **onFinished** fires once when the runtime finishes, is destroyed, or becomes invalid because the particle engine discarded it.
+- **startSection** (`setStartSection`, set before `start()`) starts the Timeline from a [section](../timeline/sections.md) instead of `0`. <VersionBadge version="2.2.11" label="Since" icon="tag" />
 
 <VersionBadge version="2.2.9" label="Changed" icon="tag" />
 

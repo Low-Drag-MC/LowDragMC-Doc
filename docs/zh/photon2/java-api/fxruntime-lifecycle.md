@@ -23,11 +23,25 @@ FXRuntime runtime = fx.createRuntime();
 runtime.emit(executor);          // 或 emit(executor, delayTicks)
 
 // 之后：
-runtime.destroy(false);          // 停止未来工作，残留自然消散
+runtime.destroy(false);          // 有 release 区段时先播放它，残留自然消散
 runtime.destroy(true);           // 立即移除可见残留
 ```
 
 Emit 会把每个 Object 发送给目标 Particle Host 并重置 Timeline。之后再次 `emit()` 可以复活已 Destroy Runtime，编辑器 Replay 会使用这一行为；Gameplay 通常直接创建新 Runtime。
+
+<VersionBadge version="2.2.11" label="Changed" icon="tag" /> 如果 Timeline 有 [release 区段](../timeline/sections.md#release-区段)，`destroy(false)` 会先播放它，期间 `isReleasing()` 为 true。不会因年龄死亡的粒子（Start Lifetime 为 `0`，或 [Lifetime Mode](../particle-system/lifetime-and-speed-modules.md#lifetime-mode) 为 Loop、PingPong）现在会随发射器一起结束。残留消散期间，灯光和粒子发光保持开启。
+
+## Timeline 区段
+
+<VersionBadge version="2.2.11" label="自" icon="tag" />
+
+```java
+runtime.emit(executor, 0, "Idle");     // 从某个区段的起点开始，而不是从 0 开始
+runtime.sections().advance();          // 当前区段不再重复
+runtime.sections().jumpTo("Vanish");   // 从下一个 tick 起从 Vanish 播放
+```
+
+`sections()` 返回 `SectionControl`，用来跳转、排队、推进和 release Timeline 的区段。内置 Executor 用 `setStartSection(name)` 指定起始区段。见[区段](../timeline/sections.md#java)。
 
 <VersionBadge version="2.2.0" label="`emit` 拼写" icon="tag" />
 
@@ -59,6 +73,8 @@ float rate = runtime.getRate();
 | `isFinished()` | Timeline 已无未来内容，且没有 Object 仍在 Playing |
 | `isAlive()` | `isFinished()` 的便捷反值 |
 | `isValid()` | 已 Emit、未 Destroy，并仍由 Particle Host 追踪 |
+| `isTracked()` | 与 `isValid()` 相同，但 Destroy 后残留还在播放时仍为 true <VersionBadge version="2.2.11" label="自" icon="tag" /> |
+| `isReleasing()` | 非强制 `destroy` 仍在播放 release 区段 <VersionBadge version="2.2.11" label="自" icon="tag" /> |
 
 Looping Emitter 不会自然 Finished。`isValid()` 与 `isFinished()` 解决的问题不同：切换世界、`/photon_client clear_particles` 或其他 Engine Wipe 可能直接清空粒子，Runtime 没机会完成。该检查使用 Host Generation 与 Root Heartbeat，适合每 Tick 检查缓存 Runtime。
 
@@ -69,4 +85,4 @@ if (cachedRuntime == null || !cachedRuntime.isValid()) {
 }
 ```
 
-首次 Emit 前及 Destroy 后，`isValid()` 为 false。非强制 Destroy 后，要等可见残留消散，`isFinished()` 才变为 true。
+首次 Emit 前及 Destroy 后，`isValid()` 为 false。非强制 Destroy 后，要等 release 区段（如果有）播完、可见残留消散，`isFinished()` 才变为 true。

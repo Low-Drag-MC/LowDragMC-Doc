@@ -75,6 +75,7 @@ flowchart LR
 - **Kila 材质：** 一体化 VFX 材质，带 27 个预设，可以导出为 Shader Graph。见 [Kila 材质](./shaders-and-gpu/kila-material.md)。<VersionBadge version="2.2.8" label="自" icon="tag" />
 - **FX 实例：** 把一个 `.fx` 放进另一个效果中，只保存改动的部分。见 [FX 实例](./fx-instances.md)。<VersionBadge version="2.2.9" label="自" icon="tag" />
 - **Timeline：** Animation、Activator、Control、Speed、Signal、Audio、Group 和 Post Process Track。
+- **Timeline 区段：** 可以循环、跳转，并在特效停止时播放 release 区段的命名片段，适合蓄力、激光、法阵这类时长不定的特效。见[区段](./timeline/sections.md)。<VersionBadge version="2.2.11" label="自" icon="tag" />
 - **Shader Graph：** 使用节点制作 Vertex/Fragment Shader，读取 Scene 与 Particle 数据，支持函数和实时预览。
 - **GPU Data：** 每个发射器可以声明自定义数据流，并从 Shader Graph 或 GLSL 读取。
 - **后处理：** 使用 Render Graph 组合 Fullscreen Pass，支持权重混合、优先级、自定义 Texture、Mask Group 和 Custom Depth。

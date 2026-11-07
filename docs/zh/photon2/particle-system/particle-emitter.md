@@ -15,6 +15,7 @@
 | `prewarm` | 第一帧可见前预先模拟的 tick 数。 |
 | `startDelay` | 每次 Emitter 开始时采样的 Function。 |
 | `startLifetime` | 新粒子的生命周期。 |
+| `lifetimeMode` | 寿命如何驱动归一化年龄：Once、Loop 或 PingPong。见 [Lifetime Mode](./lifetime-and-speed-modules.md#lifetime-mode)。<VersionBadge version="2.2.11" label="自" icon="tag" /> |
 | `startSpeed` | 沿 Shape 方向的初始速度大小。 |
 | `startSize` | 初始 X/Y/Z Size。 |
 | `startRotation` | 初始 X/Y/Z Rotation。 |

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:08.233
+Press Play. The preview loops the forever section and counts its passes.
+
+00:00:08.233 --> 00:00:14.000
+Advance finishes this pass, then moves on.
+
+00:00:14.000 --> 00:00:17.300
+Release stops the effect the way the game does: the release section plays, then everything winds down.
+
+00:00:17.300 --> 00:00:22.600
+Turn Follow off to play every section once, in time order.

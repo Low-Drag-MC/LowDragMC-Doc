@@ -23,6 +23,46 @@ Control Clips target objects individually. Entering or switching to a Control Cl
 
 Control is suitable for sequencing several one-shot emitters on one lane or replaying the same subtree with deliberate seeds.
 
+### On Exit
+
+<VersionBadge version="2.2.11" label="Since" icon="tag" />
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/photon2/videos/clip-exit-mode.webp" style="width: 100%">
+<source src="/assets/photon2/videos/clip-exit-mode.mp4" type="video/mp4">
+<track kind="captions" src="/assets/photon2/videos/clip-exit-mode.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Cut on the left, Drain on the right: both clips end at 1.5 s.</figcaption>
+</figure>
+
+**On Exit**, in the clip's Inspector or its right-click menu, decides what leaving a Control clip does to its object:
+
+| On Exit | Leaving the clip |
+| --- | --- |
+| Cut: vanish (default) | Stops and hides the object at once, as before 2.2.11. |
+| Drain: fade out | The object starts nothing new, and what it shows, such as particles and trails, lives out its life. It keeps running until then and stops on its own. The end of a draining clip is shaded. |
+
+Entering a clip again while the object drains restarts it, which cuts the particles that were still fading. Nothing new starts inside an object that drains: a child's clip that begins meanwhile neither starts nor shows the child.
+
+### On Section Loop
+
+<VersionBadge version="2.2.11" label="Since" icon="tag" />
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/photon2/videos/clip-seam-mode.webp" style="width: 100%">
+<source src="/assets/photon2/videos/clip-seam-mode.mp4" type="video/mp4">
+<track kind="captions" src="/assets/photon2/videos/clip-seam-mode.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Auto on the left carries on through every loop; Restart on the right starts over on every pass.</figcaption>
+</figure>
+
+Shown when the Timeline has [sections](./sections.md). It decides what a Control clip that stays on across a section's loop, or across a jump, does to its object:
+
+| On Section Loop | At each loop or jump |
+| --- | --- |
+| Auto: carry on, restart if finished (default) | An object that still plays carries on, so a looping emitter never stutters. One that has finished restarts, so a one-shot burst plays on every pass. |
+| Restart every pass | Restarts the object every time. A loop mark shows in the clip's corner. |
+
 ## Activator and Control Together
 
 `TimelineState.resolve` considers whether each control type exists and whether it is active at the current time. Do not assume one simply overrides the other. Preview the exact combination; removing or muting a controlling track restores objects that are no longer controlled.

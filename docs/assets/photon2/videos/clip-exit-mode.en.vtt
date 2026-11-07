@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.367
+A control clip's On Exit decides what leaving the clip does to its object.
+
+00:00:06.367 --> 00:00:10.533
+Cut, on the left, hides it at once. Drain, on the right, stops emitting and lets its particles live out their lives.

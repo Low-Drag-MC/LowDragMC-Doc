@@ -73,6 +73,24 @@ Full example:
 
 The optional resource id limits removal to one FX. `force=true` removes visible remnants immediately.
 
+<VersionBadge version="2.2.11" label="Changed" icon="tag" /> With `force=false`, an effect whose Timeline has a [release section](./timeline/sections.md#the-release-section) plays it first, then winds down.
+
+## Move Between Timeline Sections
+
+<VersionBadge version="2.2.11" label="Since" icon="tag" />
+
+```text
+/photon fx section entity <selector> (jump <section> | queue <section> | advance | release) [id]
+/photon fx section block <x y z> (jump <section> | queue <section> | advance | release) [id]
+```
+
+```mcfunction
+/photon fx section entity @s jump Vanish
+/photon fx section block ~ ~ ~5 advance photon:spells/laser
+```
+
+Moves the [Timeline sections](./timeline/sections.md#commands) of the effects bound to the entities or the block: `jump` plays from a section's start at the next tick, `queue` goes there when the current pass ends, `advance` stops repeating, and `release` goes to the release section. The optional resource id limits the command to one FX. Quote a section name that has spaces.
+
 ## Client Maintenance
 
 | Command | Purpose |

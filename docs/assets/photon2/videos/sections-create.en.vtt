@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:02.667
+A timeline without sections plays once, from start to end.
+
+00:00:02.667 --> 00:00:05.833
+Right-click the ruler and pick Quick create: start / loop / end.
+
+00:00:05.833 --> 00:00:10.467
+Loop repeats until something moves the effect on. End is the release section: stopping the effect plays it.
+
+00:00:10.467 --> 00:00:14.833
+Drag a band's left edge to move where its section starts. It snaps to clip edges.
+
+00:00:14.833 --> 00:00:22.767
+Double-click a band to rename it.

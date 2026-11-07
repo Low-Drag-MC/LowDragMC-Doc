@@ -15,6 +15,7 @@
 | `prewarm` | Simulate initial ticks before the first visible frame. |
 | `startDelay` | Function sampled for each emitter start. |
 | `startLifetime` | Lifetime assigned to a new particle. |
+| `lifetimeMode` | How the lifetime drives the normalized age: Once, Loop or PingPong. See [Lifetime Mode](./lifetime-and-speed-modules.md#lifetime-mode). <VersionBadge version="2.2.11" label="Since" icon="tag" /> |
 | `startSpeed` | Initial velocity magnitude along the shape direction. |
 | `startSize` | Initial X/Y/Z size. |
 | `startRotation` | Initial X/Y/Z rotation. |

@@ -73,6 +73,24 @@ Photon 命令适合预览导出文件和进行简单绑定。如果效果生命�
 
 可选资源 id 可以把移除范围限制到一个 FX。`force=true` 会立即删除可见残留。
 
+<VersionBadge version="2.2.11" label="Changed" icon="tag" /> `force=false` 时，如果效果的 Timeline 有 [release 区段](./timeline/sections.md#release-区段)，会先播放它，再整体收尾。
+
+## 切换 Timeline 区段
+
+<VersionBadge version="2.2.11" label="自" icon="tag" />
+
+```text
+/photon fx section entity <selector> (jump <section> | queue <section> | advance | release) [id]
+/photon fx section block <x y z> (jump <section> | queue <section> | advance | release) [id]
+```
+
+```mcfunction
+/photon fx section entity @s jump Vanish
+/photon fx section block ~ ~ ~5 advance photon:spells/laser
+```
+
+切换绑定在实体或方块上的效果的 [Timeline 区段](./timeline/sections.md#commands)：`jump` 从下一个 tick 起从某个区段的起点播放，`queue` 在当前这一遍播完时切过去，`advance` 不再重复，`release` 进入 release 区段。可选资源 id 把命令限定到一个 FX。区段名里有空格时要加引号。
+
 ## 客户端维护
 
 | 命令 | 用途 |

@@ -6,6 +6,30 @@
 
 Lifetime modules sample with normalized particle age. Speed modules first map current speed through a configured range. They multiply or add to the start values instead of replacing the whole particle state blindly.
 
+## Lifetime Mode
+
+<VersionBadge version="2.2.11" label="Since" icon="tag" />
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/photon2/videos/lifetime-modes.webp" style="width: 100%">
+<source src="/assets/photon2/videos/lifetime-modes.mp4" type="video/mp4">
+<track kind="captions" src="/assets/photon2/videos/lifetime-modes.en.vtt" srclang="en" label="English" default>
+</video>
+<figcaption>Once, Loop and PingPong from left to right: blue at birth, red at the end of life. The clips end at 6 s.</figcaption>
+</figure>
+
+**Lifetime Mode**, next to Start Lifetime in a particle emitter's settings, decides how a particle's lifetime turns into the normalized age that every over-lifetime module samples:
+
+| Mode | Normalized age | The particle dies |
+| --- | --- | --- |
+| Once (default) | Runs from 0 to 1 once. | At the end of its lifetime, as before. |
+| Loop | Runs from 0 to 1 and starts over every lifetime. | When its emitter is stopped, at the end of the cycle it is in. |
+| PingPong | Runs from 0 to 1 and back, over and over. | When its emitter is stopped, at the end of the cycle it is in. |
+
+An emitter is stopped when it winds down: a [Drain](../timeline/activator-control-and-speed.md#on-exit) clip ends, or the effect is stopped with `destroy(false)`. An emitter that reaches the end of its own Duration is not stopped, so a burst of Loop particles keeps cycling after its emitter has finished. This makes a burst of Loop or PingPong particles a cheap ring or aura that lasts as long as its [section](../timeline/sections.md).
+
+Particles without a lifetime (a Start Lifetime of `0`) now end at once when their emitter is stopped. Before 2.2.11 they never ended, so the effect never finished.
+
 ## Module Reference
 
 | Module | Input | Effect |

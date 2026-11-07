@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:09.267
+Play an effect that has sections. Here it is bound to the block four ahead.
+
+00:00:09.267 --> 00:00:12.900
+It appears, then its Idle section loops for as long as the effect stays.
+
+00:00:12.900 --> 00:00:23.000
+remove with force false stops it gently: its release section, Vanish, plays first.
+
+00:00:23.000 --> 00:00:33.667
+fx section moves a playing effect between its sections.
+
+00:00:33.667 --> 00:00:44.267
+advance: Fire stops repeating and, after this pass, goes on to Stop.

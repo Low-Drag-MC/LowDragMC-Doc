@@ -52,6 +52,7 @@ Entity Root 每帧跟随插值后的 Eye Position。从 2.2.9 起，该 Executor
 - **forcedDeath** 控制 Anchor 消失后的处理：`true` 立即移除残留，`false` 让已有粒子自然消散。
 - **allowMulti=false** 对同一 Anchor 上的相同效果去重：同一个 `FX` 定义对象，或同一个 FX ID。
 - **onFinished** 在 Runtime 自然完成、被 Destroy 或因 Particle Engine 清空而失效时只触发一次。
+- **startSection**（`setStartSection`，在 `start()` 之前设置）让 Timeline 从某个[区段](../timeline/sections.md)开始，而不是从 `0` 开始。<VersionBadge version="2.2.11" label="自" icon="tag" />
 
 <VersionBadge version="2.2.9" label="Changed" icon="tag" />
 

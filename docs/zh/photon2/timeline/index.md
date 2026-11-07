@@ -40,6 +40,10 @@ flowchart LR
 
 <VersionBadge version="2.2.9" label="自" icon="tag" /> [FX 实例](../fx-instances.md)在自己的时钟上播放源特效的 Timeline，外层 Track 负责启动、暂停这个时钟并改变它的速度。见 [FX 实例](./activator-control-and-speed.md#fx-实例)。
 
+## 区段
+
+<VersionBadge version="2.2.11" label="自" icon="tag" /> [区段](./sections.md)把 Timeline 分成有名字的几段，可以重复、跳转，也可以由游戏代码切换。区段可以一直循环到特效被推进为止；特效停止时会播放 release 区段。这样一个特效就能有开头、长度不定的循环和结尾。
+
 ## 空 Timeline
 
 旧效果和简单效果可以没有 Timeline 数据。空 Timeline 不增加播放工作，FX 会像以前一样根据 Emitter 状态结束。
@@ -48,6 +52,7 @@ flowchart LR
 
 - [编辑器与播放](./editor-and-playback.md)
 - [Track 与 Clip](./tracks-and-clips.md)
+- [区段](./sections.md)
 - [Animation 与 Record Mode](./animation-and-recording.md)
 - [Activator、Control 与 Speed](./activator-control-and-speed.md)
 - [Signal、Audio、Group 与 Post Process](./signals-audio-groups-and-post.md)

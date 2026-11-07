@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.233
+Lifetime Mode, in a particle emitter's settings, sets how each particle's age runs.
+
+00:00:07.233 --> 00:00:12.900
+Blue is a particle's birth, red the end of its life. Once dies at the end, Loop starts over, PingPong runs back and forth.
+
+00:00:12.900 --> 00:00:17.500
+A looping particle lives on until its emitter is stopped, then finishes the cycle it is in. Here the clips end at 6 s.
