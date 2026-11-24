@@ -1,7 +1,7 @@
 WEBVTT
 
-00:00:00.867 --> 00:00:08.700
-Or wear it yourself: /es mount @s body es:my_first_entity.
+00:00:00.867 --> 00:00:09.533
+Or wear it yourself: /es mount @s body es:my_first_entity skin. skin hides your own model and keeps your controls.
 
-00:00:08.700 --> 00:00:14.033
+00:00:09.533 --> 00:00:14.867
 Press F5 to see yourself: you are the model now.

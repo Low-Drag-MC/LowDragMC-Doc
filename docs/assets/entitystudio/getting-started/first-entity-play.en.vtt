@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:11.967
+Save the prefab: File, Save, and name it my_first_entity.
+
+00:00:11.967 --> 00:00:16.867
+Now try it without leaving the editor: press Play.
+
+00:00:16.867 --> 00:00:22.733
+ES runs it in a sandbox world of its own, shown in the Game view. Nothing here touches your real world.
+
+00:00:22.733 --> 00:00:30.367
+Place (Prop) puts it in front of you to watch. Press Stop to leave the sandbox.

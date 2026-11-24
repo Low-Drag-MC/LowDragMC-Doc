@@ -4,12 +4,20 @@ A vanilla entity's model, animation and behaviour are written in Java. In ES the
 
 ```mermaid
 flowchart TD
-    F["Model file (.glb)"] -->|import| A["Assets<br/>skeleton · meshes · materials · clips"]
-    A -->|used by| C["Components"]
-    C -->|on the objects of| P["Prefab"]
-    P -->|/es spawn| E["A new entity in the world"]
-    P -->|/es mount| V["Worn by a player or a mob"]
+    F["Model file"] --> A["Assets"]
+    A --> C["Components"]
+    C --> P["Prefab"]
+    P --> E["New entity"]
+    P --> V["Worn by an entity"]
 ```
+
+| Step | How |
+| --- | --- |
+| Model file → assets | Import it into the editor |
+| Assets → components | Components point at the assets they use |
+| Components → prefab | Components sit on the objects of a prefab |
+| Prefab → new entity | `/es spawn` |
+| Prefab → worn by an entity | `/es mount`, on a player or a vanilla mob |
 
 ## The Four Ideas
 

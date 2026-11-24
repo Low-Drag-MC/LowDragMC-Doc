@@ -7,7 +7,7 @@ WEBVTT
 双击打开编辑。把 Base Color 设成 Player Skin，再点 Save。
 
 00:00:19.100 --> 00:00:34.200
-回到 Scene，把材质拖到 body 的 Material 0 上，再拖到 arms_wide 的 Material 0 上。
+回到 Scene，把材质拖到 body 的 Material 0 上，再拖到手臂的 Material 0 上。
 
 00:00:34.200 --> 00:00:38.533
 现在它穿的是正在看它的玩家的皮肤。

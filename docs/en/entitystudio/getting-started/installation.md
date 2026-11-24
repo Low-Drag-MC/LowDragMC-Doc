@@ -19,12 +19,8 @@ In a single-player world, run:
 ```
 
 <figure>
-<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/getting-started/open-editor.webp" style="width: 100%">
-<source src="/assets/entitystudio/getting-started/open-editor.mp4" type="video/mp4">
-<track kind="captions" src="/assets/entitystudio/getting-started/open-editor.en.vtt" srclang="en" label="English" default>
-<track kind="captions" src="/assets/entitystudio/getting-started/open-editor.zh.vtt" srclang="zh" label="中文">
-</video>
-<figcaption>The editor opens empty. File → New starts a prefab; the tutorial does this first.</figcaption>
+<img src="/assets/entitystudio/getting-started/install-command.webp" alt="The chat with /es editor typed in">
+<figcaption>Type it in the chat and press Enter. The editor opens empty; File → New starts a prefab.</figcaption>
 </figure>
 
 | To | Do |

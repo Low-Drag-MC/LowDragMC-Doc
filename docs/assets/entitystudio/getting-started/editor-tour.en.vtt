@@ -3,8 +3,8 @@ WEBVTT
 00:00:00.100 --> 00:00:05.600
 Drag in the Scene to turn the view; scroll to zoom.
 
-00:00:05.600 --> 00:00:11.367
+00:00:05.600 --> 00:00:11.333
 Click an object in the Hierarchy: the Inspector shows its components.
 
-00:00:11.367 --> 00:00:20.300
+00:00:11.333 --> 00:00:20.200
 Change a value, for example the animation Speed. Ctrl+Z undoes it.
