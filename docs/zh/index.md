@@ -18,11 +18,12 @@ LowDragMC 并非一个活跃的团队，而是各种有趣模组项目的集合�
 我们致力于开发具有**自定义能力**的**创意模组**，尤其专注于**技术与渲染方面**。
 
 ### **我们的模组列表**：
-1. [**LDLib**](ldlib/index.md)
-2. [**LDLib2 (1.21+)**](ldlib2/index.md)
-3. [**Multiblocked & Multiblocked2**](multiblocked2/index.md)
-4. [**Photon & Photon2**](photon2/index.md)
-5. **Shimmer**
+1. [**EntityStudio**](entitystudio/index.md)
+2. [**LDLib**](ldlib/index.md)
+3. [**LDLib2 (1.21+)**](ldlib2/index.md)
+4. [**Multiblocked & Multiblocked2**](multiblocked2/index.md)
+5. [**Photon & Photon2**](photon2/index.md)
+6. **Shimmer**
 
 如果你遇到任何问题，欢迎**提交 issue**。
 

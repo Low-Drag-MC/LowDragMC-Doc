@@ -61,7 +61,7 @@ flowchart TD
     W --> WR(["Skinned Mesh Renderer"])
 ```
 
-<small>Rectangles are objects, rounded boxes are components. This is the prefab you make in [Your First Entity](./first-entity.md).</small>
+<small>Rectangles are objects, rounded boxes are components. This is the prefab you make in [Your First Entity](./first-entity.md) (with `arms_slim` if your skin is slim).</small>
 
 ### Components
 
