@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:11.967
+Save the prefab: File, Save, and name it my_first_entity.
+
+00:00:11.967 --> 00:00:22.667
+Close the editor with File, Exit. In the game, run /es spawn es:my_first_entity.
+
+00:00:22.667 --> 00:00:25.400
+It appears a few blocks in front of you, facing the way you face.
+
+00:00:25.400 --> 00:00:29.533
+From the front: your entity, walking on the spot.

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.967
+Select es_player. Its Animation component plays one clip.
+
+00:00:04.967 --> 00:00:14.000
+In Resources, open Animation, then Animation Clip. The imported clips are in the cache folder: search for walk_forward.
+
+00:00:14.000 --> 00:00:17.200
+Drag the clip onto the Clip row.
+
+00:00:17.200 --> 00:00:22.567
+The Scene plays it right away.

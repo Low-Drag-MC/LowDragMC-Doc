@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.467
+Drag the es_player tile into the Hierarchy.
+
+00:00:04.467 --> 00:00:11.833
+The model becomes a tree of objects. Select es_player and unfold it: it already has an Animation component.
+
+00:00:11.833 --> 00:00:16.200
+The checker pattern means a missing texture: this file carries no skin. Let's give it one.

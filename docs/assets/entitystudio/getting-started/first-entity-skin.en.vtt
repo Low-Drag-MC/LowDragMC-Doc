@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.533
+Open the Materials page and its global folder. Right-click an empty spot and add a new material.
+
+00:00:07.533 --> 00:00:19.067
+Double-click it to edit. Set Base Color to Player Skin, then click Save.
+
+00:00:19.067 --> 00:00:34.167
+Back in the Scene, drag the material onto Material 0 of body, then of arms_wide.
+
+00:00:34.167 --> 00:00:38.533
+It now wears the skin of whoever is looking at it.

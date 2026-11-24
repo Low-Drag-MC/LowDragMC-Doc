@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const DEFAULT_MODS = [
+  ['entitystudio', 'EntityStudio'],
   ['ldlib', 'LDLib'],
   ['ldlib2', 'LDLib2'],
   ['multiblocked2', 'Multiblocked2'],

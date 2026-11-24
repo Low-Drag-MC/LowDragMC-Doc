@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.067
+In the editor, start a new prefab: File, New, Prefab.
+
+00:00:07.067 --> 00:00:10.700
+In Resources, open the Source Model page and its global folder.
+
+00:00:10.700 --> 00:00:16.567
+Drag es_player.glb from your file manager onto the panel.
+
+00:00:16.567 --> 00:00:23.700
+Keep Source Model. Under Meshes, untick All, then tick body and arms_wide.
+
+00:00:23.700 --> 00:00:25.800
+Click Import.
+
+00:00:25.800 --> 00:00:33.567
+It is now a source model: its skeleton, meshes, materials and clips are listed in the panels.
