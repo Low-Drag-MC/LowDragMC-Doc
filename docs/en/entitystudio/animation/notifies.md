@@ -162,6 +162,19 @@ Sounds play on each player's game, never on the server: every player whose game 
 
 Starts a Photon effect, once, when the playhead crosses it. After that the effect lives out its own timeline: the notify does not stop it.
 
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/notify-fx.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/notify-fx.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/notify-fx.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/notify-fx.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>On a copy of <code>swing_right</code>: a <b>Play Photon FX</b> hit burst at 0.1 s on <code>hand_r</code>, Scale 0.3, then a <b>Timed Photon FX</b> sword slash on <code>hand_r</code> over the swing, Scale 0.5.</figcaption>
+</figure>
+
+::: tip The effects in the video
+The two effects in the video, a hit burst and a sword slash, are in [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip) (3 MB). Unzip it into the `ldlib2` folder of your game directory, so that its `assets` folder lands on the one there, and they appear in the **Photon FX** search as `ares_wither_queen/hit` and `hovl_sword_slash_2`.
+:::
+
 | Setting | Default | What it does | Use it for / Pitfall |
 | --- | --- | --- | --- |
 | **Photon FX** | Empty | The effect, by its id. Type to search every `.fx` the game can see | |

@@ -312,7 +312,7 @@ See [Basic Settings](./clips.md#basic-settings) for the other base poses.
 
 ### 2. Lay Them Out
 
-Make a blend space, `bow_aim_offset`, and leave it one-dimensional:
+Make a blend space, `bow_aim`, and leave it one-dimensional:
 
 | Setting | Value |
 | --- | --- |
@@ -328,11 +328,21 @@ Make a blend space, `bow_aim_offset`, and leave it one-dimensional:
 
 Pitch is counted as Minecraft counts it: negative looking up, positive looking down.
 
+While the samples are additive, the editor's preview plays them over the clip they were measured from (their **Base Animation**), so you see the aim as it will look on a character, not the bare difference. With a **Base Pose** that reads no **Base Animation** (**Skeleton reference pose**, **Frame of this animation**), they play over the skeleton's bind pose.
+
+<figure>
+<img src="/assets/entitystudio/animation/aim-offset-blendspace.webp" alt="The bow_aim blend space editor: one Pitch axis from -60 to 60 with bow_aim_up_add, bow_aim_level_add and bow_aim_down_add at -60, 0 and 60, the preview point at -45, and the preview character drawing the bow upward">
+<figcaption><code>bow_aim</code> with the preview point at -45: mostly the up copy, over <code>bow_aim_right</code>, so the bow is drawn upward.</figcaption>
+</figure>
+
 ### 3. Use It
 
-<!-- media: still, aim-offset-node, my_anim's Anim Graph with an Aim Offset node titled "Aim Offset: bow_aim_offset": Base wired from the bow-holding pose, X from AimPitch, Alpha left at 1 -->
+<figure style="max-width: 760px">
+<img src="/assets/entitystudio/animation/aim-offset-node.webp" alt="An Aim Offset node titled Aim Offset: bow_aim, with Play bow_aim_right wired into Base, Get AimPitch into X, Alpha left at 1, and its Pose into Output Pose">
+<figcaption>The bow held level from <code>bow_aim_right</code> as the base, <code>AimPitch</code> into <b>X</b>.</figcaption>
+</figure>
 
-Add an **Aim Offset** node to the Anim Graph and set its **Blend Space** to `bow_aim_offset`.
+Add an **Aim Offset** node to the Anim Graph and set its **Blend Space** to `bow_aim`.
 
 | Pin | Wire |
 | --- | --- |

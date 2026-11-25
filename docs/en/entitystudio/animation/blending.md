@@ -328,7 +328,10 @@ flowchart LR
 
 The pitch is in degrees, down positive, as Minecraft counts it: -60 looks up. A blueprint with the **Vanilla Player** Java update gets a Float variable `AimPitch` written exactly that way, clamped to ±60. See [Java Updates](./animation-blueprint/java-updates.md).
 
-<!-- media: still, aim-offset-blendspace, the bow_aim blend space editor: one Pitch axis from -60 to 60 with the three additive copies at -60, 0 and 60, the preview showing the bow drawn upward at the preview point -->
+<figure>
+<img src="/assets/entitystudio/animation/aim-offset-blendspace.webp" alt="The bow_aim blend space editor: one Pitch axis from -60 to 60 with the three additive copies at -60, 0 and 60, the preview point at -45, and the preview character drawing the bow upward">
+<figcaption><code>bow_aim</code> in its editor, the preview point at -45. The preview plays additive samples over the clip they were measured from, here <code>bow_aim_right</code>.</figcaption>
+</figure>
 
 ::: tip Without additives
 The six clips are whole poses, so they also work without an Aim Offset: put the three of one hand in an ordinary one-axis blend space on `Pitch` and use it as the layer's **Blend 0** pose. The Aim Offset way is for laying the aim over poses that differ (walking, sneaking, riding) without making a bow version of each.

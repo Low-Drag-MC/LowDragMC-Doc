@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.833
+A Play Photon FX notify at the start of the swing: right-click the track, Add Notify, Play Photon FX.
+
+00:00:04.833 --> 00:00:24.633
+Pick the effect, the bone it plays on (hand_r), and a Scale: this one was made for a much bigger body.
+
+00:00:24.633 --> 00:00:29.833
+Play: the effect fires on the hand as the swing passes.
+
+00:00:29.833 --> 00:01:05.100
+A Timed Photon FX is a window: a sword slash on hand_r that starts and stops with it.
