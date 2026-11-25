@@ -194,7 +194,14 @@ A new curve is called `Curve` and has no keys. Select its row and set **Name** i
 
 ### Sync Markers
 
-<!-- media: video, clip-sync-markers, on editable copies of walk_forward and trot_forward: step to the frame where the left foot lands, press + on Sync Markers, name the marker LeftFoot in the Inspector, do the same for RightFoot, then add the same two markers on the trot -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/clip-sync-markers.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/clip-sync-markers.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/clip-sync-markers.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/clip-sync-markers.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>In <code>walk_forward</code> the right foot lands at frame 6 and the left at 18; in <code>trot_forward</code> the left lands at frame 1 and the right at 14. Same two names in both clips, at different frames.</figcaption>
+</figure>
 
 A sync marker is a named point in the clip, such as the moment the left foot lands. Nothing happens when the playhead crosses one: it is a landmark for other clips.
 

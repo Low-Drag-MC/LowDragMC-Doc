@@ -36,7 +36,14 @@ The row's header shows the curve's value at the playhead.
 
 Clips imported from a file bring no curves: `es_player.glb`'s clips have none. Curves are added here.
 
-<!-- media: video, clip-curve-keys, on an editable copy of walk_forward: + on Curves, rename the curve FootIK, open the row, double-click four keys (1 while each foot is down), switch Interpolation to Cubic, drag a tangent handle, scrub the playhead and watch the value on the row header -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/clip-curve-keys.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/clip-curve-keys.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/clip-curve-keys.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/clip-curve-keys.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>A curve <code>Lean</code> on the copy of <code>trot_forward</code>: four keys, then <b>Interpolation</b> <b>Cubic</b>. The header shows the value at the playhead.</figcaption>
+</figure>
 
 ### Working on the Graph
 
@@ -295,4 +302,7 @@ The built-in presets are read-only: **Linear**, **Linear Down**, **Smooth**, **S
 A field that loaded a library curve keeps its own copy. Editing the library curve afterwards changes nothing that loaded it, and deleting it breaks nothing.
 :::
 
-<!-- media: still, curve-asset-editor, a Curves asset open in its own tab: the toolbar (Time, Value, snapping, interpolation buttons, Curves, Filter...) over a Bump-shaped curve with one key selected and its tangent handles showing -->
+<figure>
+<img src="/assets/entitystudio/animation/curve-asset-editor.webp" alt="The built-in Bump curve open in its own tab: Save, Create Editable Copy and Read-only (built-in) above the Curve Editor toolbar and a bump from 0 to 1 and back">
+<figcaption>The built-in <b>Bump</b> open in its own tab. It is read-only: <b>Create Editable Copy</b> to change it.</figcaption>
+</figure>

@@ -566,7 +566,10 @@ Not sure which axis your bones run along? Put an [Observe Bone](#observe-bone) o
 3. **Auto Calculate Spline** stays on: four handles, on `spine`, `chest`, `neck`, `head`.
 4. Add four **Point** rows. Leave the first two at zero. Third (`neck`): **Translation** (0, 0, −0.08). Fourth (`head`): **Translation** (0, −0.05, −0.2). The neck and head come forward and down; the orange curve and pink handles show the shape.
 
-<!-- media: still, spline-ik, the hunched es_player in the preview with the Spline IK gizmo (orange curve, pink handle crosses, green chain) and the Control Points list open in the Inspector -->
+<figure>
+<img src="/assets/entitystudio/animation/spline-ik.webp" alt="es_player seen from the side with Spline IK from spine to head: the green chain and pink handles bow the neck and head forward; the Inspector shows Start Bone spine, End Bone head and four Point rows under Control Points, the third with Translation z -0.08">
+<figcaption>The example from the side. The green line is the chain, the pink crosses the four handles.</figcaption>
+</figure>
 
 ## Foot Placement
 

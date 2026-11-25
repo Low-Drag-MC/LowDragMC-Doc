@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.900
+A curve on the copy of trot_forward: + on Curves, select the row, name it Lean in the Inspector.
+
+00:00:07.900 --> 00:00:16.800
+Double-click its lane to open the graph, then double-click in the graph for each key.
+
+00:00:16.800 --> 00:00:30.667
+Select the row: Interpolation Cubic smooths it. Scrub, and the header reads the value.

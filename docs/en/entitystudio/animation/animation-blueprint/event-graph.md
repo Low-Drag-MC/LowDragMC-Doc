@@ -218,7 +218,10 @@ flowchart LR
 | 10 | **Set Direction** | Run: 7 | Run → 11 |
 | 11 | **Set Falling** | Run: 10 | |
 
-<!-- media: still, abp-event-graph-example, the finished Event Graph of my_anim as in the table, nodes laid out left to right, with the Blueprint tab showing Speed, Direction, Falling -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-event-graph-example.webp" alt="The finished Event Graph: Event Update into a Branch on Not Null of Get Owning Movement, then Set Speed, Set Direction and Set Falling in a row, fed by Get Ground Speed, Calculate Direction of Get Velocity and Get Actor Yaw, and Is Falling">
+<figcaption>The graph of the table above. One <b>Get Owning Movement</b> feeds the <b>Target</b> of every reading.</figcaption>
+</figure>
 
 The Anim Graph then blends `locomotion` by `Speed`, a direction blend space by `Direction`, and a state machine goes to its jump states while `Falling` is true. In the preview the **Branch** takes its False side, so **Preview Values** stay in control.
 

@@ -319,7 +319,10 @@ Select a notify and the Inspector shows, top to bottom:
 
 Each has a **Notify** option. Set it to one name, or leave it empty to run for every notify and branch on **Name**. Place as many as you need. They run on the game thread once the update's animation work is done, never in the middle of working out the pose.
 
-<!-- media: still, notify-event-graph, the my_anim Event Graph with an On Animation Notify filtered to FootDown setting a variable, and an On Anim Notify State Begin / End pair -->
+<figure style="max-width: 640px">
+<img src="/assets/entitystudio/animation/notify-event-graph.webp" alt="An Event Graph with three entries: On Animation Notify with its notify set to FootDown, and On Anim Notify State Begin and End both set to Swing, beside Event Update">
+<figcaption>Three entries, each with the name it waits for typed into its own row. The row shows as <code>notify</code>.</figcaption>
+</figure>
 
 ### Where Notifies Fire
 
