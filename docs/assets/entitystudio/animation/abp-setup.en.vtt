@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:18.100
+An Animation Blueprint: add one on its page, name it my_anim, and open it.
+
+00:00:18.100 --> 00:00:31.633
+Basic Settings: preview it on my_first_entity.
+
+00:00:31.633 --> 00:00:37.133
+A variable: + on Variables, and name it Speed.
+
+00:00:37.133 --> 00:00:46.833
+Drag locomotion onto the Main Anim Graph, and wire its pose into Output Pose.
+
+00:00:46.833 --> 00:00:54.533
+Drag Speed onto the graph, and wire it into X.
+
+00:00:54.533 --> 00:01:16.367
+Preview Values: change Speed and the preview walks, trots, sprints.
+
+00:01:16.367 --> 00:01:19.067
+Save, on the graph's tab.

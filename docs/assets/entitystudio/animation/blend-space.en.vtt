@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:18.533
+A blend space lays clips out by a value. Resources, Animation, Blend Space: add one and name it locomotion.
+
+00:00:18.533 --> 00:00:29.300
+Preview it on my_first_entity, the prefab from the tutorial.
+
+00:00:29.300 --> 00:00:37.900
+Its axis: Speed, from 0 to 6 blocks per second, a grid line every 1.
+
+00:00:37.900 --> 00:01:09.200
+Drag clips onto the grid: idle at 0, walk at 2, trot at 4, sprint at 6.
+
+00:01:09.200 --> 00:01:24.367
+Drag on the grid: the preview blends the clips either side of the point.
+
+00:01:24.367 --> 00:01:26.700
+Save.

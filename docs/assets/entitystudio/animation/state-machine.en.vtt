@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.167
+Right-click the graph, Add State Machine, and wire it into Output Pose in place of the blend space.
+
+00:00:06.167 --> 00:00:07.767
+Double-click it to go inside.
+
+00:00:07.767 --> 00:00:25.200
+Drop idle and locomotion in: each becomes a state playing it.
+
+00:00:25.200 --> 00:00:34.067
+Drag from Entry to idle: the machine starts there. Then from a state's frame to another: a transition.

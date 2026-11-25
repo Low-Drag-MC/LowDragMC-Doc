@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:14.967
+In the game, Speed has to come from the entity. Java Updates, Vanilla Player: it writes Speed from how Minecraft moves it.
+
+00:00:14.967 --> 00:00:31.567
+On my_first_entity: remove the Animation component, add an Animation Blueprint.
+
+00:00:31.567 --> 00:00:49.600
+Drag my_anim onto Blueprint, the es_player skeleton onto Skeleton, and the root bone's row onto Root Bone.
+
+00:00:49.600 --> 00:01:05.533
+Save, and Play as Player, worn as Skin.
+
+00:01:05.533 --> 00:01:10.000
+Walk: Speed follows, and the blend space blends.
+
+00:01:10.000 --> 00:01:15.333
+Sprint: further along the blend space.

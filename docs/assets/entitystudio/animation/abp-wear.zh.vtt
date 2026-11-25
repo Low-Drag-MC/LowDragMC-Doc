@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:15.000
+到了游戏里，Speed 要从实体那里来。Java Updates 加上 Vanilla Player：它按 Minecraft 怎么移动实体写入 Speed。
+
+00:00:15.000 --> 00:00:31.600
+回到 my_first_entity：移除 Animation 组件，加一个 Animation Blueprint。
+
+00:00:31.600 --> 00:00:49.633
+把 my_anim 拖到 Blueprint 上，es_player 骨架拖到 Skeleton 上，再把 root 骨骼那一行拖到 Root Bone 上。
+
+00:00:49.633 --> 00:01:05.567
+保存，然后用 Play as Player、Skin 穿上试试。
+
+00:01:05.567 --> 00:01:10.033
+走起来：Speed 跟着变，混合空间跟着混合。
+
+00:01:10.033 --> 00:01:15.367
+冲刺：在混合空间里走得更远。
