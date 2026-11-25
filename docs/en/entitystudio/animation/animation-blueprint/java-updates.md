@@ -14,7 +14,10 @@ flowchart LR
 
 **Basic Settings** → **Java Updates** → **+**, then pick from the list (type to search). Pick several and drag them to reorder.
 
-<!-- media: still, abp-java-updates, Basic Settings of my_anim with Vanilla Player picked under Java Updates, and the Blueprint tab's Variables group full of variables with link icons -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-basic-settings.webp" alt="Basic Settings with Vanilla Player picked under Java Updates">
+<figcaption><b>Java Updates</b>, with <b>Vanilla Player</b> picked.</figcaption>
+</figure>
 
 | What happens | |
 | --- | --- |

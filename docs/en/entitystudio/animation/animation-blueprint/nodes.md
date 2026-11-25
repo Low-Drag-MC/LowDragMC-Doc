@@ -25,7 +25,10 @@ Every node the Anim Graph's **Add Node** offers, grouped as **Add Node** groups 
 
 Settings are in the graph's **Inspector** when the node is selected. "Pinnable" means the setting can be turned into a pin, see [Settings as Pins](./anim-graph.md#settings-as-pins).
 
-<!-- media: still, add-node-library, right-click on the Main Anim Graph → Add Node with nothing typed: the library's groups Pose (expanded to show Skeletal Controls and Control Rig under it), Variables, Math, Vector, Compare, Logic, Functions -->
+<figure>
+<img src="/assets/entitystudio/animation/add-node-library.webp" alt="Add Node with nothing typed: Constants, Contexts and Nodes">
+<figcaption><b>Add Node</b> with nothing typed: open <b>Nodes</b> for the groups, or type to search.</figcaption>
+</figure>
 
 
 ## Pose

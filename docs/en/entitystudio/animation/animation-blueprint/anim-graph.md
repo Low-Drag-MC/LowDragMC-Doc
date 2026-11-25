@@ -101,7 +101,10 @@ There is no compile button: every change is checked at once, and problems show i
 
 Plays one clip: the leaf of nearly every graph.
 
-<!-- media: still, anim-graph-sequence-player, a Sequence Player titled "Play walk_forward" selected in the Main Anim Graph with the Inspector showing Clip, Loop, Start Position and the two sync rows; the Pin toggles at the right of each row visible -->
+<figure>
+<img src="/assets/entitystudio/animation/anim-graph-sequence-player.webp" alt="A Sequence Player playing walk_forward selected, its settings in the graph Inspector panel">
+<figcaption>A Sequence Player selected: its settings are in the graph's <b>Inspector</b> panel, each with a pin toggle on the right.</figcaption>
+</figure>
 
 | Pin | Type | Default | Is |
 | --- | --- | --- | --- |

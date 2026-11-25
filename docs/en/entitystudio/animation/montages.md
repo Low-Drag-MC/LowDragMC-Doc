@@ -116,7 +116,10 @@ With **Auto Blend Out** off, the montage only ends when stopped, so a Play Monta
 
 ## The Timeline
 
-<!-- media: still, montage-timeline, the swing montage's timeline: the Montage row with Sections (markers Hit1 > Hit2, Hit2) and two slot rows (DefaultSlot ●, UpperBody), a Notifies track, a Curves row; one segment selected and its rows in the Inspector -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-timeline.webp" alt="The swing montage editor with the swing_right segment selected and its rows in the Inspector">
+<figcaption>The <code>swing</code> montage, its segment selected.</figcaption>
+</figure>
 
 | Row | Holds | **+** on its header |
 | --- | --- | --- |
@@ -170,7 +173,10 @@ Click a segment to select it. Right-click it for **Delete Segment** and **Reset 
 
 ### Slot Rows
 
-<!-- media: still, montage-slot-menu, right-click on the DefaultSlot header: New Slot, Delete Slot, Duplicate Slot, Preview Slot; the UpperBody row selected beside it with Slot Name and Preview Slot in the Inspector -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-slot-menu.webp" alt="Right-click on the DefaultSlot header: New Slot, Duplicate Slot, Preview Slot">
+<figcaption>Right-click a slot's header. <b>Delete Slot</b> is there too once a montage has more than one slot.</figcaption>
+</figure>
 
 A slot row's header shows the slot's name, with **●** after the one the preview shows.
 

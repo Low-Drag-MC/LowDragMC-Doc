@@ -117,7 +117,10 @@ The **View** items are shared by every open clip. The **RM** and **Path** choice
 
 ## Skeleton Tree
 
-<!-- media: still, clip-skeleton-tree, the Skeleton Tree tab of an editable walk_forward copy: the filter box at the top, white, grey and dark bone names, and the tooltip of a grey bone open -->
+<figure>
+<img src="/assets/entitystudio/animation/clip-skeleton-tree.webp" alt="The Skeleton Tree of an editable walk_forward copy, with dimmed bones">
+<figcaption>The <b>Skeleton Tree</b>: dimmed names are bones this clip does not move.</figcaption>
+</figure>
 
 The tree lists the bones of the preview model. Type in the box at the top to filter them. The colour of a name answers two questions at once:
 

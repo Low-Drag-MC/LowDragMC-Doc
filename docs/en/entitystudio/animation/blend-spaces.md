@@ -34,7 +34,10 @@ Set the axis range before you place samples. Changing **Minimum** or **Maximum**
 
 ## The Editor
 
-<!-- media: still, blendspace-editor-numbered, the blend space editor open on locomotion_8way with its parts numbered: 1 Asset Details, 2 Preview with its bar (RM selector, View, transport), 3 Layout grid with the Save button, the grey triangle lines, a selected sample (orange ring), the green cross and the dim green dot -->
+<figure>
+<img src="/assets/entitystudio/animation/blendspace-editor-numbered.webp" alt="The blend space editor on locomotion with its three parts numbered">
+<figcaption>The blend space editor on <code>locomotion</code>.</figcaption>
+</figure>
 
 | Pane | Holds |
 | --- | --- |
@@ -96,7 +99,10 @@ Both axes have the same rows.
 
 ### Smoothing
 
-<!-- media: still, blendspace-smoothing-rows, the Horizontal Axis group with Smoothing Time 0.4 and the Smoothing Type list open, showing all six types -->
+<figure>
+<img src="/assets/entitystudio/animation/blendspace-smoothing-rows.webp" alt="Horizontal Axis with Smoothing Time 0.4 and the Smoothing Type list open">
+<figcaption><b>Smoothing Time</b> above 0: <b>Smoothing Type</b>, <b>Damping Ratio</b> and <b>Max Speed</b> appear.</figcaption>
+</figure>
 
 Without smoothing, an input that jumps (a speed going from 0 to 6 in one tick) pops the blend. With it, the blend follows the input over **Smoothing Time**.
 

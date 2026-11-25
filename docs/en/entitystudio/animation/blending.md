@@ -44,7 +44,10 @@ Two walk cycles mixed by a Blend drift out of step and look like a limp. Put bot
 
 Picks between two poses on a true-or-false, and fades into the one picked over its own blend time.
 
-<!-- media: still, blend-by-bool, a Blend Poses by Bool node with True Blend Time and False Blend Time pins at the top, True wired from hold_right and False from idle, Active from a Bool variable; the Inspector open on its Blend Type and Option groups -->
+<figure>
+<img src="/assets/entitystudio/animation/blend-by-bool.webp" alt="A Blend Poses by Bool node selected with its blend times, Blend Type and Option groups">
+<figcaption><b>Blend Poses by Bool</b> selected.</figcaption>
+</figure>
 
 | Pin | Type | Default | Is |
 | --- | --- | --- | --- |
@@ -120,7 +123,10 @@ Example: an Int variable `Mode` picks how the entity moves. **Pose Count** 3: **
 
 Blends poses with a different weight per bone: the legs keep walking while the arms or the spine do something else, such as `hold_right` from `es_player.glb`.
 
-<!-- media: still, layered-blend, the Layered Blend Per Bone node with Base from the locomotion blend space and Blend 0 from hold_right; the Inspector showing Blend Mode Branch Filter and Layer 0 Bones with shoulder_r at Depth 0; the preview walking with the right arm held out -->
+<figure>
+<img src="/assets/entitystudio/animation/layered-blend.webp" alt="A Layered Blend Per Bone node selected: Layer 0 Bones and Branch Filter in the Inspector">
+<figcaption><b>Layered Blend Per Bone</b> selected: <b>Layer 0 Bones</b> and the <b>Branch Filter</b> mode.</figcaption>
+</figure>
 
 | Pin | Type | Default | Is |
 | --- | --- | --- | --- |

@@ -53,7 +53,10 @@ The node's title follows its main bone: `Look At: head`, `Two Bone IK: hand_l`.
 | After the **Slot** | A control only changes the pose wired into it. Placed before the Slot, a montage playing in that slot replaces its work |
 | One bone, one owner | Two nodes writing the same bone: the later one decides, from what the earlier one left |
 
-<!-- media: still, skeletal-control-inspector, a Two Bone IK node selected in my_anim: the node with its Effector Location and Joint Target Location pins, the Inspector with IK Bone, Lower Bone, IK, Effector, Joint Target, Alpha and Performance categories -->
+<figure>
+<img src="/assets/entitystudio/animation/skeletal-control-inspector.webp" alt="A new Two Bone IK node selected: Source, Effector Location, Joint Target Location and Alpha pins; IK Bone, Lower Bone and the IK group in the Inspector">
+<figcaption>A new <b>Two Bone IK</b> selected: its pins on the node, its settings in the graph's <b>Inspector</b> panel.</figcaption>
+</figure>
 
 ## Spaces
 

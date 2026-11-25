@@ -29,7 +29,10 @@ Steps 4 and 5 can be done in either order: the bones are matched as soon as both
 
 ## Every Row
 
-<!-- media: still, abp-component-inspector, the Animation Blueprint component of my_first_entity unfolded in the Inspector, every row visible from Root Bone to Blueprint Overrides -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-component-inspector.webp" alt="The Animation Blueprint component of es_player in the Inspector">
+<figcaption>The <b>Animation Blueprint</b> component on <code>es_player</code>.</figcaption>
+</figure>
 
 In the Inspector, the rig's rows come first, then the blueprint's.
 

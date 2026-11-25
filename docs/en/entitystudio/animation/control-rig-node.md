@@ -21,7 +21,10 @@ Bones are matched to the skeleton by name. A bone of the rig the skeleton does n
 
 The node's title names the rig: `Control Rig: lean_rig`. Wire it like any skeletal control: the pose into **Source**, **Pose** on towards **Output Pose**, after the Slot if montages should be corrected too.
 
-<!-- media: still, control-rig-node, a Control Rig node in my_anim after the Slot, with a Lean pin wired from a variable; the Inspector showing Control Rig, Settings, Pins (Lean ticked), Curves and Event Queue -->
+<figure>
+<img src="/assets/entitystudio/animation/control-rig-node.webp" alt="A Control Rig node selected: Control Rig, Settings, Pins and Curves in the Inspector">
+<figcaption>A <b>Control Rig</b> node from <b>Add Node</b>, no rig picked yet.</figcaption>
+</figure>
 
 ## The Node's Pins
 

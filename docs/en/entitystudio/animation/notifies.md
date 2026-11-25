@@ -39,7 +39,10 @@ A notify placed on a clip fires wherever that clip plays: alone, in the Anim Gra
 
 Double-clicking empty space on a track is the quick way: it adds a named **Notify** called `Notify` right there.
 
-<!-- media: still, notify-menu, the Add Notify... submenu open on a notify track of an editable walk_forward copy: New Notify..., a used name, then the list of types -->
+<figure>
+<img src="/assets/entitystudio/animation/notify-menu.webp" alt="Add Notify submenu on a notify track: New Notify, Notify, Script, Play Sound, Play Photon FX">
+<figcaption>Right-click a notify track → <b>Add Notify...</b></figcaption>
+</figure>
 
 ### Working on the Lane
 
@@ -96,7 +99,10 @@ New tracks are named by their number: `1`, `2`, `3`.
 The **Track** row counts from 0 at the top, while the first track is named `1`: **Track** 0 is the track called `1`.
 :::
 
-<!-- media: still, notify-track-menu, right-click on a notify track header: Rename Notify Track, Insert Notify Track, Remove Notify Track (and its 2 notifies) -->
+<figure>
+<img src="/assets/entitystudio/animation/notify-track-menu.webp" alt="Right-click on a notify track header: Rename, Insert and Remove Notify Track">
+<figcaption>Right-click a track's header.</figcaption>
+</figure>
 
 ## Types
 

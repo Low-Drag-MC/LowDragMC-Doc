@@ -16,7 +16,10 @@ flowchart LR
 
 Click **+** on the **Variables** row of the Blueprint tab, or right-click → **Add Variable**. You get a `float` named `NewVar` (then `NewVar1`, `NewVar2`…), selected, with its settings in the Inspector. Rename it and pick its type there.
 
-<!-- media: still, abp-variable-inspector, the Inspector with variable Speed selected: Name Speed, Type float, Scope Local, Replicate unticked, default 0 -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-variable-inspector.webp" alt="The Inspector with the variable Speed selected: Name, Type, Written By Vanilla Player, Scope, default value">
+<figcaption>The variable <code>Speed</code> selected. <b>Written By</b> shows it is filled by a Java Update.</figcaption>
+</figure>
 
 ## Variable Settings
 

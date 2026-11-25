@@ -100,7 +100,10 @@ Drag a variable from this tab onto a graph to read it, see [Working on the Canva
 
 The blueprint's own settings. Click **Basic Settings** in the Blueprint tab.
 
-<!-- media: still, abp-basic-settings, the Inspector showing Basic Settings of my_anim: Preview Subject = Prefab es:my_first_entity, Target Skeleton empty, Root Motion Mode, Java Updates with Vanilla Player, Problems empty -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-basic-settings.webp" alt="Basic Settings of my_anim: Preview Subject Prefab es:my_first_entity, Target Skeleton, Root Motion Mode, Java Updates with Vanilla Player">
+<figcaption><b>Basic Settings</b> of <code>my_anim</code>.</figcaption>
+</figure>
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -254,7 +257,10 @@ A node made by dropping a variable or an asset onto the graph, or by **Add State
 
 ### The Right-Click Menu
 
-<!-- media: still, abp-canvas-menu, right-click on empty Main Anim Graph canvas: Add Node, Create Sticky Note, Create Placemat, Auto Layout, Wire Style, Add State Machine -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-canvas-menu.webp" alt="The right-click menu of an empty Anim Graph">
+<figcaption>Right-click on empty graph.</figcaption>
+</figure>
 
 | Entry | Does |
 | --- | --- |
