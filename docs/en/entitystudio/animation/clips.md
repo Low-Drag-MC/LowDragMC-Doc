@@ -229,7 +229,14 @@ A follower without markers of the leader's names follows by how far through its 
 
 ### Additive Layer Tracks
 
-<!-- media: video, clip-correction, on an editable copy of swing_right: select the right forearm in the Skeleton Tree, + on Additive Layer Tracks, step to frame 0 and press Key, step to the last frame and press Key, step to the middle, turn the forearm with the rotate handle, press Key; the correction row shows three keys and the swing now bends the arm further in the middle -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/clip-correction.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/clip-correction.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/clip-correction.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/clip-correction.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>lower_arm_r</code> keyed unmoved at the first and last frames, then turned in the middle by typing into <b>Rotation</b> and keyed. A <code>lower_arm_r</code> row appears under <b>Additive Layer Tracks</b>.</figcaption>
+</figure>
 
 A **correction** is a change to one bone, keyed over time and laid on top of the clip's own animation: the arm bent a little further, the head turned toward the camera, a hand that went through the body moved out. The clip's own keys stay as they were; the correction lives beside them, one row per bone, and can be changed or removed at any time.
 
@@ -347,7 +354,15 @@ On a read-only clip, edits such as **Key** or dragging a notify do nothing; with
 
 ## Edit in Sequence
 
-<!-- media: video, clip-edit-in-sequence, on an editable copy of swing_right with a Preview Subject set: Edit in Sequence → Edit Bone by Bone (FK); the sequence opens with the stand-in body and a control per bone; change the arm's key at one frame, save the sequence; back in the clip tab, the bar under the toolbar names the sequence and the swing shows the change -->
+<figure>
+<img src="/assets/entitystudio/animation/clip-edit-in-sequence-menu.webp" alt="The clip editor on a copy of swing_right with its Edit in Sequence menu open: Edit Bone by Bone (FK), Edit With a Rig Asset, Only Rigs for This Skeleton, and the greyed Open Linked Sequence, Link Settings and Unlink">
+<figcaption>The <b>Edit in Sequence</b> menu on an editable copy of <code>swing_right</code>.</figcaption>
+</figure>
+
+<figure>
+<img src="/assets/entitystudio/animation/clip-edit-in-sequence.webp" alt="The sequence made by Edit Bone by Bone: a bar saying it is linked to the clip swing_right, the stand-in body in the preview, and a body track with a Control Rig: Bone by Bone (FK) section holding a key row per bone">
+<figcaption>After <b>Edit Bone by Bone (FK)</b>: a new sequence, linked to the clip, with a key row per bone under the stand-in <code>body</code>.</figcaption>
+</figure>
 
 **Edit in Sequence** changes the bones' own keys. It makes a sequence with a body standing in for the clip's character, puts the clip's keys into it, and opens it. You edit the keys in the Sequence editor; saving the sequence writes them back into the clip.
 
