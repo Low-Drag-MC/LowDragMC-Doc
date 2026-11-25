@@ -157,7 +157,7 @@ In **Branch Filter** mode each layer is a list, **Layer N Bones**, one row per b
 | `3` | Ramps in over three joints: this bone 1/3, its child 2/3, its grandchild and below fully |
 | `-1` | Takes this bone and its children back out |
 
-Overlapping rows add up. The usual shape is one bone at 0 and an exclusion under it: `spine` 0 for the whole upper body, `cape` -1 to leave the cape to the base pose.
+Overlapping rows add up. The usual shape is one bone at 0 and an exclusion under it: `spine` 0 for the whole upper body, `neck` -1 to leave the head to the base pose.
 
 The `es_player` skeleton, for reference:
 
@@ -211,7 +211,7 @@ flowchart LR
 | --- | --- |
 | `shoulder_r`, Depth 0 | Only the right arm holds; the legs, body and left arm walk |
 | `spine`, Depth 2 | The whole upper body takes `hold_right`: half on `spine`, fully from `chest` up |
-| `spine` Depth 0, `cape` Depth -1 | The upper body, but the cape keeps swinging with the walk |
+| `spine` Depth 0, `neck` Depth -1 | The upper body, but the head keeps the walk's own movement |
 
 To raise the arm only while something is held, drive **Weight 0** from a Bool `HoldingItem` through a **Select** (**True** 1, **False** 0), or put a Blend Poses by Bool on the **Blend 0** branch for a timed fade. For a montage that should move only the upper body, put a second [Slot](./montages.md) on the **Blend 0** branch.
 

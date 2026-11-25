@@ -35,7 +35,7 @@ The settings are on the **Animation Blueprint** component:
 | **Event Graph on Worker** | On | The same for the Event Graph. A graph that calls something only safe on the game's own thread stays on it, whatever this says |
 | **Server Pose Evaluation** | Never | Whether the server works out poses: **Never**, or **While a Montage Plays**, for when the server needs bones where the animation puts them, such as hit boxes on a swinging weapon |
 
-Skeletal controls have their own **LOD Threshold**: with Update Rate Optimization on, a foot-placement or cape node can stop running on entities too small on screen to notice.
+Skeletal controls have their own **LOD Threshold**: with Update Rate Optimization on, a foot-placement or Anim Dynamics node can stop running on entities too small on screen to notice.
 
 | Costs the most | Why |
 | --- | --- |

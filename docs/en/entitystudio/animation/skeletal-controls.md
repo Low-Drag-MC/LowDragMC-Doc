@@ -32,7 +32,7 @@ flowchart LR
 | **Foot Placement** | Plants the feet on the ground under them and lowers the pelvis | [Foot Placement](#foot-placement) |
 | **Stride Warping** | Lengthens or shortens the stride so the feet do not slide | [Stride Warping](#stride-warping) |
 | **Orientation Warping** | Turns the lower body onto the direction of travel, the spine back | [Orientation Warping](#orientation-warping) |
-| **Anim Dynamics** | A chain of bones that swings with simple physics: a cape, hair, a tail | [Physics Nodes](./physics-nodes.md#anim-dynamics) |
+| **Anim Dynamics** | A chain of bones that swings with simple physics: hair, a tail | [Physics Nodes](./physics-nodes.md#anim-dynamics) |
 | **Rigid Body** | Simulates a Physics Asset's bodies on the pose | [Physics Nodes](./physics-nodes.md#rigid-body) |
 | **Control Rig** | Runs a Control Rig asset on the pose | [The Control Rig Node](./control-rig-node.md) |
 
@@ -211,7 +211,7 @@ The preview has no move tool: a gizmo cannot be dragged. To move a target, chang
 
 Sets, or adds to, one bone's translation, rotation and scale. Each of the three has its own mode and space, and every mode starts at **Ignore**: a fresh node moves nothing until you switch one on.
 
-Use it for a bone driven by a number: a head turned by a variable, a bigger head, a tail raised by a stance. The built-in player turns its head, arms, cape and wings with a row of Modify Bone nodes.
+Use it for a bone driven by a number: a head turned by a variable, a bigger head, a tail raised by a stance. The built-in player turns its head, arms and wings with a row of Modify Bone nodes.
 
 | Pin | Type | Unwired | What |
 | --- | --- | --- | --- |
@@ -807,7 +807,7 @@ Two nodes simulate bones instead of solving them:
 
 | Node | Simulates | Needs |
 | --- | --- | --- |
-| **Anim Dynamics** | A chain of bones with simple physics: a cape, hair, a tail, a hanging lantern | Nothing else: its bodies, limits and forces are on the node |
+| **Anim Dynamics** | A chain of bones with simple physics: hair, a tail, a hanging lantern | Nothing else: its bodies, limits and forces are on the node |
 | **Rigid Body** | The bodies of a Physics Asset: loose parts, a whole ragdoll | A **Physics Asset** |
 
 Both are on [Physics Nodes](./physics-nodes.md).

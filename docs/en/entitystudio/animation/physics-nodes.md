@@ -7,7 +7,7 @@ Two skeletal controls simulate bones instead of solving them: the bones swing, l
 | Simulates | One chain of bones (or one bone) | The bodies of a **Physics Asset** |
 | Set up | Entirely on the node: bodies, limits, forces | In the Physics Asset; the node says how it runs |
 | Meets | Its own limit spheres and planes | The asset's bodies, and optionally blocks and entities |
-| Use it for | A cape, a braid, a tail, a pouch, an earring | Hair and cloth made of several bodies, loose parts, a whole ragdoll |
+| Use it for | A braid, a tail, a pouch, an earring | Hair and cloth made of several bodies, loose parts, a whole ragdoll |
 | Shared settings | A plain **Alpha** pin only | **Alpha** and **Performance**, see [Shared Settings](./skeletal-controls.md#shared-settings) |
 
 ## Anim Dynamics
@@ -24,7 +24,7 @@ Every length on this node is in blocks, whatever units the model was exported in
 
 Anim Dynamics has no **Alpha Input Type** and no **LOD Threshold**: drive **Alpha** from a variable to fade it, as you would any number.
 
-The two bones are at the top of the Inspector when the node is selected; the node's title names the first: `Anim Dynamics: cape`.
+The two bones are at the top of the Inspector when the node is selected; the node's title names the first: `Anim Dynamics: tail`.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ What the chain feels.
 | **Angular Spring Constant** | 0 | How hard each bone is pulled back to where the animation has it; on whenever above 0. At 0 gravity always wins and the chain hangs at the cone limit. Raise it until the chain follows the animation as closely as you want, then back off until it swings again |
 | **Linear Spring Constant** | 0 | How hard each body is pulled back to where the animation has it. Needed by a joint with a **Free** linear limit; a ball joint does not need it |
 | **Component Linear Acc Scale** | 1 | How much of the body's acceleration throws the chain: start running and the tail is left behind, stop and it swings forward |
-| **Component Linear Vel Scale** | 0 | How much of the body's speed pushes the chain back. At a steady run there is no acceleration, so this is what makes a cape stream out behind a runner |
+| **Component Linear Vel Scale** | 0 | How much of the body's speed pushes the chain back. At a steady run there is no acceleration, so this is what makes a tail stream out behind a runner |
 | **Component Applied Linear Acc Clamp** | 200 | A ceiling on what the two above may inject between them, blocks per second squared. Keep it: a teleport is one frame of enormous speed |
 
 ### Sim Space Settings
@@ -122,11 +122,11 @@ Balls the chain is kept out of, or held inside. **+** adds a row.
 | **Bone** | Empty | The bone the ball rides on. Empty: the rig's origin |
 | **Offset** | 0, 0, 0 | Where the ball sits, in that bone's own space |
 | **Radius** | 0.25 | How big the ball is. The chain is kept this far from its centre, plus its own radius |
-| **Inner** | Off | Hold the chain inside the ball, like a leash: a cape that may billow, but not further than this from the shoulders |
+| **Inner** | Off | Hold the chain inside the ball, like a leash: a chain that may swing, but not further than this from its anchor |
 
 ### Planar Limits
 
-Planes the chain is kept on one side of: a floor for a tail, a back for a cape. **+** adds a row.
+Planes the chain is kept on one side of: a floor for a tail, a back for a ponytail. **+** adds a row.
 
 | Row setting | Default | What it does |
 | --- | --- | --- |
@@ -165,21 +165,8 @@ A spring on a short bone is far stiffer than the same spring on a long one: iner
 1. Start with **Cone Angle**: how far the chain may hang from the animation.
 2. Add **Angular Spring Constant** until it follows the animation as much as you want.
 3. Settle it with **Linear Damping** and **Angular Damping**.
-4. For a cape streaming behind a runner, raise **Component Linear Vel Scale**.
+4. For a chain streaming behind a runner, raise **Component Linear Vel Scale**.
 5. Keep it out of the body with a **Spherical Limit** or a **Planar Limit** on the bone it would pass through.
-
-**Example: `es_player`'s cape**
-
-`cape` is one bone with nothing under it, on the upper back.
-
-1. After the Slot in `my_anim`, add **Anim Dynamics**. **Bound Bone** `cape`; **Chain End** empty; **Chain** off.
-2. **Body Definitions** › `cape`: **Cone Angle** 45; **Box Extents** (0.6, 1, 0.06); **Local Joint Offset** (0, −0.5, 0): the body hangs half a cape below the bone.
-3. **Physics Parameters**: **Component Linear Vel Scale** 0.5, so it trails behind a run.
-4. **Spherical Limits** › **+**: **Bone** `chest`, **Offset** (0, 0, 0), **Radius** 0.25: the cape stays off the torso.
-5. Select the node: the preview draws the cape's box where the simulation has it, and the limit ball. Change `Speed` in **Preview Values** and watch it lag and settle.
-
-<!-- check: es_player cape values (box, joint offset, limit radius) tried in the preview; whether the cloak mesh follows the cape bone in the expected direction -->
-<!-- media: video, anim-dynamics-cape, es_player in the my_anim preview with the cape Anim Dynamics selected: Speed 0 → 6 → 0 in Preview Values, the cape box swings back and settles, the red limit sphere around the chest -->
 
 ## Rigid Body
 
@@ -254,16 +241,6 @@ What the bodies meet besides each other. Which kinds of thing each body meets is
 - **Deferred** is cheaper for the frame, and always a frame behind.
 :::
 
-**Example: `es_player`'s cape on a Physics Asset**
-
-1. Make a Physics Asset for `es_player`: the import's **Create Physics Asset** option, see [Importing Models](../assets-and-import/importing-models.md).
-2. In it, set the `cape` body's **Physics Type** to **Simulated**; leave the others **Default**, which this node treats as following the animation.
-3. Put the asset on the Animation Blueprint component's pose source, or choose it in **Override Physics Asset**.
-4. After the Slot in `my_anim`, add **Rigid Body**. **Simulation Space** **World Space**, so the cape trails.
-5. Select the node: the preview draws the simulated body orange, the others blue.
-
-<!-- check: the Animation Blueprint component's physics asset row name, and the es_player physics asset steps, once the Physics chapter exists -->
-
 ## Gizmos
 
 Both nodes draw in the Animation Blueprint editor's preview, under the **Gizmos** menu's **Anim Dynamics** and **Rigid Body** rows. Each draws only the node selected in the graph, unless **Show All** is ticked.
@@ -275,4 +252,3 @@ Both nodes draw in the Animation Blueprint editor's preview, under the **Gizmos*
 
 The chain is drawn where the simulation put it, not where the animation did: the difference is the effect.
 
-<!-- media: still, anim-dynamics-gizmo, the cape Anim Dynamics selected in my_anim: the cape box offset behind es_player mid-swing, the limit sphere round the chest, the Body Definitions row open in the Inspector -->

@@ -297,8 +297,6 @@ An aim offset leans the upper body toward where the character looks, on top of w
 
 `es_player.glb` has three bow-drawing poses for each hand: `bow_aim_right`, `bow_aim_up_right` and `bow_aim_down_right` for a bow in the right hand, and the same ending in `_left` for the left hand. Left and right are the hand, not a direction: up and down are the only aim they cover, so this aim offset is a 1D space over pitch.
 
-<!-- check: core/animgraph/nodes/BlendSpaceNode.java:351,360 samples its clips with Clip.sample and never subtracts the additive base pose, unlike SequencePlayerNode.java:434-437, which goes through AdditiveSampler. On the es_player rig the up and down samples may be added as whole poses rather than as their difference from bow_aim_right. Check the result in the preview before recording this section -->
-
 ### 1. Make the Samples Additive
 
 Imported clips are read-only. Right-click each of `bow_aim_up_right`, `bow_aim_right` and `bow_aim_down_right` → **Create Editable Copy** (see [Read-Only Clips and Copies](./clips.md#read-only-clips-and-copies)), then set each copy's **Basic Settings**:

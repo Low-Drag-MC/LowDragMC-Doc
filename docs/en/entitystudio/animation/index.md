@@ -48,7 +48,7 @@ An object has one or the other: both pose the skeleton. Put it on the object abo
 | Feet that do not slide at any speed | [Sync groups](./animation-blueprint/anim-graph.md#sync-groups-and-markers), [Stride Warping](./skeletal-controls.md#stride-warping) |
 | The head following a target | [Look At](./skeletal-controls.md#look-at) |
 | Feet on stairs and slopes | [Foot Placement](./skeletal-controls.md#foot-placement), [Leg IK](./skeletal-controls.md#leg-ik) |
-| A cape, hair or a tail that swings | [Anim Dynamics](./physics-nodes.md#anim-dynamics) |
+| Hair or a tail that swings | [Anim Dynamics](./physics-nodes.md#anim-dynamics) |
 | A ragdoll limb, a hit that throws an arm | [Rigid Body](./physics-nodes.md#rigid-body) |
 | Bones set by rules of your own | The [Control Rig node](./control-rig-node.md) |
 | A footstep sound, a dust puff | A [notify](./notifies.md) |
