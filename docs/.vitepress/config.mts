@@ -8,6 +8,36 @@ import { DEFAULT_MODS, buildLocaleNav, buildSidebars } from '../../scripts/vitep
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, '..');
 
+/**
+ * The nav and sidebars are built from the docs tree when the config loads, and VitePress reloads the config only when
+ * the config itself changes: a page added or removed, or a .pages reordered, stayed out of the sidebar until the dev
+ * server was restarted by hand. Such a change is reported as a change to the config, which VitePress answers by
+ * reloading it.
+ */
+function sidebarReloadPlugin(configFile: string) {
+  return {
+    name: 'lowdragmc-sidebar-reload',
+    configureServer(server) {
+      let pending: ReturnType<typeof setTimeout> | undefined;
+      const treeChanged = (file: string) => {
+        if (!file.endsWith('.md') && path.basename(file) !== '.pages') {
+          return;
+        }
+        // a chapter's worth of files at once reloads once
+        clearTimeout(pending);
+        pending = setTimeout(() => server.watcher.emit('change', configFile), 300);
+      };
+      server.watcher.on('add', treeChanged);
+      server.watcher.on('unlink', treeChanged);
+      server.watcher.on('change', (file: string) => {
+        if (path.basename(file) === '.pages') {
+          treeChanged(file);
+        }
+      });
+    }
+  };
+}
+
 function legacyRootRedirectPlugin(base: string) {
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   return {
@@ -120,7 +150,10 @@ export default defineConfig({
       // a <track> does not load captions from a data: URL, so they stay files however small
       assetsInlineLimit: (file: string) => (file.endsWith('.vtt') ? false : undefined)
     },
-    plugins: [legacyRootRedirectPlugin('/LowDragMC-Doc/')]
+    plugins: [
+      legacyRootRedirectPlugin('/LowDragMC-Doc/'),
+      sidebarReloadPlugin(path.join(__dirname, 'config.mts'))
+    ]
   },
   async buildEnd(siteConfig) {
     await writeLegacyRedirects(siteConfig.outDir, siteConfig.site.base);
