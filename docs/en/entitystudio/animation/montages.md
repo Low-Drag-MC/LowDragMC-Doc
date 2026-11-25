@@ -330,7 +330,10 @@ Played on the server, a montage reaches every player who sees the body, and the 
 
 ### Play Montage
 
-<!-- media: still, play-montage-node, a Script graph: Play Montage with Montage To Play set to swing, On Completed and On Interrupted wired, Notify Name feeding a Print -->
+<figure style="max-width: 720px">
+<img src="/assets/entitystudio/animation/play-montage-node.webp" alt="A Play Montage node with Montage To Play set to swing; On Completed and On Interrupted each run a Print, and On Notify Begin runs a Print fed by Notify Name">
+<figcaption><b>Play Montage</b> in a Script. Each <b>On …</b> output runs later, when that happens to the play.</figcaption>
+</figure>
 
 **Play Montage** (node menu → **Montage**) starts the montage and goes on at once; its **On …** outputs fire later, as the play goes.
 
@@ -417,7 +420,10 @@ On the client that steers the body, **Montage Jump To Section**, **Montage Set N
 
 Anything that wants to know what a body's montages are doing, whoever played them, listens with an **Event** node: pick the event in its **Event** row, in a Script or in the Animation Blueprint's [Event Graph](./animation-blueprint/event-graph.md). It hears the montages of its own object's Animation Blueprint, else the first one below it.
 
-<!-- media: still, montage-event-node, an Event node set to On Montage Notify Begin, Notify filter "Hit", Which montage set to By tag ability.attack, its outputs Name, Montage, Montage Ref, Instance Id -->
+<figure style="max-width: 460px">
+<img src="/assets/entitystudio/animation/montage-event-node.webp" alt="An Event node set to On Montage Notify Begin: Notify Hit, Which montage By tag ability.attack; outputs Next, Montage, Montage Ref, Instance Id, Name">
+<figcaption>An <b>Event</b> set to <b>On Montage Notify Begin</b>, waiting for <code>Hit</code> on any montage tagged <code>ability.attack</code>.</figcaption>
+</figure>
 
 | Event | Fires when | Its own outputs |
 | --- | --- | --- |

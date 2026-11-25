@@ -78,7 +78,15 @@ flowchart LR
 
 Inside `UpperBody`: **Input Pose** → **Layered Blend Per Bone** (base: the input; layer: `hold_right` from the spine up) → **Output Pose**. See [Layered Blend Per Bone](../blending.md#layered-blend-per-bone).
 
-<!-- media: video, abp-layer-declare, add a layer UpperBody to my_anim, open its tab, wire Input Pose → Layered Blend Per Bone with hold_right → Output Pose, back in Main put a Linked Anim Layer between locomotion and Output Pose and pick UpperBody -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-layer-main.webp" alt="The Main Anim Graph: Get Speed into a Blend Space of locomotion, through Linked Anim Layer: UpperBody, into Output Pose">
+<figcaption>The Main Anim Graph calls the layer: the locomotion pose goes in on <b>In Pose</b>, the layer's result comes out on <b>Pose</b>.</figcaption>
+</figure>
+
+<figure>
+<img src="/assets/entitystudio/animation/abp-layer-body.webp" alt="The UpperBody layer tab: Input Pose into the Base of a Layered Blend Per Bone, Play hold_right into Blend 0, its Pose into Output Pose">
+<figcaption>Inside the <code>UpperBody</code> tab: the input as the base, <code>hold_right</code> blended over it from <code>spine</code> up.</figcaption>
+</figure>
 
 ## Filling a Layer from Another Blueprint
 

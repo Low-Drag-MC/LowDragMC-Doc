@@ -366,7 +366,10 @@ If `Speed` hovers around 0.1 the machine flickers between the two. Give the rule
 
 `jump_start`, `jump_air` and `jump_land` from `es_player.glb` make a jump: three states after the ground state. The ground state `Locomotion` plays the `locomotion` blend space (idle at speed 0), so one state covers standing and moving.
 
-<!-- media: still, state-machine-jump, the finished machine: Entry → Locomotion, Locomotion → Jump Start, Jump Start → In Air, In Air → Land, Land → Locomotion and Land → Jump Start, with the Land → Locomotion transition selected showing Has Exit Time on and Priority 1 -->
+<figure>
+<img src="/assets/entitystudio/animation/state-machine-jump.webp" alt="The jump machine: Entry into Locomotion, Locomotion to Jump Start, Jump Start to In Air, In Air to Land, Land back to Locomotion and Land to Jump Start; on the right, the Land to Locomotion transition selected: Blend Duration 0.25, Has Exit Time on, Exit Time 0.9, Priority 1">
+<figcaption>The finished machine, with <b>Land → Locomotion</b> selected (its marker is ringed). Its settings, from the graph's Inspector panel, on the right.</figcaption>
+</figure>
 
 ```mermaid
 flowchart LR
