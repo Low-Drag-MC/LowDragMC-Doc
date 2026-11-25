@@ -92,23 +92,30 @@ Inside `UpperBody`: **Input Pose** → **Layered Blend Per Bone** (base: the inp
 
 An **overlay** is a blueprint that declares a layer of the same name and inputs, and builds its own body for it. Its Main Anim Graph is never run as an overlay; only its layers are.
 
-1. Make `sword_anim`, with **Target Skeleton** or **Preview Subject** on the same rig as `my_anim`.
+1. Make `bow_anim`, with **Target Skeleton** or **Preview Subject** on the same rig as `my_anim`.
 2. **+** on **Animation Layers**; name it `UpperBody`, **Input Poses** `In Pose`, as in `my_anim`.
-3. Build its body: **Input Pose** → a **Layered Blend Per Bone** with the sword poses → **Output Pose**. Save.
-4. On the prefab, on its **Animation Blueprint** component (which plays `my_anim`), add `sword_anim` to **Layer Overlay**.
+3. Build its body: **Input Pose** → a **Layered Blend Per Bone** with `bow_aim_right` from `spine` up → **Output Pose**. Save.
+4. On the prefab, on its **Animation Blueprint** component (which plays `my_anim`), add `bow_anim` to **Layer Overlay**.
 
 | An overlay | |
 | --- | --- |
 | Matches | By layer name and input poses. Order in the **Layer Overlay** list does not matter: each layer is filled by whichever overlay declares it |
 | Fills | Only the layers it declares. The rest keep `my_anim`'s own bodies |
-| Runs | Its own Event Graph and Java Updates, with its own variables: a sword overlay can work out what only it needs |
+| Runs | Its own Event Graph and Java Updates, with its own variables: a weapon's overlay can work out what only it needs |
 | Also gets | Values set on the component from outside, such as a script's **Set Anim Variable**, by name |
 | Starts | Its **Event Initialize Animation** runs when it is linked |
 | Must be | Made for the same skeleton as the blueprint it fills |
 
 Changing **Layer Overlay** while the entity runs never restarts the base blueprint: state machines and clips keep going, which is the point of changing weapon mid-stride. Removing an overlay brings the layer's own body back.
 
-<!-- media: video, abp-layer-overlay, Play as Player with my_first_entity walking; in Runtime, select its Animation Blueprint component and add sword_anim to Layer Overlay: the arms change, the legs keep walking -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/abp-layer-overlay.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/abp-layer-overlay.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/abp-layer-overlay.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/abp-layer-overlay.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_first_entity</code> played as the player, wearing <code>my_anim</code>: first with its own <code>UpperBody</code>, then with <code>bow_anim</code> added to <b>Layer Overlay</b> on the prefab. The arms draw the bow; the legs still walk with <code>my_anim</code>.</figcaption>
+</figure>
 
 ### When Nothing Fills It
 

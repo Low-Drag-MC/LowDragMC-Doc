@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:16.633
+my_anim calls its UpperBody layer, whose own body lays hold_right over the walk.
+
+00:00:16.633 --> 00:00:33.300
+On the prefab's Animation Blueprint component: open Layer Overlay, +, and drag bow_anim in.
+
+00:00:33.300 --> 00:00:50.900
+Save, and play again: bow_anim fills the layer, and the legs go on with my_anim.

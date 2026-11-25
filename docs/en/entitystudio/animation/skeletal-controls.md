@@ -798,8 +798,17 @@ flowchart LR
 4. In the preview, with **Floor** on, the feet are drawn green while they swing and red while planted.
 5. Play it and walk onto a slab or up stairs: the lower foot reaches down, the pelvis drops to let it.
 
-<!-- check: es_player with foot_l as both FK and IK foot and lower_leg_l as Lower Bone, in Foot Placement and Leg IK, verified in game on stairs; Stride Warping with the same bones not verified -->
-<!-- media: video, foot-placement, es_player (Play as Player) standing with one foot on a slab and walking up stairs, first with the Foot Placement + Leg IK pair at Alpha 0, then at 1 -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/foot-placement.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/foot-placement.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/foot-placement.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/foot-placement.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Foot Placement and Leg IK after the <code>locomotion</code> blend space, set up as in the table, played as the player: astride a slab and halfway up a stair, first with both at <b>Alpha</b> 0, then at 1.</figcaption>
+</figure>
+
+<!-- check: Stride Warping with the same es_player bones not verified in game -->
+
 
 ## Physics
 
