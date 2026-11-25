@@ -118,7 +118,10 @@ A branching point is not filtered by **Trigger Weight Threshold**, **Trigger Cha
 
 A notify's **Trigger Weight Threshold** is checked against the montage's blend weight: a footstep at 0.5 stops firing once the montage is less than half in. See [Weight](../clips/notifies.md#weight).
 
-<!-- media: still, montage-notify-rows, the combo montage in the editor: on the Notifies row, two Montage Notify Window bars named Window1 and Window2 over Hit1 and Hit2, a GameplayCue (Burst) point at the strike of Hit3, and one curve on the Curves row -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-notify-rows.webp" alt="The combo montage in the editor: sections Hit1, Hit2, Hit3 over swing_right, swing_left, swing_right; on the Notifies row the Montage Notify Windows Window1 and Window2 and a GameplayCue (Burst) point at 0.75 s, selected, its Gameplay Cue in the Inspector; the WeaponTrail curve open on the Curves row">
+<figcaption>The <code>combo</code> montage: <code>Window1</code> and <code>Window2</code> on its <b>Notifies</b> row, a <b>GameplayCue (Burst)</b> at the third strike (selected), and a <code>WeaponTrail</code> curve on its <b>Curves</b> row.</figcaption>
+</figure>
 
 ## Where Montage Notifies Fire
 

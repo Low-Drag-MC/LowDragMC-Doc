@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:03.533
+Click the swing_right segment: its rows are in the Inspector. It is 0.3 s long.
+
+00:00:03.533 --> 00:00:08.267
+Play Rate 2: the block takes half the track, 0.15 s.
+
+00:00:08.267 --> 00:00:13.000
+Loop Count 3: three swings in a row, 0.45 s.
+
+00:00:13.000 --> 00:00:21.700
+Start Time 0.1: only the strike, from 0.1 s of the clip on. Reset to Clip puts the whole clip back.
+
+00:00:21.700 --> 00:00:35.167
+Drop swing_left on the track after it: a second segment.
+
+00:00:35.167 --> 00:00:42.000
+Drag swing_left to the left past swing_right: the two swap.

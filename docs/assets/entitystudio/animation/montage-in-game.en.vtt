@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.200
+my_anim: the Locomotion state machine, then a Slot DefaultSlot, then Output Pose.
+
+00:00:04.200 --> 00:00:24.167
+Worn as Skin and walking, swing plays on DefaultSlot: the whole body takes the swing, the legs stop for it.
+
+00:00:24.167 --> 00:00:33.467
+Now with an upper-body slot: locomotion cached, a Slot UpperBody under a Layered Blend Per Bone from the spine up.
+
+00:00:33.467 --> 00:00:53.433
+The same swing on the UpperBody slot: the arm swings, the legs keep walking.

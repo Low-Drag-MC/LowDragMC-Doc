@@ -152,7 +152,10 @@ Every function that names a montage (or leaves **Montage** empty) looks only at 
 
 A **Script** notify on a montage runs on the server and on each player's game that plays the montage. **Montage Play** called from it plays on every one of them, separately. To play a follow-up once, for everyone, put **Switch Has Authority** in front of it so only the server plays it, and let the server's play reach the players. Which notifies fire on which side: [Where Montage Notifies Fire](./notifies-and-curves.md#where-montage-notifies-fire).
 
-<!-- media: still, montage-component-functions, a Script graph with an attack key entry: Montage Is Playing (Montage combo) into a Branch, Play Montage on false, Is Montage Window Open (Window1) into a Branch into Montage Set Next Section Hit1 to Hit2 on true -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-component-functions.webp" alt="A Script graph: an Input Action entry for es_attack, Started into a Branch on Montage Is Playing (Montage combo); False runs Play Montage combo; True goes into a second Branch on Is Montage Window Open (Window Window1), whose True runs Montage Set Next Section with Hit1, Hit2 and Montage combo">
+<figcaption>The combo's attack key in a Script: not playing, <b>Play Montage</b> <code>combo</code>; playing with <code>Window1</code> open, <b>Montage Set Next Section</b> <code>Hit1</code> → <code>Hit2</code>.</figcaption>
+</figure>
 
 ## Java API
 

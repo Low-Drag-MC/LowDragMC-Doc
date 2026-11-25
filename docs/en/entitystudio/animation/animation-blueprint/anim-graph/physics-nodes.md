@@ -79,7 +79,7 @@ One body per bone of the chain. The list keeps itself to the chain: name a **Bou
 | **Local Joint Offset** | 0, 0, 0 | Where the body's centre sits from its joint, in the bone's own axes. 0 hangs it half a bone along the bone |
 
 ::: warning How long each body is
-A fitted box (and the default **Local Joint Offset**) needs a length along the bone. Each body takes it from the next bone of the chain; the last body from its bone's first child, even one below **Chain End**. A bone with nothing under it borrows the length and direction of the body above it, and a single such bone (a bound bone with no children, such as `es_player`'s `cape`) falls back to its own +Y. A borrowed or fallen-back length is at least twice the **Sphere Collision Radius**. Give such a bone **Box Extents** and a **Local Joint Offset** of its own.
+A fitted box (and the default **Local Joint Offset**) needs a length along the bone. Each body takes it from the next bone of the chain; the last body from its bone's first child, even one below **Chain End**. A bone with nothing under it borrows the length and direction of the body above it, and a single such bone (a bound bone with no children) falls back to its own +Y. A borrowed or fallen-back length is at least twice the **Sphere Collision Radius**. Give such a bone **Box Extents** and a **Local Joint Offset** of its own.
 :::
 
 ### Physics Parameters

@@ -11,7 +11,14 @@ flowchart LR
 
 The graph needs a **Slot** node where a montage may take over. While nothing plays in that slot, the pose passes straight through; while a montage plays, it covers the pose by its blend weight.
 
-<!-- media: video, montage-in-game, my_first_entity worn with Play as Player and walking; a script plays `swing` on the attack key: the arm swings over the walk and blends back. Then the same montage on an UpperBody slot under a Layered Blend Per Bone: the legs keep walking through the swing -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-in-game.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/montage-in-game.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/montage-in-game.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/montage-in-game.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_first_entity</code> worn as Skin and walking, <code>swing</code> (Blend In 0.05 s, Blend Out 0.15 s) played on it three times. On <code>DefaultSlot</code> the whole body takes the swing and the legs stop for it; on an <code>UpperBody</code> slot under a <b>Layered Blend Per Bone</b>, the legs keep walking.</figcaption>
+</figure>
 
 ## What a Montage Is Made Of
 

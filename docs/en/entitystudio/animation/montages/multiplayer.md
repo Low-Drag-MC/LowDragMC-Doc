@@ -146,7 +146,30 @@ Montage notifies fire on the server and on every player's game that plays the mo
 | Curves, the pose | Each player's game works them out |
 | The editor's preview | Not in a world |
 
-<!-- media: video, montage-multiplayer, two game windows side by side, one player attacking the other: the attacker's swing starts at once on their own screen and a moment later on the other's, in step with the lunge; the combo's second hit follows on both -->
+A player's combo attack, as the three games see it over time (each column runs downwards):
+
+```mermaid
+flowchart TB
+    subgraph O["Other player's game"]
+        O1["A few frames later: the swing starts with the lunge"] --> O2["Hit2 follows the server's link"]
+    end
+    subgraph S["Server"]
+        S1["Play Montage under the same key"] --> S2["Report to every player"]
+        S2 --> S3["Hit1 relinked to Hit2"]
+        S3 --> S4["Next report carries the link"]
+    end
+    subgraph A["Attacker's game"]
+        A1["Attack key: the swing starts at once, key made"] --> A2["Server RPC with the key"]
+        A2 --> A3["Server's report matched by the key"]
+        A3 --> A4["Window1 open: Hit1 relinked to Hit2"]
+        A4 --> A5["Server RPC: relink"]
+    end
+    A2 --> S1
+    S2 --> A3
+    S2 --> O1
+    A5 --> S3
+    S4 --> O2
+```
 
 ## Checklist
 

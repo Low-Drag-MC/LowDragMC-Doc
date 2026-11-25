@@ -99,7 +99,10 @@ A script hears its own object's montages only: an event in the sword's script do
 
 One pair of entries serves every attack, present and future: a new attack only needs the tag and the window.
 
-<!-- media: still, montage-events-damage-window, a Script graph: On Montage Notify Begin (Notify Hit, Which montage By tag ability.attack) into Switch Has Authority into a Print of Montage and Instance Id; below it On Montage Notify End with the same filters -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-events-damage-window.webp" alt="A Script graph: On Montage Notify Begin with Notify Hit and Which montage By tag ability.attack, into Switch Has Authority, whose Authority runs a Print of a Format of Montage and Instance Id; below it the same with On Montage Notify End">
+<figcaption>The damage window in a Script: one entry for <b>On Montage Notify Begin</b>, one for <b>On Montage Notify End</b>, both filtered to <code>Hit</code> on montages tagged <code>ability.attack</code>; only the server side (<b>Authority</b>) goes on.</figcaption>
+</figure>
 
 ## In Java
 

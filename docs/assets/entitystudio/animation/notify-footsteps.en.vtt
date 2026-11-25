@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.900
+On the copy of walk_forward: right-click the notify track at frame 6, where the right foot lands. Add Notify, Play Sound.
+
+00:00:04.900 --> 00:00:16.733
+Sound minecraft:block.stone.step, Bone foot_r.
+
+00:00:16.733 --> 00:00:23.333
+Trigger Settings: Trigger Weight Threshold 0.5, so a blend with the trot does not play two sets of steps.
+
+00:00:23.333 --> 00:00:32.633
+Ctrl+C, the playhead to frame 18, Ctrl+V: a copy, settings and all. Its Bone: foot_l.
+
+00:00:32.633 --> 00:00:41.833
+Play: each bar lights as its foot lands, and the step sounds.

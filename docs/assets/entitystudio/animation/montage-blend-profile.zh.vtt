@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:13.400
+bow_draw（bow_aim_right）：Blend In 1 秒，以 x0.25 播放。Blend Profile 为 None：整个身体一起慢慢进入。
+
+00:00:13.400 --> 00:00:28.133
+Blend Profile 改成 RightArmFirst（es_player 骨架副本上：shoulder_r 及以下为 0.4）：右臂在混合进行到 40% 时就到位，胸口和另一只手臂随后跟上。
+
+00:00:28.133 --> 00:00:37.967
+再看一遍：右臂先到，身体其余部分随后跟上。

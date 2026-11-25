@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:04.933
+在 walk_forward 的副本上：在第 6 帧（右脚落地）右键通知轨道 → Add Notify → Play Sound。
+
+00:00:04.933 --> 00:00:16.767
+Sound 选 minecraft:block.stone.step，Bone 填 foot_r。
+
+00:00:16.767 --> 00:00:23.367
+Trigger Settings 里 Trigger Weight Threshold 设为 0.5：和小跑混合时不会响两套脚步声。
+
+00:00:23.367 --> 00:00:32.667
+Ctrl+C，播放头移到第 18 帧，Ctrl+V：连设置一起复制。把它的 Bone 改成 foot_l。
+
+00:00:32.667 --> 00:00:41.867
+播放：每只脚落地时它的条会亮，并响起脚步声。

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:13.367
+bow_draw (bow_aim_right): Blend In 1 s, played at x0.25. Blend Profile None: the whole body eases in together.
+
+00:00:13.367 --> 00:00:28.100
+Blend Profile RightArmFirst (on a copy of the es_player skeleton: shoulder_r and below at 0.4): the right arm is in after 40% of the blend, the chest and the other arm follow.
+
+00:00:28.100 --> 00:00:37.933
+Again: the right arm leads, the rest of the body follows.

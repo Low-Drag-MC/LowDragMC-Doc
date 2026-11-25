@@ -15,7 +15,7 @@ How a pose travels from a player to **Output Pose**, and what a branch's weight 
 Plays one clip: the leaf of nearly every graph.
 
 <figure>
-<img src="/assets/entitystudio/animation/anim-graph-sequence-player.webp" alt="A Sequence Player playing walk_forward selected, its settings in the graph Inspector panel">
+<img src="/assets/entitystudio/animation/anim-graph-sequence-player.webp" alt="A Sequence Player playing walk_forward selected, its settings in the graph Inspector panel: Clip, Loop, Start Position, Sync Group, Sync Role">
 <figcaption>A Sequence Player selected: its settings are in the graph's <b>Inspector</b> panel, each pinnable one with a <b>Pin</b> toggle on the right.</figcaption>
 </figure>
 
@@ -143,7 +143,7 @@ An unpinned setting is cheaper to read and easier to see in the Inspector. Pin o
 Plays a [blend space](../../blend-spaces/index.md): one pose mixed out of several clips, placed by one or two numbers. This is how locomotion is built.
 
 <figure>
-<img src="/assets/entitystudio/animation/blendspace-node.webp" alt="A Blend Space node made by dropping locomotion_8way on the Anim Graph: pins X, Y and Play Rate, wired into Output Pose; its Inspector with Blend Space, syncGroup and syncRole">
+<img src="/assets/entitystudio/animation/blendspace-node.webp" alt="A Blend Space node made by dropping locomotion_8way on the Anim Graph: pins X, Y and Play Rate, wired into Output Pose; its Inspector with Blend Space, Sync Group and Sync Role">
 <figcaption><code>locomotion_8way</code> dropped on the Anim Graph and selected. Wire <code>Direction</code> into <b>X</b> and <code>Speed</code> into <b>Y</b>.</figcaption>
 </figure>
 

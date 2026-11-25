@@ -55,7 +55,10 @@ The state machine marks are explained in full, crossfades stacked on crossfades 
 2. Unfold the body down to the object that carries the blueprint, such as `es_player`.
 3. Double-click its **Animation Blueprint** component. Its tab opens.
 
-<!-- media: still, abp-debugger-window, /es debugger with my_first_entity worn as Skin and walking: the Animation Blueprint tab open, Pose Source at the top, then the Live list on the left (State machines, Variables with Speed changing) and the Main Anim Graph on the right with the locomotion wire lit and the blend space's playhead bar -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-debugger-window.webp" alt="The debugger window: the Hierarchy down to the Animation Blueprint component of my_first_entity worn by the player; its tab with Pose Source, then the Live list (Blueprint my_anim, State machines Locomotion Moving 100%, Variables with Speed 4.32) beside the lit Main Anim Graph: Locomotion, Linked Anim Layer UpperBody, Slot DefaultSlot, Output Pose">
+<figcaption><code>my_first_entity</code> worn by the player, walking: its <b>Animation Blueprint</b> tab. Worn, the top line starts with the player's name. <b>Control Rig</b> is folded: this blueprint has none.</figcaption>
+</figure>
 
 The tab's top line is where the component sits (`my_first_entity #37 › body › Root › es_player`), and under it `this client's copy`: animation is worked out on each player's game, never on the server, so the debugger shows your game's copy. The tab holds three sections, each folding under its title.
 
@@ -107,7 +110,10 @@ The **Variables** here are what the Anim Graph reads this frame. A script's **Ge
 
 When the component has blueprints in **Layer Overlay**, a picker appears above the list: **This blueprint**, then each overlay by name, such as `bow_anim`. Picking an overlay shows its name on the first **Live** line (`Blueprint  bow_anim`), its own variables and state machines, and its own graphs on the right. Its **Main Anim Graph** tab stays dark: an overlay runs only its layers. See [Animation Layers](./layers.md#watching-layers-run).
 
-<!-- media: video, abp-debugger-overlay, my_first_entity in the game with bow_anim in Layer Overlay; the debugger's Animation Blueprint tab open; the picker switched from This blueprint to bow_anim: the Live list changes to bow_anim's variables and its UpperBody tab lights up -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-debugger-overlay.webp" alt="The debugger with bow_anim picked above the Live list: the list reads Blueprint bow_anim; the UpperBody tab shows bow_anim's layer lit, Input Pose and Play bow_aim_right into a Layered Blend Per Bone into Output Pose">
+<figcaption><code>bow_anim</code> in <b>Layer Overlay</b>, picked above the <b>Live</b> list: its own lines, and its <b>UpperBody</b> tab lit. (Its <b>Main Anim Graph</b> tab stays dark.)</figcaption>
+</figure>
 
 #### When There Are No Graphs
 
@@ -142,7 +148,10 @@ On the right, the rig's graphs, read only, with the steps it runs under them; th
 
 Hold **F3** and press **E**. For the entity you are and the one under your crosshair, the card of the **Animation Blueprint** component holds the same lines as the debugger's **Pose Source** and **Live** list: state machines, montages, rigid bodies, every variable. Each Control Rig is summed up in a few lines. There are no graphs, and overlays are not listed. See [F3 + E](../../editor/debugger.md#f3-e).
 
-<!-- media: still, abp-f3e, playing as my_first_entity with F3+E on, walking: the card shows Pose, Blueprint my_anim, State machines with the current state and its percentage, and Variables with Speed -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-f3e.webp" alt="F3 + E over the game while walking as my_first_entity: the card reads You: Dev, Animation Blueprint, Pose, Blueprint my_anim, State machines Locomotion Moving 100% 2.5s, and the Variables with Speed 4.32">
+<figcaption><b>F3 + E</b> while walking as <code>my_first_entity</code>: the card of its <b>Animation Blueprint</b> component.</figcaption>
+</figure>
 
 ## Holding One Moment
 

@@ -411,11 +411,18 @@ A notify on a clip is always queued: noted during the update and fired after it,
 
 1. Right-click `walk_forward` in the `es_player` cache → **Create Editable Copy**, and open the copy.
 2. Right-click the notify track `1` at frame 6 → **Add Notify...** → **Play Sound**. In the **Inspector**: **Sound** `minecraft:block.stone.step`, **Bone** `foot_r`.
-3. Do the same at frame 18, with **Bone** `foot_l`. Or copy the first one (**Ctrl+C**), move the playhead to frame 18, **Ctrl+V**, and change its **Bone**.
-4. On both, open **Trigger Settings** and set **Trigger Weight Threshold** to 0.5: a step plays only while this clip makes up at least half of the pose, so a blend with the trot does not play two sets of steps.
+3. Open **Trigger Settings** and set **Trigger Weight Threshold** to 0.5: a step plays only while this clip makes up at least half of the pose, so a blend with the trot does not play two sets of steps.
+4. Copy it (**Ctrl+C**), move the playhead to frame 18, **Ctrl+V**: the copy keeps every setting. Change its **Bone** to `foot_l`. (Or add the second one the same way as the first, and set its threshold too.)
 5. **Save**. Play the preview: each step sounds as its foot lands. Use the copy wherever the walk plays, such as in place of `walk_forward` in the `locomotion` blend space.
 
-<!-- media: video, notify-footsteps, the copy of walk_forward in the clip editor: right-click the track at frame 6 → Add Notify → Play Sound, Sound minecraft:block.stone.step, Bone foot_r; Ctrl+C, playhead to 18, Ctrl+V, Bone foot_l; Trigger Settings → Trigger Weight Threshold 0.5 on both; Play: the two bars light yellow as the feet land, with sound -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/notify-footsteps.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/notify-footsteps.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/notify-footsteps.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/notify-footsteps.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>A <b>Play Sound</b> at frame 6 on <code>foot_r</code>, its threshold set to 0.5, copied to frame 18 and moved to <code>foot_l</code>. Played, each point lights as its foot lands (the video has no sound).</figcaption>
+</figure>
 
 ## Next
 

@@ -50,7 +50,7 @@ Each marker's label says where it leads:
 | --- | --- |
 | `Hit1 > Hit2` | Leads on to `Hit2` |
 | `Hold (loop)` | Leads back into itself |
-| `End` | Leads nowhere: the montage ends here |
+| `Hit3` (the name alone) | Leads nowhere: the montage ends here |
 
 ## Section Settings
 
@@ -199,7 +199,14 @@ A key is heard on the player's own game. To have the server and the other player
 
 A combo is sections plus links or jumps. Input buffering, cancel windows and combo graphs are covered in the gameplay chapter. <!-- check: link the gameplay chapter's combo page once it exists -->
 
-<!-- media: video, montage-combo-sections, the combo montage in the editor: three sections unlinked, the two Montage Notify Windows on the Notifies row; then in game, one press plays Hit1 only, three timed presses play all three -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-combo-sections.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/montage-combo-sections.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/montage-combo-sections.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/montage-combo-sections.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The <code>combo</code> montage in its editor: added left to right, its sections play through; after <b>Unlink All Sections</b> → <b>Clear</b>, <code>Hit2</code> plays alone (Loop on). <code>Window1</code> and <code>Window2</code> sit on the <b>Notifies</b> row and light up while the playhead is inside them.</figcaption>
+</figure>
 
 ## Sections in the Preview
 

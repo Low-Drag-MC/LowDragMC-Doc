@@ -177,7 +177,14 @@ Click a segment to select it. Right-click it for **Delete Segment** and **Reset 
 A segment's **Play Rate** is part of the asset: it changes the montage's length. The rate a montage is played at (**Play Rate** on Play Montage, **Montage Set Play Rate**) scales the whole montage, sections and notifies included, and changes nothing in the asset.
 :::
 
-<!-- media: video, montage-segment-settings, select the swing_right segment; set Play Rate 2 (the block halves), Loop Count 3 (it triples), then Reset to Clip; drop swing_left after it and drag it before swing_right (they swap) -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-segment-settings.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/montage-segment-settings.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/montage-segment-settings.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/montage-segment-settings.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The <code>swing_right</code> segment: <b>Play Rate</b> 2 halves its block, <b>Loop Count</b> 3 triples it, <b>Start Time</b> 0.1 trims it to the strike and <b>Reset to Clip</b> puts the whole clip back. <code>swing_left</code> dropped after it, then dragged past it: the two swap.</figcaption>
+</figure>
 
 ### Slot Rows
 

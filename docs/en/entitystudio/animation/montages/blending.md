@@ -142,9 +142,16 @@ A montage takes **Time Factor** and **Weight Factor** profiles; what a bone's nu
 | When pushed out by another montage of its group | The newcomer's **Blend In** profile |
 | Once a blend has finished | None: at full weight every bone is the montage's |
 
-**Example.** On a copy of the `es_player` skeleton, add a **Time Factor** profile `SwordArmFirst` that gives `shoulder_r` and the bones under it 0.4. Point `swing`'s **Preview Skeleton** at that copy, then set its **Blend In** → **Blend Profile** to `SwordArmFirst`: the right arm is fully in after 40% of the blend in, and the rest of the body follows over the whole time. In the game, the **Animation Blueprint** component's **Skeleton** must be that copy too.
+**Example.** On a copy of the `es_player` skeleton, add a **Time Factor** profile `RightArmFirst` that gives `shoulder_r` and the bones under it 0.4. Make a montage `bow_draw` of `bow_aim_right` with a **Blend In** of 1 s, point its **Preview Skeleton** at that copy, then set its **Blend In** → **Blend Profile** to `RightArmFirst`: the right arm is fully in after 40% of the blend in, and the rest of the body follows over the whole second. A held pose like the bow's shows it best; in a swing the arm moves all through the blend anyway, which hides when it arrives. In the game, the **Animation Blueprint** component's **Skeleton** must be that copy too.
 
-<!-- media: video, montage-blend-profile, `swing` with a 0.5 s Blend In played twice in the preview, slowed with [: first with Blend Profile None (the whole body eases in together), then with SwordArmFirst (the arm is up long before the spine and chest arrive) -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-blend-profile.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/montage-blend-profile.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/montage-blend-profile.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/montage-blend-profile.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>bow_draw</code> blending in, played at x0.25: with <b>Blend Profile</b> None the whole body eases in together; with <code>RightArmFirst</code> the right arm is in after 40% of the blend and the rest follows.</figcaption>
+</figure>
 
 ::: warning Blend profile pitfalls
 - **The name is looked up on the skeleton the montage plays on.** The list shows the profiles of the preview's skeleton; a skeleton without a profile of that name blends every bone alike, and says so once in the log. The **Animation Blueprint** component's **Skeleton** is the one that counts in the game.

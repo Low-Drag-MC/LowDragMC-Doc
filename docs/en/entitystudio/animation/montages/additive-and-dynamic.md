@@ -28,7 +28,14 @@ A montage is additive when the clip under its playhead is **additive**: a clip w
 
 The same clip as an ordinary montage (`hurt` on **DefaultSlot**) would stop the walk for its length: the slot gives the whole pose to it.
 
-<!-- media: video, montage-additive-flinch, side by side in game: the plain `hurt` played as a montage stops the walk for its length; `hurt_flinch` (additive) is added on top and the legs keep walking -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-additive-flinch.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/montage-additive-flinch.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/montage-additive-flinch.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/montage-additive-flinch.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Walking: <code>hurt</code> as an ordinary montage on <code>DefaultSlot</code> takes the whole body for its length; <code>hurt_flinch</code>, made of <code>hurt_additive</code>, is added on top and the legs keep walking.</figcaption>
+</figure>
 
 ### Rules
 
