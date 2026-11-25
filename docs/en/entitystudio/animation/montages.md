@@ -194,7 +194,10 @@ The slot's name has to match a **Slot** node's **Slot Name** in the graph that p
 
 A **section** is a named point on the montage. It runs from its own time to the next section's time, or to the end. The montage starts at the first section, which always sits at 0. When a section ends, the montage goes on to that section's **Next Section**, wherever it is on the timeline.
 
-<!-- media: still, montage-section-details, a section selected on the Sections row: Name, Time and the Next Section list open with None, Hit1, Hit2 -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-section-details.webp" alt="The montage editor with three sections on the Sections row, Section2 selected: its Name, Time 0.1 and the Next Section list open with None, Default, Section2 and Section3">
+<figcaption>Two sections added to <code>swing</code> with a double-click each. <code>Section2</code> selected: its <b>Next Section</b> list.</figcaption>
+</figure>
 
 | On the **Sections** row | Does |
 | --- | --- |

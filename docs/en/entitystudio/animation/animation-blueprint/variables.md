@@ -128,7 +128,14 @@ A variable written by a picked Java Update cannot be deleted; there is no **Dele
 
 To place one, drag its row from the Blueprint tab onto the graph. In the Event Graph a menu asks **Get Speed** or **Set Speed**. Double-clicking the row puts a **Get** in the middle of the graph in front.
 
-<!-- media: video, abp-variable-drop, drag Speed onto the Main Anim Graph (a Get Speed appears), then onto the Event Graph (the Get Speed / Set Speed menu), pick Set Speed -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/abp-variable-drop.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/abp-variable-drop.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/abp-variable-drop.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/abp-variable-drop.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Dropped on the Anim Graph, <code>Speed</code> becomes a getter. Dropped on the Event Graph, a menu asks for <b>Get Speed</b> or <b>Set Speed</b>.</figcaption>
+</figure>
 
 | Node | Pins |
 | --- | --- |
@@ -163,7 +170,10 @@ Both act on the nearest entity made with `/es spawn` within 256 blocks, on the s
 
 On a prefab, the **Animation Blueprint** component lists a row per **Exposed** variable under **Blueprint Overrides**: this prefab's own value.
 
-<!-- media: still, abp-blueprint-overrides, the Animation Blueprint component of my_first_entity with Blueprint Overrides unfolded: an Exposed clip variable IdleClip set to idle, a float WalkScale set to 1.2 -->
+<figure style="max-width: 380px">
+<img src="/assets/entitystudio/animation/abp-blueprint-overrides.webp" alt="The Animation Blueprint component of es_player in my_first_entity, with Blueprint Overrides open: one row, Speed, set to 0">
+<figcaption>With <code>Speed</code> made <b>Exposed</b> in <code>my_anim</code> and saved, the component shows a <b>Speed</b> row under <b>Blueprint Overrides</b>.</figcaption>
+</figure>
 
 | | |
 | --- | --- |

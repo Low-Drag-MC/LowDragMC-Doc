@@ -330,7 +330,14 @@ While the preview runs (or while a live entity is debugged from the [Debugger](.
 | A greyed marker | A **Disabled** transition |
 | A bar filling under a player node, inside a state | Where that player's playhead is |
 
-<!-- media: video, state-machine-debug, the Idle/Move machine in the editor while Speed in Preview Values is dragged from 0 to 3 and back: the green outlines, the percentage popups above the states, and the lit transition line with its travelling dot -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/state-machine-debug.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/state-machine-debug.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/state-machine-debug.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/state-machine-debug.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The machine built at the top of this page, with <b>Speed</b> changed in <b>Preview Values</b>.</figcaption>
+</figure>
 
 See [Debugging and Performance](../debugging-and-performance.md) for the debugger and **F3+E**.
 

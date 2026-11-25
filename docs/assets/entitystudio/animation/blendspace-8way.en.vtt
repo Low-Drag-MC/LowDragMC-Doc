@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:30.933
+Eight directions: a new blend space, locomotion_8way, made two-dimensional.
+
+00:00:30.933 --> 00:00:55.967
+Across: Direction, -180 to 180, wrapping round. Up: Speed, 0 to 6.
+
+00:00:55.967 --> 00:01:41.800
+The eight walks along Speed 2, walk_backward at both ends; idle all along Speed 0.
+
+00:01:41.800 --> 00:02:05.400
+Drag the point round: the preview walks every way, and stands still at the bottom.

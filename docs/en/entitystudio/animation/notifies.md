@@ -279,7 +279,10 @@ Select a notify and the Inspector shows, top to bottom:
 3. **Trigger Settings**, folded: when it may fire.
 4. **Advanced**, folded: **Fire In Editor**.
 
-<!-- media: still, notify-inspector, the Inspector of a Play Sound notify with Trigger Settings and Advanced unfolded -->
+<figure style="max-width: 400px">
+<img src="/assets/entitystudio/animation/notify-inspector.webp" alt="The Inspector of a selected notify: Name, Notify Color, Time, Track, then Trigger Settings and Advanced unfolded">
+<figcaption>A plain <b>Notify</b> selected, with <b>Trigger Settings</b> and <b>Advanced</b> opened.</figcaption>
+</figure>
 
 | Setting | Default | What it does | Use it for / Pitfall |
 | --- | --- | --- | --- |

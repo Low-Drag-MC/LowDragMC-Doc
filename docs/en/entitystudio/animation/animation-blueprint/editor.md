@@ -214,7 +214,10 @@ The **Inspector** pane on the right of the editor shows what you click in the Bl
 
 A bar at the bottom of the graph appears when something is wrong. It shows the first message, and how many there are; click it to see them all.
 
-<!-- media: still, abp-diagnostics, the bar expanded under the Main Anim Graph with two messages: "Error: Sequence Player has no clip assigned" in red and "Warning: pose input 'B' is not connected (bind pose substituted)" in yellow -->
+<figure>
+<img src="/assets/entitystudio/animation/abp-diagnostics.webp" alt="The diagnostics bar opened under the Main Anim Graph: an error, Sequence Player has no clip assigned, and a warning, pose input b is not connected">
+<figcaption>A Blend with a clip-less <b>Sequence Player</b> in A and nothing in B: an error in red, a warning in yellow. Click the bar to open the list.</figcaption>
+</figure>
 
 | Looks like | Means |
 | --- | --- |

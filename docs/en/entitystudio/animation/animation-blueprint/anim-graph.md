@@ -213,7 +213,14 @@ Fraction sync is enough when two cycles have the same shape. When they do not (a
 
 Below Alpha 0.5 the walk leads and the trot follows it; above, the other way round. Add `LeftFoot` and `RightFoot` markers to editable copies of both clips and they follow by marker.
 
-<!-- media: video, sync-group, the Blend of walk_forward and trot_forward in the preview with Alpha at 0.5: first without a sync group (feet slide and cross), then with both players in sync group Feet (feet land together); Speed dragged in Preview Values -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/sync-group.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/sync-group.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/sync-group.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/sync-group.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Alpha fixed at 0.5 here. Out of step, the two leg swings cancel into shuffling; in the group <code>Feet</code>, the strides are whole.</figcaption>
+</figure>
 
 ::: info
 A sync group is a name the whole blueprint shares: players in different states, or in a state machine and outside it, are in one group if they say the same name. It cannot be [pinned](#settings-as-pins): groups are fixed when the graph is built.
@@ -228,7 +235,14 @@ Some settings can become input pins, so the graph decides them while it runs. Su
 | Off | Is set in the Inspector, fixed |
 | On | Becomes an input pin on the node, of the setting's own type. The row hides its editor. The pin starts with the value the row had, so pinning to try it loses nothing |
 
-<!-- media: video, anim-graph-pin-setting, select a Sequence Player, turn on the Pin toggle beside Clip: a Clip pin appears on the node; drag a Clip variable from the Blueprint tab, wire its getter into the pin; change the variable in Preview Values and the clip changes -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/anim-graph-pin-setting.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/anim-graph-pin-setting.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/anim-graph-pin-setting.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/anim-graph-pin-setting.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The <b>Pin</b> toggles of a Sequence Player's <b>Clip</b> and <b>Start Position</b>, switched on and off again. A pinned Clip is fed by a Clip variable's getter, like any input.</figcaption>
+</figure>
 
 | Node | Settings that can be pins | As |
 | --- | --- | --- |

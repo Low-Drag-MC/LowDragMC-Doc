@@ -98,7 +98,10 @@ Alpha is how strongly the control is applied. At **0** the pose passes through u
 | **Bool Value** | **Enabled**, true when unwired | **Blend Settings** | On or off, with a fade: hand IK while a two-handed weapon is drawn |
 | **Anim Curve Value** | None | **Alpha Curve Name**, **Alpha Scale Bias Clamp** | The clips say when: a `FootIK` curve keyed 1 while the foot is planted. See [Curves](./curves.md) |
 
-<!-- media: still, alpha-input-type, the Alpha category of a Look At open with the Alpha Input Type list showing Float Value, Bool Value, Anim Curve Value -->
+<figure style="max-width: 420px">
+<img src="/assets/entitystudio/animation/alpha-input-type.webp" alt="A Look At selected: the Alpha category open, its Alpha Input Type list showing Float Value, Bool Value and Anim Curve Value">
+<figcaption><b>Alpha Input Type</b>, in the node's <b>Alpha</b> category.</figcaption>
+</figure>
 
 #### Float Value
 
@@ -199,7 +202,10 @@ In the Animation Blueprint editor's preview, controls draw what they did, from t
 The preview has no move tool: a gizmo cannot be dragged. To move a target, change what feeds it: a pin's value, or a variable in [Preview Values](./animation-blueprint/editor.md#preview-values).
 :::
 
-<!-- media: still, gizmos-menu, the Animation Blueprint preview with the Gizmos menu open (Look At, Two Bone IK, Leg IK... each with Visible and Show All), a Look At's yellow, blue and red lines on es_player's head -->
+<figure style="max-width: 420px">
+<img src="/assets/entitystudio/animation/gizmos-menu.webp" alt="The Animation Blueprint preview with its Gizmos menu open, one entry per kind of gizmo, and a Look At's ring and yellow line on es_player's head">
+<figcaption>The preview's <b>Gizmos</b> menu. Each entry opens to <b>Visible</b> and <b>Show All</b>.</figcaption>
+</figure>
 
 ## Modify Bone
 
@@ -284,7 +290,14 @@ Can be pins: **Look At Clamp**, **Interpolation Time**, **Interpolation Trigger 
 6. In the preview the body stands at the origin, so (0, 1.6, −2) is two blocks in front, at eye height. Change `LookTarget` in **Preview Values**: (2, 1.6, −1) is ahead and to its right; (−1, 1.6, 2) is behind it on its left, past the clamp, so the head turns 70° and stops.
 7. In the game, write `LookTarget` from the Event Graph every update: a position in the world.
 
-<!-- media: video, look-at, es_player with a Look At on head: change LookTarget in Preview Values three times, the head swings over 0.2 s each time, the yellow/blue/red gizmo lines follow; the last value, behind the body, shows the clamp ring stopping the turn -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/look-at.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/look-at.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/look-at.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/look-at.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Here the point is typed straight into <b>Look At Location</b> rather than wired from a variable, and <b>Interpolation Type</b> is left at <b>Linear</b>. The red ring is the clamp; the yellow line is where the head looks.</figcaption>
+</figure>
 
 ## Apply Limits
 
@@ -337,7 +350,10 @@ The readout follows the live preview. It shows dashes (`---`) until the preview 
 The readout is the bone at the node's place in the graph; the triad in the preview is the bone in the final pose. Put an Observe Bone before an IK and the two differ by exactly what the IK did.
 :::
 
-<!-- media: still, observe-bone, an Observe Bone: hand_r after a Two Bone IK in my_anim; the Inspector's Observed rows with numbers, the axis triad on es_player's right hand -->
+<figure style="max-width: 420px">
+<img src="/assets/entitystudio/animation/observe-bone.webp" alt="An Observe Bone on hand_r selected after a Two Bone IK: Display Space Component Space, and the Observed rows with the translation, rotation and scale it reads">
+<figcaption>An <b>Observe Bone</b> on <code>hand_r</code>, placed after the <a href="#two-bone-ik">Two Bone IK</a> described below.</figcaption>
+</figure>
 
 ## IK
 
@@ -393,7 +409,14 @@ For a two-handed weapon held in `grip_r`:
 3. **Joint Target Location Space**: **Component Space**; **Joint Target Location** (−0.6, 1.0, 0.3): out to its left and behind, so the elbow points out.
 4. **Alpha Input Type**: **Bool Value**; wire a Bool variable `TwoHanded` into **Enabled**; **Blend In Time** and **Blend Out Time** 0.15.
 
-<!-- media: video, two-bone-ik, es_player playing idle with the Two Bone IK above: toggle TwoHanded in Preview Values, the left hand moves onto grip_r over 0.15 s, the amber triangle and red joint-target lines in the preview -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/two-bone-ik.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/two-bone-ik.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/two-bone-ik.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/two-bone-ik.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Steps 1 to 3 on a blueprint playing <code>hold_right</code>, with <b>Alpha</b> typed between 0 and 1 rather than switched by a variable. The amber triangle is the limb; the red lines go to the joint target.</figcaption>
+</figure>
 
 ## Leg IK
 

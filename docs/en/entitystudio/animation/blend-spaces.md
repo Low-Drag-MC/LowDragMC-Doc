@@ -173,7 +173,14 @@ The grid shows the axes' ranges, with the samples as dots named by their clips. 
 | Orange ring | The selected sample |
 | Numbers and names at the edges | Each axis's **Minimum**, **Maximum** and **Name** |
 
-<!-- media: video, blendspace-wrap-smoothing, locomotion_8way with Smoothing Time 0.4 on Direction: drag the green cross from Direction 170 to -170 across the edge, and the dim dot follows round through the edge; turn Wrap Input off and repeat, and the dot sweeps back across the whole grid -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/blendspace-wrap-smoothing.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/blendspace-wrap-smoothing.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/blendspace-wrap-smoothing.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/blendspace-wrap-smoothing.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>locomotion_8way</code> with <b>Smoothing Time</b> 1 on Direction, so the dim dot is slow enough to follow. With <b>Wrap Input</b> on it leaves through one edge and comes in at the other; off, it sweeps back across the grid.</figcaption>
+</figure>
 
 On a built-in or other read-only blend space, samples can be selected and the preview point moved, but nothing is added, moved or deleted.
 
@@ -238,7 +245,14 @@ A Blend Space node can also join a sync group with other players, so that, for i
 
 A 2D blend space can walk in every direction: direction across, speed up. Here it is built from the eight `walk_*` clips of `es_player.glb`, round `idle`.
 
-<!-- media: video, blendspace-8way, building locomotion_8way: Two Dimensional on, both axes set as in the steps, the walk_* clips dropped along the Speed 2 row from walk_backward at -180 to walk_backward at 180, idle dropped on all nine points of the Speed 0 row, then the cross dragged in a circle while the preview walks every way -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/blendspace-8way.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/blendspace-8way.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/blendspace-8way.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/blendspace-8way.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Built with the axes and samples below; smoothing left at 0 here.</figcaption>
+</figure>
 
 1. Make a blend space, `locomotion_8way`, and set its **Preview Subject** to **Prefab**, `es:my_first_entity`.
 2. Turn **Two Dimensional** on.
@@ -334,7 +348,10 @@ If a sample of the space is not a **Mesh space rotation** additive, the blueprin
 
 ## In the Anim Graph
 
-<!-- media: still, blendspace-node, the Blend Space node titled "Blend Space: locomotion_8way" with Direction wired into X and Speed into Y, Play Rate unwired, and its Inspector with the Blend Space row and its pin toggle -->
+<figure>
+<img src="/assets/entitystudio/animation/blendspace-node.webp" alt="A Blend Space node made by dropping locomotion_8way on the Anim Graph: pins X, Y and Play Rate, wired into Output Pose; its Inspector with Blend Space, syncGroup and syncRole">
+<figcaption><code>locomotion_8way</code> dropped on the Anim Graph and selected. Wire <code>Direction</code> into <b>X</b> and <code>Speed</code> into <b>Y</b>.</figcaption>
+</figure>
 
 Drag a blend space from Resources onto an Anim Graph: it becomes a **Blend Space** node, titled with the blend space's name. Dropped into a [state machine](./animation-blueprint/state-machines.md), it becomes a state named after it, with the node already wired to the state's **Output Pose**. The node is also in **Add Node**, under Pose.
 
