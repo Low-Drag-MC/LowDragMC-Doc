@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.700
+Select a source model: its import settings are in the Inspector. A change imports it again at once.
+
+00:00:05.700 --> 00:00:10.500
+Height in Blocks: make it 3.
+
+00:00:10.500 --> 00:00:18.467
+What is built from it now is 3 blocks tall. Each square of the grid is a block.

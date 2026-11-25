@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:15.300
+Import the same file again, for a new version of the model: Replace It updates the source model, so everything using it keeps working.
+
+00:00:15.300 --> 00:00:18.367
+Still one es_player: the same source model, imported again.
