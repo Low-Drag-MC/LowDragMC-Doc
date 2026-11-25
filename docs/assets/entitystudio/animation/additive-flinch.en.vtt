@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.033
+my_anim with Speed 2: the plain walk.
+
+00:00:07.033 --> 00:00:15.133
+locomotion into Base of an Apply Additive (hurt_additive is in Additive), and the Apply Additive into Output Pose.
+
+00:00:15.133 --> 00:00:21.133
+The flinch rides over the walk, every loop of hurt_additive.
+
+00:00:21.133 --> 00:00:31.467
+Alpha 0.5: a smaller flinch.

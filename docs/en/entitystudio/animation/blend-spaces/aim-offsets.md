@@ -61,7 +61,10 @@ In each copy's **Basic Settings**:
 
 **Save** each copy.
 
-<!-- media: still, aim-offset-additive-settings, the Basic Settings of the copy bow_aim_up_add: Additive set to Mesh space rotation, Base Pose Animation frame, Base Animation bow_aim_right, Base Frame 0, with the preview showing the clip -->
+<figure style="max-width: 720px">
+<img src="/assets/entitystudio/animation/aim-offset-additive-settings.webp" alt="Basic Settings of the copy bow_aim_up_add: Additive Mesh space rotation, Base Pose Animation frame, Base Animation bow_aim_right, Base Frame 0; beside it the clip editor's preview with the character drawing the bow upward">
+<figcaption><code>bow_aim_up_add</code>'s four additive rows, beside its preview. The clip editor shows the clip's whole pose, not the difference: see <a href="../clips/additive.html#how-the-difference-is-worked-out">How the Difference Is Worked Out</a>.</figcaption>
+</figure>
 
 | Base Pose | Works for an aim offset? |
 | --- | --- |
@@ -220,7 +223,14 @@ flowchart LR
 3. The Aim Offset's **Pose** into **Blend 0** of the layered blend. **Layer 0 Bones**: `spine`, **Depth** 0, so the whole upper body takes the aimed pose and the legs keep walking.
 4. The layered blend into **Output Pose**. Set `AimPitch` in **Preview Values** and watch the bow follow.
 
-<!-- media: video, aim-offset-in-graph, my_anim open with the graph above built; in Preview Values set Speed to 2 so the preview walks, then drag AimPitch from -60 to 60 and back: the legs keep walking while the upper body draws the bow up and down -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/aim-offset-in-graph.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/aim-offset-in-graph.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/aim-offset-in-graph.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/aim-offset-in-graph.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The graph above in <code>my_anim</code>, walking at <code>Speed</code> 2. <b>Preview Values</b> → <code>AimPitch</code> typed -60, -30, 0, 30, 60 and back: the legs keep walking while the arms draw the bow up and down.</figcaption>
+</figure>
 
 | Why this order | |
 | --- | --- |

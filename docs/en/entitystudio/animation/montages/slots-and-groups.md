@@ -111,7 +111,10 @@ Playing `swing` now swings the upper body while the legs walk. The cached pose k
 | Root motion | An upper-body montage should not carry the body: leave **Enable Root Motion** off on its clips, or put it on a montage of its own on `DefaultSlot` |
 | Its group | Give upper-body montages their own **Group** (say `UpperBody`) if a full-body montage of `DefaultGroup` must not stop them, and the other way round |
 
-<!-- media: still, montage-upper-body-graph, my_anim's Main Anim Graph with the graph above: locomotion into Save Cached Pose Loco, two Use Cached Pose, Slot UpperBody into Blend 0 of Layered Blend Per Bone (Layer 0 Bones spine depth 0 visible in the Inspector), Slot DefaultSlot, Output Pose -->
+<figure>
+<img src="/assets/entitystudio/animation/montage-upper-body-graph.webp" alt="my_anim's Main Anim Graph: Get Speed into locomotion into Save Cached Pose: Loco along the top; below, Use Cached Pose: Loco into the Base of a Layered Blend Per Bone, a second Use Cached Pose: Loco into Slot: UpperBody into Blend 0; the layered blend into Slot: DefaultSlot into Output Pose. The layered blend is selected and the graph's Inspector shows Layer 0 Bones: spine, Depth 0">
+<figcaption>Steps 1 to 6 in <code>my_anim</code>, the Layered Blend Per Bone selected: its <b>Layer 0 Bones</b> say <code>spine</code>, <b>Depth</b> 0.</figcaption>
+</figure>
 
 ## Groups
 

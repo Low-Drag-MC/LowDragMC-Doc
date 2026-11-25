@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:07.067
+my_anim，Speed 为 2：普通的走路。
+
+00:00:07.067 --> 00:00:15.167
+locomotion 接到 Apply Additive 的 Base（Additive 里已经接了 hurt_additive），再把 Apply Additive 接到 Output Pose。
+
+00:00:15.167 --> 00:00:21.167
+受击的抖动叠在走路上，hurt_additive 每循环一次抖一次。
+
+00:00:21.167 --> 00:00:31.500
+Alpha 改成 0.5：抖动小一半。

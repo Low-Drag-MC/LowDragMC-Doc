@@ -21,7 +21,10 @@ flowchart LR
 
 Clips imported with a model are read only: make a copy first (**Make Copy** in the clip editor, or right-click the clip → **Create Editable Copy**, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies)). Then set the four rows in the copy's **Basic Settings** and **Save**.
 
-<!-- media: still, clip-additive-rows, Basic Settings of an editable copy of hurt (hurt_additive) with Additive = Local space, Base Pose = Frame of this animation, Base Animation empty, Base Frame 0; the Additive dropdown open showing its three entries -->
+<figure style="max-width: 420px">
+<img src="/assets/entitystudio/animation/clip-additive-rows.webp" alt="Basic Settings of hurt_additive, an editable copy of hurt: Additive set to Local space, Base Pose to Frame of this animation, Base Animation empty, Base Frame 0">
+<figcaption><code>hurt_additive</code>: <b>Local space</b>, measured from its own first frame. Its <b>Name</b> row still says <code>hurt</code>: a copy keeps the name stored inside the clip.</figcaption>
+</figure>
 
 | Row | Default | What it does |
 | --- | --- | --- |
@@ -123,7 +126,14 @@ flowchart LR
     A --> O(["Output Pose"])
 ```
 
-<!-- media: video, additive-flinch, my_anim preview with Speed 2: first the plain walk, then the Apply Additive wired in with hurt_additive, the flinch riding over the walk; then the Apply Additive's Alpha set to 0.5, a smaller flinch -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/additive-flinch.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/additive-flinch.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/additive-flinch.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/additive-flinch.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_anim</code> at <code>Speed</code> 2: the plain walk, then step 3 wired (<code>locomotion</code> into <b>Base</b>, the Apply Additive into <b>Output Pose</b>) and the flinch rides over the walk; then <b>Alpha</b> 0.5, a smaller flinch.</figcaption>
+</figure>
 
 **Animation frame** with **Base Animation** `idle` and **Base Frame** 0 would work too, as long as `hurt` starts from the same stance as `idle`. Measuring from its own first frame needs no other clip and cannot drift if `idle` changes.
 

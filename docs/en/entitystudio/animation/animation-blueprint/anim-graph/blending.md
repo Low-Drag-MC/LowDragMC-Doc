@@ -258,7 +258,14 @@ flowchart LR
 | `spine`, Depth 2 | The whole upper body takes `hold_right`: half on `spine`, fully from `chest` up |
 | `spine` Depth 0, then `neck` Depth -1 | The upper body, but the head keeps the walk's own movement |
 
-<!-- media: video, layered-blend-hold, my_anim with locomotion into Base and Play hold_right into Blend 0 of a Layered Blend Per Bone; Speed set to 2 in Preview Values so the preview walks; Layer 0 Bones switched from shoulder_r 0 to spine 2 to spine 0 plus neck -1, the preview changing with each -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/layered-blend-hold.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/layered-blend-hold.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/layered-blend-hold.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/layered-blend-hold.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The three rows of the table in turn, typed into the node's <b>Layer 0 Bones</b> in the graph's Inspector while the preview walks at <code>Speed</code> 2. The second bone row comes from the <b>+</b> under the first.</figcaption>
+</figure>
 
 To raise the arm only while something is held, drive **Weight 0** from a Bool `HoldingItem` through a **Select** (**True** 1, **False** 0), or put a **Blend Poses by Bool** on the **Blend 0** branch for a timed fade. For a montage that should move only the upper body, put a second **Slot** on the **Blend 0** branch: see [Slots and Groups](../../montages/slots-and-groups.md).
 
@@ -338,7 +345,14 @@ flowchart LR
 
 Either way, `locomotion` goes into **Base** of an **Apply Additive** and **Alpha** 0.5 adds half a breath to the walk.
 
-<!-- media: video, additive-breathing, my_anim with the graph above (Make Dynamic Additive version) and Speed 2 in Preview Values; Alpha of Apply Additive dragged from 0 to 1: the walk gains the idle's chest rise and fall on top of its stride -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/additive-breathing.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/additive-breathing.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/additive-breathing.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/additive-breathing.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The Make Dynamic Additive version, walking at <code>Speed</code> 2, seen from the side. The Apply Additive's <b>Alpha</b> typed 0, 0.5, then 1: the upper body takes on <code>idle</code>'s slow rise and fall on top of the stride.</figcaption>
+</figure>
 
 ::: warning Mixing up the kinds
 When the blueprint is put on an entity, ES checks everything feeding an **Additive** pin (clips, blend space samples, a Make Dynamic Additive's **Mesh Space**) and writes a warning to the game log when it is not additive, or not the kind the Apply node wants. The messages and what each means: [When the Kinds Do Not Match](../../clips/additive.md#when-the-kinds-do-not-match). Clips and blend spaces picked through a variable at run time are not checked.

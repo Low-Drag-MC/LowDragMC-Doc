@@ -121,7 +121,11 @@ Inside `UpperBody`: **Input Pose** → **Layered Blend Per Bone** (base: the inp
 
 A layer can take more than one pose. An aiming layer with **Input Poses** `Base, Aim` gets two pins on every call: the locomotion on **Base**, an aim pose on **Aim**. Inside, two **Input Pose** nodes, one set to `Base` and one to `Aim`, give them back.
 
-<!-- media: still, layer-two-inputs, my_anim with a layer Aiming whose Input Poses are "Base, Aim": the Main Anim Graph's Linked Anim Layer: Aiming with two pins Base (from locomotion) and Aim (from a Sequence Player playing bow_aim_right), and, in the Aiming tab, two Input Pose nodes labelled Base and Aim -->
+<figure>
+<img src="/assets/entitystudio/animation/layer-two-inputs.webp" alt="The Main Anim Graph: Get Speed into locomotion, its Pose into the Base pin of Linked Anim Layer: Aiming, a Sequence Player of bow_aim_right into its Aim pin, and the layer's Pose into Output Pose">
+<img src="/assets/entitystudio/animation/layer-two-inputs-body.webp" alt="The Aiming tab: an Input Pose node reading Base into the Base of a Layered Blend Per Bone, a second Input Pose node reading Aim into Blend 0, the layered blend into Output Pose">
+<figcaption>Above, the Main Anim Graph calls <code>Aiming</code> (<b>Input Poses</b> <code>Base, Aim</code>): <code>locomotion</code> on <b>Base</b>, <code>bow_aim_right</code> on <b>Aim</b>. Below, inside the <code>Aiming</code> tab: one <b>Input Pose</b> set to <code>Base</code>, one to <code>Aim</code>, combined here by a Layered Blend Per Bone from <code>spine</code> up.</figcaption>
+</figure>
 
 ### Calling One Layer from Two Places
 

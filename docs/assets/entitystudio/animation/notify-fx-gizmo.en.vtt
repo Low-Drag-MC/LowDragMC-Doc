@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.633
+A Play Photon FX on hand_r, selected: the preview shows a gizmo where it spawns.
+
+00:00:06.633 --> 00:00:14.567
+Drag it out from the hand: Location Offset follows in the Inspector, in hand_r's own frame.
+
+00:00:14.567 --> 00:00:21.167
+Play: the burst now fires at the new spot.

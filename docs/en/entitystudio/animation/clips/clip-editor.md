@@ -144,7 +144,10 @@ The keys work wherever the clip editor has the focus, but not while you type in 
 
 ### Track Groups
 
-<!-- media: still, clip-timeline-groups, the timeline of an editable copy of walk_forward with all four groups open: two notify tracks with a Play Sound point and a Notify State window, a curve FootIK opened into its graph, a correction row on lower_arm_r with its Translation / Rotation (deg) / Scale rows, and two sync markers -->
+<figure>
+<img src="/assets/entitystudio/animation/clip-timeline-groups.webp" alt="The timeline of an editable copy of walk_forward with its four groups open: Notifies with a Play Sound point on track 1 at frame 6 and a Notify State window named Stride on track 2; Curves with FootIK opened into its graph; Additive Layer Tracks with lower_arm_r opened into Translation, Rotation (deg) and Scale; Sync Markers with two markers at frames 6 and 18">
+<figcaption>All four groups of a copy of <code>walk_forward</code> in use: two notify tracks, the curve <code>FootIK</code> opened into its graph, a correction on <code>lower_arm_r</code>, and two sync markers.</figcaption>
+</figure>
 
 | Group | **+** beside it | Holds |
 | --- | --- | --- |

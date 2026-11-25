@@ -49,7 +49,14 @@ Markers go on an editable clip: a clip imported with a model is read only, so **
 
 Markers are drawn in blue. A marker cannot be pasted into a notify track, or a notify into the marker lane. An empty **Name** becomes `Marker` again: every marker has a name.
 
-<!-- media: video, sync-marker-editing, an editable copy of walk_forward: step to frame 6, + on Sync Markers, type RightFoot into Name; double-click the lane at frame 18 and name it LeftFoot; hold Ctrl to show both names; then drag LeftFoot one frame later and back, and Ctrl+Z to show the move undone -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/sync-marker-editing.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/sync-marker-editing.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/sync-marker-editing.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/sync-marker-editing.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><b>+</b> at frame 6 makes <code>RightFoot</code>, a double-click at frame 18 makes <code>LeftFoot</code>; hovering a marker gives its name and time; a drag one frame later is taken back with <b>Ctrl+Z</b>.</figcaption>
+</figure>
 
 ::: warning A marker dragged past the end makes the clip longer
 The clip's length grows to reach anything on its timeline, markers included. See [Duration](./index.md#duration).

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.100
+my_anim walking (Speed 2): idle minus its own first frame, from a Make Dynamic Additive, into an Apply Additive.
+
+00:00:04.100 --> 00:00:08.600
+Alpha 0: the plain walk.
+
+00:00:08.600 --> 00:00:18.100
+Alpha 0.5: half a breath.
+
+00:00:18.100 --> 00:00:27.700
+Alpha 1: the whole breath rides on the stride.

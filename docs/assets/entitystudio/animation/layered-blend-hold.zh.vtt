@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:03.633
+locomotion 接 Base，hold_right 接 Blend 0，Speed 为 2。Layer 0 Bones：shoulder_r，Depth 0。
+
+00:00:03.633 --> 00:00:08.133
+只有右臂拿着，其余部分照常走路。
+
+00:00:08.133 --> 00:00:23.633
+改成 spine、Depth 2：整个上半身都拿着，spine 上一半，从 chest 往上全部。
+
+00:00:23.633 --> 00:00:45.900
+spine、Depth 0，再点 + 加 neck、Depth -1：上半身拿着，头保留走路本来的动作。

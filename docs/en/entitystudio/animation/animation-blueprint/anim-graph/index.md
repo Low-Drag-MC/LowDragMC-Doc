@@ -88,7 +88,10 @@ Pins on the left of a node are inputs, pins on the right are outputs. Two kinds 
 
 While the preview runs, pose wires show what flows through them: a wire carrying weight thickens and carries moving highlights, a dead branch stays thin and still. Player nodes get a bar along their bottom edge showing their playhead. See [Debugging and Performance](../debugging-and-performance.md).
 
-<!-- media: still, anim-graph-live-wires, my_anim's Main Anim Graph while the preview walks: Speed into a Blend of walk_forward and trot_forward with alpha around 0.3; the wire from walk_forward visibly thicker than the one from trot_forward, both players with their playhead bars, the unused branch of a third player thin -->
+<figure>
+<img src="/assets/entitystudio/animation/anim-graph-live-wires.webp" alt="my_anim's Main Anim Graph while the preview walks: Get Speed into Divide by 6 into the Alpha of a Blend of walk_forward (A) and trot_forward (B); the Blend into True of a Blend Poses by Bool whose Active is ticked; idle into False; the Blend Poses by Bool into Output Pose. The wires carrying the pose are thick and glowing, walk_forward's a little thicker than trot_forward's; idle's wire is thin; the two players show green playhead bars and idle none">
+<figcaption>With <code>Speed</code> 2 the Blend's <b>Alpha</b> is 2 / 6, a third: <code>walk_forward</code>'s wire is a little thicker than <code>trot_forward</code>'s, both players show a playhead bar, and <code>idle</code> on the branch not taken has a thin wire and no bar.</figcaption>
+</figure>
 
 ## Building the Graph
 
@@ -115,9 +118,12 @@ Canvas mechanics (selecting, moving, copying, the right-click menu, shortcuts) a
 | **Math**, **Vector**, **Compare**, **Logic** | Value nodes for the pins |
 | **Functions** | **Call Function** |
 
-Highlight a node in **Add Node** and a panel beside the list describes it: what it does, its pins and its settings. Nodes without a description keep the panel closed.
+Highlight a node in **Add Node** and a panel beside the list describes it: what it does, its pins (**Ports**) and its settings (**Options**). Nodes without a description keep the panel closed.
 
-<!-- media: still, add-node-description, Add Node open in the Main Anim Graph with "blend space" typed and Blend Space highlighted; the description panel beside the list showing its summary, its pins X, Y and Play Rate, and its settings -->
+<figure style="max-width: 640px">
+<img src="/assets/entitystudio/animation/add-node-description.webp" alt="Add Node with blend space typed and Blend Space highlighted; beside it the description panel: Blend Space, Pose, a summary of what the node does, its Ports X, Y and Play Rate, and its Options Sync Group and Sync Role">
+<figcaption><b>Add Node</b> with <code>blend space</code> typed: the panel beside the list describes the highlighted <b>Blend Space</b>, its ports and its options.</figcaption>
+</figure>
 
 ### The Inspector and the Title
 

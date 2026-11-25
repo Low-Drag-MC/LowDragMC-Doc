@@ -95,7 +95,10 @@ On a read-only clip:
 
 ## Basic Settings
 
-<!-- media: still, clip-basic-settings, the clip editor's Basic Settings tab on an editable copy of walk_forward, the whole column from Name down to Snap to Frames visible (Preview Subject: Source Model es_player), the tooltip of Force Root Lock showing -->
+<figure style="max-width: 420px">
+<img src="/assets/entitystudio/animation/clip-basic-settings.webp" alt="The Basic Settings tab of an editable copy of walk_forward: Name, Loop, Enable Root Motion, Force Root Lock, Additive, Base Pose, Base Animation, Base Frame, Duration, Contents, Preview Subject set to Source Model with Model es_player, Preview Skeleton, Reset to Auto, Frame Rate 30 and Snap to Frames, each with a magnifier at the right end of its row">
+<figcaption>Basic Settings of an editable copy of <code>walk_forward</code>, previewed on the <code>es_player</code> source model.</figcaption>
+</figure>
 
 The first rows belong to the clip and are saved with it. The rows from **Preview Subject** down only change how the editor shows it.
 
@@ -117,7 +120,7 @@ The first rows belong to the clip and are saved with it. The rows from **Preview
 | **Frame Rate** | 30 | How the ruler counts frames and what snapping lands on, 1 to 240. Clips store times in seconds, so this changes nothing in the clip | |
 | **Snap to Frames** | On | Drags land on whole frames. The same setting as the tick box on the timeline's transport bar. Hold **Ctrl** while dragging to ignore it once | |
 
-Every row has a tooltip with the same explanation; hover its name.
+Rows with a magnifier at their right end have a tooltip with the same explanation; hover the magnifier.
 
 On a read-only clip, **Name**, **Duration**, **Loop**, **Enable Root Motion** and **Force Root Lock** are shown as plain values, then **Contents** and the preview rows, which you can still change. The four additive rows are not shown.
 

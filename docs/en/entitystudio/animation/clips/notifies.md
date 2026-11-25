@@ -67,9 +67,16 @@ On a read-only clip a notify can be selected and read, but not moved, edited or 
 
 A **Bone** field (Play Sound, the Photon FX notifies, several combat windows) takes a typed name, or a bone dragged from the **Skeleton Tree** (in the montage editor, the **Skeleton** pane). A name the previewed rig does not have turns red, and is kept: the clip may be meant for another rig.
 
-Select one **Play Photon FX** or **Timed Photon FX** notify alone and the preview shows a gizmo at its spot. Drag it to the hand: the move, turn and scale are written back into **Location Offset**, **Rotation Offset** and **Scale**, in the bone's own frame.
+Select one **Play Photon FX** or **Timed Photon FX** notify alone, then pick the move, turn or scale tool on the preview's left edge: a gizmo appears at the notify's spot. Drag it to the hand: the move, turn and scale are written back into **Location Offset**, **Rotation Offset** and **Scale**, in the bone's own frame.
 
-<!-- media: video, notify-fx-gizmo, select a Play Photon FX notify on bone hand_r, drag the gizmo in the preview, watch Location Offset change in the Inspector, then play -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/notify-fx-gizmo.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/notify-fx-gizmo.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/notify-fx-gizmo.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/notify-fx-gizmo.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>A <b>Play Photon FX</b> on <code>hand_r</code> (the hit burst, Scale 0.3), selected, the move tool picked, and its gizmo dragged up and along Z: <b>Location Offset</b> follows, and on Play the burst fires at the new spot.</figcaption>
+</figure>
 
 ### Previewing
 
@@ -174,7 +181,7 @@ Starts a Photon effect, once, when the playhead crosses it. After that the effec
 </figure>
 
 ::: tip The effects in the video
-The two effects in the video, a hit burst and a sword slash, are in [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip) (3 MB). Unzip it into the `ldlib2` folder of your game directory, so that its `assets` folder lands on the one there, and they appear in the **Photon FX** search as `ares_wither_queen/hit` and `hovl_sword_slash_2`.
+The effects on this page, a hit burst, a sword slash and a trail, are in [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip) (7 MB). Unzip it into the `ldlib2` folder of your game directory, so that its `assets` folder lands on the one there, and they appear in the **Photon FX** search as `ares_wither_queen/hit`, `hovl_sword_slash_2` and `ares_wither_queen/ghost_trail`.
 :::
 
 | Setting | Default | What it does | Use it for / Pitfall |
@@ -206,6 +213,15 @@ A window: the effect starts when the window opens and stops when it closes, howe
 
 The window does not stretch the effect: it runs at its own pace (**Play Rate**), and the window decides when it starts and stops.
 
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/timed-fx-attached.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/timed-fx-attached.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/timed-fx-attached.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/timed-fx-attached.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>A <b>Timed Photon FX</b> trail on <code>hand_r</code> over a copy of <code>swing_right</code>, the preview slowed to <b>x0.25</b> and the effect's <b>Play Rate</b> set to 0.25 to keep pace with it. With <b>Attached</b> 1 the trail follows the hand; as a <b>Curve</b> that drops from 1 to 0 halfway through the window, the trail is let go and stays in the air while the arm swings on. The trail is <code>ares_wither_queen/ghost_trail</code>, in the download above.</figcaption>
+</figure>
+
 #### Animated Properties
 
 Each row animates one property of one object inside the effect, across the window.
@@ -217,8 +233,6 @@ Each row animates one property of one object inside the effect, across the windo
 | **Color** | Only for a colour property: a colour or a gradient, running from the window's start to its end |
 
 A number property gets a row of curves under the notify's track on the timeline (one curve per channel), starting at the effect's own value. Key them as on any curve row, see [Curves](./curves.md).
-
-<!-- media: video, timed-fx-attached, a Timed Photon FX trail on hand_r over swing_right: Attached as a Curve from 1 to 0 halfway, play, the trail stays in the air after the blade passes -->
 
 ### Script and Script State
 

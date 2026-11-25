@@ -232,11 +232,18 @@ In `my_anim`, with `Speed` written by the **Vanilla Player** (or by the Event Gr
 1. Drag `locomotion` onto the Main Anim Graph.
 2. Drag `Speed` from the Blueprint tab next to it and wire **Value** into **X**.
 3. Wire **Pose** into **Output Pose**.
-4. In **Preview Values**, move `Speed` from 0 to 6: the preview goes from `idle` through `walk_forward` and `trot_forward` to `sprint_forward`.
+4. In **Preview Values**, type `Speed` 2, 4, 6, then 0: the preview walks (`walk_forward`), trots (`trot_forward`), sprints (`sprint_forward`) and stands (`idle`).
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/abp-setup.webp" style="width: 100%">
+<source src="/assets/entitystudio/animation/abp-setup.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/animation/abp-setup.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/animation/abp-setup.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The video from the Animation Blueprint overview, where <code>my_anim</code> is made: <code>locomotion</code> dropped on the graph, <code>Speed</code> wired into <b>X</b>, and from about 0:55 <b>Preview Values</b> → <code>Speed</code> 2, 4, 6 and 0.</figcaption>
+</figure>
 
 For direction as well, a two-axis space such as `locomotion_8way` takes `Direction` in **X** and `Speed` in **Y**, see [8-Way Locomotion](../../blend-spaces/index.md#_8-way-locomotion).
-
-<!-- media: video, blend-space-node-speed, my_anim with locomotion dropped on the graph and Get Speed wired into X; in Preview Values Speed is dragged from 0 to 6 and back, the wire into Output Pose stays thick and the preview walks, trots and sprints -->
 
 ## Aim Offset
 
