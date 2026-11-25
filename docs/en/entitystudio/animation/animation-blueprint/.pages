@@ -1,0 +1,12 @@
+title: Animation Blueprints
+nav:
+  - index.md
+  - editor.md
+  - variables.md
+  - event-graph.md
+  - anim-graph.md
+  - state-machines.md
+  - nodes.md
+  - layers.md
+  - java-updates.md
+  - component.md
