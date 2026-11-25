@@ -23,6 +23,7 @@ EntityStudio（ES）让你在游戏里制作自定义实体：导入模型，在
 | 你是 | 先读 |
 | --- | --- |
 | 第一次用 ES | [入门](./getting-started/)，然后跟着教程[第一个实体](./getting-started/first-entity.md)做 |
+| 做完了教程 | [编辑器](./editor/)：编辑器的每个部分，以及在沙盒里试预制体 |
 | 模组开发者 | [安装](./getting-started/installation.md#给模组开发者)，然后[核心概念](./getting-started/core-concepts.md) |
 | 用过 Unity 或 Unreal | [概念对照](./getting-started/coming-from-other-engines.md) |
 

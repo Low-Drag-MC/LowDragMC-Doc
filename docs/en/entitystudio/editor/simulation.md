@@ -46,7 +46,7 @@ One mode is marked **(Recommended)**, from what the prefab has:
 
 The editor remembers the mode you picked for each prefab.
 
-### Play as Player
+### Play as Player {#play-as-player}
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/getting-started/first-entity-play.webp" style="width: 100%">
