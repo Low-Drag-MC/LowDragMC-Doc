@@ -28,7 +28,7 @@ An object under a bone moves with that bone as the model animates: a hat on `hea
 
 The search box takes part of a name, ignoring case. `body > hand` finds a `hand` somewhere under `body`; `/arm_[lr]/` is a regular expression.
 
-Dropping a model or a prefab from Resources onto a row puts it under that row. A prefab placed inside another has a **Prefab** submenu as well (open, apply, revert, unpack); the Prefabs chapter covers it.
+Dropping a model or a prefab from Resources onto a row puts it under that row. A prefab placed inside another has a **Prefab** submenu as well (open, apply, revert, unpack): see [Nested Prefabs and Overrides](../prefabs/nested-prefabs.md).
 
 ## Inspector
 

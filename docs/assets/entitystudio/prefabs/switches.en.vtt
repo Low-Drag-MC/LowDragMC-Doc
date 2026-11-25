@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:12.100
+Every component has a switch on its bar. Turn the Animation off: the model stops where it is.
+
+00:00:12.100 --> 00:00:22.700
+Visible off: the object is not drawn, but it keeps running.
+
+00:00:22.700 --> 00:00:33.167
+Enabled off stops the object and everything under it: no tick, no animation, no drawing.
+
+00:00:33.167 --> 00:00:41.400
+Both are saved with the prefab. The eye in the Hierarchy only hides it while you edit.

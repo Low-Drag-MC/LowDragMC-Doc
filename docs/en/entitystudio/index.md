@@ -24,6 +24,7 @@ EntityStudio (ES) lets you make custom entities inside the game: import a model,
 | --- | --- |
 | New to ES | [Getting Started](./getting-started/), then the tutorial [Your First Entity](./getting-started/first-entity.md) |
 | Done with the tutorial | [Editor](./editor/): every part of the editor, and trying prefabs in a sandbox |
+| Building your own characters | [Assets and Import](./assets-and-import/), [Entities and Prefabs](./prefabs/), then [Animation](./animation/) |
 | A mod developer | [Installation](./getting-started/installation.md#for-mod-developers), then [Core Concepts](./getting-started/core-concepts.md) |
 | Coming from Unity or Unreal | [Coming from Other Engines](./getting-started/coming-from-other-engines.md) |
 

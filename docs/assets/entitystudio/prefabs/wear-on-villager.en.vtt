@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:01.533 --> 00:00:04.167
+A villager, as Minecraft draws it.
+
+00:00:04.167 --> 00:00:19.500
+Worn as skin: the prefab is drawn instead, and the villager goes on as before.
+
+00:00:19.500 --> 00:00:34.733
+Worn as additive: drawn on top, the villager still showing.
+
+00:00:34.733 --> 00:00:44.700
+/es unmount takes it off again.

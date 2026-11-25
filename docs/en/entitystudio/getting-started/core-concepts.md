@@ -99,9 +99,9 @@ What it takes to make a character that walks and fights, and where each part is 
 
 | You want it to | System | Chapter |
 | --- | --- | --- |
-| Look like your model | Model import, materials | Assets and Import |
-| Be one thing you can spawn | Prefabs and components | Entities and Prefabs |
-| Walk, run and jump with matching animation | Animation blueprints | Animation |
+| Look like your model | Model import, materials | [Assets and Import](../assets-and-import/index.md) |
+| Be one thing you can spawn | Prefabs and components | [Entities and Prefabs](../prefabs/index.md) |
+| Walk, run and jump with matching animation | Animation blueprints | [Animation](../animation/index.md) |
 | Move when the player presses keys | Character Movement, input | Movement, Input and Camera |
 | Swing a sword that costs stamina and deals damage | Ability System | Gameplay Framework |
 | Know what the sword hit | Colliders, hit detection | Combat |

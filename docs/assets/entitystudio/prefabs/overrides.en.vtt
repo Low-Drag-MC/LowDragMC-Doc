@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:11.533
+Change something on one sword: make the left one gold. That one change is an override.
+
+00:00:11.533 --> 00:00:20.633
+Overridden rows are marked blue. Overrides lists them: revert one, or apply it to the prefab.
+
+00:00:20.633 --> 00:00:37.767
+Gold again, then right-click the row and Apply to Prefab: the prefab changes, and every sword with it.
