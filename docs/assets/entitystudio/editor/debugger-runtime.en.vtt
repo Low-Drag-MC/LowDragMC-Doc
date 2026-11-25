@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:03.000
+While it runs, unfold a body in the Runtime pane down to a component…
+
+00:00:03.000 --> 00:00:05.433
+…and double-click it: its debugger opens beside the Inspector.
+
+00:00:05.433 --> 00:00:11.300
+It shows what the component is doing right now: here the clip and its time, ticking on.

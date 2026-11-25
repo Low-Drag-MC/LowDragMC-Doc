@@ -11,7 +11,7 @@ From a model file to an entity walking in your world: import, build, test in the
 
 | File | What it is |
 | --- | --- |
-| <a href="/LowDragMC-Doc/entitystudio/es_player.glb" download>es_player.glb</a> | A Minecraft-style player: a skeleton, block meshes and 115 animation clips |
+| <a href="/LowDragMC-Doc/entitystudio/es_player.glb" download>es_player.glb</a> | A Minecraft-style player: a skeleton, block meshes and 104 animation clips |
 
 Any `.glb` or `.gltf` model works the same way; only the names differ.
 
@@ -25,7 +25,7 @@ Any `.glb` or `.gltf` model works the same way; only the names differ.
 </video>
 </figure>
 
-1. Run `/es editor`, then **File → New → Prefab**.
+1. Run `/es editor`, then **File → New → Prefab → Empty**.
 2. In **Resources**, open the **Source Model** page and its **global** folder.
 3. Drag `es_player.glb` from your file manager onto the panel.
 4. In the import dialog, keep **Source Model**. Under **Meshes**, untick **All**, then tick `body` and the arms that fit your skin.
@@ -102,7 +102,7 @@ That is the missing-texture pattern. `es_player.glb` has no texture of its own: 
 2. In **Resources**, open the **Animation** group, then **Animation Clip**. The clips from the file are in the **cache** folder.
 3. Search for `walk_forward` and drag it onto the **Clip** row.
 
-The Scene plays it at once. The Animation component plays one clip, on a loop; try `idle` or `run_forward` too.
+The Scene plays it at once. The Animation component plays one clip, on a loop; try `idle` or `sprint_forward` too.
 
 ## 5. Save It and Try It in the Editor
 
@@ -115,18 +115,20 @@ The Scene plays it at once. The Animation component plays one clip, on a loop; t
 </figure>
 
 1. **File → Save**. Name it `my_first_entity.esprefab` and click **Confirm**.
-2. Press **Play**, the green button at the top of the Scene.
-3. Watch it in the **Game** view, then press **Stop**, the red button at the top of the Game view.
+2. Click the **Game** tab. In its bar, set the mode to **Play as Player** and **Worn As** to **Skin**.
+3. Press **Play**, the green button.
+4. Click into the picture to play: you are wearing your entity, and the camera starts behind you. **Esc** gives the mouse back.
+5. Press **Stop**, the red button.
 
-Play runs the prefab in a **sandbox**: a temporary world of its own, so nothing you do there reaches your real world. The mode list in the Game view sets how the prefab goes in:
+Play runs the prefab in a **sandbox**: a temporary world of its own, so nothing you do there reaches your real world. The mode sets how the prefab goes in:
 
 | Mode | The prefab | You |
 | --- | --- | --- |
-| Place (Prop) | Placed in front of you | Watch, flying freely |
-| Place (Living) | Placed in front of you, as a living entity that can take damage | Watch, flying freely |
 | Play as Player | Worn by you | Play it |
+| Place (Living) | Placed in front of you, as a living entity that can take damage | Watch, flying freely |
+| Place (Prop) | Placed in front of you | Watch, flying freely |
 
-ES picks a mode for the prefab, marked "recommended"; for this one it is Place (Prop).
+**Skin** hides your own model while you wear it, as the `skin` in step 7 does. [Simulation](../editor/simulation.md) covers every mode and way of wearing.
 
 ## 6. Spawn It in Your World
 
@@ -178,7 +180,7 @@ This prefab has no movement of its own, so `skin` is the one to use. It plays it
 | Imported `es_player.glb` | A source model and its assets | [Core Concepts: Assets](./core-concepts.md#assets) |
 | Built the tree in the Hierarchy | A prefab | [Core Concepts: Prefabs](./core-concepts.md#prefabs) |
 | Set the Animation and the Skinned Mesh Renderer | Components | [Core Concepts: Components](./core-concepts.md#components) |
-| Pressed Play | A simulation in a sandbox world | The Editor chapter |
+| Pressed Play | A simulation in a sandbox world | [Simulation](../editor/simulation.md) |
 | `/es spawn`, `/es mount` | Entities | [Core Concepts: Entities](./core-concepts.md#entities) |
 
 ## Next

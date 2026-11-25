@@ -11,7 +11,7 @@
 
 | 文件 | 是什么 |
 | --- | --- |
-| <a href="/LowDragMC-Doc/entitystudio/es_player.glb" download>es_player.glb</a> | Minecraft 风格的玩家：一副骨架、方块网格体和 115 个动画片段 |
+| <a href="/LowDragMC-Doc/entitystudio/es_player.glb" download>es_player.glb</a> | Minecraft 风格的玩家：一副骨架、方块网格体和 104 个动画片段 |
 
 换成任何 `.glb` 或 `.gltf` 模型，步骤都一样，只是名字不同。
 
@@ -25,7 +25,7 @@
 </video>
 </figure>
 
-1. 输入 `/es editor`，然后 **File → New → Prefab**（新建预制体）。
+1. 输入 `/es editor`，然后 **File → New → Prefab → Empty**（新建空预制体）。
 2. 在**资源面板**（Resources）里打开 **Source Model**（源模型）页和它的 **global** 文件夹。
 3. 从文件管理器把 `es_player.glb` 拖到这个面板上。
 4. 在导入对话框里保持 **Source Model**。在 **Meshes** 下先取消 **All**，再勾上 `body` 和适合你皮肤的手臂。
@@ -102,7 +102,7 @@
 2. 在资源面板里打开 **Animation**（动画）分组下的 **Animation Clip**（动画片段）页。从文件导入的片段在 **cache** 文件夹里。
 3. 搜索 `walk_forward`，把它拖到 **Clip** 这一行。
 
-场景里马上就播起来了。动画组件循环播放一个片段；也可以试试 `idle` 或 `run_forward`。
+场景里马上就播起来了。动画组件循环播放一个片段；也可以试试 `idle` 或 `sprint_forward`。
 
 ## 5. 保存，并在编辑器里试一试
 
@@ -115,18 +115,20 @@
 </figure>
 
 1. **File → Save**。命名为 `my_first_entity.esprefab`，点 **Confirm**。
-2. 按 **Play**：场景顶上那个绿色按钮。
-3. 在 **Game**（游戏）视图里看它，然后按 **Stop**：游戏视图顶上那个红色按钮。
+2. 点 **Game**（游戏）标签。在它的工具栏里把方式设成 **Play as Player**，**Worn As**（穿法）设成 **Skin**。
+3. 按 **Play**：绿色按钮。
+4. 点进画面就能操控：你正穿着自己的实体，镜头从你身后开始。按 **Esc** 把鼠标还给编辑器。
+5. 按 **Stop**：红色按钮。
 
-Play 会在一个**沙盒**里运行预制体：一个单独的临时世界，你在里面做的任何事都不会影响真实世界。游戏视图里的方式列表决定预制体怎么进去：
+Play 会在一个**沙盒**里运行预制体：一个单独的临时世界，你在里面做的任何事都不会影响真实世界。方式决定预制体怎么进去：
 
 | 方式 | 预制体 | 你 |
 | --- | --- | --- |
-| Place (Prop)（放进去看·道具） | 放在你面前 | 旁观，自由飞行 |
-| Place (Living)（放进去看·活体） | 放在你面前，作为能受伤的活体 | 旁观，自由飞行 |
 | Play as Player（作为玩家玩） | 穿在你身上 | 亲自操控 |
+| Place (Living)（放进去看·活体） | 放在你面前，作为能受伤的活体 | 旁观，自由飞行 |
+| Place (Prop)（放进去看·道具） | 放在你面前 | 旁观，自由飞行 |
 
-ES 会给预制体推荐一种方式（标着「推荐」）；这个预制体推荐的是 Place (Prop)。
+**Skin** 会在你穿着它时藏起你原来的模型，和第 7 步的 `skin` 一样。各种方式和穿法见[仿真](../editor/simulation.md)。
 
 ## 6. 在你的世界里生成
 
@@ -178,7 +180,7 @@ ES 会给预制体推荐一种方式（标着「推荐」）；这个预制体�
 | 导入 `es_player.glb` | 源模型和它的资产 | [核心概念：资产](./core-concepts.md#资产) |
 | 在层级里搭出对象树 | 预制体 | [核心概念：预制体](./core-concepts.md#预制体) |
 | 设置动画和蒙皮网格体渲染器 | 组件 | [核心概念：组件](./core-concepts.md#组件) |
-| 按 Play | 在沙盒世界里的仿真 | 编辑器章 |
+| 按 Play | 在沙盒世界里的仿真 | [仿真](../editor/simulation.md) |
 | `/es spawn`、`/es mount` | 实体 | [核心概念：实体](./core-concepts.md#实体) |
 
 ## 下一步

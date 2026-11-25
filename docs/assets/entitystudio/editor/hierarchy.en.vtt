@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.067
+Right-click an object and pick Add Child Object. Here on the head bone: what hangs off a bone moves with it.
+
+00:00:06.067 --> 00:00:11.200
+Name it in the Inspector.
+
+00:00:11.200 --> 00:00:15.067
+Drag a row onto another to move it there: hat now hangs off the chest.
+
+00:00:15.067 --> 00:00:20.900
+The eye hides an object in the editor only, so you can see past it.
+
+00:00:20.900 --> 00:00:30.133
+Right-click, Duplicate makes a copy. Right-click, Remove Object deletes it.

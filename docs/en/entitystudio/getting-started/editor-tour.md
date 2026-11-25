@@ -1,6 +1,6 @@
 # Editor Tour
 
-Every part of the editor, by name. The Editor chapter covers each one in depth.
+Every part of the editor, by name. The [Editor](../editor/) chapter covers each one in depth.
 
 <figure>
 <img src="/assets/entitystudio/getting-started/editor-tour-numbered.webp" alt="The EntityStudio editor with its six areas numbered">

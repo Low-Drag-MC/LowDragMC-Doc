@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:20.900
+Change the prefab while it runs: back in the Scene, give es_player the sprint_forward clip.
+
+00:00:20.900 --> 00:00:30.000
+Save with Ctrl+S: the sandbox puts the saved prefab in at once.

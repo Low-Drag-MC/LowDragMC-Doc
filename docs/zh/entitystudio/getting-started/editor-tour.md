@@ -1,6 +1,6 @@
 # 编辑器导览
 
-编辑器的每个部分叫什么。编辑器章会逐个深入讲。
+编辑器的每个部分叫什么。[编辑器](../editor/)章会逐个深入讲。
 
 <figure>
 <img src="/assets/entitystudio/getting-started/editor-tour-numbered.webp" alt="标出六个区域的 EntityStudio 编辑器">

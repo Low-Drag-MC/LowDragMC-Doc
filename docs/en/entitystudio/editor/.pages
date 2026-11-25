@@ -1,0 +1,8 @@
+title: Editor
+nav:
+  - index.md
+  - scene-view.md
+  - hierarchy-and-inspector.md
+  - simulation.md
+  - debugger.md
+  - settings-and-shortcuts.md
