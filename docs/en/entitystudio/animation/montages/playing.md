@@ -44,7 +44,7 @@ Played on the server, a montage reaches every player who sees the body. Played o
 | **Should Stop All Montages** | On | Stop whatever else plays in the montage's [group](./slots-and-groups.md#groups) first |
 | **Prediction Key** | 0 | Leave 0. On the player's game that steers the body a key is made; to have the server's play be the same play, send the **Key** output up with a Server RPC and feed it in here on the server. See [Multiplayer](./multiplayer.md#playing-ahead-of-the-server) |
 | **Root Motion Mix Mode** | **Override All** | How this play's root motion combines with the movement, see [Mix Modes](./root-motion.md#mix-modes) |
-| **Turn During Root Motion** | `MOVER_SETTING` | Whether the movement may still turn the body while this play carries it. `MOVER_SETTING`: the Character Movement's **Allow Turn During Root Motion** decides. `LOCKED`: the clip owns the facing. `ALLOWED`: both turns add up <!-- check: RootMotionTurn has no lang entries, so the picker shows the raw constant names MOVER_SETTING / LOCKED / ALLOWED --> |
+| **Turn During Root Motion** | **Character Movement's Setting** | Whether the movement may still turn the body while this play carries it. **Character Movement's Setting**: the Character Movement's **Allow Turn During Root Motion** decides. **Locked**: the clip owns the facing. **Allowed**: both turns add up |
 
 | Output | Fires | Hands over |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ flowchart LR
 An interrupted play says **On Interrupted** once and never **On Completed**. **On Notify Begin** and **On Notify End** hear only this play's notifies, not another montage's of the same name. The node keeps listening until its play has ended.
 
 ::: warning It plays nothing, and says On Interrupted at once, when
-There is no Animation Blueprint at or below **Object**; **Montage To Play** is empty or names no montage; or the montage has no segments. Each says so in the log, once. Each run of the node starts another play: reached again while the first still plays, with **Should Stop All Montages** on, the first one is interrupted.
+There is no Animation Blueprint at or below **Object**; **Montage To Play** is empty or names no montage; or the montage has no segments. The first three say so in the log once; a montage with no segments plays nothing without a log line. Each run of the node starts another play: reached again while the first still plays, with **Should Stop All Montages** on, the first one is interrupted.
 :::
 
 ## Play Montage And Wait
@@ -87,7 +87,7 @@ The ability system's version, an ability task. It plays the montage as the abili
 | **Object** | The ability's body | As on Play Montage |
 | **Stop All Montages** | On | As **Should Stop All Montages** |
 | **Prediction Key** | 0 | Leave 0: the ability's own key is used, so its two copies (player and server) file the play under the same one |
-| **Root Motion Mix Mode**, **Turn During Root Motion** | **Override All**, `MOVER_SETTING` | As on Play Montage |
+| **Root Motion Mix Mode**, **Turn During Root Motion** | **Override All**, **Character Movement's Setting** | As on Play Montage |
 
 Its outputs are Play Montage's (**Async Task**, **On Completed**, **On Blended In**, **On Blend Out**, **On Interrupted**, **On Notify Begin**, **On Notify End**, **Notify Name**) plus **On Cancelled**.
 
@@ -119,7 +119,7 @@ A **Montage** pin left empty means every montage, or the one playing. One naming
 
 | Function | Inputs | Returns | Does |
 | --- | --- | --- | --- |
-| **Montage Play** | **Montage To Play**; **In Play Rate** (1); **Return Value Type** (`montage_length` or `duration`); **In Time To Start Montage At** (0); **Stop All Montages** (on) | Number | Plays the montage, with no callbacks: what a notify's script uses, where a task cannot be held. Returns its length, or with `duration` the length over the rate. 0 when nothing played |
+| **Montage Play** | **Montage To Play**; **In Play Rate** (1); **Return Value Type** (**Montage Length** or **Duration**); **In Time To Start Montage At** (0); **Stop All Montages** (on) | Number | Plays the montage, with no callbacks: what a notify's script uses, where a task cannot be held. Returns its length, or with **Duration** the length over the rate. 0 when nothing played |
 | **Montage Stop** | **In Blend Out Time** (-1: the montage's own); **Montage** | | Blends the montage out, or every playing one when empty. Counts as interrupted |
 | **Montage Jump To Section** | **Section Name**; **Montage** | | Jumps to the section's start, or its end when playing backwards |
 | **Montage Set Next Section** | **Section Name To Change**; **Next Section**; **Montage** | | Changes which section plays after another, for this play. Empty Next Section unlinks; a name that is no section is refused and the link kept |
@@ -133,13 +133,9 @@ A **Montage** pin left empty means every montage, or the one playing. One naming
 | **Is Any Montage Playing** | | Yes / no | Whether any montage is on at all, paused or blending out included |
 | **Is Montage Window Open** | **Window** | Yes / no | Whether a **Montage Notify Window** (or an attack window) of that name is open on any montage of the body right now. Closed by the montage on every way out of the window: its end, a jump, a stop |
 
-<!-- check: Return Value Type's picker shows the raw values montage_length / duration (MontagePlayReturnType has no lang entries) -->
-
 ::: warning A montage blending out is not playing
 Every function that names a montage (or leaves **Montage** empty) looks only at montages that have not begun blending out. Once the automatic blend out starts, **Montage Jump To Section**, **Montage Set Next Section**, **Montage Set Play Rate**, **Montage Set Position** and **Montage Stop** do nothing to it, and the getters answer 0 or empty. See [Sections](./sections.md#changing-links-while-it-plays).
 :::
-
-The same functions are listed with the component's other rows in [The Component](../animation-blueprint/component.md#montages).
 
 ### Playing, Active, Any
 
@@ -154,7 +150,7 @@ The same functions are listed with the component's other rows in [The Component]
 
 ### From a Notify's Script
 
-A **Script** notify on a montage runs on the server and on each player's game that plays the montage. **Montage Play** called from it plays on every one of them, separately. To play a follow-up once, for everyone, put **Switch Has Authority** in front of it so only the server plays it, and let the server's play reach the players.
+A **Script** notify on a montage runs on the server and on each player's game that plays the montage. **Montage Play** called from it plays on every one of them, separately. To play a follow-up once, for everyone, put **Switch Has Authority** in front of it so only the server plays it, and let the server's play reach the players. Which notifies fire on which side: [Where Montage Notifies Fire](./notifies-and-curves.md#where-montage-notifies-fire).
 
 <!-- media: still, montage-component-functions, a Script graph with an attack key entry: Montage Is Playing (Montage combo) into a Branch, Play Montage on false, Is Montage Window Open (Window1) into a Branch into Montage Set Next Section Hit1 to Hit2 on true -->
 

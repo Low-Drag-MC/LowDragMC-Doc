@@ -24,7 +24,7 @@ Every length on this node is in blocks, whatever units the model was exported in
 
 Anim Dynamics has no **Alpha Input Type** and no **LOD Threshold**: drive **Alpha** from a variable to fade it, as you would any number.
 
-The two bones are at the top of the Inspector when the node is selected; the node's title names the first: `Anim Dynamics: tail`.
+The two bones are at the top of the Inspector when the node is selected; the node's title names the first: `Anim Dynamics: tail_01` on a model with a tail.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -78,8 +78,8 @@ One body per bone of the chain. The list keeps itself to the chain: name a **Bou
 | **Box Extents** | 0, 0, 0 | The full widths of the box the body's inertia comes from, in the bone's own axes. All three 0 fits the box to the bone: as long as the bone, as thick as the radius |
 | **Local Joint Offset** | 0, 0, 0 | Where the body's centre sits from its joint, in the bone's own axes. 0 hangs it half a bone along the bone |
 
-::: warning A bone with nothing under it
-A fitted box needs a bone length, and a bone with no child has none. In a chain, the last bone borrows the length and direction of the one above it. A chain of one bone (with **Chain** off, or a bound bone with no children) falls back to the bone's own +Y and a length of twice the radius: give it **Box Extents** and a **Local Joint Offset** of its own.
+::: warning How long each body is
+A fitted box (and the default **Local Joint Offset**) needs a length along the bone. Each body takes it from the next bone of the chain; the last body from its bone's first child, even one below **Chain End**. A bone with nothing under it borrows the length and direction of the body above it, and a single such bone (a bound bone with no children, such as `es_player`'s `cape`) falls back to its own +Y. A borrowed or fallen-back length is at least twice the **Sphere Collision Radius**. Give such a bone **Box Extents** and a **Local Joint Offset** of its own.
 :::
 
 ### Physics Parameters
@@ -166,7 +166,7 @@ A spring on a short bone is far stiffer than the same spring on a long one: iner
 2. Add **Angular Spring Constant** until it follows the animation as much as you want.
 3. Settle it with **Linear Damping** and **Angular Damping**.
 4. For a chain streaming behind a runner, raise **Component Linear Vel Scale**.
-5. Keep it out of the body with a **Spherical Limit** or a **Planar Limit** on the bone it would pass through.
+5. Keep it out of the body with a row in **Spherical Limits** or **Planar Limits** on the bone it would pass through.
 
 ## Rigid Body
 
@@ -240,6 +240,28 @@ What the bodies meet besides each other. Which kinds of thing each body meets is
 - Without **Enable World Geometry**, the bodies pass through blocks.
 - **Deferred** is cheaper for the frame, and always a frame behind.
 :::
+
+### Using Rigid Body, Step by Step
+
+1. Give the rig a **Physics Asset** whose bodies that should swing are set to **Simulated** (Physics Assets are covered in the Physics chapter), and put it on the **Animation Blueprint** component's **Physics Asset** row, or on the node's **Override Physics Asset**.
+2. In the Anim Graph, after the Slot, add **Rigid Body** and wire it towards **Output Pose**.
+3. For hair or cloth that trails as the character moves: **Simulation Space** **World Space**, or keep **Component Space** and raise **Sim Space Settings** › **World Alpha**.
+4. Only where the bodies must rest on blocks or be pushed by entities: **Enable World Geometry** on.
+5. In the preview, turn on **Gizmos** → **Rigid Body**: simulated bodies are drawn orange, those following the animation blue. In the game, the debugger's **Rigid bodies** line says how many bodies simulate and what a frame of them costs.
+
+<!-- check: link the Physics chapter's physics asset page once it exists -->
+<!-- media: video, rigid-body-steps, a rig with a Physics Asset whose hair or cloth bodies are Simulated: Rigid Body added after the Slot, Gizmos → Rigid Body on, Simulation Space switched from Component Space to World Space while the preview walks: the orange bodies start to trail -->
+
+
+## Where They Run and When They Start Over
+
+| | **Anim Dynamics** | **Rigid Body** |
+| --- | --- | --- |
+| Runs | Where the pose is worked out: each player's game, and the editor's preview | The same: each player's game, and the editor's preview. Never on the server |
+| Switched off by | **Alpha** 0, **Do Update** off (frozen), **Do Eval** off (passes the pose through) | **Alpha** 0 and **LOD Threshold**; the component's **Disable Rigid Body Anim Node**; each player's own `rigidBodyNodes = false` in `config/es-client.toml` |
+| Starts over | When its branch starts again (its state entered, a blend's **Reset Child On Activation**), and when the chain gets further than **Reset Distance** from where the animation has it | Carried along with the body when it moves more than 8 blocks in one tick, or its movement reports a teleport. Starts again when its physics asset changes, after **Evaluation Reset Time** without being evaluated, and on a script's **Reset Anim Instance Dynamics** |
+
+See [The Component](../component.md#the-rig) for **Disable Rigid Body Anim Node** and [Debugging and Performance](../debugging-and-performance.md#per-node-costs) for what each costs.
 
 ## Gizmos
 

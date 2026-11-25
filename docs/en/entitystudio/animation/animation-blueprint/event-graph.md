@@ -30,8 +30,6 @@ An event node is where a run starts. Add one with **Add Node** and search for it
 | **On Anim Notify State End** | When the playhead leaves a notify window, or the animation stops inside it | **Name**, **Reached End**: true when it played through, false when a transition or a stop cut it short |
 | **Event** → a montage event | When a montage on this blueprint starts, blends in or out, ends, changes section, or passes a montage notify | See [Montage Events](#montage-events) |
 
-<!-- check: pin display labels Delta Time / Total Duration / Frame Delta / Reached End are derived from the field names deltaTime / totalDuration / frameDelta / reachedEnd -->
-
 The Event Graph runs on each player's game only, for the entities it draws. The server runs none of it. See [Client and Server](./index.md#client-and-server).
 
 ### Notify Events
@@ -40,7 +38,7 @@ The four notify events hear the **Notify** and **Notify State** types placed on 
 
 | Setting | Does |
 | --- | --- |
-| **Notify** (in the node's settings) | Which name to listen for, exactly: `footstep` does not hear `Footstep` or `footstep_left`. Empty hears every one, and the **Name** pin says which fired |
+| `notify` (in the node's settings) | Which name to listen for, exactly: `footstep` does not hear `Footstep` or `footstep_left`. Empty hears every one, and the **Name** pin says which fired |
 
 | Also heard | From |
 | --- | --- |
@@ -56,19 +54,7 @@ Notify events run on the main thread, after the frame's pose is done, so they ma
 
 ### Montage Events
 
-Add an **Event** node and pick one of the montage events. They hear the montages played on this blueprint's component.
-
-| Event | Runs when | Extra pins |
-| --- | --- | --- |
-| **On Montage Started** | A montage starts, whoever played it | |
-| **On Montage Blended In** | It reaches full weight | |
-| **On Montage Blending Out** | It starts blending out, at its end or because it was stopped. The place to hand control back | **Interrupted** |
-| **On Montage Ended** | It has blended out and is gone. Later than Blending Out: use it to clean up | **Interrupted** |
-| **On Montage Section Changed** | Its playhead enters another section, including looping back into the same one | **Section**, **Looped** |
-| **On Montage Notify Begin** | The montage passes a **Montage Notify**, or a **Montage Notify Window** opens | **Name** |
-| **On Montage Notify End** | A **Montage Notify Window** closes, played past or stopped inside | **Name** |
-
-Every montage event also gives **Montage** (its name), **Montage Ref** (the asset it was played from) and **Instance Id**. A filter in the node's settings limits it to one montage, a tag or a name; empty hears every montage. See [Montages and Slots](../montages/index.md).
+Add an **Event** node and pick one of the montage events (**On Montage Started**, **On Montage Blending Out**, **On Montage Ended**, **On Montage Notify Begin** and the rest): they hear every montage played on this blueprint's component, whoever played it. Every event, its outputs, its filters and the order they come in: [Montage Events](../montages/events.md).
 
 ## Variable Nodes
 
@@ -113,7 +99,7 @@ Both are `float` only, and both step once per update even if nothing downstream 
 Everything a script graph has works here: **Branch**, **Sequence**, **Select**, **Compare**, **Greater Than**, **Not Null**, maths and vector nodes, waits, timers, custom events, **Bind Event**. See the Scripting chapter. <!-- link: Scripting chapter, when it exists -->
 
 ::: warning Waits and timers keep the graph on the main thread
-A wait, a timer, **Bind Event** or a **Custom Script Event** keeps the whole Event Graph off the worker threads. See [Thread Safety](#thread-safety).
+A wait, a timer, **Bind Event** or a **Custom Script Event** keeps the whole Event Graph off the worker threads. See [Worker Threads](./index.md#worker-threads).
 :::
 
 ## Reading the Entity
@@ -233,35 +219,11 @@ Select some nodes, right-click → **Create Subgraph from Selection**: they beco
 
 ## Calling Components
 
-Every function a component offers to scripts can be called here, searched by name in **Add Node**. On the **Animation Blueprint** component itself:
-
-| Function | Does |
-| --- | --- |
-| **Montage Play** | Plays a montage; gives back its length or its duration |
-| **Montage Stop** | Blends a montage out; with none named, every one |
-| **Montage Jump To Section** / **Montage Set Next Section** | Moves a playing montage to a section / changes which section follows another |
-| **Montage Is Playing**, **Montage Is Active**, **Is Any Montage Playing**, **Is Montage Window Open** | Asks about montages |
-| **Montage Get Position**, **Montage Set Position**, **Montage Get Play Rate**, **Montage Set Play Rate**, **Montage Get Current Section** | Reads or moves a playing montage |
-
-The full list, with each one's pins, is on [The Component](./component.md#script-functions). None of these may leave the main thread, even the ones that only ask: using any of them keeps the Event Graph there. The movement reads above do not.
+Every function a component offers to scripts can be called here, searched by name in **Add Node**: on the **Animation Blueprint** component itself, the montage functions (**Montage Play**, **Montage Stop**, **Montage Is Playing** and the rest), listed with their pins on [Playing a Montage](../montages/playing.md#component-functions), and **Save Pose Snapshot** and **Reset Anim Instance Dynamics**, on [The Component](./component.md#others). Using one of them keeps the Event Graph on the main thread; the movement reads above do not.
 
 ## Thread Safety
 
-With **Event Graph on Worker** on (the default), the Event Graph runs on a worker thread, beside the game, while the main thread waits for it at the end of the frame.
-
-| Safe on a worker | Keeps the whole graph on the main thread |
-| --- | --- |
-| Reading the world, the entity, the movement | Any node that says it may not leave the main thread, such as **Montage Play** or **Montage Is Playing** |
-| Variables, maths, **Interp To**, **Previous Value**, **Calculate Direction** | Waits, timers, **Bind Event**, custom events |
-| | A Java Update that is not ready for a worker |
-
-When something keeps it on the main thread, the log says once which node: `Event Graph stays on the render thread: it contains '…'`. Nothing breaks; it costs a little time.
-
-::: warning Turn Event Graph on Worker off for nodes that write
-A node may say it is safe and still write something shared: spawn a particle, play a sound, change another entity, fill a cache in Java. For those, turn **Event Graph on Worker** off on the component. Do it too while stepping through the graph to debug it. See [The Component](./component.md#performance-and-server).
-:::
-
-The notify events, the montage events and **Event Post Evaluate Animation** always run on the main thread.
+With **Event Graph on Worker** on (the default), the Event Graph runs on a worker thread unless one of its nodes, or a picked Java Update such as **Vanilla Player**, keeps it on the main thread. What is safe, what is not, and what the log says: [Worker Threads](./index.md#worker-threads).
 
 ## Next
 

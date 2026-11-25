@@ -18,7 +18,7 @@ flowchart LR
 | --- | --- | --- |
 | **Time** | 0.25 | Seconds the blend takes. 0 cuts straight in or out |
 | **Blend Option** | **Hermite Cubic** | The shape of the blend, each drawn beside its name. The same fifteen shapes a transition's Blend Mode offers: **Linear**, **Cubic**, **Hermite Cubic**, **Sinusoidal**, **Quadratic In Out**, **Cubic In Out**, **Quartic In Out**, **Quintic In Out**, **Circular In**, **Circular Out**, **Circular In Out**, **Exponential In**, **Exponential Out**, **Exponential In Out**, **Custom**. See [Blend Mode](../animation-blueprint/anim-graph/state-machines.md#blend-mode) for what each looks like |
-| **Custom Curve** | Linear | Shown with **Custom** only. Left to right is the blend's progress, bottom to top how far in the montage is, kept between 0 and 1. **Shift+click** adds a key, drag moves one, **Delete** removes the selected; double-click opens the full curve editor, **Load** copies in a preset. Kept when another shape is picked, so going back to Custom does not lose it |
+| **Custom Curve** | Linear | Shown with **Custom** only. Left to right is the blend's progress, bottom to top how far in the montage is, kept between 0 and 1. Edited like any curve field, see [Editing a Curve Field](../clips/curves.md#editing-a-curve-field). Kept when another shape is picked, so going back to Custom does not lose it |
 | **Blend Profile** | **None** | A per-bone table on the skeleton, by name: the bones it lists blend sooner or harder than the rest, so the sword arm arrives before the legs. Only **Time Factor** and **Weight Factor** profiles are offered. See [Blend Profiles](#blend-profiles) |
 
 The blend out shape is the same whether the montage ends by itself or is stopped; a stop may ask for its own time.
@@ -95,10 +95,11 @@ Played backwards, a montage ends at the start of a section nothing leads to, and
 | **Montage Stop** | Yes | Its own **Blend Out** shape and profile, for **In Blend Out Time** seconds (-1: its own time) |
 | Another montage of its group starts | Yes | The newcomer's **Blend In**: its time, shape and profile. The two crossfade |
 | Another montage with root motion starts | Yes | The newcomer's **Blend In** |
-| The ability playing it ends, or the ability calls **Montage Stop** | Yes | Its own **Blend Out** (or the time the ability's Montage Stop asks for) |
+| The ability playing it ends or is cancelled, or the ability calls **Montage Stop** | Yes | Its own **Blend Out** (or the time the ability's Montage Stop asks for) |
 | The server refuses an ability a player's game predicted | Yes | 0.25 s |
 | On another player's game: the server stopped it | Yes | The time the server's stop used |
-| The **Animation Blueprint** component is disabled, or its blueprint is rebuilt | | Nothing: every montage ends at once |
+| On another player's game: the server no longer lists the play at all | Yes | Its own **Blend Out** |
+| The **Animation Blueprint** component is disabled, or its blueprint is rebuilt | As it stood <!-- check: MontagePlayer.terminateAll ends plays with the interrupted flag as it stood, so a montage that was never stopped reports Interrupted false here (and Play Montage says On Completed); confirm this is intended --> | Nothing: every montage ends at once, **On Montage Ended** with no **On Montage Blending Out** before it |
 
 Stopping a montage that is already blending out only ever shortens its blend: a second stop with a longer time changes nothing, and it does not report blending out again.
 
@@ -108,8 +109,7 @@ Stopping a montage that is already blending out only ever shortens its blend: a 
 | --- | --- | --- |
 | **Play Montage** says | **On Blend Out**, then **On Completed** | **On Interrupted** |
 | **On Montage Blending Out**, **On Montage Ended** | **Interrupted** false | **Interrupted** true |
-| Notifies while it blends out | Still fire; open windows stay open until the playhead leaves them | None fire from the moment of the cut. **Montage Notify Window**s close at once; other open windows close on the next update |
-| **Is Montage Window Open** | Still true inside a window | False at once |
+| Notifies while it blends out, **Is Montage Window Open** | Still fire; open windows stay open | None fire from the cut; windows close. In full: [Notifies While Blending](./notifies-and-curves.md#notifies-while-blending) |
 | Root motion | Keeps carrying the body through the blend out | Stops at the moment of the cut, while the picture fades. See [Root Motion](./root-motion.md#how-the-travel-ends) |
 | On screen | The same either way: the pose fades over the blend | |
 
@@ -127,17 +127,13 @@ Stopping a montage that is already blending out only ever shortens its blend: a 
 | 0 | Cut: gone on the next update |
 | Any other | That many seconds, in the montage's own **Blend Out** shape |
 
-**Montage Stop** reaches only montages that are not already blending out. A montage blending out cannot be hurried by it; a newcomer of its group can, when the newcomer's **Blend In** is shorter than what is left.
+**Montage Stop** reaches only montages that are not already blending out (see [A montage blending out is not playing](./playing.md#component-functions)). A montage blending out cannot be hurried by it; a newcomer of its group re-times it when the newcomer's **Blend In** is shorter than this montage's blend out time: the weight then fades from where it is over the newcomer's **Blend In**.
 
 ## Blend Profiles
 
 A **blend profile** is a named table on the skeleton that gives some bones their own blend: the sword arm arrives at the swing before the legs do, or leaves it last. Profiles are made in the skeleton's editor, on a skeleton of your own (an imported one is read only). See [Skeletons](../../assets-and-import/model-assets.md#skeletons).
 
-| Profile mode | A bone's number means | Bones the profile does not list |
-| --- | --- | --- |
-| **Time Factor** | Its share of the blend's time: 0.5 arrives in half the time, with the same shape. 0 arrives at once. 1 or more is the montage's own timing: a bone can be made earlier, never later | Blend with the montage |
-| **Weight Factor** | A multiplier on its weight during the blend: 2 is twice as far in at each moment, so the bone is fully in once the montage is half in | Blend with the montage |
-| **Blend Mask** | Not offered: a mask is a Layered Blend Per Bone's per-bone weight | |
+A montage takes **Time Factor** and **Weight Factor** profiles; what a bone's number means in each (and that bones the profile does not list blend with the montage) is under [Blend Profile](../animation-blueprint/anim-graph/state-machines.md#blend-profile). What is particular to montages is which profile a blend uses:
 
 | Which profile is used | |
 | --- | --- |

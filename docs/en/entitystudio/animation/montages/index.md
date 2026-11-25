@@ -67,7 +67,7 @@ flowchart LR
 | Play | One run of a montage. Playing `swing` twice makes two plays, each with its own **Instance Id** |
 | Weight | How much of the slot's pose the montage covers right now: rising from 0 as it starts, 1 once blended in, back to 0 as it ends |
 | Blending in, blending out | The weight rising over the **Blend In** time, falling over the **Blend Out** time |
-| Active | Playing and not blending out. A montage that has begun blending out no longer answers the calls that steer it |
+| Active | Started and not yet blending out, paused or parked on its last frame included. A montage that has begun blending out no longer answers the calls that steer it, see [Component Functions](./playing.md#component-functions) |
 | Interrupted | Ended by something other than reaching its end: a stop, another montage, an ability ending |
 | Section | A named stretch of the montage, and the link to the one played after it |
 | Slot | The name that ties a montage's track to a **Slot** node in the graph |

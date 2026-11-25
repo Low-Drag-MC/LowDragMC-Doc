@@ -49,7 +49,7 @@ The preview plays the blueprint on its **Preview Subject** in a small world of i
 | **RM: Reset** (default) | Lets root motion move the model, and puts it back where it started when you press the restart button under the picture |
 | **RM: Loop** | Lets it move and keeps it going |
 
-The small axes in the bottom-left corner show which way the camera looks: X red, Y green, Z blue.
+The small axes in the bottom-left corner show which way the camera looks: X red, Y green, Z blue. Click an axis end to look along that axis; click the middle to switch between perspective and orthographic. **F** frames the model.
 
 The camera moves as in the Scene: drag to turn around the model, scroll to zoom, hold the right button and **W A S D** to fly. See [Scene View](../../editor/scene-view.md#moving-the-camera).
 
@@ -111,7 +111,7 @@ The blueprint's own settings. Click **Basic Settings** in the Blueprint tab.
 | ↳ **Model** | | With **Source Model**: an imported model file, as it was imported: every mesh, its skeleton, its materials |
 | ↳ **Prefab** | | With **Prefab**: a prefab id such as `es:my_first_entity`, as you assembled it, with its materials and the props on its bones. Only prefabs with a rig to pose are listed |
 | **Target Skeleton** | Empty | The rig the blueprint is made for: the preview plays on it and blend profile names are read off it. Empty means the rig the Preview Subject brings |
-| **Root Motion Mode** | **Root Motion from Montages Only** | Which clips move the body by their root motion, see below |
+| **Root Motion Mode** | **Root Motion from Montages Only** | Which clips move the body by their root motion, see [Root Motion Mode](#root-motion-mode) |
 | **Java Updates** | None | Java code that writes variables before the Event Graph, in order. See [Java Updates](./java-updates.md) |
 | **Problems** | | What is wrong with the picked Java Updates. Empty when nothing is |
 
@@ -123,21 +123,7 @@ The skeleton an import makes is read only. To add blend profiles, copy the skele
 
 ### Root Motion Mode
 
-Root motion is the travel a clip carries: a walk that moves forward, a roll that ends a block away. See [Clips and Root Motion](../clips/root-motion.md).
-
-| Mode | Clips the graph plays | Montages |
-| --- | --- | --- |
-| **Root Motion from Montages Only** (default) | Keep their travel in the pose: the model walks away from where the body is | Move the body |
-| **Root Motion from Everything** | Move the body; the model stays on the spot inside it | Move the body |
-| **Ignore Root Motion** | Play on the spot; the travel is thrown away | Play on the spot; the travel is thrown away |
-| **No Root Motion Extraction** | Keep their travel in the pose | Keep their travel in the pose |
-
-| Use | For |
-| --- | --- |
-| **Root Motion from Montages Only** | Characters whose movement moves them, with attacks and dodges that travel. Make the walk clips play on the spot (the clips of `es_player.glb` do) |
-| **Root Motion from Everything** | A creature whose every step decides where it goes |
-| **Ignore Root Motion** | A body that must never be moved by its animation |
-| **No Root Motion Extraction** | Clips played exactly as they were made, travel and all |
+Root motion is the travel a clip carries: a walk that moves forward, a roll that ends a block away. **Root Motion Mode** picks which clips may move the body by it: by default (**Root Motion from Montages Only**) montages do, and the clips the graph plays keep their travel in the pose. Every mode, what each does on the server, and when to use it: [Root Motion Mode](../clips/root-motion.md#root-motion-mode).
 
 ## Preview Values
 
@@ -219,15 +205,12 @@ A bar at the bottom of the graph appears when something is wrong. It shows the f
 <figcaption>A Blend with a clip-less <b>Sequence Player</b> in A and nothing in B: an error in red, a warning in yellow. Click the bar to open the list.</figcaption>
 </figure>
 
-| Looks like | Means |
+| Colour | Means |
 | --- | --- |
-| `Error: unknown variable: 'Speed'` (red) | Must be fixed: the blueprint will not play |
-| `Error: Sequence Player has no clip assigned` (red) | A node is missing its asset |
-| `Warning: pose input 'B' is not connected (bind pose substituted)` (yellow) | Plays, but that input gives the rest pose |
-| `Warning: unreachable node: …` (yellow) | A node nothing leads to from **Output Pose** |
-| `Error: 1 error(s) inside this blueprint's animation layers — open the layer's tab to see them` | On the Main Anim Graph only: look in the layers' tabs |
+| Red, `Error: …` | Must be fixed: the blueprint will not play |
+| Yellow, `Warning: …` | Plays, but something does nothing, such as an input that gives the rest pose |
 
-Every change checks the blueprint again; there is no compile step. See [Compiling](./index.md#compiling).
+Each message shows in the tab of the graph its node is in; the Main Anim Graph also says how many errors sit in the layers' tabs. Every change checks the blueprint again; there is no compile step. Every message of a pose graph, what it means and what to do: [When the Graph Complains](./anim-graph/index.md#when-the-graph-complains).
 
 ## Working on the Canvas
 

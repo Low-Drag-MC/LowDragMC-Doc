@@ -5,6 +5,8 @@ nav:
   - blending.md
   - state-machines.md
   - skeletal-controls.md
+  - ik.md
+  - feet-and-warping.md
   - physics-nodes.md
   - control-rig-node.md
   - node-reference.md

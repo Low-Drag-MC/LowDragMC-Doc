@@ -7,7 +7,9 @@ The **Main Anim Graph** turns the blueprint's variables into one pose, every fra
 | [Playing Clips and Blend Spaces](./playing-clips-and-blend-spaces.md) | **Sequence Player**, **Blend Space**, sync groups |
 | [Blending, Additives and Cached Poses](./blending.md) | **Blend**, **Blend Poses by Bool / Int**, **Layered Blend Per Bone**, the additive nodes, cached poses, **Pose Snapshot** |
 | [State Machines](./state-machines.md) | States, transitions and their rules |
-| [Skeletal Controls and IK](./skeletal-controls.md) | Nodes that move bones directly: IK, Look At, Modify Bone, warping |
+| [Skeletal Controls](./skeletal-controls.md) | Nodes that move bones directly: what they share, **Modify Bone**, **Look At**, **Apply Limits**, **Observe Bone** |
+| [IK](./ik.md) | **Two Bone IK**, **Leg IK**, **FABRIK**, **CCDIK**, **Spline IK** |
+| [Feet and Warping](./feet-and-warping.md) | **Foot Placement**, **Stride Warping**, **Orientation Warping** |
 | [Physics Nodes](./physics-nodes.md) | **Anim Dynamics**, **Rigid Body** |
 | [The Control Rig Node](./control-rig-node.md) | Running a Control Rig on the pose |
 | [Node Reference](./node-reference.md) | Every node, pin and setting in one list |
@@ -64,7 +66,7 @@ A frozen branch picks up where it stopped when it gets weight again. Some events
 | A pose input left unwired uses the skeleton's rest pose, and the bar under the graph warns | A missing branch shows as a character in its rest pose, not as an error you cannot see. **Output Pose** itself may stay empty while you build: no warning |
 | A pose output feeds **one** input. Wiring it to a second is an error | Each input would need its own copy of the branch, with its own playheads. Share a branch with a [cached pose](./blending.md#cached-poses) |
 | A pose wire may not loop back on itself (`pose cycle`) | A pose cannot be made from itself |
-| Nodes not connected to **Output Pose** do nothing, and the bar warns (`unreachable node`) | Only what is pulled runs |
+| Nodes not connected to **Output Pose** do nothing, and the bar warns (`unreachable: nothing connects this node to Output Pose, so it never runs`) | Only what is pulled runs |
 
 ## Pins and Wires
 
@@ -111,12 +113,14 @@ Canvas mechanics (selecting, moving, copying, the right-click menu, shortcuts) a
 
 | Group | Holds |
 | --- | --- |
-| **Pose** | Players, blends, slots, cached poses, additives, layers, **State Machine** |
+| **Pose** | Players, blends, slots, cached poses, additives, layers |
 | **Pose › Skeletal Controls** | Nodes that move bones directly: IK, Look At, Modify Bone, warping, physics |
 | **Pose › Control Rig** | The **Control Rig** node |
 | **Variables** | **Get Float / Vector / Bool / Reference Variable** |
 | **Math**, **Vector**, **Compare**, **Logic** | Value nodes for the pins |
 | **Functions** | **Call Function** |
+
+A **State Machine** is not in **Add Node**: right-click empty graph → **Add State Machine**, see [State Machines](./state-machines.md#the-state-machine-node).
 
 Highlight a node in **Add Node** and a panel beside the list describes it: what it does, its pins (**Ports**) and its settings (**Options**). Nodes without a description keep the panel closed.
 
@@ -254,7 +258,7 @@ flowchart LR
 :::
 
 ::: tip Speed into a Blend
-`Speed` from 0 to 6 into a Blend's **Alpha**: **Map Range** on, **In Range** 2 to 4, **Out Range** 0 to 1. Below 2 it is all A, above 4 all B, in between a mix: the remap itself goes past 0 and 1, but the Blend holds its alpha between them.
+`Speed` from 0 to 6 into a Blend's **Alpha**: **Map Range** on, **In Range Min** 2, **In Range Max** 4, **Out Range Min** 0, **Out Range Max** 1. Below 2 it is all A, above 4 all B, in between a mix: the remap itself goes past 0 and 1, but the Blend holds its alpha between them.
 :::
 
 ### Bool Value
@@ -266,7 +270,7 @@ The **Enabled** pin is a switch; **Blend Settings** turn it into a fade:
 | **Blend In Time** | 0 | Seconds from off to full when **Enabled** turns on. 0 snaps |
 | **Blend Out Time** | 0 | Seconds from full to off when **Enabled** turns off. 0 snaps |
 | **Blend Option** | **Hermite Cubic** | The shape of the fade: the same list as a transition's [Blend Mode](./state-machines.md#blend-mode) |
-| **Custom Curve** | Straight line | The shape a **Custom** fade follows, read only when **Blend Option** is **Custom**. Left to right the fade's progress, bottom to top the strength. **Shift**+click adds a key, drag moves one, **Delete** removes, double-click opens the full curve editor, **Load** copies in a preset |
+| **Custom Curve** | Straight line | The shape a **Custom** fade follows, read only when **Blend Option** is **Custom**. Left to right the fade's progress, bottom to top the strength. Edited like any curve field, see [Editing a Curve Field](../../clips/curves.md#editing-a-curve-field) |
 
 The very first frame always snaps: a node that starts enabled starts at full strength, instead of every new entity fading its IK in.
 
@@ -325,15 +329,17 @@ The bar under the graph lists problems as you edit: errors in red (the blueprint
 | `pose output feeds more than one input (…)` | One pose output wired to two inputs | Keep one wire; share with a [cached pose](./blending.md#cached-poses) |
 | `pose cycle` | A pose wire loops back to where it came from | Break the loop |
 | `more than one Output Pose node` / `graph has no Output Pose node` | The graph's answer is missing or doubled | Every graph has exactly one |
+| `Entry is not connected to a state` | A state machine whose **Entry** points at no state yet: what a new machine wired to **Output Pose** shows until its first state is linked | Drag from **Entry** to the starting state, see [Entry](./state-machines.md#entry) |
 | `unknown cached pose: '…'`, `duplicate cached pose name: '…'`, `Save Cached Pose has no name` | A cached pose name problem | See [Cached Poses](./blending.md#cached-poses) |
 | `Layered Blend Per Bone needs at least one layer` | A layered blend with no layers | Add one |
+| `… error(s) inside this blueprint's animation layers — open the layer's tab to see them` | Shown on the Main Anim Graph: the errors themselves sit in a layer's own tab | Open that layer's tab |
 
 ### Warnings
 
 | Message | Means | Do |
 | --- | --- | --- |
 | `pose input '…' is not connected (bind pose substituted)` | A pose pin is empty | Wire it, or remove the node |
-| `unreachable node: …` | The node is not connected to **Output Pose**. The message names the node's type, not its title | Connect it, or delete it |
+| `unreachable: nothing connects this node to Output Pose, so it never runs` | The node is not connected to **Output Pose**. The message is attached to the node it is about | Connect it, or delete it |
 | `transition has no rule and no exit time: it will never fire` | A transition with nothing to make it fire | See [Exit Time](./state-machines.md#exit-time) |
 | `blend type is Custom but its curve was never drawn, so the blend is linear` | A blend list set to **Custom** with no curve | Draw the curve, or pick another **Blend Type** |
 | `layer … has no branch filter (layer has no effect)`, `… has no blend mask …` | A **Layered Blend Per Bone** layer that takes no bones | See [Layered Blend Per Bone](./blending.md#layered-blend-per-bone) |

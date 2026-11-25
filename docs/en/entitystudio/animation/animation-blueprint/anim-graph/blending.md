@@ -44,7 +44,7 @@ Mixes two poses: **Alpha** 0 is all **A**, 1 is all **B**, 0.3 is 70 % A and 30 
 The alpha is held between 0 and 1 whatever is wired in.
 
 ::: tip Speed into a Blend
-`Speed` from 0 to 6 into **Alpha**: turn on **Map Range** under **Alpha Scale Bias Clamp**, **In Range** 2 to 4, **Out Range** 0 to 1. Below 2 it is all A, above 4 all B, in between a mix.
+To blend by `Speed` (0 to 6) rather than by a 0 to 1 number, turn on **Map Range** under **Alpha Scale Bias Clamp**: see the tip under [Float Value](./index.md#float-value).
 :::
 
 ::: warning
@@ -74,7 +74,7 @@ The two blend times are pins from the start: wire them, or type a value into the
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Blend Type** › **Blend Type** | **Hermite Cubic** | The shape of the fade: the list in [Blend Mode](./state-machines.md#blend-mode). **Custom** follows the curve below |
-| **Blend Type** › **Custom Blend Curve** | Straight line | The shape a **Custom** fade follows: left to right the fade's progress, bottom to top the picked pose's weight. **Shift**+click adds a key, drag moves one, **Delete** removes, double-click opens the full curve editor, **Load** copies in a preset. See [Custom Curve](./state-machines.md#custom-curve) |
+| **Blend Type** › **Custom Blend Curve** | Straight line | The shape a **Custom** fade follows: left to right the fade's progress, bottom to top the picked pose's weight. Edited like any curve field, see [Editing a Curve Field](../../clips/curves.md#editing-a-curve-field) and [Custom Curve](./state-machines.md#custom-curve) |
 | **Blend Type** › **Blend Profile** | (none) | A blend profile from the skeleton, to fade some bones faster than others. See [Blend Profiles](#blend-profiles) |
 | **Blend Type** › **Separate Profile For False** | Off | Fade into **False** with a profile of its own, while **Blend Profile** still fades into **True** |
 | **Blend Type** › **Blend Profile For False** | (none) | The profile the fade into **False** uses. Read only when the row above is on; shown either way |
@@ -127,14 +127,9 @@ Under **Always Tick Children** a pose that is not shown still counts as playing 
 
 #### Blend Profiles
 
-A **blend profile** is a table on the skeleton giving some bones their own speed: the legs arrive before the arms. The **Blend Profile** row lists the preview rig's profiles made for fades; you can also drag one from the **Skeleton** tab onto the row. A **Blend Mask** profile is not offered and not accepted here: it is for [Layered Blend Per Bone](#blend-masks).
+A **blend profile** is a table on the skeleton giving some bones their own speed: the legs arrive before the arms. The **Blend Profile** row lists the preview rig's profiles made for fades (**Time Factor** and **Weight Factor**, whose numbers are explained under [Blend Profile](./state-machines.md#blend-profile)); you can also drag one from the **Skeleton** tab onto the row. A **Blend Mask** profile is not offered and not accepted here: it is for [Layered Blend Per Bone](#blend-masks).
 
-| Profile mode | A bone's number means |
-| --- | --- |
-| **Time Factor** | Its share of the blend time: 0.5 gets there in half the time |
-| **Weight Factor** | A multiplier on its share of the fade at each moment |
-
-The profile used is the one of the pose being picked, decided at each pick: that is how **Blend Profile For False** gives the fade into **False** its own profile. Profiles are made in the skeleton's editor; the modes in full are under [Blend Profile](./state-machines.md#blend-profile).
+The profile used is the one of the pose being picked, decided at each pick: that is how **Blend Profile For False** gives the fade into **False** its own profile. Profiles are made in the skeleton's editor.
 
 ### Which One
 
@@ -432,4 +427,4 @@ Holes in the graph that another blueprint can fill (a weapon's upper body swappe
 ## Next
 
 - [State Machines](./state-machines.md): switching between poses by rules.
-- [Skeletal Controls and IK](./skeletal-controls.md): adjusting single bones after the blend.
+- [Skeletal Controls](./skeletal-controls.md): adjusting single bones after the blend.

@@ -16,7 +16,7 @@ flowchart LR
 | The clip's travel | Taken out of the clip at import (**Extract Root Motion**, on by default) | [Import Settings](../clips/root-motion.md#import-settings) |
 | **Enable Root Motion** | On, on the clip | [On the Clip](../clips/root-motion.md#on-the-clip) |
 | The montage | The clip on its **first** slot track | [The Montage Editor](./editor.md#slot-rows) |
-| The blueprint's **Root Motion Mode** | **Root Motion from Montages Only** (the default) or **Root Motion from Everything** | [Root Motion Mode](../animation-blueprint/editor.md#root-motion-mode) |
+| The blueprint's **Root Motion Mode** | **Root Motion from Montages Only** (the default) or **Root Motion from Everything**, on players' games; the server ignores it, see [below](#root-motion-mode-and-the-server) | [Root Motion Mode](../clips/root-motion.md#root-motion-mode) |
 | The play | Made by reference: every node does; Java must pass the reference | [Playing a Montage](./playing.md#java-api) |
 
 | Rule | |
@@ -48,9 +48,9 @@ flowchart LR
 
 | Root Motion Mix Mode | The montage's travel | Use it for |
 | --- | --- | --- |
-| **Override All** (default) | Replaces everything the movement proposed: speed and turn. While falling, and while the montage blends out at its end, it leaves the vertical speed alone so gravity still pulls | Attacks, rolls, climbs: the animation decides where the body goes. Knockbacks added by other moves are held off while it plays |
-| **Override Except Vertical Velocity** | Replaces the horizontal speed only: gravity, a jump still rising, a lift still carrying stay | A move made in the air, or on a platform |
-| **Override Velocity** | Replaces the speed; the turn too, only if the montage turns | A move whose facing the movement should keep |
+| **Override All** (default) | Replaces everything the movement proposed: speed and turn. While falling, and while the montage blends out at its end, it leaves the vertical speed alone so gravity still pulls | Attacks, rolls, climbs: the animation decides where the body goes. Moves that add speed (knockbacks, wind) are ignored while it plays, except while falling and during the blend out at its end |
+| **Override Except Vertical Velocity** | Replaces the horizontal speed only: gravity, a jump still rising, a lift still carrying stay. Knockbacks still land | A move made in the air, or on a platform |
+| **Override Velocity** | Replaces the speed and the turn, as **Override All** does (a clip that does not turn holds the facing). Unlike it, it replaces the vertical speed even while falling: gravity does not pull until the blend out at its end begins | A move that must decide its own height in the air. Moves that add speed are ignored while it plays |
 | **Additive Velocity** | Is added to what the movement proposed | A shove while running: the player keeps steering |
 
 A montage that blends out at its end hands the height back to the movement as its blend out starts (not with a **Blend Out** time of 0, nor with **Auto Blend Out** off). An interrupted one does not need to: its travel ends at the cut.
@@ -62,9 +62,7 @@ The clip owns the facing while it carries the body: a clip that turns turns the 
 | Setting | Where | Default | Lets the movement turn the body too |
 | --- | --- | --- | --- |
 | **Allow Turn During Root Motion** | The **Character Movement** component | Off | On: the movement's own turn and the clip's add up, for every montage of that body |
-| **Turn During Root Motion** | **Play Montage**, **Play Montage And Wait**, per play | `MOVER_SETTING` | `MOVER_SETTING`: as the Character Movement says. `LOCKED`: never, for this play. `ALLOWED`: always, for this play |
-
-<!-- check: RootMotionTurn has no lang entries, so the Turn During Root Motion picker shows the raw constant names MOVER_SETTING / LOCKED / ALLOWED -->
+| **Turn During Root Motion** | **Play Montage**, **Play Montage And Wait**, per play | **Character Movement's Setting** | **Character Movement's Setting**: as the Character Movement says. **Locked**: never, for this play. **Allowed**: always, for this play |
 
 Only turns that come out of animation are affected: a move that proposes a turn of its own under an override still overrides.
 
@@ -88,7 +86,7 @@ A dodge whose backward roll is the montage's second section carries the body bac
 | Reaches its end and blends out | Goes on carrying the body through the blend out, to the montage's end |
 | Is interrupted (stopped, cut by another montage, its ability ended) | Stops at the moment of the cut, while the picture fades: the next movement step is the movement's own, keys and all |
 | Is replaced by another root-motion montage | Stops; the new one's travel starts |
-| Lands | The body stops where the clip stops: it does not slide on at the last frame's speed |
+| Ends (either way) | The body stops where the clip stops: it does not slide on at the last frame's speed |
 
 ## Bending the Travel
 
@@ -107,15 +105,7 @@ The blueprint's mode is only known where the graph runs. On the server, a montag
 
 ## In Multiplayer
 
-| Played | The travel |
-| --- | --- |
-| On the server, for a body the server moves (a mob) | Moved there; the players see it with the rest of the body's movement |
-| Predicted by the player steering the body, under a prediction key, and played on the server under the same key | Rides the player's movement requests: both sides start it on the same step. The server checks it against its own play |
-| On the steering player's game only | Runs there at first, but the server has no play to check it against: after half a second it takes the travel back and the player is pulled to where the server has the body. The log says why |
-| On the server only, for a body a player steers | The server moves the body. The player's own game does not predict that travel (it drops it, with a line in the log) and is corrected to the server's <!-- check: a server-only root-motion montage on a player-steered body: the owning client's copy has no prediction key, so MontageRootMotionBridge.carry drops the travel there and the server's move corrects the client; confirm this is the intended experience --> |
-| On another player's game (a copy it watches) | Never moved there: the server's movement is shown |
-
-See [Multiplayer](./multiplayer.md#root-motion) for what the server checks and why a travel can be taken back.
+A montage played on the server moves a body the server moves; a player's attack moves that player's body only when the player's game plays it ahead under a prediction key and the server plays it under the same key. Who moves the body in each case, what the server checks, and why a travel can be taken back: [Multiplayer](./multiplayer.md#root-motion).
 
 ::: info The clips of es_player.glb walk on the spot
 Their travel is none: Minecraft's own movement moves a player. A `swing` montage made of `swing_right` therefore moves no one. With **Enable Root Motion** on, it would hold a body with Character Movement still for the length of the swing; left off, the body keeps walking, so put such a swing on an [upper-body slot](./slots-and-groups.md#an-upper-body-slot). To see root motion, use a clip that really travels, such as a roll or lunge from another model.
@@ -133,5 +123,5 @@ Their travel is none: Minecraft's own movement moves a player. A `swing` montage
 | A player's lunge is pulled back | Played on the player's game without the server playing it under the same key, see [Multiplayer](./multiplayer.md#root-motion) |
 | The log says `has root motion but was played without a reference` | Played from Java without a reference: the animation plays, the travel is not applied |
 | The log says `the mover's layered move group is full` | Too many moves at once on that body: the montage's travel is dropped |
-| The body turns with the camera mid-attack | **Allow Turn During Root Motion** is on, or the play said `ALLOWED` |
-| The body cannot be turned during a long move | Expected: the clip owns the facing. Use `ALLOWED` for that play |
+| The body turns with the camera mid-attack | **Allow Turn During Root Motion** is on, or the play said **Allowed** |
+| The body cannot be turned during a long move | Expected: the clip owns the facing. Use **Allowed** for that play |

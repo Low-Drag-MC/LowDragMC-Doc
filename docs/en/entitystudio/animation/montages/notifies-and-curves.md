@@ -21,7 +21,7 @@ The montage editor's **Notifies** row works as a clip's does: **+** on its heade
 | --- | --- |
 | On the montage's own **Notifies** row | Yes, at the montage's time |
 | Inside the clips of its segments | Yes, when the play passes them, if that slot's **Slot** node was in use on the last frame |
-| On a slot the Anim Graph does not use | The notifies inside that slot's clips do not fire on that game. The montage's own row still does |
+| On a slot the Anim Graph does not use | The notifies inside that slot's clips do not fire on that game (on players' games; the server runs no graph and fires them for every slot track). The montage's own row still does |
 | A clip in a sync group | Does not apply: a montage's notifies always count as the leader's, **Trigger On Follower** or not |
 
 So a footstep keyed on `walk_forward` sounds when `walk_forward` plays inside a montage, too; a damage window that must fire whatever slot setup a blueprint has belongs on the montage's own row.
@@ -36,8 +36,8 @@ Offered only in the montage editor's notify menus: they are about a montage bein
 | **Montage Notify Window** | Window | **Name** | The same with an end: **On Notify Begin** as it opens, **On Notify End** as it closes |
 | **GameplayCue (Burst)** | Point | **Gameplay Cue** | Plays the cue on the body, at that instant |
 | **GameplayCue (Looping)** | Window | **Gameplay Cue** | Puts the cue on as the window opens and takes it off as it closes, however it closes |
-| **Combo Cancel Point** | Point | **Name** | Where a combo move playing this montage goes on to the next one |
-| **Interruptible Window** | Window | **Interruptible By** | The abilities, by tag, that may cut the move short while the playhead is inside it |
+| **Combo Cancel Point** | Point | **Name** | Used by combo moves, see the gameplay chapter |
+| **Interruptible Window** | Window | **Interruptible By** | Used by abilities, see the gameplay chapter |
 
 ### Montage Notify and Montage Notify Window
 
@@ -64,12 +64,7 @@ Gameplay cues are covered in the gameplay chapter. <!-- check: link the gameplay
 
 ### Combo Cancel Point and Interruptible Window
 
-Both serve combo moves and abilities rather than the montage itself; they are covered in the gameplay chapter. In short:
-
-| | |
-| --- | --- |
-| **Combo Cancel Point** | **Name** picks it for a combo move when the montage has several; a move that names none goes on at the earliest |
-| **Interruptible Window** | **Interruptible By** lists ability tags (`ability.dodge` lets every ability under it). Once a montage has one of these windows, an ability that would cancel it is refused outside the windows that list it; a montage with none can be cut short whenever something cancels it |
+Both are used by combo moves and abilities rather than by the montage itself: see the gameplay chapter. <!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
 
 The other combat windows (**Attack Window**, **Tag Window**, **Input Lock Window**, **Turn Window**, **Combo Window**, **Motion Warping**, **Root Motion Scale**…) can be put on a montage too; see [Combat and Gameplay Windows](../clips/notifies.md#combat-and-gameplay-windows). <!-- check: link the gameplay chapter's combo and ability pages once they exist -->
 
@@ -138,7 +133,7 @@ A montage is advanced on the server as well as on each player's game, so its not
 | **GameplayCue** | Plays nothing | Yes, on that game alone |
 | Combat windows | Decided there | As each window says |
 
-Put **Switch Has Authority** in front of anything that must happen once (damage, spawning), or it happens on every side. A body that nothing draws (a player's own body in first person) still advances its montages and fires their notifies, on the game tick instead of the frame.
+Put **Switch Has Authority** in front of anything that must happen once (damage, spawning), or it happens on every side. A hit test against a bone on the server (a sword's attack window) needs **Server Pose Evaluation** → **While a Montage Plays** on the component: by default the server has no pose, see [The Component](../animation-blueprint/component.md#performance-and-server). A body that nothing draws (a player's own body in first person) still advances its montages and fires their notifies, on the game tick instead of the frame.
 
 ## Curves on a Montage
 

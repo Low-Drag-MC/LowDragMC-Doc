@@ -23,14 +23,14 @@ flowchart LR
 | Blend space | Clips laid out along one or two values, blended by where the value is | [Blend Spaces](./blend-spaces/index.md) |
 | Montage | A one-off move, played on top through a slot, then blended back out | [Montages](./montages/index.md) |
 | Notify | A marker on a clip's timeline: a sound, an effect, an event | [Notifies](./clips/notifies.md) |
-| Skeletal control | A node that moves bones directly: IK, look at, physics | [Skeletal Controls and IK](./animation-blueprint/anim-graph/skeletal-controls.md) |
+| Skeletal control | A node that moves bones directly: IK, look at, physics | [Skeletal Controls](./animation-blueprint/anim-graph/skeletal-controls.md) |
 | Curve | A named number along a clip: drives node strengths and morph targets | [Curves and Morph Targets](./clips/curves.md) |
 
 ## Two Components
 
 | Component | Plays | Use it for |
 | --- | --- | --- |
-| **Animation** | One clip, on a loop | Props, idle decorations, a first test |
+| **Animation** | One clip, looping if the clip is set to loop | Props, idle decorations, a first test |
 | **Animation Blueprint** | An Animation Blueprint asset | Anything that reacts: characters, mobs, bosses |
 
 An object has one or the other: both pose the skeleton. Put it on the object above the bones, as `es_player` in [Your First Entity](../getting-started/first-entity.md). Both are described in full in [The Animation Blueprint Component](./animation-blueprint/component.md).
@@ -45,9 +45,9 @@ An object has one or the other: both pose the skeleton. Put it on the object abo
 | A sword swing, a drink, a hit reaction, over whatever else plays | A [montage](./montages/index.md) |
 | The upper body doing something else than the legs | [Layered Blend Per Bone](./animation-blueprint/anim-graph/blending.md#layered-blend-per-bone) |
 | Aim up and down on top of any pose | An [aim offset](./blend-spaces/aim-offsets.md) |
-| Feet that do not slide at any speed | [Sync groups](./animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#sync-groups-and-markers), [Stride Warping](./animation-blueprint/anim-graph/skeletal-controls.md#stride-warping) |
+| Feet that do not slide at any speed | [Sync groups](./animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#sync-groups-and-markers), [Stride Warping](./animation-blueprint/anim-graph/feet-and-warping.md#stride-warping) |
 | The head following a target | [Look At](./animation-blueprint/anim-graph/skeletal-controls.md#look-at) |
-| Feet on stairs and slopes | [Foot Placement](./animation-blueprint/anim-graph/skeletal-controls.md#foot-placement), [Leg IK](./animation-blueprint/anim-graph/skeletal-controls.md#leg-ik) |
+| Feet on stairs and slopes | [Foot Placement](./animation-blueprint/anim-graph/feet-and-warping.md#foot-placement), [Leg IK](./animation-blueprint/anim-graph/ik.md#leg-ik) |
 | Hair or a tail that swings | [Anim Dynamics](./animation-blueprint/anim-graph/physics-nodes.md#anim-dynamics) |
 | A ragdoll limb, a hit that throws an arm | [Rigid Body](./animation-blueprint/anim-graph/physics-nodes.md#rigid-body) |
 | Bones set by rules of your own | The [Control Rig node](./animation-blueprint/anim-graph/control-rig-node.md) |
@@ -114,7 +114,9 @@ The chapter follows what you edit: each asset type has its section, with everyth
 | [Playing Clips and Blend Spaces](./animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md) | Sequence Player, Blend Space, sync groups |
 | [Blending](./animation-blueprint/anim-graph/blending.md) | Blend nodes, per-bone blending, additives, cached poses, snapshots |
 | [State Machines](./animation-blueprint/anim-graph/state-machines.md) | States, every transition setting, rules, crossfades |
-| [Skeletal Controls and IK](./animation-blueprint/anim-graph/skeletal-controls.md) | Every bone-moving node and its settings |
+| [Skeletal Controls](./animation-blueprint/anim-graph/skeletal-controls.md) | What every bone-moving node shares; Modify Bone, Look At, Apply Limits, Observe Bone |
+| [IK](./animation-blueprint/anim-graph/ik.md) | Two Bone IK, Leg IK, FABRIK, CCDIK, Spline IK |
+| [Feet and Warping](./animation-blueprint/anim-graph/feet-and-warping.md) | Foot Placement, Stride Warping, Orientation Warping, the leg nodes together |
 | [Physics Nodes](./animation-blueprint/anim-graph/physics-nodes.md) | Anim Dynamics and Rigid Body |
 | [Control Rig Node](./animation-blueprint/anim-graph/control-rig-node.md) | Running a Control Rig inside the Anim Graph |
 | [Node Reference](./animation-blueprint/anim-graph/node-reference.md) | Every Anim Graph node with its pins and settings |

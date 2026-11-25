@@ -41,7 +41,7 @@ The same marks appear in the editor's preview and in the debugger.
 | `73% · 1.2s` above a state | A state | Its share of its machine's pose, and how long it has been the current state |
 | `27%` above a state | A state | A state fading out: its share only |
 | A transition lit green, a dot running along it | A transition | A crossfade in progress; the dot is how far it has got |
-| **Observed** › **Translation**, **Rotation**, **Scale** in Details | **Observe Bone** | Where that bone is at that point of the graph. See [Observe Bone](./anim-graph/skeletal-controls.md#observe-bone) |
+| **Observed** › **Translation**, **Rotation**, **Scale** in the **Inspector** | **Observe Bone** | Where that bone is at that point of the graph. See [Observe Bone](./anim-graph/skeletal-controls.md#observe-bone) |
 
 Only pose wires light up. Number, true/false and vector wires look as always, and nothing on the **Event Graph** lights up: read their results as variables, in **Preview Values** or in the debugger's **Live** list.
 
@@ -83,14 +83,14 @@ On the left, **Live**: the values of this moment. On the right, the blueprint's 
 | Read only | Nothing can be moved, wired or typed into |
 | Lit | As described in [Reading a Live Graph](#reading-a-live-graph), by this entity |
 | Diving | Double-click a state machine, a state or a transition's rule to go in, as in the editor |
-| Details | Folded, to leave room for the graph: one click on its arrow opens it, read only. An **Observe Bone**'s readout is there |
+| **Inspector** | Folded, to leave room for the graph: one click on its arrow opens it, read only. An **Observe Bone**'s readout is there |
 | Kept current | Saving the blueprint again reopens the graphs; a rebuilt entity is followed |
 
 The **Live** list, top to bottom:
 
 | Line | Example | Means |
 | --- | --- | --- |
-| `Blueprint` | `Blueprint  my_anim` | The blueprint the component plays |
+| `Blueprint` | `Blueprint  my_anim` | The blueprint the list shows: the one the component plays, or the overlay picked above the list (`Blueprint  bow_anim`), see [Picking an Overlay](#picking-an-overlay) |
 | Not running (red) | `not running — its assets have not all resolved here` | The blueprint, the skeleton or a clip has not loaded on this game, or failed to: the model is in its rest pose. A blueprint that does not compile says why in the log |
 | **State machines** | `Locomotion  Walk 73% · 1.2s  ← Idle 27%` | Each machine that ran this frame: its current state, that state's share and time in it, then `←` each state still fading out, with its share. Blue while a crossfade runs |
 | | | A machine on a branch with no weight is left out: it is frozen, and would describe a moment that is gone |
@@ -105,7 +105,7 @@ The **Variables** here are what the Anim Graph reads this frame. A script's **Ge
 
 #### Picking an Overlay
 
-When the component has blueprints in **Layer Overlay**, a picker appears above the list: **This blueprint**, then each overlay by name, such as `bow_anim`. Picking an overlay shows its own variables and state machines, and its own graphs on the right. Its **Main Anim Graph** tab stays dark: an overlay runs only its layers. See [Animation Layers](./layers.md#watching-layers-run).
+When the component has blueprints in **Layer Overlay**, a picker appears above the list: **This blueprint**, then each overlay by name, such as `bow_anim`. Picking an overlay shows its name on the first **Live** line (`Blueprint  bow_anim`), its own variables and state machines, and its own graphs on the right. Its **Main Anim Graph** tab stays dark: an overlay runs only its layers. See [Animation Layers](./layers.md#watching-layers-run).
 
 <!-- media: video, abp-debugger-overlay, my_first_entity in the game with bow_anim in Layer Overlay; the debugger's Animation Blueprint tab open; the picker switched from This blueprint to bow_anim: the Live list changes to bow_anim's variables and its UpperBody tab lights up -->
 
@@ -187,17 +187,9 @@ An Animation Blueprint costs time on each player's game, for every entity that g
 
 ### The Component's Settings
 
-All on the **Animation Blueprint** component, see [Performance and Server](./component.md#performance-and-server).
+The settings that change what an entity costs (**Update Rate Optimization**, **Pose Graph on Worker**, **Event Graph on Worker**, **Server Pose Evaluation**, **Disable Rigid Body Anim Node**) are rows of the **Animation Blueprint** component, each with what it saves and its pitfall: see [Performance and Server](./component.md#performance-and-server) and [The Rig](./component.md#the-rig). **Update Rate Optimization** is explained in full [below](#update-rate-optimization); the two worker switches in [Worker Threads](./index.md#worker-threads).
 
-| Setting | Default | Saves | Pitfall |
-| --- | --- | --- | --- |
-| **Update Rate Optimization** | Off | Most of a crowd's cost: smaller entities are worked out every second or third frame | Root motion in coarser steps, notifies up to two frames late. [Below](#update-rate-optimization) |
-| **Pose Graph on Worker** | On | The Anim Graph runs on worker threads, beside the game | Off only for a custom node in Java that reaches outside its own entity |
-| **Event Graph on Worker** | On | The Event Graph and Java Updates go with it, when every node allows | Some nodes keep it on the main thread anyway. [Below](#worker-threads) |
-| **Server Pose Evaluation** | **Never** | The server works out no pose at all | **While a Montage Plays** costs the server one pose per entity per tick while a montage plays |
-| **Disable Rigid Body Anim Node** | Off | This entity's **Rigid Body** nodes simulate nothing | The hair or cloth they drive hangs as animated |
-
-From Java, three of them can be changed while the entity runs: `setUpdateRateOptimization(boolean)` and `setParallelPoseGraph(boolean)` on `AnimationBlueprintComponent` take effect on the next frame, `setServerPoseEvaluation(ServerPoseEvaluation)` on the next tick. A boss that has just become what the player is fighting, for instance, can have its **Update Rate Optimization** turned off.
+From Java, four of them can be changed while the entity runs: `setUpdateRateOptimization(boolean)`, `setParallelPoseGraph(boolean)` and `setParallelEventGraph(boolean)` on `AnimationBlueprintComponent` take effect on the next frame, `setServerPoseEvaluation(ServerPoseEvaluation)` on the next tick. A boss that has just become what the player is fighting, for instance, can have its **Update Rate Optimization** turned off.
 
 ### Update Rate Optimization
 
@@ -230,14 +222,7 @@ With it on, the smaller the entity is on screen, the less often its pose is work
 
 ### Worker Threads
 
-What runs where, and what keeps the Event Graph on the main thread, is in [Worker Threads](./index.md#worker-threads). In addition:
-
-| | |
-| --- | --- |
-| A blueprint's first run | Its Event Graph runs on the main thread first; it may move to a worker from the next frame |
-| Overlays | The base blueprint and every overlay in **Layer Overlay** go together: one overlay that must stay on the main thread keeps them all there |
-| The log | `Event Graph stays on the render thread: it contains '…'`, once per blueprint, naming the node |
-| Debugging Java | Turn both switches off while stepping through a Java Update or a custom node in a Java debugger: a breakpoint on a worker stops whichever thread reaches it |
+What runs where, what keeps the Event Graph on the main thread (any blueprint with **Vanilla Player**, for one), what the log says, and how to step through Java on a worker: [Worker Threads](./index.md#worker-threads).
 
 ### Per-Node Costs
 
@@ -246,7 +231,7 @@ What runs where, and what keeps the Event Graph on the main thread, is in [Worke
 | Every skeletal control | Works out the whole rig's bone positions, then solves | **Alpha** 0 (nothing past its input); **LOD Threshold**. See [Shared Settings](./anim-graph/skeletal-controls.md#shared-settings) |
 | **FABRIK**, **CCDIK** | Passes over the chain until it reaches the goal | **Max Iterations** (10), a larger **Precision** |
 | **Leg IK** | One step for a two-bone leg; passes for a longer one | **Max Iterations** (12) |
-| **Foot Placement** | Probes the ground under each foot, five block columns each, every frame | **Trace Settings** › **Enabled** off: no probe, the ground is the plane the character stands on. See [Foot Placement](./anim-graph/skeletal-controls.md#foot-placement) |
+| **Foot Placement** | Probes the ground under each foot, five block columns each, every frame | **Trace Settings** › **Enabled** off: no probe, the ground is the plane the character stands on. See [Foot Placement](./anim-graph/feet-and-warping.md#foot-placement) |
 | **Anim Dynamics** | A small simulation, stepped **Substep Rate** times a second | **Num Solver Iterations Pre Update**; **Do Update** off. It has no **LOD Threshold**: fade it with its **Alpha**. See [Advanced](./anim-graph/physics-nodes.md#advanced) |
 | **Rigid Body** | One simulation per node per entity: its bodies, and the world gathered round them | **Simulation Timing** **Deferred** (a frame behind); **Enable World Geometry** off; **Allow CCD** off. See [Rigid Body](./anim-graph/physics-nodes.md#rigid-body) |
 | **Control Rig** | Runs the rig's graph every frame | **Alpha** 0 and **LOD Threshold** stop it entirely; keep **Construction** out of its **Event Queue**, where it rebuilds the rig every frame. See [Event Queue](./anim-graph/control-rig-node.md#event-queue) |
@@ -254,8 +239,6 @@ What runs where, and what keeps the Event Graph on the main thread, is in [Worke
 ::: tip Rigid Body nodes on a slow machine
 Each player can switch every **Rigid Body** node off on their own game: `rigidBodyNodes = false` under `[physics]` in the client configuration, `config/es-client.toml`. It takes effect at once; the hair and cloth then hang as animated.
 :::
-
-<!-- check: the client config file name config/es-client.toml (ModConfig.Type.CLIENT, mod id es) -->
 
 ### Crowds: What Is Shared
 
@@ -295,7 +278,7 @@ The lit graphs need each node's weight recorded every frame. That recording is o
 2. A **LOD Threshold** on the skeletal controls nobody notices from afar (foot placement, look-at, small IK): at 1 they run only on entities filling about two thirds of the screen's height or more.
 3. **Rigid Body** nodes with **Simulation Timing** **Deferred**, and **Enable World Geometry** only where they must touch blocks.
 4. Blends that rest at 0 or 1, so idle branches are skipped.
-5. **Event Graph on Worker** left on; check the log for `stays on the render thread`.
+5. **Event Graph on Worker** left on; check the log for `stays on the render thread`. A blueprint that picks **Vanilla Player** stays on the main thread anyway, with no line in the log.
 6. The prefab preloaded before the crowd arrives.
 
 ## Next

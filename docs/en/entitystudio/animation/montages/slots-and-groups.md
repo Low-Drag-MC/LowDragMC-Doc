@@ -67,7 +67,7 @@ The graph has no Slot of that name, or the Slot is on a branch that is not playi
 | The blends | A very short montage with long blends barely shows, see [Short Montages](./blending.md#short-montages) |
 | The group | Another montage of the same group started right after and stopped it |
 
-On a slot that shows nothing, the notifies inside the montage's clips do not fire either; the notifies on the montage's own **Notifies** row still do.
+On a slot that shows nothing, the notifies inside the montage's clips do not fire either (on players' games; the server runs no graph and fires them for every slot track); the notifies on the montage's own **Notifies** row still do. See [Which Notifies Fire](./notifies-and-curves.md#which-notifies-fire).
 
 ## Several Slot Tracks in One Montage
 
@@ -78,7 +78,7 @@ A montage can have a track per slot. Each plays at its own Slot node, at the sam
 | Use it for | One move that drives two places in the graph: the whole body on `DefaultSlot`, a separate arm layer on `UpperBody` |
 | Root motion | Read from the first (top) track only, see [Root Motion](./root-motion.md) |
 | A track whose slot the graph does not have | That part shows nothing; the rest plays |
-| Notifies in its clips | Fire for each track whose Slot node was playing on the last frame |
+| Notifies in its clips | Fire for each track whose Slot node was playing on the last frame; on the server, which runs no graph, for every track |
 | The editor's preview | Shows one track at a time, the **Preview Slot** |
 
 ## An Upper-Body Slot

@@ -22,14 +22,17 @@ Want both, a footstep sound and a footstep landmark? Place both, at the same fra
 
 ## Why Markers
 
-Without markers, a sync group keeps its clips at the same fraction of their loops: 40 % through the walk is matched with 40 % through the trot. That is enough when both loops have the same shape. It is not when they do not:
+Without markers, a follower in a sync group only keeps the leader's pace: each frame it moves the same share of its own loop as the leader moves of its own, from wherever it started (see [How a Follower Follows](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#how-a-follower-follows)). Two players that start together stay at the same fraction of their loops, which is enough when both loops have the same shape. It is not enough for a player that joins mid-stride, or for loops of another shape: a trot's foot is down for a shorter part of each step than a walk's, so its touchdowns fall elsewhere in its loop.
 
 | Clip | Right foot lands | Left foot lands |
 | --- | --- | --- |
 | `walk_forward` | frame 6 | frame 18 |
 | `trot_forward` | frame 14 | frame 1 |
 
-The walk puts its right foot down first, the trot its left. Kept at the same fraction of their loops, the two clips' feet do not come down together: blended, the leg swings cancel into a shuffle. With markers, the group says "40 % of the way from `LeftFoot` to `RightFoot`", and each clip finds that point between its own two markers of those names. The feet agree however differently the two loops are timed.
+`es_player`'s moving clips all start their loop at the same point of the stride (the middle of the left foot's stance), so started together they keep their strides in step by pace alone; their touchdowns still land over a quarter of a loop apart. With markers, the group says "40 % of the way from `LeftFoot` to `RightFoot`", and each clip finds that point between its own two markers of those names: the marked moments agree however differently the two loops are timed, and wherever the follower joined.
+
+<!-- check: touchdown frames measured from es_player.glb's soles (a corner within 0.5 px of the floor): walk_forward right lands at frame 6, left at 18 (matches); trot_forward left at about frame 0, right at about 13, one frame earlier than the table and the video. Also look in the editor whether walk/trot by marker (touchdowns together) looks better than by pace (stance middles together, as the clips are made) before recommending markers for these two clips -->
+
 
 ## Adding and Editing Markers
 
@@ -64,7 +67,7 @@ The clip's length grows to reach anything on its timeline, markers included. See
 
 ## How a Group Uses Them
 
-When several players share a **Sync Group** in an Anim Graph, the one that counts most in the blend leads, and the others follow it. Every frame:
+Which player leads a **Sync Group**, and how followers keep its pace, is on [Leader and Followers](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#leader-and-followers). What markers add, every frame:
 
 ```mermaid
 flowchart LR
@@ -75,17 +78,17 @@ flowchart LR
 
 1. The leader works out where it is: the marker it last passed, the next one, and how far it is between them, such as `LeftFoot` → `RightFoot`, 40 %.
 2. Each follower looks in its own clip for a marker of the first name followed by one of the second, and puts itself 40 % of the way between them.
-3. A follower that cannot, follows by fraction instead: the same fraction of its loop as the leader.
+3. A follower that cannot only keeps the leader's pace, from wherever it is: it is not moved to the leader's fraction.
 
 | The leader's clip | The followers line up by |
 | --- | --- |
 | Has sync markers | The markers, as above |
-| Has none, or the leader is a blend space | How far through its loop the leader is |
+| Has none, or the leader is a blend space | Nothing: they only keep the leader's pace |
 
 | A follower | |
 | --- | --- |
 | Has a marker of the leader's previous name, followed by one of its next name | Follows by marker |
-| Lacks either name, or (on a clip that does not loop) has them only in the other order | Follows by fraction |
+| Lacks either name, or (on a clip that does not loop) has them only in the other order | Keeps the leader's pace only |
 | Has the pair more than once (two steps per loop, both `LeftFoot` → `RightFoot`) | Takes the pair nearest where it already is |
 | Would have to step backwards to reach its point | Waits where it is until the leader catches up, rather than playing its notifies and travel again |
 
@@ -94,7 +97,7 @@ flowchart LR
 | Clip | Before the first marker, after the last |
 | --- | --- |
 | Looping | The stretch wraps round: after the last marker, the next is the first marker of the next loop. The whole loop is covered |
-| Not looping | The clip's start and end count as the boundaries. A follower cannot match those, so there it follows by fraction |
+| Not looping | The clip's start and end count as the boundaries. A follower cannot match those, so there it only keeps the leader's pace |
 
 A follower whose pair wraps round its own loop point is handled the same way: the "next" marker may be the first marker of its next loop.
 
@@ -115,23 +118,23 @@ A follower whose pair wraps round its own loop point is handled the same way: th
 
 | Rule | Because |
 | --- | --- |
-| Mark every clip of a set (walk, trot, run, and their 8-way versions) with the same names | A follower without the leader's names falls back to fraction |
+| Mark every clip of a set (walk, trot, run, and their 8-way versions) with the same names | A follower without the leader's names falls back to keeping its pace only |
 | Put them at the same moment of the step in each clip | The marker is the claim "this is the same moment": the foot touching down, not the frame number |
 | Put a marker for each foot in every clip | One is enough to lock a looping clip by the lap (from that marker round to it again); one per foot locks each step. More (a toe-off, a passing pose) lock the feet more tightly |
 | With more than two names, keep their order the same in every clip | A follower looks for the leader's two names in that order. With two names on a looping clip the order does not matter: the pair wraps round the loop |
-| On a clip that does not loop, mark the first and last steps too | Before its first marker and after its last, a follower can only follow by fraction |
+| On a clip that does not loop, mark the first and last steps too | Before its first marker and after its last, a follower can only keep the leader's pace |
 
 ## Example: Walk and Trot in Step
 
 1. Make editable copies of `walk_forward` and `trot_forward`.
 2. In the walk copy, add `RightFoot` at frame 6 and `LeftFoot` at frame 18. **Save**.
 3. In the trot copy, add `LeftFoot` at frame 1 and `RightFoot` at frame 14. **Save**.
-4. In `my_anim`, put Sequence Players for both copies under a **Blend**, and give both the same **syncGroup**, `Feet`. See [Playing Clips and Blend Spaces](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md) for the sync group settings and the rest of this example.
+4. In `my_anim`, put Sequence Players for both copies under a **Blend**, and give both the same **Sync Group**, `Feet`. The graph side of this example (which player leads at which alpha) is on [Example: Walk and Trot in Step](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#example-walk-and-trot-in-step).
 
-Below half and half the walk leads and the trot follows it by marker; above, the other way round. Either way the feet land together.
+Whichever leads, the other follows it by marker: the touchdowns land together.
 
 ::: info Notifies in a sync group
-By default only the leader's notifies fire, so a footstep notify on both clips plays once per step, not twice. A notify's **Trigger On Follower** makes it fire from followers too. See [Sync Groups](./notifies.md#sync-groups).
+By default only the leader's notifies fire, so a footstep on both clips plays once per step; see [Notifies in a Group](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#notifies-in-a-group).
 :::
 
 ## Pitfalls
@@ -139,6 +142,6 @@ By default only the leader's notifies fire, so a footstep notify on both clips p
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Feet still slide in the blend | One clip lacks a name the other has, or the names differ in case | Same names, exactly, in every clip of the group |
-| Markers seem to do nothing | The players are not in one sync group, or a blend space leads it | Give the players the same **syncGroup**; markers are not used under a blend space leader |
+| Markers seem to do nothing | The players are not in one sync group, or a blend space leads it | Give the players the same **Sync Group**; markers are not used under a blend space leader |
 | A follower stalls for a moment | It ran ahead of the leader's marker point and waits for it | Check the markers sit at the same moments of the step in both clips |
 | The clip got longer | A marker was dragged past the end | Drag it back inside the white line |

@@ -89,6 +89,10 @@ Play a landing sound on **Entered Notify** of Land; start a dust effect once a s
 
 **Entry** is a small pill made with the machine; it cannot be added or deleted. Its single arrow says which state the machine starts in, every time it starts: when the blueprint starts, and when the machine's branch is reset.
 
+::: warning A new machine stops the blueprint until Entry points somewhere
+Until **Entry** is linked to a state, the bar shows the error `Entry is not connected to a state`, and the blueprint does not play. In the example below that is the case from step 1 until step 4.
+:::
+
 ## Transitions
 
 A transition says **when** the machine may leave a state (its rule and exit time) and **how** (the crossfade). Click its marker to set it:
@@ -146,17 +150,7 @@ The shape of the crossfade: how the target state's share grows from 0 to 1 over 
 
 #### Custom Curve
 
-With **Custom**, a **Blend Curve** row appears under **Blend Mode**. Left to right is the crossfade's progress, bottom to top how much of the target state shows; the curve is read from its first key to its last and held between 0 and 1.
-
-| To | Do |
-| --- | --- |
-| Add a key | **Shift**+click |
-| Move a key | Drag it |
-| Delete keys | Select them, **Delete** |
-| Change how a key eases | Right-click it |
-| Edit in the full curve editor | Double-click the curve |
-| Start from a preset or a saved curve | **Load** |
-| Keep it for other transitions | **Save** |
+With **Custom**, a **Blend Curve** row appears under **Blend Mode**. Left to right is the crossfade's progress, bottom to top how much of the target state shows; the curve is read from its first key to its last and held between 0 and 1. It is edited like any curve field (**Shift**+click adds a key, **Load** starts from a preset, **Save** keeps it for other transitions): see [Editing a Curve Field](../../clips/curves.md#editing-a-curve-field).
 
 The curve starts as a straight line, so **Custom** changes nothing until you draw something. The bar under the graph warns when it was never drawn, or when all its keys are at one time (the blend would hold at one value instead of blending). Switching away from **Custom** and back keeps the curve.
 
@@ -164,10 +158,13 @@ The curve starts as a straight line, so **Custom** changes nothing until you dra
 
 A **blend profile** is a table on the skeleton giving some bones their own speed: the legs arrive before the arms. The list shows the profiles of the blueprint's preview rig that are made for transitions; you can also drag one from the **Skeleton** tab onto the row. **(none)** crossfades the whole skeleton at once.
 
+The same profiles serve every blend that can take one: a transition here, a [blend list](./blending.md#blend-profiles) (Blend Poses by Bool / Int) and a montage's [Blend In and Blend Out](../../montages/blending.md#blend-profiles). What a bone's number means is the same in all three:
+
 | Profile mode | A bone's number means |
 | --- | --- |
-| **Time Factor** | Its share of **Blend Duration**: 0.5 arrives in half the time, with the same shape. 0 arrives at once |
-| **Weight Factor** | A multiplier on its share of the crossfade at each moment |
+| **Time Factor** | Its share of the blend's time: 0.5 arrives in half the time, with the same shape. 0 arrives at once. 1 or more is the blend's own timing: a profile can make a bone arrive earlier, never later |
+| **Weight Factor** | A multiplier on its share of the blend at each moment: at 2 the bone is twice as far across, so it has fully arrived once the blend is half way |
+| **Blend Mask** | Not a timing table: a weight per bone for [Layered Blend Per Bone](./blending.md#blend-masks). Not offered for blends |
 
 Bones the profile does not list cross with the whole duration, as with no profile. Blend profiles are made in the skeleton's editor, see [Skeletons](../../../assets-and-import/model-assets.md#skeletons).
 
@@ -305,7 +302,7 @@ A transition can fire while an earlier crossfade is still running. The machine d
 | Time | Taken | The pose |
 | --- | --- | --- |
 | 0.0 s | Idle → Move, **Blend Duration** 0.4 | Idle |
-| 0.2 s | Move → Idle (`Speed` dropped again) | Half Idle, half Move; now fading back to Idle |
+| 0.2 s | Move → Idle, **Blend Duration** 0.4 (`Speed` dropped again) | Half Idle, half Move; now fading back to Idle |
 | 0.4 s | | Idle |
 
 What happens at 0.2 s:

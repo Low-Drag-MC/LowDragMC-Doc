@@ -32,7 +32,7 @@ flowchart LR
 | The server | No: the server works out no pose |
 | The editor's preview | No: there is no entity to read. The preview plays on the variables' defaults and **Preview Values** |
 
-A Java Update is part of the blueprint's Event Graph run: on a worker thread with it, unless it says it may not leave the main thread, which keeps the whole graph there. See [Thread Safety](./event-graph.md#thread-safety).
+A Java Update is part of the blueprint's Event Graph run: on a worker thread with it, unless it is not ready for one, which keeps the whole graph on the main thread, with no line in the log. **Vanilla Player** is not ready for one, so every blueprint that picks it runs its Java Updates and Event Graph on the main thread. See [Worker Threads](./index.md#worker-threads).
 
 ### Problems
 
@@ -195,7 +195,38 @@ While `UpperAction` has something to do, both arms' weights go to 0: the upper b
 
 ## Your Own
 
-A mod can register Java Updates of its own in Java code; they then appear in the **Java Updates** list of every blueprint, beside **Vanilla Player**, under the name the mod gives them. How to write one is in the Java API chapter. <!-- link: Java API chapter, the page on blueprint Java updates, when it exists -->
+A mod can register Java Updates of its own; they then appear in the **Java Updates** list of every blueprint, beside **Vanilla Player**, under the name the mod gives them. A Java Update is an `EventGraphRunner` registered under an id with the variables it writes:
+
+```java
+public final class LeanUpdate implements EventGraphRunner {
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("mymod", "lean");
+    public static final List<BlueprintJavaUpdates.Variable> VARIABLES =
+            List.of(new BlueprintJavaUpdates.Variable("Lean", VarType.FLOAT));
+
+    @Override
+    public void run(AnimGraphInstance instance, float deltaSeconds) {
+        int slot = BlueprintJavaUpdates.slot(instance, "Lean", VarType.FLOAT);
+        if (slot >= 0) { // -1: this blueprint does not declare Lean as a float
+            instance.setParamRaw(slot, 0f /* what only Java can work out */);
+        }
+    }
+}
+
+// from common setup, so both sides have it
+BlueprintJavaUpdates.register(LeanUpdate.ID, LeanUpdate::new, LeanUpdate.VARIABLES);
+```
+
+| Part | Is |
+| --- | --- |
+| `BlueprintJavaUpdates.register(ResourceLocation, Supplier<EventGraphRunner>, List<BlueprintJavaUpdates.Variable>)` | Registers it. The supplier makes a fresh runner for each animated body, so a runner may keep that body's memory (timers, smoothed values). Registering an id twice keeps the first |
+| `new BlueprintJavaUpdates.Variable(name, VarType[, default])` | A variable it writes: what a blueprint picking it declares and locks. `VarType.FLOAT`, `INT`, `BOOL`, `VECTOR`; the default, 0 if not given, is what the editor's preview plays on |
+| `EventGraphRunner.run(AnimGraphInstance, float)` | Called every update, before the Event Graph. The number is the time owed since it last ran, not the frame time: under **Update Rate Optimization** skipped frames add up into it |
+| `BlueprintJavaUpdates.slot(instance, name, type)`, then `instance.setParamRaw(slot, value)` | Where a variable is written. `slot` is -1 when the blueprint lacks the variable or declares it with another width: check before writing |
+| `readyForWorker()` | Default false: the update keeps the whole Event Graph on the main thread, with no log line. Return true only when `run` is safe beside the game, see [Worker Threads](./index.md#worker-threads) |
+| `initialize`, `beginPlay`, `tick`, `postEvaluate`, `onNotify`… | Optional: the blueprint's life, heard as the Event Graph hears it |
+| The name in the list | The lang key `es.abp.java_update.<namespace>.<path>` (`es.abp.java_update.mymod.lean`); the same key with `.tips` is its tooltip |
+
+A callback that throws is logged once and switches the update off for that body; the rest of the chain and the Event Graph run on. The Java API chapter covers writing mods against ES in full. <!-- link: Java API chapter, the page on blueprint Java updates, when it exists -->
 
 ## Next
 

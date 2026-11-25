@@ -41,7 +41,7 @@ The same clip as an ordinary montage (`hurt` on **DefaultSlot**) would stop the 
 | Its notifies | As any montage's |
 | Its curves | Added in by the montage's weight, at the values keyed on the clip <!-- check: SlotNode.contributeCurves samples an additive segment's curves as plain values, while clips/additive.md says an additive clip's curves become differences (that is the Apply Additive path); confirm which a montage should do --> |
 | Its **Base Animation** clip cannot be found | The difference is measured from the rig's rest pose instead, and the log says so once |
-| On the server, with **Server Pose Evaluation** on | The difference is added to the rig's rest pose, since there is no graph pose there |
+| On the server, with **Server Pose Evaluation** set to **While a Montage Plays** | The difference is added to the rig's rest pose, since there is no graph pose there |
 
 ::: tip Additive or upper-body slot?
 An [upper-body slot](./slots-and-groups.md#an-upper-body-slot) gives some bones wholly to the montage. An additive montage changes every bone a little and leaves the rest of the animation alive. A hit reaction, a recoil, a breath: additive. A sword swing: an upper-body slot.

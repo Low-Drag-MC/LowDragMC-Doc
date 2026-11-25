@@ -31,7 +31,7 @@ Plays one clip: the leaf of nearly every graph.
 | Pin | Type | Default | What it does |
 | --- | --- | --- | --- |
 | **Clip** | Clip | The row's clip | Only while **Clip** is pinned. See [Choosing the Clip with a Variable](#choosing-the-clip-with-a-variable) |
-| **Loop** | Bool | On if the row said **Loop**, off otherwise | Only while **Loop** is pinned. On loops, off plays once |
+| **Loop** | Bool | What the row said: on for **Loop**, off for **Once**, and under **Use Clip's Setting** the clip's own **Loop** | Only while **Loop** is pinned. On loops, off plays once |
 | **Start Position** | Float | The row's value | Only while **Start Position** is pinned |
 | **Play Rate** | Float | 1 | A multiplier on time, read every frame. See [Play Rate](#play-rate) |
 | **Pose** (out) | Pose | | The clip's pose at the playhead |
@@ -45,10 +45,8 @@ Pinned settings come first on the node, in the order the Inspector lists them, t
 | **Clip** | Empty | Which clip. Pinnable | Empty is an error: `Sequence Player has no clip assigned` |
 | **Loop** | **Use Clip's Setting** | Whether the playhead wraps at the end. See [Loop](#loop). Pinnable | **Once** for a state that leaves on [Exit Time](./state-machines.md#exit-time) |
 | **Start Position** | 0 | Seconds into the clip where the playhead starts, each time the player starts again. Pinnable | Different values on two copies of `idle` so a crowd does not breathe in unison |
-| **syncGroup** | Empty | The [sync group](#sync-groups-and-markers) it plays in. Empty is none | Two walk cycles mixed by a **Blend** |
-| **syncRole** | **Can Be Leader** | **Can Be Leader** or **Always Follower** in that group | **Always Follower** for a player whose length must never set the pace |
-
-<!-- check: the two sync rows (gui/editor/animgraph/nodes/SyncOptions.java:25-33) have no display name and show their raw option ids syncGroup / syncRole in the Inspector; use the real labels here once they have some -->
+| **Sync Group** | Empty | The [sync group](#sync-groups-and-markers) it plays in. Empty is none | Two walk cycles mixed by a **Blend** |
+| **Sync Role** | **Can Be Leader** | **Can Be Leader** or **Always Follower** in that group | **Always Follower** for a player whose length must never set the pace |
 
 ### Loop
 
@@ -58,7 +56,7 @@ Pinned settings come first on the node, in the order the Inspector lists them, t
 | **Loop** | Wraps to the start, whatever the clip says | Wraps to the end |
 | **Once** | Stops on the last frame and stays there. A clip that loops on its own still holds its last frame here, rather than jumping back to its first | Stops on the first frame |
 
-Pinned, **Loop** becomes a Bool pin: on loops, off plays once. There is no pinned form of **Use Clip's Setting**: the pin starts on only if the row said **Loop**, so pinning a player set to **Use Clip's Setting** turns a looping clip into a one-shot until you wire or tick the pin.
+Pinned, **Loop** becomes a Bool pin: on loops, off plays once. There is no pinned form of **Use Clip's Setting**: the pin starts as what the row gave at that moment (under **Use Clip's Setting**, the clip's own **Loop**), so pinning changes nothing until you wire or tick the pin. From then on the pin decides: a later change to the clip's own **Loop** no longer reaches this player.
 
 ### Play Rate
 
@@ -168,7 +166,7 @@ Plays a [blend space](../../blend-spaces/index.md): one pose mixed out of severa
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Blend Space** | Empty | Which blend space. Pick it, or drag one onto the row. Pinnable. Empty is an error: `Blend Space has no asset assigned` |
-| **syncGroup**, **syncRole** | Empty, **Can Be Leader** | As on the Sequence Player; see [A Blend Space in a Group](#a-blend-space-in-a-group) |
+| **Sync Group**, **Sync Role** | Empty, **Can Be Leader** | As on the Sequence Player; see [A Blend Space in a Group](#a-blend-space-in-a-group) |
 
 Both axis pins stay on the node whatever the asset is: a node whose pins followed the asset would lose a wire every time someone edited the shared blend space.
 
@@ -196,7 +194,7 @@ All of it is set on the asset, not on the node: see [Axis Settings](../../blend-
 
 ### Play Rate and the Shared Cycle
 
-All samples of a blend space play at the same fraction of their own length, and that fraction moves at a pace set by the mix: a 1.2-second walk and a 0.7-second trot stay foot to foot through the whole blend. Two Sequence Players under a plain **Blend** cannot do that. How the cycle's length is worked out: [Sync Between Samples](../../blend-spaces/index.md#sync-between-samples).
+All samples of a blend space play at the same fraction of their own length, and that fraction moves at a pace set by the mix: `walk_forward` (about 0.82 s) and `trot_forward` (about 0.9 s) stay at the same point of their cycles through the whole blend. Two Sequence Players under a plain **Blend** cannot do that. How the cycle's length is worked out: [Sync Between Samples](../../blend-spaces/index.md#sync-between-samples).
 
 **Play Rate** speeds up that shared cycle, not the samples one by one: notifies, curves and travel speed up together and the feet stay in step.
 
@@ -264,7 +262,7 @@ Two clips blended together only look right if they are in step: both left feet d
 
 ### Joining a Group
 
-Type the same name into **syncGroup** on every player that should move together. Empty is no group.
+Type the same name into **Sync Group** on every player that should move together. Empty is no group.
 
 | Who | |
 | --- | --- |
@@ -272,7 +270,7 @@ Type the same name into **syncGroup** on every player that should move together.
 | Where | Anywhere in the blueprint: the Main Anim Graph, inside states, in the blueprint's own layers. A name means one group for the whole blueprint |
 | Across blueprints | A layer filled from another blueprint (see [Animation Layers](../layers.md)) joins the group of the same name in the blueprint that calls it: a weapon's upper body keeps step with the character's legs. A name the calling blueprint does not use stays a group of its own |
 | Spelling | Exact: `Feet` and `feet` are two groups |
-| Pinning | Not possible: groups are fixed when the blueprint is checked, so **syncGroup** has no **Pin** toggle |
+| Pinning | Not possible: groups are fixed when the blueprint is checked, so **Sync Group** has no **Pin** toggle |
 
 ### Leader and Followers
 
@@ -280,9 +278,9 @@ Every frame, one member of each group **leads** and the rest **follow**:
 
 1. Of the members set to **Can Be Leader** that carry weight, the one with the most weight leads. The choice is made from the frame before, so a new leader takes over one frame after it starts counting most.
 2. The leader plays on its own clock, with its own **Play Rate**, as if it were in no group.
-3. The others are moved to wherever the leader says they should be.
+3. The others follow it: always at its pace, and at its position only when they can match it by marker (below).
 
-| **syncRole** | Means |
+| **Sync Role** | Means |
 | --- | --- |
 | **Can Be Leader** | May lead when it carries the most weight. Under a **Blend** from walk to trot, the walk leads below alpha 0.5, the trot above |
 | **Always Follower** | Never leads: for a player whose length should never set the pace, such as a short breathing layer or an upper-body clip over the legs |
@@ -295,19 +293,19 @@ Every frame, one member of each group **leads** and the rest **follow**:
 
 ### How a Follower Follows
 
-| A follower | Is placed |
+| A follower | Follows |
 | --- | --- |
 | Whose clip carries the leader's [sync markers](../../clips/sync-markers.md) | **By marker**: if the leader is 40 % of the way from `LeftFoot` to `RightFoot`, the follower is put 40 % of the way between its own `LeftFoot` and `RightFoot`, however differently the two clips are timed |
-| Otherwise | **By fraction**: at the same fraction of its own length as the leader is of its own |
+| Otherwise (no markers, or a blend space leads) | **By pace**: each frame it moves the same share of its own length as the leader moved of its own. It is never put at the leader's position: it keeps whatever offset it started with, from its own **Start Position** |
 
-Fraction sync is enough when two cycles have the same shape. When they do not (a walk whose left foot lands at 8 % and a run whose left foot lands at 15 %), markers are what put the footfalls together. Adding markers, and exactly when a follower can use them: [Sync Markers](../../clips/sync-markers.md#how-a-group-uses-them).
+Pace is enough for players that start together and whose cycles have the same shape: they stay at the same fraction of their loops. It is not enough for a player that starts later (its state entered mid-stride stays that much behind for good), or for cycles of another shape (a walk whose left foot lands at 8 % and a run whose left foot lands at 15 %). Markers fix both: they put the marked moments together, whenever the follower joined. Adding markers, and exactly when a follower can use them: [Sync Markers](../../clips/sync-markers.md#how-a-group-uses-them).
 
-| For a follower | |
-| --- | --- |
-| Direction | It goes the way the leader goes, backwards included, whatever its own **Play Rate** says |
-| Speed | Its own **Play Rate** is ignored |
-| Joining, or back after a frame out of step | It is placed at the group's position rather than moved there, so nothing in between fires or travels |
-| Running ahead of a leader that slowed down | It waits where it is until the leader catches up, rather than stepping back over notifies it already fired |
+| For a follower | By marker | By pace |
+| --- | --- | --- |
+| Direction | The leader's, backwards included, whatever its own **Play Rate** says | The same |
+| Speed | Its own **Play Rate** is ignored | The same |
+| Joining, or back after a frame out of step | Placed at the group's position rather than moved there, so nothing in between fires or travels | Carries on from where it is |
+| Running ahead of a leader that slowed down | Waits where it is until the leader catches up, rather than stepping back over notifies it already fired | Keeps its offset |
 
 ### Notifies in a Group
 
@@ -326,14 +324,14 @@ A **Blend Space** node can be a member like any player, for instance so that an 
 
 | The blend space is | It |
 | --- | --- |
-| The leader | Runs its shared cycle at its own pace, times its **Play Rate**, and the group follows it. It offers no markers, so every other member follows by fraction |
+| The leader | Runs its shared cycle at its own pace, times its **Play Rate**, and the group follows it. It offers no markers, so every other member follows by pace |
 | A follower | Moves its shared cycle at the group's pace and ignores its own **Play Rate** |
 
 When a Sequence Player leads, a following blend space's samples fire only the notifies that have **Trigger On Follower** on.
 
 ### Example: Walk and Trot in Step
 
-`walk_forward` and `trot_forward` mixed by a **Blend**, with `Speed` into **Alpha**, turned into 0 to 1 by **Map Range** (**In Range** 2 to 4, see [Float Value](./index.md#float-value)):
+`walk_forward` and `trot_forward` mixed by a **Blend**, with `Speed` into **Alpha**, turned into 0 to 1 by **Map Range** (**In Range Min** 2, **In Range Max** 4, see [Float Value](./index.md#float-value)):
 
 ```mermaid
 flowchart LR
@@ -343,17 +341,17 @@ flowchart LR
     B --> O(["Output Pose"])
 ```
 
-| Node | **syncGroup** | **syncRole** |
+| Node | **Sync Group** | **Sync Role** |
 | --- | --- | --- |
 | `Play walk_forward` | `Feet` | **Can Be Leader** |
 | `Play trot_forward` | `Feet` | **Can Be Leader** |
 
 | Alpha | Leader | Follower |
 | --- | --- | --- |
-| Below 0.5 | The walk, at its own pace | The trot, placed at the walk's position |
+| Below 0.5 | The walk, at its own pace | The trot, at the walk's pace |
 | Above 0.5 | The trot | The walk |
 
-Out of the box they follow by fraction, and the two clips' steps do not fall at the same fractions of their loops: the walk puts its right foot down first, the trot its left. Mark both feet on editable copies of both clips (the frames are in [Example: Walk and Trot in Step](../../clips/sync-markers.md#example-walk-and-trot-in-step)), play the copies instead, and they follow by marker: the footfalls meet.
+Out of the box they follow by pace. Started together, they stay at the same fraction of their loops, and `es_player`'s moving clips all start their loop at the same point of the stride (the middle of the left foot's stance), so their strides line up. Their touchdowns do not quite meet, though: a trot's foot is down for a shorter part of each step. To put the touchdowns together, and to keep in step a player that joins mid-stride, mark both feet on editable copies of both clips (the frames are in [Example: Walk and Trot in Step](../../clips/sync-markers.md#example-walk-and-trot-in-step)) and play the copies instead: they then follow by marker.
 
 ::: tip Or use a blend space
 For clips laid out by one number, a [blend space](../../blend-spaces/index.md) does this with no group at all. Sync groups are for players that are not in one space: across states, across layers, across a **Blend**.

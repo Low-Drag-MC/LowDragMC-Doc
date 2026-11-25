@@ -119,7 +119,7 @@ The asset is never changed: links set this way belong to this play, and the next
 | **Montage Jump To Section** | The current section is cut where it is. Responsive, but the pose jumps unless the blend hides it |
 
 ::: warning Set the link before the blend out starts
-A section that leads nowhere starts the montage's automatic blend out **Blend Out** time before its end (or **Blend Out Trigger Time** before it). From that moment the montage counts as stopped, and every call that steers it does nothing: **Montage Set Next Section**, **Montage Jump To Section**, **Montage Set Play Rate**, **Montage Set Position**; the getters answer 0 or empty. With `swing_right` (0.3 s) and a 0.25 s Blend Out, a link must come in the first 0.05 s.
+A section that leads nowhere starts the montage's automatic blend out **Blend Out** time before its end (or **Blend Out Trigger Time** before it). From that moment no call steers the montage any more, see [A montage blending out is not playing](./playing.md#component-functions). With `swing_right` (0.3 s) and a 0.25 s Blend Out, a link must come in the first 0.05 s.
 
 For a combo, either link the sections in the asset and unlink them when the press does not come, or set **Blend Out Trigger Time** to 0 so the blend out starts at the very end of the section (the last frame is held while it fades).
 :::
@@ -128,9 +128,9 @@ For a combo, either link the sections in the asset and unlink them when the pres
 
 In this order, within the update that reaches the boundary:
 
-1. The notifies up to the boundary fire. A notify sitting exactly on the boundary counts as the end of the section before it, so a window that closes where its section ends closes before the link is read. See [Notifies on Section Boundaries](./notifies-and-curves.md#notifies-on-section-boundaries).
-2. The link is read now, after those notifies, so a link set by one of them (a branching point) counts on this very boundary.
-3. The playhead goes to the next section, and **On Montage Section Changed** fires (**Looped** when it went back into the same section). See [Montage Events](./events.md).
+1. The [branching points](./notifies-and-curves.md#branching-points) up to the boundary fire, inside the step (a window ending exactly on the boundary closes first). Other notifies are only noted; they fire after the update. See [Notifies on Section Boundaries](./notifies-and-curves.md#notifies-on-section-boundaries).
+2. The link is read now, after those branching points, so a link set by one of them counts on this very boundary.
+3. The playhead goes to the next section. **On Montage Section Changed** (**Looped** when it went back into the same section) is heard after the update, with the other montage events. See [Montage Events](./events.md#order-and-timing).
 4. A montage carrying the body starts that section's travel. See [Root Motion](./root-motion.md#sections-jumps-and-rate-changes).
 
 A notify at the start of a section that a link jumps back to fires each time round, so a loop plays its sounds every lap.

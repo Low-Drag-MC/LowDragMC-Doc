@@ -160,12 +160,10 @@ Dragging a blend space from Resources onto the graph makes a plain **Blend Space
 
 | Setting | Default | What it does | Pitfall |
 | --- | --- | --- | --- |
-| **Blend Space** | Empty | The blend space of aim poses | Empty is an error, and the node then gives the rest pose, not its **Base** |
+| **Blend Space** | Empty | The blend space of aim poses | Empty is a compile error: the whole blueprint stops compiling and the character falls to its rest pose |
 | **Blend Space** › **Pin** | Off | Makes **Blend Space** an input pin, fed by a Blend Space variable's getter. Changing the variable starts the new space from the beginning | A space picked through a variable is not checked for the right kind of samples |
-| **syncGroup** | Empty | A [sync group](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#sync-groups-and-markers) for its samples' cycle | Leave it empty: aim poses are not cycles to keep in step |
-| **syncRole** | **Can Be Leader** | Its role in that group | |
-
-<!-- check: the two sync rows (gui/editor/animgraph/nodes/SyncOptions.java:25-33) have no display name and show their raw option ids syncGroup / syncRole in the Inspector; use the real labels here once they have some -->
+| **Sync Group** | Empty | A [sync group](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#sync-groups-and-markers) for its samples' cycle | Leave it empty: aim poses are not cycles to keep in step |
+| **Sync Role** | **Can Be Leader** | Its role in that group | |
 
 It has no **Play Rate**: its samples are poses at angles, not cycles, so its cycle always runs at the samples' own pace.
 
@@ -183,7 +181,7 @@ Wire a weight into **Alpha** instead of leaving it at 1: the lean then comes and
 
 | Message | Where | Means |
 | --- | --- | --- |
-| `Aim Offset has no blend space assigned` | The bar under the graph | **Blend Space** is empty: the node gives the rest pose |
+| `Aim Offset has no blend space assigned` | The bar under the graph | **Blend Space** is empty. A compile error: the whole blueprint stops compiling and the character falls to its rest pose |
 | `clip … feeds an additive input but is not marked additive …` | The game log, when the blueprint is put on an entity | A sample is an ordinary clip: its whole pose would be added on top of the base, folding the character up |
 | `clip … is a local-space additive but feeds an Apply Mesh Space Additive` | The game log | A sample is **Local space**: set it to **Mesh space rotation** |
 
@@ -256,5 +254,5 @@ The six bow clips are whole poses, so they also work without an aim offset: put 
 | The aim points the wrong way up or down | The samples are at the wrong ends: pitch is negative looking up | Up copy at -60, down copy at 60 |
 | The aim follows the spine's sway | The samples are **Local space** additives | **Mesh space rotation** |
 | The point at 0 is not the plain base pose | The level copy was not measured from the clip used as **Base** | Measure all samples from the same clip you play into **Base** |
-| The whole character goes to its rest pose | The Aim Offset has no **Blend Space** | Pick one; the bar under the graph says so |
+| The whole character goes to its rest pose | The Aim Offset has no **Blend Space**: the whole blueprint does not compile | Pick one; the bar under the graph says so |
 | The lean is there even with no bow | The Aim Offset sits after the layered blend, or its **Alpha** is always 1 | Put it on the upper-body branch, or drive **Alpha** |

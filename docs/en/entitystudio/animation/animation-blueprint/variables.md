@@ -54,7 +54,7 @@ The type decides what the variable can hold, and so where it can be read.
 | `Vector3` | Three numbers: a direction, an angle per axis for **Modify Bone** | Yes |
 | Other number types, such as `double` or `long` | Numbers, narrowed to a `float` inside the blueprint | Yes |
 | An asset type (a clip, a blend space, a montage…) | Which asset: a weapon's swing, a character's idle | Yes, by a pin that takes that asset |
-| Anything else the Event Graph knows (a movement component, an entity, a string…) | An object | Only by the Event Graph |
+| Anything else the Event Graph knows (a movement component, an entity, a string…) | An object | The Event Graph; the Anim Graph only through a **Get Reference Variable** into a pin of that type |
 
 ::: info Numbers and objects
 Numbers (`float`, `int`, `bool`, vectors) are what the Anim Graph blends on: a transition rule, a blend weight, a blend space's **X** read them. A variable holding an object, such as the movement component the Event Graph keeps hold of, lives beside them. The Event Graph can read and set it; the Anim Graph can only hand it to a node pin of the same type.

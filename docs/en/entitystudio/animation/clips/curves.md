@@ -116,7 +116,7 @@ A clip without the curve contributes nothing, not "no opinion". In a 50/50 blend
 
 | Also | |
 | --- | --- |
-| Additive clips | Their curves are added as differences from their base pose, as the bones are: the clip's value minus the base's value of the same name. See [Additive Clips](./additive.md#how-the-difference-is-worked-out) |
+| Additive clips | Under an Apply node, their curves are added as differences from their base pose, as the bones are: the clip's value minus the base's value of the same name. See [Additive Clips](./additive.md#how-the-difference-is-worked-out). An additive montage adds them as keyed |
 | Animation layers | A linked layer's curves are added into the graph that calls it |
 | Clips chosen while the game runs | A clip a variable feeds to a player can only carry curves some clip in the blueprint already has; a name no clip in the graph carries is dropped |
 | The Control Rig node | Can change a curve, and write new ones: whatever reads curves after it reads the rig's value |
@@ -128,9 +128,9 @@ A clip without the curve contributes nothing, not "no opinion". In a 50/50 blend
 | **Get Curve Value** | Event Graph | The value by name. What the last update blended: one update behind |
 | **Alpha Input Type** › **Anim Curve Value** | Any skeletal control | The curve on the pose flowing into the node, this update. See [Alpha](../animation-blueprint/anim-graph/index.md#anim-curve-value) |
 | **Alpha Input Type** › **Anim Curve Value** | The **Blend** node | The curve as the previous update finished it |
-| **Twist Offset Curve Name** | Leg IK, per leg | Degrees to turn the knee out or in. See [Leg IK](../animation-blueprint/anim-graph/skeletal-controls.md#leg-ik) |
-| **Speed Curve Name**, **Disable Lock Curve Name**, **Disable Leg Curve Name**, **Disable Pelvis Curve Name** | Foot Placement | A foot's speed; 1 to switch a part off. See [Foot Placement](../animation-blueprint/anim-graph/skeletal-controls.md#foot-placement) |
-| **Curves to Variables**, **Transfer Input Curves** | Control Rig node | Into the rig's variables and curves. See [Curves](../animation-blueprint/anim-graph/control-rig-node.md#curves) |
+| **Twist Offset Curve Name** | Leg IK, per leg | Degrees to turn the knee out or in. See [Leg IK](../animation-blueprint/anim-graph/ik.md#leg-ik) |
+| **Speed Curve Name**, **Disable Lock Curve Name**, **Disable Leg Curve Name**, **Disable Pelvis Curve Name** | Foot Placement | A foot's speed; 1 to switch a part off. See [Foot Placement](../animation-blueprint/anim-graph/feet-and-warping.md#foot-placement) |
+| **Curves to Variables**, **Transfer Input Curves** | Control Rig node | Into the rig's variables and curves. See [The Control Rig Node](../animation-blueprint/anim-graph/control-rig-node.md#curves) |
 | Morph targets | Renderers | A curve with a morph target's name drives it. See [Morph Targets](#morph-targets) |
 
 A name nothing plays reads 0 everywhere. A typo is not an error: it is a curve that is always 0.
@@ -141,12 +141,12 @@ A name nothing plays reads 0 everywhere. A typo is not an error: it is a curve t
 
 ```mermaid
 flowchart LR
-    E["Update Animation"] --> S["Set Lean"]
+    E["Event Update"] --> S["Set Lean"]
     G["Get Curve Value Lean"] --> S
 ```
 
 1. In `my_anim`'s Event Graph, add **Get Curve Value**; type `Lean` into its **Curve Name**.
-2. Wire it into a **Set** of a Float variable `Lean`, run from **Event Blueprint Update Animation**.
+2. Wire it into a **Set** of a Float variable `Lean`, run from **Event Update**.
 3. Use `Lean` anywhere in the Anim Graph.
 
 ### As a Node's Strength
@@ -159,8 +159,8 @@ The [Look At](../animation-blueprint/anim-graph/skeletal-controls.md#look-at) on
 
 1. Open the `swing` montage and add a curve `LookOff` on its **Curves** group, as on a clip: **Step**, 0 at the start, 1 where the swing begins, 0 where it ends.
 2. On the Look At: **Alpha Input Type** **Anim Curve Value**, **Alpha Curve Name** `LookOff`.
-3. In **Alpha Scale Bias Clamp**: **Map Range** on, **In Range** 0 to 1, **Out Range Min** 1, **Out Range Max** 0: the alpha is 1 while `LookOff` is 0 (and while nothing plays it), 0 while it is 1.
-4. **Interp Result** on with speeds of 10, so the head lets go and comes back smoothly instead of snapping.
+3. In **Alpha Scale Bias Clamp**: **Map Range** on, **In Range Min** 0, **In Range Max** 1, **Out Range Min** 1, **Out Range Max** 0: the alpha is 1 while `LookOff` is 0 (and while nothing plays it), 0 while it is 1.
+4. **Interp Result** on, **Interp Speed Increasing** 10 and **Interp Speed Decreasing** 10, so the head lets go and comes back smoothly instead of snapping.
 
 The Look At must be after the Slot: the montage's curve reaches only the nodes its pose flows through.
 

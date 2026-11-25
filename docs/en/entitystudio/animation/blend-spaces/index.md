@@ -139,7 +139,7 @@ The built-in player's `locomotion` uses **Exponential**: 0.3 s on its speed axis
 
 ## Samples
 
-**N Blend Samples** lists every sample as a group named after its clip and its number: `walk_forward (2)`. The selected sample's group is open; the others are folded.
+**N Blend Samples** lists every sample as a group named after its clip and its place in the list, counted from 0: placed in the order of [Making One](#making-one), `walk_forward` is `walk_forward (1)`. The selected sample's group is open; the others are folded.
 
 | Row | What it does |
 | --- | --- |
@@ -190,7 +190,7 @@ First, each axis is measured as a fraction of its range: 0 at **Minimum**, 1 at 
 
 | Layout | Samples blended at a point |
 | --- | --- |
-| 1D | The two samples either side, by distance. At speed 3 in `locomotion`, half `walk_forward` (2) and half `trot_forward` (4). Past the last sample, that sample alone |
+| 1D | The two samples either side, by distance. At speed 3 in `locomotion`, half `walk_forward` (at 2) and half `trot_forward` (at 4). Past the last sample, that sample alone |
 | 2D | The samples are joined into triangles, drawn as the grey lines. Inside a triangle, its three corners share the blend by how close the point is to each. Never more than three samples at once |
 | 2D, point outside every triangle | The two ends of the nearest edge |
 | 2D with fewer than three samples, or all on one line | Blended along that line, as a 1D space |
@@ -213,11 +213,11 @@ The same weights blend everything else the samples carry:
 
 All samples of a blend space share one position in their cycle, as a fraction from 0 to 1. Each sample plays at that fraction of its own length: when the walk is a quarter of the way through its cycle, so is the trot.
 
-The cycle moves at a speed set by the blend. Its length is the samples' lengths averaged by their weights. Say `walk_forward` lasts 1.2 s and `trot_forward` 0.7 s: halfway between them the cycle lasts 0.95 s, and both clips go once round in that time, the walk a little faster than its own pace and the trot a little slower.
+The cycle moves at a speed set by the blend. Its length is the samples' lengths averaged by their weights. `walk_forward` lasts about 0.82 s and `trot_forward` about 0.9 s: halfway between them both go round in about 0.86 s, the walk a little slower than its own pace and the trot a little faster.
 
 | Because of the shared cycle | So |
 | --- | --- |
-| The samples stay at the same point of their stride | Clips must put their footfalls at the same fraction of their cycle. The moving clips of `es_player.glb` all start their loop at the same point of the stride, so they line up as they are |
+| The samples stay at the same point of their stride | Clips must be at the same point of the stride at the same fraction of their cycle. The moving clips of `es_player.glb` all start their loop at the same point (the middle of the left foot's stance), so they line up as they are. Their touchdowns do not fall at quite the same fractions, see [Sync Markers](../clips/sync-markers.md#why-markers) |
 | The fraction is all that counts | [Sync markers](../clips/sync-markers.md) on the clips are not used between the samples of one blend space |
 | The blend space owns the cycle | It always loops, whatever its clips' **Loop** says |
 | **Play Rate** on the node scales the cycle | Every sample, its notifies, curves and travel speed up or slow down together, and stay in step |

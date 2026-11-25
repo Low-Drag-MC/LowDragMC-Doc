@@ -237,7 +237,7 @@ Saving `my_anim` itself rebuilds the whole blueprint: the base starts over, with
 | **Layer Overlay** is empty | Each layer runs its own body in this blueprint |
 | An overlay declares none of the layers the graph calls | Nothing changes; the log says `layer overlay '…' implements none of the layers this graph calls (names and input poses must match)`, once |
 | An overlay matches some layers but not others | It fills the ones that match; the others keep their own bodies, and nothing is logged about them |
-| An overlay's asset cannot be found | The layers keep their own bodies, with nothing in the log. It is linked as soon as the asset turns up |
+| An overlay's asset cannot be found | The layers keep their own bodies; the log says once `layer overlay '…' was not found, or has no compiled graph; the layers it would fill keep their own bodies`. It is linked as soon as the asset turns up |
 | An overlay has errors | Not linked; the log says it failed to compile, or failed to load |
 | An overlay's clips are made for another rig | It is linked and played on this rig: the bones this rig lacks are left out, one log line each (`layer overlay '…': clip …: joint not in skeleton: …`) |
 | The layer's own **Output Pose** is not wired | The rest pose, with a warning in the layer's tab. A new layer starts like this: its **Input Pose** is not wired to its **Output Pose** |

@@ -1,6 +1,6 @@
 # Anim Graph Node Reference
 
-Every node the Anim Graph's **Add Node** offers, grouped as **Add Node** groups them, with every pin and setting. For how the graph runs, pins, sync groups and the shared **Alpha** settings, read [The Anim Graph](./index.md) first.
+Every node of the Anim Graph, grouped as **Add Node** groups them, with every pin and setting: the nodes **Add Node** offers, plus **Output Pose**, **Result** and **Entry**, which come with their graph, and **State Machine**, which comes from the right-click menu. For how the graph runs, pins, sync groups and the shared **Alpha** settings, read [The Anim Graph](./index.md) first.
 
 | Group | Nodes |
 | --- | --- |
@@ -54,7 +54,7 @@ It owns a playhead: it remembers where it is between frames, advances by the fra
 | Pin | Type | Default | Is |
 | --- | --- | --- | --- |
 | **Clip** (in, when pinned) | Clip | the row's clip | Which clip, from a Clip variable |
-| **Loop** (in, when pinned) | Bool | on if the row said **Loop** | On loops, off plays once |
+| **Loop** (in, when pinned) | Bool | what the row said: on for **Loop**, off for **Once**, the clip's own **Loop** under **Use Clip's Setting** | On loops, off plays once |
 | **Start Position** (in, when pinned) | Float | the row's value | Seconds into the clip to start at |
 | **Play Rate** (in) | Float | 1 | A multiplier on time. 1 is the clip's own speed, 0.5 half, negative backwards |
 | **Pose** (out) | Pose | | The clip's pose at the playhead |
@@ -64,8 +64,8 @@ It owns a playhead: it remembers where it is between frames, advances by the fra
 | **Clip** | none | Which clip. Pinnable |
 | **Loop** | **Use Clip's Setting** | **Use Clip's Setting**, **Loop** (start again at the end) or **Once** (rest on the last frame, what a state leaving on Exit Time wants). Pinnable |
 | **Start Position** | 0 | Seconds into the clip to begin, each time it starts. Used to desynchronise two copies of the same idle so a crowd does not breathe in unison. Pinnable |
-| **syncGroup** | blank | The sync group it plays in, see [Sync Groups](./playing-clips-and-blend-spaces.md#sync-groups-and-markers) |
-| **syncRole** | **Can Be Leader** | **Can Be Leader** or **Always Follower** |
+| **Sync Group** | blank | The sync group it plays in, see [Sync Groups](./playing-clips-and-blend-spaces.md#sync-groups-and-markers) |
+| **Sync Role** | **Can Be Leader** | **Can Be Leader** or **Always Follower** |
 
 ::: warning
 No clip is an error: `Sequence Player has no clip assigned`.
@@ -88,9 +88,9 @@ This is how locomotion is built. The asset lays clips out on a grid (speed again
 | Setting | Default | Is |
 | --- | --- | --- |
 | **Blend Space** | none | Which blend space. Pinnable |
-| **syncGroup**, **syncRole** | blank, **Can Be Leader** | As on the Sequence Player |
+| **Sync Group**, **Sync Role** | blank, **Can Be Leader** | As on the Sequence Player |
 
-More in [The Anim Graph](./playing-clips-and-blend-spaces.md#blend-space) and [Blend Spaces](../../blend-spaces/index.md).
+More in [Playing Clips and Blend Spaces](./playing-clips-and-blend-spaces.md#blend-space) and [Blend Spaces](../../blend-spaces/index.md).
 
 ### Blend
 
@@ -142,7 +142,7 @@ The difference from a plain Blend is memory: it holds a weight for each pose and
 | **Blend Type** › **Blend Profile** | (none) | A blend profile from the skeleton, to fade some bones faster than others |
 | **Blend Type** › **Separate Profile For False** | Off | Fade into **False** with a profile of its own |
 | **Blend Type** › **Blend Profile For False** | (none) | That profile, read only when the row above is on |
-| **Option** › **Child Update Mode** | **Default** | What the pose not shown does, see [Blending](./blending.md#blend-poses-by-bool) |
+| **Option** › **Child Update Mode** | **Default** | What the pose not shown does, see [Child Update Mode](./blending.md#child-update-mode) |
 
 ### Blend Poses by Int
 
@@ -188,7 +188,7 @@ Full detail in [Layered Blend Per Bone](./blending.md#layered-blend-per-bone).
 
 Works out a branch once and stores it under a name.
 
-For a pose several places need. Without it, one branch wired into three inputs is worked out three times, and a Sequence Player in it is three playheads drifting apart. Titled `Save Cached Pose: <name>`.
+For a pose several places need. A pose output feeds only one input (a second wire is an error), so without it the branch has to be built again for each place, and a Sequence Player in each copy is its own playhead, drifting apart from the others. Titled `Save Cached Pose: <name>`.
 
 | Pin | Type | Is |
 | --- | --- | --- |
@@ -214,8 +214,8 @@ Reads back a pose a **Save Cached Pose** stored this frame.
 | --- | --- | --- |
 | **Cache Name** | `Cache` | Which cache to read |
 
-::: info
-Reading a name nothing saved this frame gives the rest pose, not last frame's pose.
+::: warning
+A name no **Save Cached Pose** in this graph saves is a compile error, not a pose: `unknown cached pose: '…'`. See [Cached Poses](./blending.md#cached-poses).
 :::
 
 ### Slot
@@ -233,7 +233,7 @@ Attacks, hit reactions and emotes are montages, and a montage plays into a slot.
 | --- | --- | --- |
 | **Slot Name** | `DefaultSlot` | Which slot. A montage names the same one |
 
-See [Montages and Slots](../../montages/index.md).
+See [Slots and Groups](../../montages/slots-and-groups.md).
 
 ### Apply Additive
 
@@ -282,15 +282,15 @@ A blend space sampled by two numbers and applied as a mesh-space additive, which
 | --- | --- | --- | --- |
 | **Blend Space** (in, when pinned) | Blend Space | the row's asset | Which blend space, from a variable |
 | **Base** (in) | Pose | | The pose to lean |
-| **X** (in) | Float | 0 | The blend space's horizontal axis: usually yaw, how far the look is turned from where the body faces |
-| **Y** (in) | Float | 0 | Its vertical axis: usually pitch |
+| **X** (in) | Float | 0 | The blend space's horizontal axis, in its own units: pitch on a one-axis space such as `bow_aim`, yaw (how far the look is turned from where the body faces) on a two-axis one |
+| **Y** (in) | Float | 0 | Its vertical axis: pitch on a two-axis space. Ignored by a one-axis space |
 | **Alpha** (in) | Float | 1 | How much of the lean, 0 to 1 |
 | **Pose** (out) | Pose | | The leaned pose |
 
 | Setting | Default | Is |
 | --- | --- | --- |
-| **Blend Space** | none | A blend space of **Mesh space rotation** additive clips. Pinnable |
-| **syncGroup**, **syncRole** | blank, **Can Be Leader** | As on the Sequence Player |
+| **Blend Space** | none | A blend space of **Mesh space rotation** additive clips. Pinnable. Empty is a compile error |
+| **Sync Group**, **Sync Role** | blank, **Can Be Leader** | As on the Sequence Player |
 
 It has no **Play Rate**: its samples are poses at angles, not cycles. A blend space of ordinary clips here is reported in the game log when the blueprint loads. Building one: [Aim Offsets](../../blend-spaces/aim-offsets.md).
 
@@ -347,7 +347,7 @@ See [State Machines](./state-machines.md).
 
 ## Pose › Skeletal Controls {#pose-skeletal-controls}
 
-Nodes that move bones directly, after the clips are blended. They all share these pins and settings:
+Nodes that move bones directly, after the clips are blended. Nearly all share these pins and settings. **Observe Bone** has no alpha (it writes nothing); **Anim Dynamics** has a plain **Alpha** pin, with no **Alpha Input Type** and no **Performance**.
 
 | Pin | Type | Is |
 | --- | --- | --- |
@@ -360,7 +360,7 @@ Nodes that move bones directly, after the clips are blended. They all share thes
 | **Alpha** | **Alpha Input Type** and its rows, see [Alpha](./index.md#alpha) |
 | **Performance** › **LOD Threshold** | The last screen-size bracket the control still runs at; -1 (default) is every bracket |
 
-Each node's own settings are in [Skeletal Controls and IK](./skeletal-controls.md). Below, their purpose and their own pins.
+Each node's own settings are on [Skeletal Controls](./skeletal-controls.md) (Modify Bone, Look At, Apply Limits, Observe Bone), [IK](./ik.md), [Feet and Warping](./feet-and-warping.md) (Foot Placement, Stride and Orientation Warping) and [Physics Nodes](./physics-nodes.md) (Anim Dynamics, Rigid Body). Below, their purpose and their own pins.
 
 ### Modify Bone
 
@@ -444,7 +444,7 @@ Turns the lower body onto the direction of travel and the spine back, so one for
 | **Clip Time** | Float | 0 | Where in that clip the playhead is |
 | **Target Time** | Float | 0.8 | Seconds ahead to read the clip's root motion. A pin from the start |
 
-Which pins it reads depends on its mode: see [Skeletal Controls](./skeletal-controls.md).
+Which pins it reads depends on its mode: see [Orientation Warping](./feet-and-warping.md#orientation-warping).
 
 ### Stride Warping
 
@@ -516,7 +516,7 @@ Reads a number variable: Float, or Int.
 
 | Pin | Type | Is |
 | --- | --- | --- |
-| **Value** (out) | Float | The variable's value now |
+| **Value** (out) | Float, or Int for an `int` variable | The variable's value now |
 
 ### Get Vector Variable
 
@@ -612,7 +612,7 @@ Cosine of an angle in degrees. Pins as [Absolute](#absolute).
 
 ### Atan2 (deg) {#atan2}
 
-The angle, in degrees, of the direction (**A**, **B**): `atan2(A, B)`, the inverse of Sin and Cos together.
+The angle, in degrees, whose sine side is **A** and cosine side is **B**: `atan2(A, B)`, the inverse of Sin and Cos together. For a direction (x, z) measured from +Z, wire x into **A** and z into **B**.
 
 Two inputs rather than one so it knows which quarter the direction is in: a single ratio cannot tell north-east from south-west, and a body turned 180° the wrong way is the usual symptom.
 

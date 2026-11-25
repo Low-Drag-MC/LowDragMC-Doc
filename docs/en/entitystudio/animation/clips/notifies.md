@@ -140,7 +140,7 @@ The plainest kinds: a name, and nothing else. They do nothing themselves; the An
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Name** | `Notify` | What the Event Graph hears it as. **On Animation Notify** (for a **Notify**) and **On Anim Notify State Begin / Tick / End** (for a **Notify State**) run when their **Notify** option matches the name exactly, or is empty |
+| **Name** | `Notify` | What the Event Graph hears it as. **On Animation Notify** (for a **Notify**) and **On Anim Notify State Begin / Tick / End** (for a **Notify State**) run when their `notify` option matches the name exactly, or is empty |
 
 Use them for anything the blueprint decides: set a variable while a window is open, count steps, switch a layer.
 
@@ -252,7 +252,7 @@ The script answers with these entries:
 | **Anim Notify State Tick** | Every update inside it | **Name**, **Entity**, **Frame Delta** (clip time this update covered) |
 | **Anim Notify State End** | When it closes | **Name**, **Entity**, **Reached End** (false when cut short) |
 
-Each entry has a **Notify** option: a name to react to, or empty for every notify that names this script. **Entity** is the animated entity, and empty in the editor's preview.
+Each entry has a `notify` option: a name to react to, or empty for every notify that names this script. **Entity** is the animated entity, and empty in the editor's preview.
 
 ::: warning
 One script runs for every entity playing the clip: keep no per-entity state in its variables.
@@ -264,7 +264,7 @@ A script notify fires on every side that plays the animation: on a montage that 
 
 **Montage Notify**, **Montage Notify Window**, **GameplayCue (Burst)** and **GameplayCue (Looping)** are offered only in the montage editor's notify menus: they are about a montage being played, which a clip alone is not. Their settings, who hears them, and the **Branching Point** setting every montage notify has are on [Montage Notifies and Curves](../montages/notifies-and-curves.md). The montage events that hear them are on [Montage Events](../montages/events.md).
 
-**Combo Cancel Point** and **Interruptible Window** are montage only as well; they are listed with the combat windows below.
+**Combo Cancel Point** and **Interruptible Window** are montage only as well; they are used by combo moves and abilities, see the gameplay chapter. <!-- check: link the gameplay chapter's combo and ability pages once they exist -->
 
 ## Combat and Gameplay Windows
 
@@ -278,8 +278,8 @@ These drive combat and movement rather than sound or sight. Each has many settin
 | **Input Lock Window** | Window | Clip, montage | The body may not walk, jump or crouch inside it; can end the move when the body moves after it |
 | **Turn Window** | Window | Clip, montage | How the body turns inside it: not at all, toward its movement, toward where its controller looks, or toward a warp target |
 | **Combo Window** | Window | Clip, montage | A press inside it goes on to the next move of a combo |
-| **Combo Cancel Point** | Point | Montage | Where a combo move goes on to the next one |
-| **Interruptible Window** | Window | Montage | Which abilities may cut the move short inside it |
+| **Combo Cancel Point** | Point | Montage | Used by combo moves, see the gameplay chapter |
+| **Interruptible Window** | Window | Montage | Used by abilities, see the gameplay chapter |
 | **Input Context Window** | Window | Clip, montage | Adds an input context to the player's keys for the window |
 | **Motion Warping** | Window | Clip, montage | Bends the animation's travel so it ends on a named warp target |
 | **Root Motion Scale** | Window | Clip, montage | Multiplies the animation's travel per axis: a lunge that goes twice as far |
@@ -341,7 +341,7 @@ A crossing is checked against the trigger settings in this order, and the first 
 | **On Anim Notify State Tick** | Every update inside it | **Name**, **Frame Delta** |
 | **On Anim Notify State End** | It leaves, or the animation stops inside | **Name**, **Reached End** |
 
-Each has a **Notify** option. Set it to one name, or leave it empty to run for every notify and branch on **Name**. Place as many as you need. They run on the game thread once the update's animation work is done, never in the middle of working out the pose.
+Each has a `notify` option. Set it to one name, or leave it empty to run for every notify and branch on **Name**. Place as many as you need. They run on the game thread once the update's animation work is done, never in the middle of working out the pose.
 
 <figure style="max-width: 640px">
 <img src="/assets/entitystudio/animation/notify-event-graph.webp" alt="An Event Graph with three entries: On Animation Notify with its notify set to FootDown, and On Anim Notify State Begin and End both set to Swing, beside Event Update">
@@ -395,9 +395,7 @@ In a blend, both walk and trot play their footsteps. Raise **Trigger Weight Thre
 
 ### Sync Groups
 
-Players in the same sync group move in step (see [Sync Markers](./sync-markers.md)). One of them leads, normally the one that counts most in the blend. By default **only the leader's notifies fire**: with walk and trot in one group, you hear one set of footsteps, and they land together.
-
-Turn **Trigger On Follower** on for a notify that must fire from every member. When a blend space leads the group, every member counts as leading.
+In a sync group, by default **only the leader's notifies fire**: with walk and trot in one group you hear one set of footsteps, and **Trigger On Follower** makes a notify fire from followers too. Who counts as the leader for this, a blend space leading included: [Notifies in a Group](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#notifies-in-a-group).
 
 ### Montages
 
@@ -406,6 +404,18 @@ A clip's notifies also fire when the clip plays as a segment of a montage, at th
 ### Branching Points
 
 A notify on a clip is always queued: noted during the update and fired after it, with everything else. Only a notify on a montage's own notify tracks can be a **branching point**, fired at its exact frame from inside the montage's step so its handler can jump to a section or stop the montage on that frame. See [Montage Notifies and Curves](../montages/notifies-and-curves.md).
+
+## Example: Footsteps on `walk_forward`
+
+`walk_forward` puts its right foot down at frame 6 and its left at frame 18.
+
+1. Right-click `walk_forward` in the `es_player` cache → **Create Editable Copy**, and open the copy.
+2. Right-click the notify track `1` at frame 6 → **Add Notify...** → **Play Sound**. In the **Inspector**: **Sound** `minecraft:block.stone.step`, **Bone** `foot_r`.
+3. Do the same at frame 18, with **Bone** `foot_l`. Or copy the first one (**Ctrl+C**), move the playhead to frame 18, **Ctrl+V**, and change its **Bone**.
+4. On both, open **Trigger Settings** and set **Trigger Weight Threshold** to 0.5: a step plays only while this clip makes up at least half of the pose, so a blend with the trot does not play two sets of steps.
+5. **Save**. Play the preview: each step sounds as its foot lands. Use the copy wherever the walk plays, such as in place of `walk_forward` in the `locomotion` blend space.
+
+<!-- media: video, notify-footsteps, the copy of walk_forward in the clip editor: right-click the track at frame 6 → Add Notify → Play Sound, Sound minecraft:block.stone.step, Bone foot_r; Ctrl+C, playhead to 18, Ctrl+V, Bone foot_l; Trigger Settings → Trigger Weight Threshold 0.5 on both; Play: the two bars light yellow as the feet land, with sound -->
 
 ## Next
 

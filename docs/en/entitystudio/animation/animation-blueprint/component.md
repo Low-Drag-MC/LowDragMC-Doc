@@ -62,19 +62,19 @@ Attacks and traces pass through a ragdoll for now, whatever its preset.
 | --- | --- | --- |
 | **Blueprint** | None | The Animation Blueprint it runs. Changing it while the entity runs starts the new one with its own variables, at their defaults |
 | **Skeleton** | None | The rig the blueprint plays on. Required, see above |
-| **Layer Overlay** | Empty | Blueprints that fill this blueprint's animation layers. Changing it never restarts the blueprint. See [Animation Layers](./layers.md#filling-a-layer-from-another-blueprint) |
+| **Layer Overlay** | Empty | Blueprints that fill this blueprint's animation layers. Each layer is filled by the overlay that implements it; when two implement the same layer, the one lower in the list fills it. Changing it never restarts the blueprint. See [Animation Layers](./layers.md#filling-a-layer-from-another-blueprint) |
 | **Speed** | 1 | Plays everything faster or slower: the graph, montages, and the Event Graph's **Delta Time**. 2 is twice as fast, 0 freezes it |
 
 ### Performance and Server
 
 | Row | Default | What it does | Pitfall |
 | --- | --- | --- | --- |
-| **Server Pose Evaluation** | **Never** | Whether the server poses this entity while a montage plays. **Never**: the server still advances montages, fires their notifies and moves the body by their root motion, with no pose. **While a Montage Plays**: the montage is laid over the rest pose on the server, so an object on a bone (a sword, a hit box) is where the animation puts it, for hit tests | The Anim Graph under the montage is not run on the server: during the blend in and out, the server's pose differs from what players see; the middle matches |
-| **Update Rate Optimization** | Off | The smaller the entity is on screen, the less often its pose is worked out, with the frames between blended. For crowds | Leave it off for animation that drives gameplay: root motion travels the same distance in coarser steps, and notifies can land up to two frames late. Never applies in the editor's preview |
+| **Server Pose Evaluation** | **Never** | Whether the server poses this entity while a montage plays. **Never**: the server still advances montages, fires their notifies and moves the body by their root motion, with no pose. **While a Montage Plays**: the montage is laid over the rest pose on the server, so an object on a bone (a sword, a hit box) is where the animation puts it, for hit tests | The Anim Graph under the montage is not run on the server: during the blend in and out, the server's pose differs from what players see; the middle matches. Costs the server one pose per entity per tick while a montage plays |
+| **Update Rate Optimization** | Off | The smaller the entity is on screen, the less often its pose is worked out, with the frames between blended. For crowds | Leave it off for animation that drives gameplay: root motion travels the same distance in coarser steps, and notifies can land up to two frames late. Never applies in the editor's preview. See [Update Rate Optimization](./debugging-and-performance.md#update-rate-optimization) |
 | **Pose Graph on Worker** | On | The Anim Graph is worked out on a worker thread, beside the game | Turn it off only for a custom node written in Java that reaches outside its own entity |
-| **Event Graph on Worker** | On | The Java Updates and the Event Graph run on a worker thread too, when every node in them allows it | Turn it off when a node writes something shared (spawns a particle, plays a sound, changes another entity), and while debugging the graph. Turning it off leaves **Pose Graph on Worker** as it is |
+| **Event Graph on Worker** | On | The Java Updates and the Event Graph run on a worker thread too, when everything in them allows it | Some nodes and Java Updates keep it on the main thread anyway (**Vanilla Player** does), and some writers need it off: see [Worker Threads](./index.md#worker-threads) |
 
-See [Worker Threads](./index.md#worker-threads) and [Debugging and Performance](./debugging-and-performance.md#performance).
+What each of these costs and saves: [Debugging and Performance](./debugging-and-performance.md#performance).
 
 ### Blueprint Overrides
 
@@ -107,25 +107,7 @@ What scripts (and the blueprint's own Event Graph) can call on the **Animation B
 
 ### Montages
 
-`montage` below is a montage asset, such as `swing`. Where it may be left empty, empty means "whichever is playing" or "every one".
-
-| Function | Takes | Does | Gives |
-| --- | --- | --- | --- |
-| **Montage Play** | The montage, a play rate (1), what to give back (its length, or how long it plays at that rate), a start time in seconds, whether to stop every other montage in its group first (yes) | Plays it, with nothing to call back. For a notify's script; **Play Montage** is the one that waits for it to end | Its length or its duration; 0 if nothing played |
-| **Montage Stop** | A blend-out time (below 0: the montage's own), the montage | Blends it out; empty: every playing one | |
-| **Montage Jump To Section** | A section name, the montage | Jumps a playing montage to that section | |
-| **Montage Set Next Section** | A section, the section to follow it, the montage | Changes which section plays next: a combo's next swing. Empty next section: none follows. A name that is not a section is refused | |
-| **Montage Is Playing** | The montage | | Whether it plays and is not blending out; empty: whether any does |
-| **Montage Is Active** | The montage | | Whether it is on and not blending out, paused or not |
-| **Is Any Montage Playing** | | | Whether any montage is on at all, paused or blending out included |
-| **Montage Set Play Rate** | The montage, a new rate (1; below 0 plays backwards) | Changes the speed of one already playing; empty: every one | |
-| **Montage Get Play Rate** | The montage | | Its speed; 0 when not playing |
-| **Montage Get Position** | The montage | | Where it is, in seconds; 0 when not playing |
-| **Montage Set Position** | The montage, a position in seconds | Moves it there | |
-| **Montage Get Current Section** | The montage | | The section it is in; empty when not playing |
-| **Is Montage Window Open** | A notify name | | Whether a **Montage Notify Window** of that name is open on any montage: "may this be cut short now?" |
-
-A montage name the library cannot find drops the call, with a line in the log. See [Montages and Slots](../montages/playing.md).
+The montage functions (**Montage Play**, **Montage Stop**, **Montage Jump To Section**, **Montage Set Next Section**, **Montage Is Playing**, **Montage Is Active**, **Is Any Montage Playing**, the play rate and position getters and setters, **Montage Get Current Section**, **Is Montage Window Open**) are listed with every pin on [Playing a Montage](../montages/playing.md#component-functions).
 
 ### Others
 

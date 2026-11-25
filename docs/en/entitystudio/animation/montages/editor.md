@@ -31,8 +31,7 @@ A new montage starts as:
 | **Auto Blend Out** | On |
 
 ::: warning A 0.3 s swing with 0.25 s blends
-`swing_right` lasts 0.3 s. With the default blends the montage starts blending out 0.25 s before its end, at 0.05 s, long before it has blended in: the swing never gets past about a tenth of its weight. For a short move, shorten the blends, for example **Blend In** 0.05 and **Blend Out** 0.1. See [Short Montages](./blending.md#short-montages).
-<!-- check: confirm in the preview that `swing` with the default 0.25 / 0.25 blends barely shows (MontageInstance.advance starts the auto blend out when 0.25 s remain) -->
+With the default blends, `swing` (one 0.3 s `swing_right`) starts blending out before it has blended in and barely shows. Shorten the blends for a short move: see [Short Montages](./blending.md#short-montages).
 :::
 
 Montages are never imported: you make every one, so every one you make is editable. A montage that is not a file of your project, such as one a mod registers in Java, opens **Read-only**.

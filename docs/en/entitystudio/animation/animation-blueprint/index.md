@@ -79,29 +79,33 @@ The pose, the Event Graph and the Java Updates only run for an entity that was d
 | Montages | Played and blended | Played too, on the tick: they fire their notifies and move the body by their root motion there |
 | Variables | Set by the Event Graph each frame | Set by scripts and commands; sent to the players only if ticked **Replicate** |
 
-The server keeps montages in step: when a montage is played, the server's copy advances on the same clock, so a hit window opens on the server when the animation says. By default the server has no pose at all; **Server Pose Evaluation** → **While a Montage Plays** gives it one while a montage plays, for hit tests against a hand or a weapon. See [The Component](./component.md#performance-and-server) and [Montages and Slots](../montages/index.md).
+The server keeps montages in step: when a montage is played, the server's copy advances on the same clock, so a hit window opens on the server when the animation says. By default the server has no pose at all; **Server Pose Evaluation** → **While a Montage Plays** gives it one while a montage plays, for hit tests against a hand or a weapon. See [The Component](./component.md#performance-and-server) and [Montages](../montages/index.md).
 
 ## Worker Threads
 
-Working out poses for many entities is spread over worker threads, beside the game. Two switches on the component control it, both on by default:
+Working out poses for many entities is spread over worker threads, beside the game; the main thread waits for them at the end of the frame. Two switches on the component control it, both on by default. This section is where threads are explained; the other pages link here.
 
 | Switch | Moves to a worker | Turn it off when |
 | --- | --- | --- |
 | **Pose Graph on Worker** | The Anim Graph: states, blends, playheads, skeletal controls | A custom node written in Java reaches outside its own entity |
-| **Event Graph on Worker** | The Java Updates and the Event Graph, together with the pose | A node in the Event Graph writes something shared: spawns a particle, plays a sound, changes another entity. Also while debugging the graph |
+| **Event Graph on Worker** | The Java Updates and the Event Graph, together with the pose | A node in the Event Graph writes something shared: spawns a particle, plays a sound, changes another entity, fills a cache in Java. Also while debugging the graph. Turning it off leaves **Pose Graph on Worker** as it is |
 
-Even with **Event Graph on Worker** on, the Event Graph stays on the main thread when:
-
-| Reason | Example |
+| Safe on a worker | Keeps the whole Event Graph on the main thread, even with **Event Graph on Worker** on |
 | --- | --- |
-| A node in it says it may not leave the main thread | **Montage Play**, and other component functions that change things |
-| It uses a script's waiting or listening nodes | A wait, a timer, **Bind Event**, a **Custom Script Event** |
-| A picked Java Update is not ready for a worker | Depends on the Java Update |
-| A blueprint linked in through **Layer Overlay** has such an Event Graph | The whole tree then stays together |
+| Reading the world, the entity, its movement | A node that says it may not leave the main thread: **Montage Play**, **Montage Is Playing** and most other component functions, even the ones that only ask |
+| Variables, maths, **Interp To**, **Previous Value**, **Calculate Direction** | A script's waiting or listening nodes: a wait, a timer, **Bind Event**, a **Custom Script Event** |
+| | A picked Java Update that is not ready for a worker. **Vanilla Player** is not: every blueprint that picks it (the built-in player's, `my_anim`) runs its Java Updates and Event Graph on the main thread |
+| | A blueprint linked in through **Layer Overlay** that has such an Event Graph: the base and its overlays go to a worker together or not at all |
 
-The log says which node kept it there: `Event Graph stays on the render thread: it contains '…'`. Reading the world, the entity or its movement is always safe from a worker.
+| Also | |
+| --- | --- |
+| The log | Says once per blueprint which node kept it there: `Event Graph stays on the render thread: it contains '…'`. A Java Update keeps it there without a log line. Nothing breaks; it costs a little time |
+| A node that says it is safe | May still write something shared. For such a node, turn **Event Graph on Worker** off |
+| A blueprint's first run | Its Event Graph runs on the main thread first; it may move to a worker from the next frame |
+| Debugging Java | Turn both switches off while stepping through a Java Update or a custom node in a Java debugger: a breakpoint on a worker stops whichever thread reaches it |
+| Always on the main thread | **Event Post Evaluate Animation**, the notify events and the montage events, after the worker is done |
 
-**Event Post Evaluate Animation** and the notify events always run on the main thread, after the worker is done.
+From Java, both switches can be changed while the entity runs: see [The Component's Settings](./debugging-and-performance.md#the-component-s-settings).
 
 ## Compiling
 
@@ -113,7 +117,7 @@ There is no compile button. Every change re-checks the whole blueprint at once, 
 | `Warning: …` | It plays, but something does nothing: an unconnected pose input, a node nothing reads |
 | `Error: 2 error(s) inside this blueprint's animation layers — open the layer's tab to see them` | Shown on the **Main Anim Graph**: an error sits in a layer's own tab |
 
-Each message shows in the tab of the graph its node is in. A bone name that is not on the rig is reported too.
+Each message shows in the tab of the graph its node is in. A bone name that is not on the rig is reported too. Every message of a pose graph: [When the Graph Complains](./anim-graph/index.md#when-the-graph-complains).
 
 ## What Is Saved
 

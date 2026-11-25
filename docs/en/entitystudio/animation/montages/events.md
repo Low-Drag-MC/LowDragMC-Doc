@@ -63,22 +63,13 @@ flowchart LR
 | --- | --- |
 | **On Montage Started** | At once, inside the play call: before **Play Montage**'s next node runs |
 | **On Montage Blending Out**, **On Montage Blended In**, **On Montage Section Changed**, **On Montage Ended** | After every montage of the body has been advanced for the update, in that order. A listener never sees a montage half way through its step |
-| **On Montage Notify Begin / End** | When the notify is delivered: on its exact frame, inside the montage's step (both montage notify types are [branching points](./notifies-and-curves.md#branching-points)) |
+| **On Montage Notify Begin / End** | When the notify is delivered: on its exact frame, inside the montage's step (both montage notify types are [branching points](./notifies-and-curves.md#branching-points)). An **Attack Window** is delivered with the other notifies after the update, unless its **Branching Point** is on |
 
 Within one update, several events can arrive together: a short montage can blend out and end on the same update another montage blends in.
 
 ## Interrupted, by Cause
 
-| Ended by | **Interrupted** |
-| --- | --- |
-| Reaching the end of a section that leads nowhere | False |
-| **Montage Stop**, an ability's **Montage Stop**, its ability ending or cancelled | True |
-| Another montage of its group, or another root-motion montage, starting | True |
-| On another player's game: the server stopped it, or no longer lists it | True |
-| A player's predicted play refused by the server | True |
-| The Animation Blueprint component disabled, or its blueprint rebuilt | **On Montage Ended** at once, with no **On Montage Blending Out** before it <!-- check: MontagePlayer.terminateAll ends plays with the interrupted flag as it stood, so a montage that was never stopped reports Interrupted false here (and Play Montage says On Completed); confirm this is intended --> |
-
-See [Ways a Montage Ends](./blending.md#ways-a-montage-ends) for the blends each one uses.
+**Interrupted** is false only for a montage that reached the end of a section leading nowhere; a stop, a newcomer of its group or with root motion, its ability ending, or the server stopping or refusing it all say true. Every cause, with the blend each one ends over: [Ways a Montage Ends](./blending.md#ways-a-montage-ends).
 
 ## Where to Listen
 
@@ -95,9 +86,7 @@ See [Ways a Montage Ends](./blending.md#ways-a-montage-ends) for the blends each
 | Section changes, Started | No | Yes |
 | On a player's game, a montage the server played | No node to call back | Yes |
 
-::: tip Where to react
-The Animation Blueprint's Event Graph runs on the players' machines only, to drive the look. To make something happen in the game (damage in a window, the next combo step), listen in a Script on the prefab, which runs on the server too, and check you are on the server before applying it.
-:::
+Which notifies fire on which side, and why anything that must happen once goes behind **Switch Has Authority**: [Where Montage Notifies Fire](./notifies-and-curves.md#where-montage-notifies-fire).
 
 A script hears its own object's montages only: an event in the sword's script does not hear the montages of the character holding it, unless the sword's object is the character or contains its Animation Blueprint.
 

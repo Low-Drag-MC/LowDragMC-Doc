@@ -144,6 +144,6 @@ flowchart LR
 | The character folds in half | A **Not additive** clip under an Apply node, or an additive clip wired straight to the output | Check the game log; set **Additive** on the clip, or move it under an Apply node |
 | The additive is twice as strong as it should be, or the character leans in its rest pose | **Base Pose** is **Skeleton reference pose** but the clip was made from another pose | Measure from that pose: **Animation frame** or **Frame of this animation** |
 | An aim drifts as the body bends | A **Local space** aim | **Mesh space rotation**, under **Apply Mesh Space Additive** or an aim offset |
-| A curve on the additive clip reads near 0 | Curves become differences too: a curve keyed 1 on both the clip and its base reads 0 | Key it on the clip only, or read it from another clip |
+| A curve on the additive clip reads near 0 under **Apply Additive** | There, curves become differences too: a curve keyed 1 on both the clip and its base reads 0. (An additive montage adds the clip's curves as they are keyed, see [Additive and Dynamic Montages](../montages/additive-and-dynamic.md#rules)) | Key it on the clip only, or read it from another clip |
 | The clip editor shows the whole pose, not the difference | Expected: the keys are unchanged | Look at it in a graph, a blend space or a montage |
 | The clip looks different after its base clip was edited | **Scaled animation** and **Animation frame** read the base clip as it is now | Measure from the clip's own frame if it must not follow the base |

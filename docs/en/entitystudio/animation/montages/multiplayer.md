@@ -31,7 +31,7 @@ Play the montage from something that runs on the server: a Script's **Server RPC
 | Who sees it | Every player whose game has the body. A player who starts seeing the body later gets the montage at the position the server has it |
 | When it is sent | At once on every change (a play, a stop, a jump, a relink, a rate, a section boundary, an end), and once a second while anything plays |
 | What is sent, per play | The montage's reference, the play's id and prediction key, its position (to a thousandth of a second), rate, whether it is blending out and over how long, its section and every section's link |
-| Groups | Each player's copy starts it as the server did: the montages of its group there are stopped |
+| Groups | Each player's copy stops the montages of its group, even if the server played it with **Should Stop All Montages** off |
 
 ### What the Other Players' Games Do
 
@@ -83,7 +83,7 @@ flowchart LR
 | Taken back | Only when the server refuses an ability the player predicted: faded out over 0.25 s |
 
 ::: warning Without the key
-A montage played on both sides with no key is two plays to the player's game: the server's report arrives as a new play, which stops the player's own as interrupted (or plays beside it, in another group). Attacks then start twice and **On Interrupted** fires on the first.
+A montage played on both sides with no key is two plays to the player's game: the server's report arrives as a new play, which stops the player's own as interrupted. Attacks then start twice and **On Interrupted** fires on the first.
 :::
 
 ### Steering Ahead of the Server
@@ -101,6 +101,16 @@ A rate or link set by the server reaches the other players on its next report.
 
 ## Root Motion
 
+Who moves a body by a montage's travel depends on who played the montage and who steers the body:
+
+| Played | The travel |
+| --- | --- |
+| On the server, for a body the server moves (a mob) | Moved there; the players see it with the rest of the body's movement |
+| Predicted by the player steering the body, under a prediction key, and played on the server under the same key | Rides the player's movement requests, checked by the server as below |
+| On the steering player's game only | Runs there at first, but the server has no play to check it against: after half a second it takes the travel back and the player is pulled to where the server has the body. The log says why |
+| On the server only, for a body a player steers | The server moves the body. The player's own game does not predict that travel (it drops it, with a line in the log) and is corrected to the server's <!-- check: a server-only root-motion montage on a player-steered body: the owning client's copy has no prediction key, so MontageRootMotionBridge.carry drops the travel there and the server's move corrects the client; confirm this is the intended experience --> |
+| On another player's game (a copy it watches) | Never moved there: the server's movement is shown |
+
 The travel of a montage the steering player predicted rides that player's movement requests, so the player's game and the server start carrying the body on the same movement step. Only the timing is the player's to give: which montage, how fast and from where are checked against the server's own play under the same key.
 
 | The server | |
@@ -111,25 +121,19 @@ The travel of a montage the steering player predicted rides that player's moveme
 | Its play has not happened yet | The travel runs on the player's word, no faster than normal, for up to half a second, waiting for the server's play to bear it out |
 | Its play ended | The player's game has a second to say the travel ended too, then the server ends it itself |
 
-| Refused when | Logged as | Usual cause |
+| Refused when | The log line contains | Usual cause |
 | --- | --- | --- |
-| The request carries no key | No key | Played without a key: the server cannot hold it to anything |
-| The server's play under that key is another montage | Other montage | Two different montages passed |
-| No play under the key within half a second | Not played | The script did not send the **Key** to the server's **Play Montage** |
-| The play ended and no end followed within a second | Outlived | |
+| The request carries no key | `carried no prediction key` | Played without a key: the server cannot hold it to anything |
+| The server's play under that key is another montage | `is another montage` | Two different montages passed |
+| An earlier travel on this body was refused, and this one's play has not reached the server yet | `since an earlier travel on this body came to nothing` | The refusal before it: the server is waiting for a travel it can match on arrival |
+| No play under the key within half a second | `nothing there played it under prediction key` | The script did not send the **Key** to the server's **Play Montage** |
+| The play ended and no end followed within a second | `the owner's cancel did not follow` | |
 
-A refused travel is taken back: the player is pulled to where the server has the body. After a refusal the server runs nothing on that player's word again until a travel matches its play the moment it arrives. Each refusal is written to the log once per montage and reason.
+A refused travel is taken back: the player is pulled to where the server has the body. After a refusal the server runs nothing on that player's word again until a travel matches its play the moment it arrives. Each kind of refusal is written to the log once.
 
 ## Notifies on Each Side
 
-| | |
-| --- | --- |
-| Montage notifies fire | On the server and on every player's game that plays the montage |
-| Damage, spawning, anything that must happen once | Behind **Switch Has Authority**, so only the server does it |
-| Sounds, effects, gameplay cues | On players' games only; the server plays none |
-| Hit tests against a bone on the server | Need **Server Pose Evaluation** → **While a Montage Plays** on the component, see [The Component](../animation-blueprint/component.md#performance-and-server) |
-
-See [Where Montage Notifies Fire](./notifies-and-curves.md#where-montage-notifies-fire).
+Montage notifies fire on the server and on every player's game that plays the montage: anything that must happen once goes behind **Switch Has Authority**. Which notify does what on each side: [Where Montage Notifies Fire](./notifies-and-curves.md#where-montage-notifies-fire).
 
 ## What Is Not Sent
 

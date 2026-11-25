@@ -48,6 +48,10 @@ The node's title names the rig: `Control Rig: lean_rig`. Wire it like any skelet
 
 Either way, a curve the rig gives a value goes on from this node: whatever reads curves after it reads the rig's value. See [Curves](../../clips/curves.md).
 
+::: warning Readers during the update see last frame's rig value
+The rig runs when the pose is worked out, after the update has already been read. Whatever reads a curve during the update (**Get Curve Value** in the Event Graph, a **Blend**'s **Anim Curve Value**) gets the value the rig gave it on the frame before. Skeletal controls after the node, which read the pose flowing into them, get this frame's.
+:::
+
 ## Pins
 
 The **Pins** category lists the rig's input variables and its animatable controls, one tick box each. Tick one to give the node a pin for it.
@@ -99,13 +103,25 @@ The node has the **Alpha** and **Performance** categories every skeletal control
 At an alpha of 0, and past the **LOD Threshold**, the rig does not run at all: anything it simulates stands still meanwhile, and picks up from there when it runs again.
 :::
 
+## When It Does Nothing
+
+| Situation | What happens |
+| --- | --- |
+| The rig it names is not registered (a typo, a missing asset) | The pose passes through, and the log says once `control rig '…' is not registered; the node naming it does nothing` |
+| A ticked pin or a curve row names something the rig no longer has | Skipped, with a warning once in the log |
+| The rig fails while it runs | The pose passes through; the debugger's **Control Rig** section shows it stopped until it starts over |
+| No rig is chosen | The pose passes through |
+
 ## Example
 
 A rig `lean_rig` made for `es_player`, with a public number variable `Lean` that bends the spine sideways:
+
+<!-- check: lean_rig cannot be built from this wiki yet: there is no Control Rig asset or editor page. Link the Control Rig chapter's page that builds it once it exists -->
+
 
 1. Drag `lean_rig` from Resources onto `my_anim`'s Anim Graph, between the Slot and **Output Pose**.
 2. In **Pins**, tick `Lean`. The node grows a **Lean** pin.
 3. Add a Float variable `Lean` to the blueprint and wire it into the pin; or, to let the clips drive it, add a row to **Curves to Variables**: **Curve** `Lean`, **Variable** `Lean`, and key a `Lean` curve on the turning clips.
 4. Change `Lean` in **Preview Values** and watch the spine bend.
 
-To see the rig running inside a live entity, open the [Debugger](../../../editor/debugger.md): the Animation Blueprint section shows its Control Rig.
+To see the rig running inside a live entity, open the [Debugger](../../../editor/debugger.md): the **Animation Blueprint** component's tab has a **Control Rig** section, see [Control Rig](../debugging-and-performance.md#control-rig).
