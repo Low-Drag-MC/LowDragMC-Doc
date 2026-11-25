@@ -1,0 +1,13 @@
+title: Montages
+nav:
+  - index.md
+  - editor.md
+  - sections.md
+  - slots-and-groups.md
+  - blending.md
+  - additive-and-dynamic.md
+  - notifies-and-curves.md
+  - playing.md
+  - events.md
+  - root-motion.md
+  - multiplayer.md

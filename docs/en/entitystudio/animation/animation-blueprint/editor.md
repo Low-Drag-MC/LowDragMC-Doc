@@ -123,7 +123,7 @@ The skeleton an import makes is read only. To add blend profiles, copy the skele
 
 ### Root Motion Mode
 
-Root motion is the travel a clip carries: a walk that moves forward, a roll that ends a block away. See [Clips and Root Motion](../clips.md#root-motion).
+Root motion is the travel a clip carries: a walk that moves forward, a roll that ends a block away. See [Clips and Root Motion](../clips/root-motion.md).
 
 | Mode | Clips the graph plays | Montages |
 | --- | --- | --- |
@@ -174,7 +174,7 @@ Dropping a bone or a profile on empty canvas does nothing: drop it on the row th
 
 | Tab | Is |
 | --- | --- |
-| **Main Anim Graph** | The pose graph, ending in **Output Pose**. See [The Anim Graph](./anim-graph.md) |
+| **Main Anim Graph** | The pose graph, ending in **Output Pose**. See [The Anim Graph](./anim-graph/index.md) |
 | **Event Graph** | The script that sets variables, starting at **Event Update**. See [The Event Graph](./event-graph.md) |
 | A layer's name | An animation layer's own pose graph. Close it with its **×**; double-click the layer's row to open it again |
 
@@ -246,7 +246,7 @@ Every change checks the blueprint again; there is no compile step. See [Compilin
 | Move | Drag a node, or a selection |
 | Pan | Drag with the right or middle button |
 | Zoom | Scroll |
-| Go inside | Double-click a **State Machine** node, a state or a transition, see [State Machines](./state-machines.md) |
+| Go inside | Double-click a **State Machine** node, a state or a transition, see [State Machines](./anim-graph/state-machines.md) |
 | Delete | **Delete**, or right-click → **Delete** |
 | Copy, cut, paste, duplicate | **Ctrl+C**, **Ctrl+X**, **Ctrl+V** (at the mouse), **Ctrl+D** |
 

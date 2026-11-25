@@ -75,7 +75,7 @@ Select a state:
 
 ### State Notifies
 
-Each notify is a name delivered to the Event Graph's **On Animation Notify**, the same as a notify on a clip (see [Notifies](../notifies.md)). Leave a row blank for none.
+Each notify is a name delivered to the Event Graph's **On Animation Notify**, the same as a notify on a clip (see [Notifies](../../clips/notifies.md)). Leave a row blank for none.
 
 | Notify | Fires | Notes |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ A **blend profile** is a table on the skeleton giving some bones their own speed
 | **Time Factor** | Its share of **Blend Duration**: 0.5 arrives in half the time, with the same shape. 0 arrives at once |
 | **Weight Factor** | A multiplier on its share of the crossfade at each moment |
 
-Bones the profile does not list cross with the whole duration, as with no profile. Blend profiles are made in the skeleton's editor, see [Skeletons](../../assets-and-import/model-assets.md#skeletons).
+Bones the profile does not list cross with the whole duration, as with no profile. Blend profiles are made in the skeleton's editor, see [Skeletons](../../../assets-and-import/model-assets.md#skeletons).
 
 ::: warning
 - A profile on a transition with **Blend Duration** 0 changes nothing: a cut has no crossfade (the bar warns).
@@ -223,7 +223,7 @@ A rule is a small graph inside the transition, ending in **Result**. Double-clic
 | **AND**, **OR**, **NOT**, **Select** | Combining them | **Logic** |
 | **Add**, **Clamp**, **Absolute**… | Arithmetic | **Math**, **Vector**, **Functions** |
 
-See the [node reference](./nodes.md) for each.
+See the [node reference](./node-reference.md) for each.
 
 | Rule | Graph |
 | --- | --- |
@@ -319,7 +319,7 @@ Every state a running crossfade holds keeps playing, once a frame, at its share.
 
 ## Watching It Run
 
-While the preview runs (or while a live entity is debugged from the [Debugger](../../editor/debugger.md)), the machine shows what it is doing:
+While the preview runs (or while a live entity is debugged from the [Debugger](../../../editor/debugger.md)), the machine shows what it is doing:
 
 | You see | Means |
 | --- | --- |
@@ -396,7 +396,7 @@ flowchart LR
 | Land → Jump Start | `Falling` | Off | **Priority** 0: jumping again always wins |
 | Land → Locomotion | none | On, **Exit Time** 0.9 | **Priority** 1, **Blend Duration** 0.25 |
 
-`Falling` is a Bool variable the Event Graph sets each update from **Is Falling** on the entity's movement, see [Event Graph](./event-graph.md).
+`Falling` is a Bool variable the Event Graph sets each update from **Is Falling** on the entity's movement, see [Event Graph](../event-graph.md).
 
 Why it is built this way:
 
@@ -410,6 +410,6 @@ If the entity lands before `jump_start` has played to 90 %, it stays in Jump Sta
 
 ## Next
 
-- [Anim Graph node reference](./nodes.md): every node a state's graph can hold.
-- [Blend Spaces](../blend-spaces.md): what a Move state usually plays.
-- [Notifies](../notifies.md): receiving the state and transition notifies.
+- [Anim Graph node reference](./node-reference.md): every node a state's graph can hold.
+- [Blend Spaces](../../blend-spaces/index.md): what a Move state usually plays.
+- [Notifies](../../clips/notifies.md): receiving the state and transition notifies.

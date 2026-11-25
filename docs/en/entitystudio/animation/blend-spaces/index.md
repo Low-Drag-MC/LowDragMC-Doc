@@ -52,7 +52,7 @@ The preview plays what is in the editor, saved or not: move a sample and the pre
 | Restart | Starts the blend's cycle again from the beginning |
 | Play / pause | Also **Space** |
 | Speed list | Plays the preview at x0.1 to x10.0 |
-| **RM: Ignore** / **RM: Reset** / **RM: Loop** | What the preview does with travel the importer took out of the clips: play on the spot, put the body back each time the cycle comes round, or keep walking. See [Root Motion](./clips.md#root-motion) |
+| **RM: Ignore** / **RM: Reset** / **RM: Loop** | What the preview does with travel the importer took out of the clips: play on the spot, put the body back each time the cycle comes round, or keep walking. See [Root Motion](../clips/root-motion.md) |
 | **View** | **Floor** (the ground under the model) and **Display Info** (triangles, bones and what the preview costs) |
 
 ### Saving
@@ -71,7 +71,7 @@ Blueprints refer to a blend space by its path, so a saved change reaches every b
 
 The built-in player's blend spaces (`locomotion`, `sneak`, `crawl`, `fly`, `turn`, `sneak_turn`, `bow_aim_right`, `bow_aim_left`) are listed under **built-in**. They open as **(built-in, read only)**: you can select samples and move the preview point, but nothing changes and **Save** does nothing. To change one, right-click it → **Copy** into a folder of your own.
 
-The built-in `locomotion` is a finished 2D space: open it to see how one is laid out.
+The built-in `locomotion` is a finished 2D space: open it to see how one is laid out. `bow_aim_right` and `bow_aim_left` are one-axis spaces over the view's pitch, -60 to 60, of whole bow poses (not additive ones); they share their names with the clips they play. See [Without Additives](./aim-offsets.md#without-additives).
 
 ## Asset Details
 
@@ -128,7 +128,7 @@ Without smoothing, an input that jumps (a speed going from 0 to 6 in one tick) p
 
 | When | Smoothing |
 | --- | --- |
-| The node starts again (its state in a [state machine](./animation-blueprint/state-machines.md) is entered) | Starts fresh and takes the first input as it is, so the blend does not sweep across the space from an old value |
+| The node starts again (its state in a [state machine](../animation-blueprint/anim-graph/state-machines.md) is entered) | Starts fresh and takes the first input as it is, so the blend does not sweep across the space from an old value |
 | You change **Smoothing Type** or **Smoothing Time** | Starts fresh |
 | The preview is paused | Takes the input as it is: the blend jumps straight to the preview point |
 | A **Spring Damper** overshoots on an axis without **Wrap Input** | Stops at the end of the axis |
@@ -205,8 +205,8 @@ The same weights blend everything else the samples carry:
 | Carried by the samples | Comes out as |
 | --- | --- |
 | Poses | One pose, each sample counting by its weight |
-| [Curves](./curves.md) | The weighted mix: **Get Curve Value** reads the value at the blend the character is at |
-| Root motion | The weighted travel, used as the blueprint's **Root Motion Mode** says. See [Root Motion](./clips.md#root-motion) |
+| [Curves](../clips/curves.md) | The weighted mix: **Get Curve Value** reads the value at the blend the character is at |
+| Root motion | The weighted travel, used as the blueprint's **Root Motion Mode** says. See [Root Motion](../clips/root-motion.md) |
 | Notifies | Fired by each sample that has weight, see below |
 
 ## Sync Between Samples
@@ -218,12 +218,12 @@ The cycle moves at a speed set by the blend. Its length is the samples' lengths 
 | Because of the shared cycle | So |
 | --- | --- |
 | The samples stay at the same point of their stride | Clips must put their footfalls at the same fraction of their cycle. The moving clips of `es_player.glb` all start their loop at the same point of the stride, so they line up as they are |
-| The fraction is all that counts | [Sync markers](./clips.md#sync-markers) on the clips are not used between the samples of one blend space |
+| The fraction is all that counts | [Sync markers](../clips/sync-markers.md) on the clips are not used between the samples of one blend space |
 | The blend space owns the cycle | It always loops, whatever its clips' **Loop** says |
 | **Play Rate** on the node scales the cycle | Every sample, its notifies, curves and travel speed up or slow down together, and stay in step |
 
 ::: warning Pitfall: double footsteps
-Each sample with weight fires its own notifies, at its own share of the pose. A footstep on `walk_forward` and one on `trot_forward` both play while the two blend. Raise the notify's **Trigger Weight Threshold** so only a sample that makes up most of the pose plays it: about 0.5 on a 1D space. See [Trigger Settings](./notifies.md#trigger-settings) and [Notifies and Blending](./notifies.md#notifies-and-blending).
+Each sample with weight fires its own notifies, at its own share of the pose. A footstep on `walk_forward` and one on `trot_forward` both play while the two blend. Raise the notify's **Trigger Weight Threshold** so only a sample that makes up most of the pose plays it: about 0.5 on a 1D space. See [Trigger Settings](../clips/notifies.md#trigger-settings) and [Notifies and Blending](../clips/notifies.md#notifies-and-blending).
 :::
 
 ::: tip Idle inside the space
@@ -232,14 +232,7 @@ Each sample with weight fires its own notifies, at its own share of the pose. A 
 
 ### In a Sync Group
 
-A Blend Space node can also join a sync group with other players, so that, for instance, an upper-body layer keeps step with the legs. Its two settings are at the bottom of the node's Inspector: the group's name (empty is no group) and its role, **Can Be Leader** or **Always Follower**. See [Animation Blueprints](./animation-blueprint/anim-graph.md#sync-groups-and-markers) for sync groups.
-
-<!-- check: the two sync rows (gui/editor/animgraph/nodes/SyncOptions.java:25-33) have no display name and show their raw option ids `syncGroup` / `syncRole` in the Inspector; use the real labels here once they have some -->
-
-| The blend space is | It |
-| --- | --- |
-| The leader (the member with the most weight among those that **Can Be Leader**) | Runs on its own cycle, and the group follows it. It has no single clip, so the group keeps step by cycle fraction, not by sync markers, and every member's notifies fire |
-| A follower | Moves at the group's pace and ignores its own **Play Rate**. When a clip player leads, its samples' notifies fire only if they have **Trigger On Follower** on |
+The shared cycle keeps the samples of one blend space in step. To keep a blend space in step with other players as well (an upper-body layer with the legs, a player in another state), the **Blend Space** node can join a **sync group**. As the leader it sets the group's pace by its shared cycle; as a follower it moves at the group's pace and ignores its own **Play Rate**. See [A Blend Space in a Group](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#a-blend-space-in-a-group).
 
 ## 8-Way Locomotion
 
@@ -289,108 +282,26 @@ In `my_anim`, add Float variables `Speed` and `Direction`, drag `locomotion_8way
 | A player, or a mob Minecraft moves | The **Vanilla Player** Java Update: it writes `Speed` (blocks per second over the ground) and `Direction` (degrees from facing, positive to the right) when the blueprint has them |
 | An entity ES moves | The Event Graph: **Get Owning Movement** → **Get Ground Speed** into `Speed`; **Calculate Direction**, from **Get Velocity** and **Get Actor Yaw**, into `Direction` |
 
-See [Java Updates](./animation-blueprint/java-updates.md) and [The Event Graph](./animation-blueprint/event-graph.md).
+See [Java Updates](../animation-blueprint/java-updates.md) and [The Event Graph](../animation-blueprint/event-graph.md).
 
-## Aim Offsets
+## Additive Samples and Aim Offsets
 
-An aim offset leans the upper body toward where the character looks, on top of whatever it is doing. It is an ordinary blend space whose samples are **Mesh space rotation** additive clips, played through the **Aim Offset** node. See also [Aim Offsets](./blending.md#aim-offsets) and [Additive Animation](./blending.md#additive-animation).
+A blend space's samples can also be **additive** clips: differences to add on top of another pose rather than poses of their own. Laid out by angle and played through the **Aim Offset** node, they lean the upper body toward where the character looks, over whatever it is doing. That is an **aim offset**, and it has its own page: [Aim Offsets](./aim-offsets.md).
 
-`es_player.glb` has three bow-drawing poses for each hand: `bow_aim_right`, `bow_aim_up_right` and `bow_aim_down_right` for a bow in the right hand, and the same ending in `_left` for the left hand. Left and right are the hand, not a direction: up and down are the only aim they cover, so this aim offset is a 1D space over pitch.
-
-### 1. Make the Samples Additive
-
-Imported clips are read-only. Right-click each of `bow_aim_up_right`, `bow_aim_right` and `bow_aim_down_right` → **Create Editable Copy** (see [Read-Only Clips and Copies](./clips.md#read-only-clips-and-copies)), then set each copy's **Basic Settings**:
-
-| Setting | Value | Why |
-| --- | --- | --- |
-| **Additive** | **Mesh space rotation** | The clip becomes how far each bone turns in the character's own frame, which is what an aim offset adds |
-| **Base Pose** | **Animation frame** | The turns are measured from one frame of another clip |
-| **Base Animation** | `bow_aim_right` (the imported one) | The level aim. Measured from it, the level copy adds nothing, and the up and down copies add how far they turn away from level |
-| **Base Frame** | 0 | Its first frame |
-
-See [Basic Settings](./clips.md#basic-settings) for the other base poses.
-
-### 2. Lay Them Out
-
-Make a blend space, `bow_aim`, and leave it one-dimensional:
-
-| Setting | Value |
+| With additive samples | The editor |
 | --- | --- |
-| **Horizontal Axis** → **Name** | `Pitch` |
-| **Minimum**, **Maximum** | -60, 60 |
-| **Grid Divisions** | 2 (lines at -60, 0 and 60) |
+| The preview | Plays the samples over the clip they were measured from (their **Base Animation**), or over the rest pose, so you see the aim as it will look on a character rather than a bare difference |
+| The grid, axes and smoothing | Work exactly as on any blend space |
 
-| Sample | Pitch |
-| --- | --- |
-| Your copy of `bow_aim_up_right` | -60 |
-| Your copy of `bow_aim_right` | 0 |
-| Your copy of `bow_aim_down_right` | 60 |
-
-Pitch is counted as Minecraft counts it: negative looking up, positive looking down.
-
-While the samples are additive, the editor's preview plays them over the clip they were measured from (their **Base Animation**), so you see the aim as it will look on a character, not the bare difference. With a **Base Pose** that reads no **Base Animation** (**Skeleton reference pose**, **Frame of this animation**), they play over the skeleton's bind pose.
-
-<figure>
-<img src="/assets/entitystudio/animation/aim-offset-blendspace.webp" alt="The bow_aim blend space editor: one Pitch axis from -60 to 60 with bow_aim_up_add, bow_aim_level_add and bow_aim_down_add at -60, 0 and 60, the preview point at -45, and the preview character drawing the bow upward">
-<figcaption><code>bow_aim</code> with the preview point at -45: mostly the up copy, over <code>bow_aim_right</code>, so the bow is drawn upward.</figcaption>
-</figure>
-
-### 3. Use It
-
-<figure style="max-width: 760px">
-<img src="/assets/entitystudio/animation/aim-offset-node.webp" alt="An Aim Offset node titled Aim Offset: bow_aim, with Play bow_aim_right wired into Base, Get AimPitch into X, Alpha left at 1, and its Pose into Output Pose">
-<figcaption>The bow held level from <code>bow_aim_right</code> as the base, <code>AimPitch</code> into <b>X</b>.</figcaption>
-</figure>
-
-Add an **Aim Offset** node to the Anim Graph and set its **Blend Space** to `bow_aim`.
-
-| Pin | Wire |
-| --- | --- |
-| **Base** | The pose holding the bow level: for instance the locomotion with `bow_aim_right` on the upper body, through a [Layered Blend Per Bone](./blending.md#layered-blend-per-bone) |
-| **X** | A Float variable `AimPitch`. A 1D space reads only **X**, whatever the pin's description says |
-| **Alpha** | Leave at 1, or lower it to lean less |
-
-The **Vanilla Player** Java Update writes `AimPitch` (the view's pitch, clamped to ±60) when the blueprint has it. On an entity ES moves, use **Get Owning Movement** → **Get Control Pitch**.
-
-If a sample of the space is not a **Mesh space rotation** additive, the blueprint says so in its diagnostics: a plain clip fed to an aim offset would be added to the pose as if it were a turn.
+Keep additive and ordinary clips in separate blend spaces: one additive sample switches the whole preview to playing additively.
 
 ## In the Anim Graph
 
-<figure>
-<img src="/assets/entitystudio/animation/blendspace-node.webp" alt="A Blend Space node made by dropping locomotion_8way on the Anim Graph: pins X, Y and Play Rate, wired into Output Pose; its Inspector with Blend Space, syncGroup and syncRole">
-<figcaption><code>locomotion_8way</code> dropped on the Anim Graph and selected. Wire <code>Direction</code> into <b>X</b> and <code>Speed</code> into <b>Y</b>.</figcaption>
-</figure>
+Drag a blend space from Resources onto an Anim Graph: it becomes a **Blend Space** node, titled `Blend Space: locomotion`. Dropped into a [state machine](../animation-blueprint/anim-graph/state-machines.md), it becomes a state named after it, with the node already wired to the state's **Output Pose**. The node is also in **Add Node**, under **Pose**.
 
-Drag a blend space from Resources onto an Anim Graph: it becomes a **Blend Space** node, titled with the blend space's name. Dropped into a [state machine](./animation-blueprint/state-machines.md), it becomes a state named after it, with the node already wired to the state's **Output Pose**. The node is also in **Add Node**, under Pose.
+Wire the axis values into its **X** and **Y** pins, in the axes' own units: `Speed` in blocks per second for `locomotion`, `Direction` in degrees and `Speed` for `locomotion_8way`. Its **Play Rate** pin speeds the shared cycle up or down. Every pin and setting of the node, and choosing the blend space with a variable: [Blend Space](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md#blend-space).
 
-### Blend Space Node
+## Next
 
-| Pin or setting | Type | Default | What it does |
-| --- | --- | --- | --- |
-| **Blend Space** | Inspector row | Empty | Which blend space it plays. Empty is an error, and the node gives the bind pose |
-| **X** | Float | 0 | The point on the horizontal axis, in that axis's units |
-| **Y** | Float | 0 | The point on the vertical axis. Both pins are always there; a 1D space ignores **Y** |
-| **Play Rate** | Float | 1 | Multiplies the speed of the shared cycle: 1 is the blend's own pace, 0.5 half, 2 double. Ignored while the node follows a sync group |
-| **Pose** | Output | | The blended pose |
-| Sync group and role | Inspector rows | No group, **Can Be Leader** | See [In a Sync Group](#in-a-sync-group) |
-
-The toggle at the end of the **Blend Space** row turns it into an input pin, so a Blend Space variable can choose the space while the graph runs. When the variable changes, the new space starts its cycle from the beginning.
-
-| Pitfall | |
-| --- | --- |
-| **X** and **Y** take the axis's own units | An axis from 0 to 6 blocks per second wants a speed in blocks per second, not a fraction from 0 to 1 |
-| Inputs outside the range are clamped | On an axis without **Wrap Input**, speed 9 on a 0 to 6 axis plays as 6 |
-| The space starts again when its state is entered | Its cycle and smoothing start over, unless the state was still blending out when it came back |
-
-### Aim Offset Node
-
-| Pin or setting | Type | Default | What it does |
-| --- | --- | --- | --- |
-| **Blend Space** | Inspector row | Empty | The blend space of **Mesh space rotation** additive samples. Can be turned into a pin like the Blend Space node's |
-| **Base** | Pose | | The pose to lean |
-| **X** | Float | 0 | Usually yaw: how far the look is turned from where the body faces. On a 1D space, whatever its one axis is |
-| **Y** | Float | 0 | Usually pitch |
-| **Alpha** | Float | 1 | How much of the lean: 0 none, 1 all |
-| **Pose** | Output | | The leaning pose |
-
-It has no **Play Rate**: its samples are poses at angles, not cycles.
+- [Aim Offsets](./aim-offsets.md): additive samples laid out by angle.
+- [Playing Clips and Blend Spaces](../animation-blueprint/anim-graph/playing-clips-and-blend-spaces.md): the Blend Space node, and sync groups.

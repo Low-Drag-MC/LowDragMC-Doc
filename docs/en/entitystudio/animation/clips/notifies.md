@@ -19,11 +19,11 @@ A **notify** is a marker on a clip's or a montage's timeline that fires when pla
 
 Whether a notify is a point or a window is decided by its type, not by its length: a **Play Sound** cannot be stretched into a window.
 
-A notify placed on a clip fires wherever that clip plays: alone, in the Anim Graph, inside a blend space, inside a montage. A notify placed on a montage fires only when that montage plays.
+A notify placed on a clip fires wherever that clip plays: alone, in the Anim Graph, inside a blend space, inside a montage. A notify placed on a montage fires only when that montage plays. This page covers notifies on clips; the montage editor's notify rows work the same way, and what is special to montages is on [Montage Notifies and Curves](../montages/notifies-and-curves.md).
 
 ## Adding One
 
-1. Open an editable clip or montage. A clip imported with a model is read only: **Make Copy** first, see [Read-Only Clips and Copies](./clips.md#read-only-clips-and-copies).
+1. Open an editable clip or montage. A clip imported with a model is read only: **Make Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
 2. In the timeline, the **Notifies** group always has at least one track, named `1`.
 3. Right-click the track where it should fire → **Add Notify...** (a point) or **Add Notify State...** (a window).
 4. Pick from the submenu:
@@ -36,6 +36,8 @@ A notify placed on a clip fires wherever that clip plays: alone, in the Anim Gra
 
 5. The new notify is selected and its settings open in the **Inspector**, on the right.
 6. Drag it to move it; drag a window's ends to resize it. **Save**.
+
+The notify lands where you right-clicked, on a frame while **Snap to Frames** is on (hold **Ctrl** as you right-click to place it freely). A new window is 1/30 s long. Each add is one undo step.
 
 Double-clicking empty space on a track is the quick way: it adds a named **Notify** called `Notify` right there.
 
@@ -54,7 +56,7 @@ Double-clicking empty space on a track is the quick way: it adds a named **Notif
 | Place exactly | Type **Time** (and **Duration**) in the Inspector |
 | Snap | A drag lands on a frame while **Snap to Frames** is on, and on any key, notify, the playhead, 0 or the end within a few pixels. Hold **Ctrl** to drag freely |
 | Delete | **Delete**, or right-click → **Delete Selection** |
-| Change its type | Right-click → **Replace with Notify...** / **Replace with Notify State...**. It keeps its place; a name carries over when both types have one |
+| Change its type | Right-click → **Replace with Notify...** / **Replace with Notify State...**. It keeps its place, track, colour and trigger settings; a name carries over when both types have one; the new type's own settings start at their defaults. A point turned into a window gets 1/30 s, a window turned into a point loses its length |
 | Copy, paste | **Ctrl+C**, then **Ctrl+V**: pastes at the playhead, into the track you last worked in, spacing kept. Type, settings, length and trigger settings all come along. Works into another clip too |
 | Read a point's name | Hold **Ctrl**, or hover it (name and time). A window shows its name inside the bar |
 | Undo | **Ctrl+Z** |
@@ -115,8 +117,8 @@ The **Track** row counts from 0 at the top, while the first track is named `1`: 
 | **Timed Photon FX** | Window | Clip, montage | A Photon effect that starts and stops with the window, and can animate the effect's properties |
 | **Script** | Point | Clip, montage | Runs a Script asset's **Anim Notify** entry |
 | **Script State** | Window | Clip, montage | Runs a Script asset's **Anim Notify State Begin / Tick / End** entries |
-| **Montage Notify**, **Montage Notify Window** | Point, window | Montage | Goes back to whoever played the montage, see [Montage-Only Notifies](#montage-only-notifies) |
-| **GameplayCue (Burst)**, **GameplayCue (Looping)** | Point, window | Montage | Plays a gameplay cue, see [Montage-Only Notifies](#montage-only-notifies) |
+| **Montage Notify**, **Montage Notify Window** | Point, window | Montage | Goes back to whoever played the montage. See [Montage-Only Notifies](#montage-only-notifies) |
+| **GameplayCue (Burst)**, **GameplayCue (Looping)** | Point, window | Montage | Plays a gameplay cue. See [Montage-Only Notifies](#montage-only-notifies) |
 | Combat and gameplay windows | Mostly windows | Clip, montage | See [Combat and Gameplay Windows](#combat-and-gameplay-windows) |
 
 Every notify also has the shared rows in [Trigger Settings](#trigger-settings). Types added by other mods appear in the same menus.
@@ -246,23 +248,9 @@ A script notify fires on every side that plays the animation: on a montage that 
 
 ## Montage-Only Notifies
 
-Offered only in the montage editor: they are about a montage being played, which a clip alone is not.
-
-| Type | Kind | Setting | What it does |
-| --- | --- | --- | --- |
-| **Montage Notify** | Point | **Name** | Fires **On Notify Begin** on the **Play Montage** node that started this play, and every **On Montage Notify Begin** entry |
-| **Montage Notify Window** | Window | **Name** | The same with an end: **On Notify Begin** as it opens, **On Notify End** as it closes |
-| **GameplayCue (Burst)** | Point | **Gameplay Cue** | Plays the cue on the body, at that instant |
-| **GameplayCue (Looping)** | Window | **Gameplay Cue** | Puts the cue on as the window opens and takes it off as it closes |
-
-- A **Montage Notify** is heard only by the play that carries it: two swings in flight each hear their own.
-- Both montage notifies are always [branching points](#branching-points): they fire on their exact frame, so a combo window cannot open a frame late. They have no **Branching Point** row.
-- An **Attack Window** is heard by the same entries, by its **Name**, as if it were a **Montage Notify Window**.
-- A gameplay cue plays on each game that plays the montage, on that game alone: nothing is sent over the network for it.
+**Montage Notify**, **Montage Notify Window**, **GameplayCue (Burst)** and **GameplayCue (Looping)** are offered only in the montage editor's notify menus: they are about a montage being played, which a clip alone is not. Their settings, who hears them, and the **Branching Point** setting every montage notify has are on [Montage Notifies and Curves](../montages/notifies-and-curves.md). The montage events that hear them are on [Montage Events](../montages/events.md).
 
 **Combo Cancel Point** and **Interruptible Window** are montage only as well; they are listed with the combat windows below.
-
-For the montage side (the **Play Montage** pins, the montage events and their filters) see [Playing a Montage](./montages.md#playing-a-montage) and [Montage Events](./montages.md#montage-events).
 
 ## Combat and Gameplay Windows
 
@@ -307,8 +295,17 @@ Select a notify and the Inspector shows, top to bottom:
 | **Trigger Chance** | 1 | 0 never, 1 always: rolled each time it is crossed. Points only; a window has no such row | 0.3 for a grunt on some swings only |
 | **Trigger On Dedicated Server** | On | Off skips it on a dedicated server, where nothing is drawn or heard | Off for a **Script** that only makes something visible. Sounds and effects never run on a server anyway |
 | **Trigger On Follower** | Off | In a sync group, also fire from a clip that follows the leader. Off, only the leader's notifies fire | See [Sync Groups](#sync-groups) |
-| **Branching Point** | Off | Montage only. Fire on its exact frame from inside the montage's step, instead of after the update with everything else, so it can stop or redirect the montage on that same frame | See [Branching Points](#branching-points). Not shown on **Montage Notify** and **Montage Notify Window**, which always are |
+| **Branching Point** | Off | Montage editor only. Fire on its exact frame from inside the montage's step, instead of after the update with everything else, so it can stop or redirect the montage on that same frame | See [Branching Points](#branching-points) |
 | **Fire In Editor** | On | Also run while the editor's preview plays | Off keeps a loud sound or a script out of the preview |
+
+Each setting is one undo step. Several notifies selected at once show no settings: select one.
+
+A crossing is checked against the trigger settings in this order, and the first that fails drops it:
+
+1. A sync-group follower's notify is dropped unless **Trigger On Follower** is on.
+2. On a dedicated server, one with **Trigger On Dedicated Server** off is dropped.
+3. One whose clip counts for less than **Trigger Weight Threshold** is dropped.
+4. A point rolls **Trigger Chance**. A window never rolls.
 
 ## Receiving Notifies
 
@@ -316,8 +313,8 @@ Select a notify and the Inspector shows, top to bottom:
 | --- | --- | --- |
 | **Notify** | The Event Graph's **On Animation Notify** | Each player's game |
 | **Notify State** | The Event Graph's **On Anim Notify State Begin / Tick / End** | Each player's game |
-| A state's or transition's notify | The Event Graph's **On Animation Notify**, see [State Notifies](./animation-blueprint/state-machines.md#state-notifies) | Each player's game |
-| **Montage Notify**, **Montage Notify Window** | The **Play Montage** node's **On Notify Begin** / **On Notify End**; **On Montage Notify Begin / End** entries | Wherever the montage plays |
+| A state's or transition's notify | The Event Graph's **On Animation Notify**, see [State Notifies](../animation-blueprint/anim-graph/state-machines.md#state-notifies) | Each player's game |
+| **Montage Notify**, **Montage Notify Window** | The **Play Montage** node's **On Notify Begin** / **On Notify End**; **On Montage Notify Begin / End** entries. See [Montage Events](../montages/events.md) | Wherever the montage plays |
 | **Script**, **Script State** | The Script asset's **Anim Notify** entries | Wherever the animation plays |
 | **Play Sound**, the Photon FX notifies, **GameplayCue** | Nothing: they do their job themselves | Each player's game |
 
@@ -384,36 +381,20 @@ In a blend, both walk and trot play their footsteps. Raise **Trigger Weight Thre
 
 ### Sync Groups
 
-Players in the same sync group move in step (see [Sync Markers](./clips.md#sync-markers)). One of them leads, normally the one that counts most in the blend. By default **only the leader's notifies fire**: with walk and trot in one group, you hear one set of footsteps, and they land together.
+Players in the same sync group move in step (see [Sync Markers](./sync-markers.md)). One of them leads, normally the one that counts most in the blend. By default **only the leader's notifies fire**: with walk and trot in one group, you hear one set of footsteps, and they land together.
 
 Turn **Trigger On Follower** on for a notify that must fire from every member. When a blend space leads the group, every member counts as leading.
 
 ### Montages
 
-| | |
-| --- | --- |
-| What fires | The montage's own notify tracks, and the notifies inside the clips of its segments |
-| Weight | The montage's blend weight: the larger of before and after the step, so a montage fading in fires from its first frame |
-| A slot whose Slot node is not in use in the Anim Graph | The notifies inside that slot's clips do not fire on that game. The montage's own tracks still do |
-| Sync groups | Do not apply: a montage's notifies always count as the leader's |
+A clip's notifies also fire when the clip plays as a segment of a montage, at the montage's weight rather than a blend's, and sync groups do not apply there. How a montage's notifies fire while it blends in and out, and what happens on a slot the Anim Graph does not use, is on [Montage Notifies and Curves](../montages/notifies-and-curves.md).
 
 ### Branching Points
 
-A normal (queued) notify is noted during the update and fired after it, with everything else. A **branching point** fires at its exact position from inside the montage's step: whatever its handler does (jump to a section, change the next section, stop the montage) is what the rest of that step sees.
-
-| | Queued (default) | Branching point |
-| --- | --- | --- |
-| Fires | After the update | At its exact frame, inside the montage's step |
-| Can change where the montage goes this frame | No | Yes |
-| Where | Clips and montages | A montage's own notify tracks only |
-| For | Anything that only reacts: a sound, an effect, a variable | Section jumps, combo windows, stopping the montage on time |
-
-::: warning
-A branching point is not filtered by **Trigger Weight Threshold**, **Trigger Chance**, **Trigger On Dedicated Server** or **Trigger On Follower**: it fires whenever the montage's playhead reaches it.
-:::
-<!-- check: branching points skip all four Trigger Settings filters (MontageInstance sends them straight to NotifyDispatcher.point/begin, never through NotifyQueue.add), yet the Inspector still shows the rows for them. Confirm this is intended before publishing the warning. -->
+A notify on a clip is always queued: noted during the update and fired after it, with everything else. Only a notify on a montage's own notify tracks can be a **branching point**, fired at its exact frame from inside the montage's step so its handler can jump to a section or stop the montage on that frame. See [Montage Notifies and Curves](../montages/notifies-and-curves.md).
 
 ## Next
 
-- [Montages and Slots](./montages.md): where montage notifies, sections and branching meet.
-- [Curves](./curves.md): values over time rather than moments.
+- [Montage Notifies and Curves](../montages/notifies-and-curves.md): the montage-only types, branching points, notifies while a montage blends.
+- [Curves and Morph Targets](./curves.md): values over time rather than moments.
+- [Sync Markers](./sync-markers.md): landmarks that fire nothing.

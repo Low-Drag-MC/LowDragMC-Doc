@@ -26,13 +26,20 @@ flowchart LR
 <figcaption>A curve added to an editable copy of <code>walk_forward</code>.</figcaption>
 </figure>
 
-1. Open an editable clip. A clip imported with a model is read only: **Make Copy** first, see [Read-Only Clips and Copies](./clips.md#read-only-clips-and-copies).
+1. Open an editable clip. A clip imported with a model is read only: **Make Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
 2. On the timeline's **Curves** group, press **+**. An empty curve called `Curve` is added (`Curve 1`, `Curve 2`... if the name is taken).
 3. Select its row. In the **Inspector**, type its real **Name**.
 4. Open the row with the toggle on its header: the row grows a graph.
 5. Double-click in the graph to add a key there, at that time and that value. **Save**.
 
 The row's header shows the curve's value at the playhead.
+
+| A curve | |
+| --- | --- |
+| Before its first key, after its last | Keeps that key's value. A curve with one key is that value for the whole clip |
+| With no keys | Is left out of the saved clip: it reads 0, like a name nothing has |
+| With a key past the clip's end | Makes the clip longer to reach it, see [Duration](./index.md#duration) |
+| On a read-only clip | Can be opened and read, not changed |
 
 Clips imported from a file bring no curves: `es_player.glb`'s clips have none. Curves are added here.
 
@@ -90,12 +97,7 @@ Switching to **Cubic** makes tangents from the neighbouring slopes, so the curve
 
 ## Curves on Montages
 
-A montage has curves of its own, on the **Curves** group of the montage editor's timeline, edited exactly as on a clip. They run on the montage's own timeline, not the segments' clips', so a curve can cross from one segment to the next and carries on through a gap between segments.
-
-| A montage plays | Its curves | Its segments' clip curves |
-| --- | --- | --- |
-| Normally | Added in by the montage's weight | Added in too |
-| With a curve of the same name as a segment clip's | The montage's replaces the clip's | That one is skipped |
+A montage has curves of its own, on the **Curves** group of the montage editor's timeline, edited exactly as on a clip and read by the same readers. How they run on the montage's own time and how they combine with the curves of its segments' clips is on [Montage Notifies and Curves](../montages/notifies-and-curves.md).
 
 ## How Curves Blend
 
@@ -114,7 +116,7 @@ A clip without the curve contributes nothing, not "no opinion". In a 50/50 blend
 
 | Also | |
 | --- | --- |
-| Additive clips | Their curves are added as differences from their base pose, as the bones are |
+| Additive clips | Their curves are added as differences from their base pose, as the bones are: the clip's value minus the base's value of the same name. See [Additive Clips](./additive.md#how-the-difference-is-worked-out) |
 | Animation layers | A linked layer's curves are added into the graph that calls it |
 | Clips chosen while the game runs | A clip a variable feeds to a player can only carry curves some clip in the blueprint already has; a name no clip in the graph carries is dropped |
 | The Control Rig node | Can change a curve, and write new ones: whatever reads curves after it reads the rig's value |
@@ -124,18 +126,18 @@ A clip without the curve contributes nothing, not "no opinion". In a 50/50 blend
 | Reader | Where | Reads |
 | --- | --- | --- |
 | **Get Curve Value** | Event Graph | The value by name. What the last update blended: one update behind |
-| **Alpha Input Type** › **Anim Curve Value** | Any skeletal control | The curve on the pose flowing into the node, this update. See [Alpha](./skeletal-controls.md#anim-curve-value) |
+| **Alpha Input Type** › **Anim Curve Value** | Any skeletal control | The curve on the pose flowing into the node, this update. See [Alpha](../animation-blueprint/anim-graph/index.md#anim-curve-value) |
 | **Alpha Input Type** › **Anim Curve Value** | The **Blend** node | The curve as the previous update finished it |
-| **Twist Offset Curve Name** | Leg IK, per leg | Degrees to turn the knee out or in. See [Leg IK](./skeletal-controls.md#leg-ik) |
-| **Speed Curve Name**, **Disable Lock Curve Name**, **Disable Leg Curve Name**, **Disable Pelvis Curve Name** | Foot Placement | A foot's speed; 1 to switch a part off. See [Foot Placement](./skeletal-controls.md#foot-placement) |
-| **Curves to Variables**, **Transfer Input Curves** | Control Rig node | Into the rig's variables and curves. See [Curves](./control-rig-node.md#curves) |
+| **Twist Offset Curve Name** | Leg IK, per leg | Degrees to turn the knee out or in. See [Leg IK](../animation-blueprint/anim-graph/skeletal-controls.md#leg-ik) |
+| **Speed Curve Name**, **Disable Lock Curve Name**, **Disable Leg Curve Name**, **Disable Pelvis Curve Name** | Foot Placement | A foot's speed; 1 to switch a part off. See [Foot Placement](../animation-blueprint/anim-graph/skeletal-controls.md#foot-placement) |
+| **Curves to Variables**, **Transfer Input Curves** | Control Rig node | Into the rig's variables and curves. See [Curves](../animation-blueprint/anim-graph/control-rig-node.md#curves) |
 | Morph targets | Renderers | A curve with a morph target's name drives it. See [Morph Targets](#morph-targets) |
 
 A name nothing plays reads 0 everywhere. A typo is not an error: it is a curve that is always 0.
 
 ### In the Event Graph
 
-**Get Curve Value** takes a **Curve Name** and gives the number. More on the Event Graph: [Event Graph](./animation-blueprint/event-graph.md).
+**Get Curve Value** takes a **Curve Name** and gives the number. More on the Event Graph: [Event Graph](../animation-blueprint/event-graph.md).
 
 ```mermaid
 flowchart LR
@@ -153,9 +155,9 @@ The quickest use of a curve needs no Event Graph at all: a skeletal control whos
 
 **Example: the head stops tracking during a swing**
 
-The [Look At](./skeletal-controls.md#look-at) on `head` should let go while the `swing` montage plays.
+The [Look At](../animation-blueprint/anim-graph/skeletal-controls.md#look-at) on `head` should let go while the `swing` montage plays.
 
-1. Open the `swing` montage and add a curve `LookOff` on its **Curves** group: **Step**, 0 at the start, 1 where the swing begins, 0 where it ends.
+1. Open the `swing` montage and add a curve `LookOff` on its **Curves** group, as on a clip: **Step**, 0 at the start, 1 where the swing begins, 0 where it ends.
 2. On the Look At: **Alpha Input Type** **Anim Curve Value**, **Alpha Curve Name** `LookOff`.
 3. In **Alpha Scale Bias Clamp**: **Map Range** on, **In Range** 0 to 1, **Out Range Min** 1, **Out Range Max** 0: the alpha is 1 while `LookOff` is 0 (and while nothing plays it), 0 while it is 1.
 4. **Interp Result** on with speeds of 10, so the head lets go and comes back smoothly instead of snapping.

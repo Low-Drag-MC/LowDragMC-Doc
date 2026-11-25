@@ -1,14 +1,7 @@
 title: Animation
 nav:
   - index.md
-  - clips.md
+  - clips
+  - blend-spaces
+  - montages
   - animation-blueprint
-  - blend-spaces.md
-  - montages.md
-  - notifies.md
-  - blending.md
-  - skeletal-controls.md
-  - physics-nodes.md
-  - control-rig-node.md
-  - curves.md
-  - debugging-and-performance.md

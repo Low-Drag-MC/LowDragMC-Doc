@@ -18,7 +18,7 @@ flowchart LR
 | --- | --- | --- |
 | **Variables** | Named values between the graphs: `Speed`, `Direction`, `Falling`. One table for the whole blueprint | [Variables](./variables.md) |
 | **Event Graph** | A script that runs before each pose: reads the entity and sets variables | [The Event Graph](./event-graph.md) |
-| **Main Anim Graph** | Turns the variables into a pose: clips, blend spaces, state machines, montage slots, skeletal controls, ending in **Output Pose** | [The Anim Graph](./anim-graph.md) |
+| **Main Anim Graph** | Turns the variables into a pose: clips, blend spaces, state machines, montage slots, skeletal controls, ending in **Output Pose** | [The Anim Graph](./anim-graph/index.md) |
 | **Animation Layers** | Named pieces of pose graph another blueprint can replace, such as an upper body per weapon | [Animation Layers](./layers.md) |
 | **Java Updates** | Code written in Java that sets variables before the Event Graph. **Vanilla Player** comes with ES | [Java Updates](./java-updates.md) |
 | **Basic Settings** | What the editor previews it on, the rig it is made for, how it treats root motion | [The Editor](./editor.md#basic-settings) |
@@ -79,7 +79,7 @@ The pose, the Event Graph and the Java Updates only run for an entity that was d
 | Montages | Played and blended | Played too, on the tick: they fire their notifies and move the body by their root motion there |
 | Variables | Set by the Event Graph each frame | Set by scripts and commands; sent to the players only if ticked **Replicate** |
 
-The server keeps montages in step: when a montage is played, the server's copy advances on the same clock, so a hit window opens on the server when the animation says. By default the server has no pose at all; **Server Pose Evaluation** → **While a Montage Plays** gives it one while a montage plays, for hit tests against a hand or a weapon. See [The Component](./component.md#performance-and-server) and [Montages and Slots](../montages.md).
+The server keeps montages in step: when a montage is played, the server's copy advances on the same clock, so a hit window opens on the server when the animation says. By default the server has no pose at all; **Server Pose Evaluation** → **While a Montage Plays** gives it one while a montage plays, for hit tests against a hand or a weapon. See [The Component](./component.md#performance-and-server) and [Montages and Slots](../montages/index.md).
 
 ## Worker Threads
 
@@ -147,7 +147,7 @@ To change one, copy it into your own folder: right-click it in Resources → **C
 </video>
 </figure>
 
-Walk, trot and sprint blended by speed, with the `locomotion` blend space from [Blend Spaces](../blend-spaces.md):
+Walk, trot and sprint blended by speed, with the `locomotion` blend space from [Blend Spaces](../blend-spaces/index.md):
 
 1. Resources → **Animation** → **Animation Blueprint**, right-click a folder → **Add a New Resource**. Name it `my_anim` and double-click it.
 2. In **Basic Settings**, set **Preview Subject** to **Prefab**, `es:my_first_entity` (or **Source Model**, `es_player`).
@@ -165,5 +165,5 @@ To make it walk with you in the game, see [Putting a Blueprint on a Prefab](./co
 | [The Editor](./editor.md) | Every pane and setting of the editor |
 | [Variables](./variables.md) | Types, scope, replication, overrides |
 | [The Event Graph](./event-graph.md) | Reading the entity |
-| [The Anim Graph](./anim-graph.md) | Building the pose |
+| [The Anim Graph](./anim-graph/index.md) | Building the pose |
 | [The Animation Blueprint Component](./component.md) | Putting it on a prefab |

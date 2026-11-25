@@ -36,7 +36,7 @@ The Event Graph runs on each player's game only, for the entities it draws. The 
 
 ### Notify Events
 
-The four notify events hear the **Notify** and **Notify State** types placed on a clip's timeline, by their name. See [Notifies](../notifies.md).
+The four notify events hear the **Notify** and **Notify State** types placed on a clip's timeline, by their name. See [Notifies](../clips/notifies.md).
 
 | Setting | Does |
 | --- | --- |
@@ -44,7 +44,7 @@ The four notify events hear the **Notify** and **Notify State** types placed on 
 
 | Also heard | From |
 | --- | --- |
-| A state's **Entered Notify**, **Left Notify**, **Fully Blended Notify** | A state machine state, see [State Machines](./state-machines.md) |
+| A state's **Entered Notify**, **Left Notify**, **Fully Blended Notify** | A state machine state, see [State Machines](./anim-graph/state-machines.md) |
 | A transition's **Start Notify**, **End Notify**, **Interrupt Notify** | A state machine transition |
 
 | Not heard | Goes to |
@@ -68,7 +68,7 @@ Add an **Event** node and pick one of the montage events. They hear the montages
 | **On Montage Notify Begin** | The montage passes a **Montage Notify**, or a **Montage Notify Window** opens | **Name** |
 | **On Montage Notify End** | A **Montage Notify Window** closes, played past or stopped inside | **Name** |
 
-Every montage event also gives **Montage** (its name), **Montage Ref** (the asset it was played from) and **Instance Id**. A filter in the node's settings limits it to one montage, a tag or a name; empty hears every montage. See [Montages and Slots](../montages.md).
+Every montage event also gives **Montage** (its name), **Montage Ref** (the asset it was played from) and **Instance Id**. A filter in the node's settings limits it to one montage, a tag or a name; empty hears every montage. See [Montages and Slots](../montages/index.md).
 
 ## Variable Nodes
 
@@ -123,7 +123,7 @@ The blueprint reads the entity through its movement component. Start every read 
 | Node | Gives |
 | --- | --- |
 | **Get Owning Movement** | The movement component this blueprint animates: the nearest one above it in its prefab, such as **Character Movement**, while it is moving a body. Nothing otherwise |
-| **Get Curve Value** | The value a named curve of the playing animation had at the last update; 0 for a curve nothing plays. See [Curves](../curves.md) |
+| **Get Curve Value** | The value a named curve of the playing animation had at the last update; 0 for a curve nothing plays. See [Curves](../clips/curves.md) |
 | **Calculate Direction** | Which way a velocity goes, relative to a facing, in degrees: see below |
 
 **Get Owning Movement** gives nothing:
@@ -265,5 +265,5 @@ The notify events, the montage events and **Event Post Evaluate Animation** alwa
 
 ## Next
 
-- [The Anim Graph](./anim-graph.md): turning the variables into a pose.
+- [The Anim Graph](./anim-graph/index.md): turning the variables into a pose.
 - [Java Updates](./java-updates.md): variables written in Java, for prefabs Minecraft moves.

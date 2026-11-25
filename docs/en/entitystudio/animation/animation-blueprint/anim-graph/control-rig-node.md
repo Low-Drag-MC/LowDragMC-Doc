@@ -46,7 +46,7 @@ The node's title names the rig: `Control Rig: lean_rig`. Wire it like any skelet
 | **Settings** › **Transfer Input Curves** | On | Before the rig runs, give each of its curves the value the graph has for a curve of the same name. A curve nothing plays this frame is left with no value. Off, every rig curve starts each frame with no value |
 | **Settings** › **Initial Pose from Skeleton** | Off | Take every bone's initial transform from this character's skeleton instead of the rig's own: for a rig made on one character and used on another of different proportions |
 
-Either way, a curve the rig gives a value goes on from this node: whatever reads curves after it reads the rig's value. See [Curves](./curves.md).
+Either way, a curve the rig gives a value goes on from this node: whatever reads curves after it reads the rig's value. See [Curves](../../clips/curves.md).
 
 ## Pins
 
@@ -108,4 +108,4 @@ A rig `lean_rig` made for `es_player`, with a public number variable `Lean` that
 3. Add a Float variable `Lean` to the blueprint and wire it into the pin; or, to let the clips drive it, add a row to **Curves to Variables**: **Curve** `Lean`, **Variable** `Lean`, and key a `Lean` curve on the turning clips.
 4. Change `Lean` in **Preview Values** and watch the spine bend.
 
-To see the rig running inside a live entity, open the [Debugger](../editor/debugger.md): the Animation Blueprint section shows its Control Rig.
+To see the rig running inside a live entity, open the [Debugger](../../../editor/debugger.md): the Animation Blueprint section shows its Control Rig.

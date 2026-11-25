@@ -90,76 +90,13 @@ Every skeletal control ends with two categories, **Alpha** and **Performance**. 
 
 Alpha is how strongly the control is applied. At **0** the pose passes through untouched; at **1** the control has its full effect; in between, the bones it moved are blended back towards the animation.
 
-**Alpha Input Type** decides what drives it. Changing it changes the pin on the node.
+**Alpha Input Type** decides what drives it: a number (**Float Value**, the default, 1 when unwired), a switch with a fade (**Bool Value**, on when unwired), or a curve the clips carry (**Anim Curve Value**). Every type and all its rows (**Alpha Scale Bias**, **Alpha Scale Bias Clamp**, **Blend Settings**, **Alpha Curve Name**) work the same on a **Blend** and on a skeletal control, and are described once in the Anim Graph's [Alpha](./index.md#alpha). What is particular to a skeletal control:
 
-| Alpha Input Type | Pin on the node | Rows shown | Use it for |
-| --- | --- | --- | --- |
-| **Float Value** (default) | **Alpha**, a number, 1 when unwired | **Alpha Scale Bias**, **Alpha Scale Bias Clamp** | A weight the Event Graph works out: an aim strength, a fade |
-| **Bool Value** | **Enabled**, true when unwired | **Blend Settings** | On or off, with a fade: hand IK while a two-handed weapon is drawn |
-| **Anim Curve Value** | None | **Alpha Curve Name**, **Alpha Scale Bias Clamp** | The clips say when: a `FootIK` curve keyed 1 while the foot is planted. See [Curves](./curves.md) |
-
-<figure style="max-width: 420px">
-<img src="/assets/entitystudio/animation/alpha-input-type.webp" alt="A Look At selected: the Alpha category open, its Alpha Input Type list showing Float Value, Bool Value and Anim Curve Value">
-<figcaption><b>Alpha Input Type</b>, in the node's <b>Alpha</b> category.</figcaption>
-</figure>
-
-#### Float Value
-
-The pin's value goes through **Alpha Scale Bias Clamp** (below), then **Alpha Scale Bias**, then is clamped to 0..1.
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Alpha Scale Bias** › **Scale** | 1 | Multiplies the value. −1 flips it |
-| **Alpha Scale Bias** › **Bias** | 0 | Added after the scale. **Scale** −1 with **Bias** 1 turns an alpha upside down: 1 − alpha |
-
-#### Bool Value
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Blend In Time** | 0 | Seconds from off to full strength when **Enabled** turns true. 0 snaps |
-| **Blend Out Time** | 0 | Seconds from full strength to off when **Enabled** turns false. 0 snaps |
-| **Blend Option** | Hermite Cubic | The shape of the fade: the same list a transition's blend mode offers, from **Linear** to **Exponential In Out**, and **Custom** |
-| **Custom Curve** | Empty (a straight line) | The shape a **Custom** fade follows: left to right the fade's progress, bottom to top the strength. **Shift**+click adds a key, drag moves one, **Delete** removes; double-click opens the full curve editor; **Load** copies in a preset. Read only when **Blend Option** is **Custom** |
-
-The first frame always snaps: a node that starts enabled starts at full strength.
-
-#### Anim Curve Value
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Alpha Curve Name** | Empty | The curve to read. A skeletal control reads it off the pose flowing in, blended from whatever is playing. A name nothing plays reads 0, and the control stays off |
-
-`FootIK` is the customary name for a foot's curve. How curves are keyed and blended: [Curves](./curves.md).
-
-#### Alpha Scale Bias Clamp
-
-Shared by **Float Value** and **Anim Curve Value**. Four stages, in this order, each behind its own switch and off by default:
-
-```mermaid
-flowchart LR
-    V["Value"] --> M["Map Range"]
-    M --> S["Scale and Bias"]
-    S --> C["Clamp Result"]
-    C --> I["Interp Result"]
-    I --> A["Alpha"]
-```
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| **Map Range** | Off | Remap the value from the in range onto the out range first, unclamped. For a curve keyed 0..100 that should read 0..1 |
-| **In Range Min** / **In Range Max** | 0 / 1 | The values that map to the out range's ends. An empty in range (min = max) maps everything at or past the max to 1, the rest to 0 |
-| **Out Range Min** / **Out Range Max** | 0 / 1 | What they become |
-| **Scale** | 1 | Multiplies the value after the mapping |
-| **Bias** | 0 | Added after the scale |
-| **Clamp Result** | Off | Keep the value between **Clamp Min** and **Clamp Max** |
-| **Clamp Min** / **Clamp Max** | 0 / 1 | The floor and ceiling |
-| **Interp Result** | Off | Ease towards the value instead of jumping, at one speed going up and another coming down |
-| **Interp Speed Increasing** | 10 | How fast it climbs, as a fraction of the remaining gap per second: 10 closes most of it in a tenth of a second. 0 arrives at once |
-| **Interp Speed Decreasing** | 10 | The same on the way down |
-
-::: warning A curve alpha is not clamped
-A Float alpha is clamped to 0..1 at the very end whatever these rows say. A Curve alpha is not: a curve keyed above 1 overdrives the control. Key curves 0..1, or turn **Clamp Result** on.
-:::
+| | On a skeletal control |
+| --- | --- |
+| **Float Value** unwired | 1: the control is fully on until you wire something in |
+| **Anim Curve Value** | Read off the pose flowing into the control, this frame. `FootIK`, keyed 1 while a foot is planted, is the usual name for a foot's curve |
+| The alpha used | Held between 0 and 1 whatever the type and rows: a curve keyed above 1 does not overdrive the control |
 
 ::: tip IK that fades in and drops off at once
 **Interp Result** on, **Interp Speed Increasing** 10, **Interp Speed Decreasing** 0.
@@ -171,11 +108,11 @@ A Float alpha is clamped to 0..1 at the very end whatever these rows say. A Curv
 | --- | --- | --- |
 | **LOD Threshold** | −1 | The last size bracket this control still runs at, −1 for every bracket. Brackets come from **Update Rate Optimization** on the Animation Blueprint component, by how big the entity is on screen: 0 for one filling it. 0 here means "only when close enough to see the difference". Past the threshold the control does not even read its pins |
 
-With **Update Rate Optimization** off (the default) every entity is in bracket 0, so every control runs; it never applies in the editor's preview either. See the component's [Performance and Server](./animation-blueprint/component.md#performance-and-server) rows and [Performance](./debugging-and-performance.md#performance).
+With **Update Rate Optimization** off (the default) every entity is in bracket 0, so every control runs; it never applies in the editor's preview either. See the component's [Performance and Server](../component.md#performance-and-server) rows and [Performance](../debugging-and-performance.md#performance).
 
 ### Settings That Can Be Pins
 
-Some rows have a small toggle at their right end, **Pin**. Ticked, the setting becomes an input pin on the node and the row's own editor hides; the graph drives it, and an unwired pin keeps the value the row had (see [Settings as Pins](./animation-blueprint/anim-graph.md#settings-as-pins)). Which settings can be pins is listed with each node. A few start as pins: Rigid Body's **External Force**, Orientation Warping's **Current Clip** and **Target Time**.
+Some rows have a small toggle at their right end, **Pin**. Ticked, the setting becomes an input pin on the node and the row's own editor hides; the graph drives it, and an unwired pin keeps the value the row had (see [Settings as Pins](./index.md#settings-as-pins)). Which settings can be pins is listed with each node. A few start as pins: Rigid Body's **External Force**, Orientation Warping's **Current Clip** and **Target Time**.
 
 ### Gizmos in the Preview
 
@@ -199,7 +136,7 @@ In the Animation Blueprint editor's preview, controls draw what they did, from t
 | **Anim Dynamics** / **Rigid Body** | See [Physics Nodes](./physics-nodes.md#gizmos) |
 
 ::: info Pictures, not handles
-The preview has no move tool: a gizmo cannot be dragged. To move a target, change what feeds it: a pin's value, or a variable in [Preview Values](./animation-blueprint/editor.md#preview-values).
+The preview has no move tool: a gizmo cannot be dragged. To move a target, change what feeds it: a pin's value, or a variable in [Preview Values](../editor.md#preview-values).
 :::
 
 <figure style="max-width: 420px">
@@ -692,7 +629,7 @@ Can be a pin: **Min Root Motion Speed**.
 | **Advanced** › **Clamp Using FK Limits** | On | Do not let a warped foot end further from its thigh than the animation's leg reached. Needs the row above |
 | **Floor Normal** › **Space** / **Direction** | World Space / 0, 1, 0 | Which way the floor faces. **Space** is **Component Space**, **World Space** or **IK Foot Root Local Space** |
 | **Gravity** › **Space** / **Direction** | World Space / 0, −1, 0 | Which way is down: each thigh is dropped along it to find the point its stride is scaled about |
-| **Stride Scale Modifier** | All off | Map range, scale and bias, clamp and ease on the scale, whichever mode made it. The same rows as [Alpha Scale Bias Clamp](#alpha-scale-bias-clamp) |
+| **Stride Scale Modifier** | All off | Map range, scale and bias, clamp and ease on the scale, whichever mode made it. The same rows as an alpha's **Alpha Scale Bias Clamp**, see [Float Value](./index.md#float-value) |
 | **Pelvis Solver** › **Pelvis Stiffness** | 150 | The spring carrying the pelvis to where the solver put it |
 | **Pelvis Solver** › **Pelvis Damping Ratio** | 1 | Its damping. 1 is critical; below it the pelvis overshoots |
 | **Pelvis Solver** › **Pelvis Adjustment Alpha** | 0.5 | How much of the solved adjustment to take, so some of the animation's pelvis motion survives |

@@ -74,7 +74,7 @@ Attacks and traces pass through a ragdoll for now, whatever its preset.
 | **Pose Graph on Worker** | On | The Anim Graph is worked out on a worker thread, beside the game | Turn it off only for a custom node written in Java that reaches outside its own entity |
 | **Event Graph on Worker** | On | The Java Updates and the Event Graph run on a worker thread too, when every node in them allows it | Turn it off when a node writes something shared (spawns a particle, plays a sound, changes another entity), and while debugging the graph. Turning it off leaves **Pose Graph on Worker** as it is |
 
-See [Worker Threads](./index.md#worker-threads) and [Debugging and Performance](../debugging-and-performance.md#performance).
+See [Worker Threads](./index.md#worker-threads) and [Debugging and Performance](./debugging-and-performance.md#performance).
 
 ### Blueprint Overrides
 
@@ -125,7 +125,7 @@ What scripts (and the blueprint's own Event Graph) can call on the **Animation B
 | **Montage Get Current Section** | The montage | | The section it is in; empty when not playing |
 | **Is Montage Window Open** | A notify name | | Whether a **Montage Notify Window** of that name is open on any montage: "may this be cut short now?" |
 
-A montage name the library cannot find drops the call, with a line in the log. See [Montages and Slots](../montages.md#playing-a-montage).
+A montage name the library cannot find drops the call, with a line in the log. See [Montages and Slots](../montages/playing.md).
 
 ### Others
 
@@ -153,4 +153,4 @@ Its **Speed** can be read and set from scripts too.
 
 ## Next
 
-- [Debugging and Performance](../debugging-and-performance.md): watching a blueprint run on an entity in the game.
+- [Debugging and Performance](./debugging-and-performance.md): watching a blueprint run on an entity in the game.
