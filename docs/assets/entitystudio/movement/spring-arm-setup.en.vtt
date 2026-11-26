@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.333
+On my_character, right-click the root object and pick Add Child Object.
+
+00:00:05.333 --> 00:00:11.733
+Select it and name it camera_boom in the Inspector.
+
+00:00:11.733 --> 00:00:18.967
+Add Component: type spring, double-click Spring Arm.
+
+00:00:18.967 --> 00:00:30.533
+Right-click camera_boom, Add Child Object, and name it follow_camera.
+
+00:00:30.533 --> 00:00:40.400
+Add Component: Camera. The Camera Preview comes up in a corner of the Scene.
+
+00:00:40.400 --> 00:00:43.333
+Click the preview's pin: it stays up while you select the arm.
+
+00:00:43.333 --> 00:00:48.833
+Select camera_boom and open its Spring Arm.
+
+00:00:48.833 --> 00:00:54.200
+Target Arm Length 3: the camera comes in.
+
+00:00:54.200 --> 00:01:05.633
+Socket Offset X 0.6, then Y 0.3: the camera moves over the right shoulder.
+
+00:01:05.633 --> 00:01:12.167
+Rotation Lag 10: in the game, the camera trails the mouse a little.

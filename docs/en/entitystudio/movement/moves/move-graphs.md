@@ -29,7 +29,10 @@ Only the Walking mode has a **Turn Generator**; see [Turning](../character-movem
 3. Declare variables in the **Blackboard** panel; right-click the canvas to add nodes.
 4. **Save**.
 
-<!-- media: still, move-graph-my-hop, the my_hop move graph open in the editor: Movement Vector (Forward) and the speed variable into Vector × Scale, Movement Value (Elapsed) through Multiply and Subtract into Make Vector, both into Vector +, into the Proposed Move node's Velocity; the Proposed Move node selected with Preferred Mode es:falling, Mix Mode Override All, Duration 0.5 in its settings -->
+<figure>
+<img src="/assets/entitystudio/movement/move-graph-my-hop.webp" alt="The my_hop move graph: Movement Vector (Reading Forward) and Get speed into Vector × Scale; Movement Value (Reading Elapsed) into Multiply by 12, subtracted from 6, into Make Vector's Y; both into Vector +, into the Velocity of the selected Proposed Move, whose rows read Preferred Mode es:falling, Mix Mode Override All, Duration 0.5">
+<figcaption><code>my_hop</code> (the <a href="#example-a-hop">example below</a>): forward at <code>speed</code> above, the rise below, both summed into the <b>Proposed Move</b>'s <b>Velocity</b>. The node's own rows hold its settings: <b>Preferred Mode</b> <code>es:falling</code>, <b>Mix Mode</b> <b>Override All</b>, <b>Duration</b> 0.5.</figcaption>
+</figure>
 
 The **Proposed Move** node cannot be deleted, and a second one cannot be added: a graph answers once. Nothing nests in a move graph (no subgraphs), and dropping another move graph onto the canvas does nothing.
 
@@ -170,7 +173,10 @@ Once queued, the move is an ordinary layered move: it mixes, ends, is cancelled 
 
 To try it, queue it on the server: an action of your own → **Call Server RPC** `hop` → in the **Server RPC** entry `hop`, **Queue Layered Move** with **Move** `my_hop`. The node grows a `speed` pin, at 6.
 
-<!-- media: still, move-graph-queue-pins, a Queue Layered Move node with Move set to my_hop: below Move and Gameplay Tags, the speed pin with 6 in it; no Mix Mode or Duration pins, since the graph carries those itself -->
+<figure>
+<img src="/assets/entitystudio/movement/move-graph-queue-pins.webp" alt="A Queue Layered Move node with Move set to my_hop.move_graph: its pins are Body, speed with 6 in it, and Gameplay Tags; there is no Mix Mode or Duration pin">
+<figcaption><b>Move</b> set to <code>my_hop</code>: one pin of its own, <code>speed</code>, at its default 6. No <b>Mix Mode</b> or <b>Duration</b> pin: the graph's <b>Proposed Move</b> carries those.</figcaption>
+</figure>
 
 <!-- check: verify in game: my_hop queued on a body in walking rises 1.5 blocks and carries 3 blocks forward -->
 

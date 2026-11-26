@@ -107,7 +107,10 @@ A server-queued move reaches the player who steers the body a round trip late, a
 
 The **Radial Force** component (Add Component → **Movement**) pushes, or pulls, every body within a radius of its object: steadily while it is enabled, or in one shove with **Fire Impulse**.
 
-<!-- media: still, radial-force-rows, the Radial Force component's rows in the Inspector with their defaults -->
+<figure>
+<img src="/assets/entitystudio/movement/radial-force-rows.webp" alt="The Radial Force component in the Inspector at its defaults: Radius 2, Inner Radius 0, Falloff Constant, Force Strength 10, Impulse Strength 10, Ignore Owning Actor and Ignore Instigator ticked, Affects Non-Living not">
+<figcaption><b>Radial Force</b> as added, every row at its default.</figcaption>
+</figure>
 
 | Row | Default | What it does |
 | --- | --- | --- |

@@ -62,7 +62,10 @@ On `my_character`, after the [shoulder camera](./spring-arm.md#making-a-shoulder
 
 `follow_camera` stays on **Any**: in first person, `fp_camera` is made for that perspective and comes first; switch `fp_camera` off and the arm folds back onto the eyes.
 
-<!-- media: still, first-person-setup, the Inspector with fp_camera selected under head (Perspective First Person, Anchor Object, Minecraft's Hands Items Only), beside the body mesh's Perspective group unfolded (First Person: World) and Hidden In First Person listing head -->
+<figure>
+<img src="/assets/entitystudio/movement/first-person-setup.webp" alt="Two Inspectors side by side. Left: fp_camera at Position (0, 0.25, -0.2), its Camera with Perspective First Person, Anchor Object, Minecraft's Hands Items Only. Right: body, its Skinned Mesh Renderer with Perspective unfolded, Third Person Draw, First Person World, and Hidden In First Person listing head">
+<figcaption>Left: <code>fp_camera</code> under <code>head</code>, its <b>Camera</b> on <b>First Person</b>, <b>Object</b>, <b>Items Only</b>. Right: <code>body</code>'s <b>Skinned Mesh Renderer</b>, <b>Perspective</b> → <b>First Person</b> <b>World</b>, and <code>head</code> in <b>Hidden In First Person</b>.</figcaption>
+</figure>
 
 ## A Camera for Each Perspective
 

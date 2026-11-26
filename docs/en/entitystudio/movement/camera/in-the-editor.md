@@ -17,7 +17,14 @@ Both are drawn where the game would put them for a body standing still at the pr
 
 ## Camera Preview
 
-<!-- media: video, camera-preview-overlay, editor, about 25 s: select follow_camera: the preview comes up in the bottom-right corner → drag its title bar to the top-left corner → size it from its edge → click the pin → select another object: the preview stays → select fp_camera under head: a second preview, its footer reading First Person and the first-person layer's angle → click the pin again -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/camera-preview-overlay.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/camera-preview-overlay.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/camera-preview-overlay.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/camera-preview-overlay.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>follow_camera</code>'s preview moved to the top-left corner, sized and pinned; then <code>fp_camera</code>'s comes up beside it, made for <b>First Person</b>, its footer giving the first-person layer's angle.</figcaption>
+</figure>
 
 Select an object with a running **Camera**, and a small window in a corner of the Scene shows what that camera sees in the game. It follows every edit as you make it: the arm's length and offsets, the Camera object's own position and tilt, the roll, the field of view.
 
@@ -49,6 +56,7 @@ Where you left it and how big are remembered for the next camera you select. The
 | The front view | Only third person from behind, and first person |
 | **Constrain Aspect Ratio**, depth of field | Neither the bars nor the blur: try them in the game |
 | Walls, lag, the mouse | The body stands still and looks level; there is no level to hit |
+| Much of a first-person view | Looking level from the eyes, the picture passes over the checker floor, which ends 2 blocks from the body: it is mostly the dark backdrop |
 | **Focal Length** in the caption | The picture follows **Focal Length**, but the caption still gives **Field Of View**'s angle (`FOV 70° (the player's)` with Field Of View 0) |
 | Effects in first person | Shown whatever their **Perspective** says |
 | Minecraft's hands | Not drawn in the first-person picture |

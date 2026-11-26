@@ -4,7 +4,14 @@ The **Spring Arm** is the arm a third-person camera hangs on: it starts at the b
 
 ## Making a Shoulder Camera
 
-<!-- media: video, spring-arm-setup, editor, about 35 s: my_character open; right-click the root object → Add Child Object, rename it camera_boom → Add Component, search "spring", Spring Arm → right-click camera_boom → Add Child Object, rename it follow_camera → Add Component → Camera: the Camera Preview comes up in the Scene's corner → click its pin → select camera_boom, Target Arm Length 4 → 3, Socket Offset X 0.6, Y 0.3: the preview moves over the shoulder as each number changes -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/spring-arm-setup.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/spring-arm-setup.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/spring-arm-setup.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/spring-arm-setup.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The steps below: <code>camera_boom</code> with a <b>Spring Arm</b>, <code>follow_camera</code> with a <b>Camera</b> under it, the preview pinned, then the arm's numbers, the preview following each.</figcaption>
+</figure>
 
 On `my_character`, the character [made at the start of this chapter](../first-character.md):
 
@@ -53,7 +60,10 @@ flowchart LR
 
 ## Every Row
 
-<!-- media: still, spring-arm-rows, the Spring Arm component of camera_boom in the Inspector with the shoulder camera's values -->
+<figure>
+<img src="/assets/entitystudio/movement/spring-arm-rows.webp" alt="The Spring Arm component of camera_boom in the Inspector: Target Arm Length 3, Socket Offset 0.6, 0.3, 0, Target Offset 0, 0, 0, the five switches on, Rotation Lag 10, Position Lag 0, Lag Max Distance 0">
+<figcaption>The <b>Spring Arm</b> of <code>camera_boom</code> with the shoulder camera's values: <b>Target Arm Length</b> 3, <b>Socket Offset</b> (0.6, 0.3, 0), <b>Rotation Lag</b> 10.</figcaption>
+</figure>
 
 | Row | Default | Range | What it does | In first person |
 | --- | --- | --- | --- | --- |

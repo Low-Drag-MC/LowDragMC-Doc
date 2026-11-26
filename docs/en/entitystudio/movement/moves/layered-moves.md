@@ -13,12 +13,15 @@ A **layered move** moves a body for a while on top of its movement mode: a knock
 
 Add Node → **Movement** → **Queue Layered Move**.
 
-<!-- media: still, layered-move-picker, a Queue Layered Move node in a script with its Move row open: the built-in moves (Jump Impulse, Jump To, Launch, Linear Velocity, Move To, Move To (Moving Target), Multi Jump, Radial Impulse) and a move graph listed; Jump To picked, its pins shown below -->
+<figure>
+<img src="/assets/entitystudio/movement/layered-move-picker.webp" alt="A Queue Layered Move node with Move set to Jump To and Jump To's pins below it; over it, the Select Resource dialog the Move row opens, its registered folder listing the eight built-in moves by id: es:linear_velocity, es:jump_impulse, es:jump_to, es:move_to, es:move_to_dynamic, es:radial_impulse, es:launch, es:multi_jump">
+<figcaption><b>Move</b> set to <b>Jump To</b>: its pins appear on the node. Clicked, the row opens a picker: the eight built-in moves are in its <b>registered</b> folder, by id (<code>es:jump_to</code> is <b>Jump To</b>); your move graphs are in <b>global</b>. Shown as a list here (the folder's right-click menu: <b>List</b>, <b>Small</b>).</figcaption>
+</figure>
 
 | Pin | Default | What it does |
 | --- | --- | --- |
 | **Body** | The hit's target, else this script's body | Who to move. Unwired in an entry that answers a hit (such as **On Hit**), the body the hit struck; anywhere else, the body this script's prefab is on |
-| **Move** | None | Which move: a built-in or one of your [move graphs](./move-graphs.md). Picking one adds its pins to the node |
+| **Move** | None | Which move: a built-in or one of your [move graphs](./move-graphs.md). Click the row to pick one: the built-ins are in the picker's **registered** folder under their ids (`es:jump_to` is **Jump To**), your move graphs in **global**. Picking one adds its pins to the node |
 | **Gameplay Tags** | Empty | Tags the body holds while the move runs. What **Cancel Features With Tag** ends it by and **Has Gameplay Tag** finds, see [Tags and Events](./tags-and-events.md) |
 | (the move's pins) | The move's own defaults | Listed per move below. A move graph's pins are its parameters, by their variable names |
 | **Return Value** | | True when the move was queued. False with no move picked, on a client, on a body nothing can move, for a move this side cannot find, or when 8 are already running |

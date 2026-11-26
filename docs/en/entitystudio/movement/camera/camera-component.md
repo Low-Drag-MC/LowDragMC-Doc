@@ -16,7 +16,10 @@ With no arm, the lens looks where the player looks (**Follow View Rotation** on)
 
 ## Every Row
 
-<!-- media: still, camera-rows, the Camera component of follow_camera in the Inspector, every row visible -->
+<figure>
+<img src="/assets/entitystudio/movement/camera-rows.webp" alt="The Camera component of follow_camera in the Inspector at its defaults, Perspective Any to Hurt Tilt 1">
+<figcaption>The <b>Camera</b> of <code>follow_camera</code>, every row at its default.</figcaption>
+</figure>
 
 Grouped here by what they do. Every row can also be read and set from a script, see [Scripts, Shakes and Cuts](./scripts-and-shakes.md#camera-and-spring-arm-nodes).
 

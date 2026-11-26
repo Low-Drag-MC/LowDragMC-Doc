@@ -65,7 +65,10 @@ A target is kept until removed. Remove it when the attack is over, or reuse one 
 
 ## The Motion Warping Window
 
-<!-- media: still, motion-warping-window, a Motion Warping window selected on a montage's notify row, its settings in the Inspector: Warp Target target, Rotation Type Facing -->
+<figure>
+<img src="/assets/entitystudio/movement/motion-warping-window.webp" alt="The montage editor on lunge: on the Notifies row a window from 0 to 0.2 s labelled target, selected; the editor's Inspector shows its Motion Warping settings, Warp Target target and Rotation Type Facing, then Time 0 and Duration 0.2">
+<figcaption>A <b>Motion Warping</b> window over <code>lunge</code>'s first 0.2 s, selected: the bar shows its <b>Warp Target</b>, and the montage editor's <b>Inspector</b> its settings, here <b>Rotation Type</b> <b>Facing</b>.</figcaption>
+</figure>
 
 | Setting | Default | What it does |
 | --- | --- | --- |

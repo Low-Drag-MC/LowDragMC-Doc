@@ -21,7 +21,10 @@ flowchart LR
     E --> C[follow_camera: Camera]
 ```
 
-<!-- media: still, camera-hierarchy, the Hierarchy of my_character unfolded: the root object, es_player, and camera_boom with follow_camera under it; in the Scene, the arm drawn from the eyes back to its end and the camera's frame selected -->
+<figure>
+<img src="/assets/entitystudio/movement/camera-hierarchy.webp" alt="The Hierarchy of my_character: Root, es_player, + camera_boom and follow_camera under it, selected. In the Scene, a line from the body's feet up to a cross at its eyes, then back over its right shoulder to the camera's box and frame, drawn in yellow">
+<figcaption><code>camera_boom</code> under the root, <code>follow_camera</code> under it, selected (the <code>+</code> marks an object the variant adds). The Scene draws the arm: from the object up to the eyes, then back to its end, where the camera's frame is.</figcaption>
+</figure>
 
 | Object | Component | What it does |
 | --- | --- | --- |

@@ -4,7 +4,10 @@ Scripts can read and change every row of a Camera and a Spring Arm while the gam
 
 ## Camera and Spring Arm Nodes
 
-<!-- media: still, camera-script-nodes, a Script's Add Node menu with the Camera category unfolded: the Get and Set entries of the Camera and Spring Arm rows -->
+<figure>
+<img src="/assets/entitystudio/movement/camera-script-nodes.webp" alt="A Script's Add Node list with the Camera folder open: Get and Set entries from Get Perspective to Set Hurt Tilt, then Get Target Arm Length to Set Lag Max Distance; the two Follow View Rotation pairs name their component">
+<figcaption>Add Node → <b>Camera</b>: a <b>Get</b> and a <b>Set</b> for every row, the Camera's first, then the Spring Arm's.</figcaption>
+</figure>
 
 Every row has a **Get** and a **Set** node, in the node menu under **Camera**: **Set Field Of View**, **Get Target Arm Length**, and so on.
 
@@ -24,6 +27,8 @@ Most nodes are named as the Inspector names the row. Three are not:
 | **Film Width** | **Get / Set Sensor Width** |
 | **Film Height** | **Get / Set Sensor Height** |
 | **Minecraft's Hands** | **Get / Set Vanilla Hands** |
+
+Both components have a **Follow View Rotation**, so its entries name theirs: **Set Follow View Rotation (Camera Component)**, **Set Follow View Rotation (Spring Arm Component)**.
 
 | Component | Rows with nodes |
 | --- | --- |

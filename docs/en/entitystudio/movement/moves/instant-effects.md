@@ -13,7 +13,10 @@ An **instant effect** writes a body's movement state once, on its next tick, and
 
 All are under Add Node → **Movement**. Each has one setting, **Instant Movement Effect**: pick the kind, and its settings become the node's pins.
 
-<!-- media: still, instant-effect-node, a Schedule Instant Movement Effect As Authority node with Teleport Effect picked: Target Location, Use Actor Rotation and Target Yaw as pins, Return Value on the right -->
+<figure>
+<img src="/assets/entitystudio/movement/instant-effect-node.webp" alt="A Schedule Instant Movement Effect As Authority node with Teleport Effect picked in its Instant Movement Effect row: Target Location, Use Actor Rotation and Target Yaw as pins, next and Return Value on the right">
+<figcaption><b>Schedule Instant Movement Effect As Authority</b> with <b>Teleport Effect</b> picked: the kind's settings became pins (<b>Target Location</b>, <b>Use Actor Rotation</b>, <b>Target Yaw</b>), <b>Return Value</b> on the right.</figcaption>
+</figure>
 
 | Node | Runs | On | Use it for |
 | --- | --- | --- | --- |
