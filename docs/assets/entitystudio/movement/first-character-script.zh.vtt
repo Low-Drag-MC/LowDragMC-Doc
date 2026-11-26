@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:18.467
+资源面板 → Scripts → Script：在 global 里右键 Add a New Resource，改名为 my_controls。
+
+00:00:18.467 --> 00:00:21.833
+双击它：它在自己的标签页里打开，是空的。
+
+00:00:21.833 --> 00:00:27.400
+在画布上右键 → Add Node，输入 input action，双击 Input Action。
+
+00:00:27.400 --> 00:00:38.800
+打开图的 Inspector，选中这个节点，在 Options 下选 Move（在 registered 文件夹里）。
+
+00:00:38.800 --> 00:00:49.600
+Add Node → Set Movement Input。选中它，在 Fields 下勾上 Move：它变成 Set Character Input (Move)。
+
+00:00:49.600 --> 00:00:57.467
+把 Triggered 连到它上面，Value 连到 Move。
+
+00:00:57.467 --> 00:01:03.800
+其余四个照做：Jump、Sprint、Sneak（勾 Crouch 和 Descend）、Toggle Flight。
+
+00:01:03.800 --> 00:01:07.533
+保存。

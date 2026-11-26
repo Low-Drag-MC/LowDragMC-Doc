@@ -4,14 +4,24 @@ An **Input Action** is one thing a player can do, named apart from any key: Move
 
 ## Making One
 
-<!-- media: video, input-action-new, editor, about 25 s: Resources, Input, Input Action, the global folder; right-click empty space, Add a New Resource; right-click the new asset, Rename, my_prone; double-click it, it opens in a tab; Triggers, click +, a Pressed row appears; open its Type menu and pick Hold; Hold Time 0.3; the tab title shows *, the status Unsaved changes; Save, the status reads Saved -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/input-action-new.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/input-action-new.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/input-action-new.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/input-action-new.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_prone</code> made in the <b>global</b> folder, given a <b>Hold</b> trigger of 0.3 s, and saved.</figcaption>
+</figure>
 
 1. **Resources** → **Input** → **Input Action**, and pick your own folder (**global**, or one you added).
 2. Right-click empty space → **Add a New Resource**. Right-click the new asset → **Rename**, and name it.
 3. Double-click it. It opens in a tab of its own.
 4. Set its rows (below), then **Save**.
 
-<!-- media: still, input-action-editor, my_prone open in its tab: the toolbar with Save and the status Saved; Value Type Digital (Bool), Accumulation Take Highest Absolute Value, Triggers with one Hold row unfolded (Type Hold, Actuation Threshold 0.5, Hold Time 0.3, One Shot off), Modifiers empty, Input Tags empty -->
+<figure>
+<img src="/assets/entitystudio/movement/input-action-editor.webp" alt="my_prone open in its tab, saved: Digital (Bool), one Hold trigger with Hold Time 0.3, no modifiers, no input tags">
+<figcaption><code>my_prone</code> in its tab, saved: one <b>Hold</b> trigger, <b>Hold Time</b> 0.3.</figcaption>
+</figure>
 
 | Part of the tab | |
 | --- | --- |

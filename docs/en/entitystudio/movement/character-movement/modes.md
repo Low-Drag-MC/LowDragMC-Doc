@@ -17,7 +17,10 @@ A **movement mode** is one way a body moves, with its own physics: walking on a 
 
 The numbers each reads are on [Settings](./settings.md); **Planar Constraint** holds whatever mode runs. What the tags mean, and which nodes read them, is on [Tags and Events](../moves/tags-and-events.md).
 
-<!-- media: still, mode-groups, the Inspector with the Gliding group open (Glide Drag, Glide Vertical Drag, Dive Conversion, Climb Conversion, Glide Steering, Gameplay Tags) and, below, the Transitions group open on Walking > Leave Ground with Allow Mode Reentry and First Sub Step Only -->
+<figure>
+<img src="/assets/entitystudio/movement/mode-groups.webp" alt="The Gliding group in the Inspector, and the Transitions group open on Walking > Leave Ground">
+<figcaption>The <b>Gliding</b> group with its five numbers and its <b>Gameplay Tags</b>; below it, <b>Transitions</b> with <b>Walking &gt; Leave Ground</b> unfolded.</figcaption>
+</figure>
 
 Each mode is a group in the Inspector, titled by its name. Every group has **Gameplay Tags**: the tags the mode gives the body while it runs.
 

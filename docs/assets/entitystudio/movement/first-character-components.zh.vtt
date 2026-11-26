@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:08.533
+在 Assets 标签里右键 my_first_entity，选 Create Prefab Variant。
+
+00:00:08.533 --> 00:00:17.033
+把它改名为 my_character.esprefab：文件改名要连扩展名一起输入。
+
+00:00:17.033 --> 00:00:20.000
+双击打开它。
+
+00:00:20.000 --> 00:00:24.067
+问是否在新窗口打开时选 Reject：就在这里打开。
+
+00:00:24.067 --> 00:00:27.633
+选中根对象。
+
+00:00:27.633 --> 00:00:36.467
+Add Component：输入 movement，双击 Character Movement。
+
+00:00:36.467 --> 00:00:44.200
+再输入 body：Body Shape。
+
+00:00:44.200 --> 00:00:53.300
+再输入 player input：Player Input。
+
+00:00:53.300 --> 00:01:00.133
+Player Input 会顺带加上 Input Context 和 Controller。Input Context 里填的是 Default Controls。

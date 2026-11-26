@@ -18,7 +18,10 @@ A long body (a horse, a dragon) cannot have a long box: size it to the trunk and
 2. **Add Component** → **Body Shape**.
 3. Leave the boxes as they are for a player-sized body; change **Standing** for anything else.
 
-<!-- media: still, body-shape-inspector, the Body Shape component in the Inspector: Standing unfolded (Width 0.6, Height 1.8, Eye Height 1.62), Boxes by Tag with its four rows, then Override Step Height, Step Height, Collision Preset, Physics Collision, Can Character Step Up On and the three navigation rows -->
+<figure>
+<img src="/assets/entitystudio/movement/body-shape-inspector.webp" alt="The Body Shape component in the Inspector: Standing, the four Boxes by Tag rows and the rows after them">
+<figcaption><b>Body Shape</b> as added: a vanilla player's <b>Standing</b> box, the four <b>Boxes by Tag</b> rows, and the rows after them.</figcaption>
+</figure>
 
 ## Every Row
 
@@ -76,9 +79,10 @@ The Scene draws the box. Its entry in the Scene's **Gizmos** menu is **Body Shap
 
 It is drawn at the prefab's origin, where the entity stands, whichever object the Body Shape is on: the same place the game puts the box.
 
-<!-- media: still, body-shape-gizmo, the Scene with my_character's root selected and Boxes by Tag unfolded, the crouch row picked: the 1.5-high box in white with the red eye square at 1.27, the 1.8-high standing box faint grey behind, round the es_player model -->
-
-<!-- check: verify that clicking a Boxes by Tag row (not only its fields) is enough for the gizmo to draw that row -->
+<figure>
+<img src="/assets/entitystudio/movement/body-shape-gizmo.webp" alt="The crouch row of Boxes by Tag picked: the Scene draws its 1.5-high box in white with the red eye square, the standing box faint behind">
+<figcaption>The crouch row picked, by a click on the row beside its fields: its 1.5-high box in white with the eye square in red at 1.27, the 1.8-high standing box faint grey behind.</figcaption>
+</figure>
 
 In the game, **F3 + B** draws the entity's hitbox, which is this box: watch it shrink as the body crouches.
 

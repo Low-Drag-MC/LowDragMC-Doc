@@ -2,7 +2,10 @@
 
 The numbers Character Movement moves by live in **settings bundles**: named groups that several modes share, such as **Walk Speed**, read by walking and by falling's air control. This page goes through every row of the seven bundles, which mode reads which, what changes the numbers while the game runs, and where to change them.
 
-<!-- media: still, settings-group, the Character Movement Settings group of my_character's Character Movement in the Inspector, every row at its default, Ground Mode's dropdown open on the list of modes -->
+<figure>
+<img src="/assets/entitystudio/movement/settings-group.webp" alt="The Character Movement Settings group at its defaults, the Ground Mode row clicked and listing the modes">
+<figcaption><b>Character Movement Settings</b> at its defaults. Clicked, <b>Ground Mode</b> lists the modes; type to search them.</figcaption>
+</figure>
 
 The defaults are a vanilla player's, turned from Minecraft's per-tick numbers into per-second ones, so a body moves like a Minecraft player out of the box.
 

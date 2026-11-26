@@ -18,16 +18,21 @@ Your own model, moved by ES: on this page `my_first_entity` becomes `my_characte
 
 1. Run `/es editor`. In **Resources**, on the **Assets** tab, open `ldlib2/assets/es/prefabs`.
 2. Right-click `my_first_entity.esprefab` → **Create Prefab Variant**. The new file, `my_first_entity_variant`, is selected.
-3. Right-click it → **Rename**, name it `my_character`.
-4. Double-click it to open it.
+3. Right-click it → **Rename**, and type `my_character.esprefab`: the field holds the whole file name, so keep the `.esprefab`.
+4. Double-click it to open it. Asked whether to open it in a new window, answer **Reject**: it opens in place of the prefab open now.
 
 A variant is `my_first_entity` plus its own changes: everything on this page changes `my_character` only, and `my_first_entity` stays the Skin version you already have. See [Variants](../prefabs/nested-prefabs.md#variants).
 
-<!-- check: verify before recording: on the variant, adding components to the root and changing the root's Worn As both work; if not, do this page on my_first_entity itself -->
-
 ## 2. Add the Movement Components
 
-<!-- media: video, first-character-components, editor, about 30 s: Create Prefab Variant on my_first_entity and rename it my_character; open it and select the root object; Add Component, type movement, double-click Character Movement; type body, double-click Body Shape; type player input, double-click Player Input; the Inspector now shows Character Movement, Body Shape, Player Input, Input Context (its Input Context row reading Default Controls) and Controller -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/first-character-components.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/first-character-components.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/first-character-components.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/first-character-components.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Steps 1 and 2: <code>my_first_entity</code> made into the variant <code>my_character</code>, and <b>Character Movement</b>, <b>Body Shape</b> and <b>Player Input</b> added to its root.</figcaption>
+</figure>
 
 1. Select the root object: the top row of the Hierarchy.
 2. **Add Component**, type `movement`, double-click **Character Movement** (in **Movement**).
@@ -50,11 +55,18 @@ A variant is `my_first_entity` plus its own changes: everything on this page cha
 
 ## 3. Write the Controls
 
-<!-- media: video, first-character-script, script editor, about 45 s: Resources, Scripts, Script, Add a New Resource, name my_controls, double-click; right-click the canvas, Add Node, type input action, double-click Input Action; in the Inspector pick Move on its Input Action row; Add Node, Set Movement Input; in the Inspector tick Move under Fields, the title becomes Set Character Input (Move); wire Triggered into it and Value into Move; the other four entries fast-forwarded; Save -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/first-character-script.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/first-character-script.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/first-character-script.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/first-character-script.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_controls</code>: the <b>Move</b> entry and its <b>Set Character Input (Move)</b> made by hand, the other four added at once, then <b>Save</b>.</figcaption>
+</figure>
 
-1. **Resources** → **Scripts** → **Script**. Right-click empty space → **Add a New Resource**, name it `my_controls`, and double-click it: it opens as a tab of its own, empty.
-2. Right-click the canvas → **Add Node**, type `input action`, double-click **Input Action** (in **Input**). Select the node; in the Inspector, click its **Input Action** row and pick **Move** (`es_move`). The node's **Value** pin becomes a two-number vector: X forward, Y to the side.
-3. Right-click → **Add Node** → **Set Movement Input** (also in **Input**). It is titled **Set Character Input**: it writes the part of the request every character has. Select it; in the Inspector, leave **Input** on **Character Input**, and under **Fields** tick **Move**. It is now **Set Character Input (Move)**, with a **Move** pin.
+1. **Resources** → **Scripts** → **Script**. In the **global** folder, right-click empty space → **Add a New Resource**, then right-click the new script → **Rename**, and name it `my_controls`. Double-click it: it opens as a tab of its own, empty.
+2. Right-click the canvas → **Add Node**, type `input action`, double-click **Input Action** (in **Input**). Open the graph's **Inspector** panel (its title is at the top right of the canvas) and select the node. Under **Options**, click the action row and pick **Move** (`es_move`, in the **registered** folder); the node's own **Input Action** row does the same. The node's **Value** pin becomes a two-number vector: X forward, Y to the side.
+3. Right-click → **Add Node** → **Set Movement Input** (also in **Input**). It is titled **Set Character Input**: it writes the part of the request every character has. Select it; in the graph's **Inspector** panel, leave **Input** on **Character Input**, and under **Fields** tick **Move**. It is now **Set Character Input (Move)**, with a **Move** pin.
 4. Wire the entry's **Triggered** into **Set Character Input (Move)**, and its **Value** into **Move**.
 5. Make the other four the same way, one **Input Action** and one **Set Movement Input** each:
 
@@ -68,7 +80,10 @@ A variant is `my_first_entity` plus its own changes: everything on this page cha
 
 6. **Save**.
 
-<!-- media: still, first-character-script-done, the finished my_controls: the five Input Action entries in a column, each wired from Triggered into its Set Character Input node, the Move entry's Value wired into Move -->
+<figure>
+<img src="/assets/entitystudio/movement/first-character-script-done.webp" alt="The finished my_controls: five Input Action entries in a column, each Triggered wired into its Set Character Input node, Move's Value into Move">
+<figcaption>The finished <code>my_controls</code>: each entry's <b>Triggered</b> into its <b>Set Character Input</b>, and <b>Move</b>'s <b>Value</b> into <b>Move</b>.</figcaption>
+</figure>
 
 | Why | |
 | --- | --- |

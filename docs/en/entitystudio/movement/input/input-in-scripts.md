@@ -6,9 +6,12 @@ All of them are in a Script's **Add Node** menu, most under **Input**. The Scrip
 
 ## The Input Action Entry
 
-<!-- media: still, input-entry-pins, an Input Action entry for Move selected in a script, the Inspector beside it showing its Input Action row set to Move; on the node the five exits Started, Triggered, Ongoing, Canceled, Completed and the pins Value (a Vector 2D), Elapsed Seconds, Triggered Seconds, Perspective -->
+<figure>
+<img src="/assets/entitystudio/movement/input-entry-pins.webp" alt="An Input Action entry for Move selected: its five exits and four pins, and the graph's Inspector panel with Move under Options">
+<figcaption>An <b>Input Action</b> entry for <b>Move</b>, selected: its five exits and four pins, and the graph's <b>Inspector</b> panel with the action under <b>Options</b>.</figcaption>
+</figure>
 
-Select the entry and pick its action in the Inspector's **Input Action** row (click it, or drag an action from Resources). With no action picked it never runs.
+Pick its action on the node's own **Input Action** row, or with the entry selected, on the row under **Options** in the graph's **Inspector** panel: click it, or drag an action from Resources. With no action picked it never runs.
 
 | Exit | Runs |
 | --- | --- |
@@ -52,7 +55,10 @@ On an action with no trigger, **Triggered** runs every frame the key is down: a 
 
 ## Set Movement Input
 
-<!-- media: still, set-movement-input, a Set Character Input (Crouch, Descend) node selected, wired from a Sneak entry's Triggered; the Inspector shows the Mover row on Every mover, the Input row on Character Input, and the Fields checklist with Crouch and Descend ticked -->
+<figure>
+<img src="/assets/entitystudio/movement/set-movement-input.webp" alt="Set Character Input (Crouch, Descend) wired from a Sneak entry's Triggered, selected; the Inspector panel below with Mover, Input and the Fields checklist">
+<figcaption><b>Set Character Input (Crouch, Descend)</b>, run by a <b>Sneak</b> entry's <b>Triggered</b>, selected: below, the graph's <b>Inspector</b> panel with <b>Mover</b>, <b>Input</b> and the <b>Fields</b> checklist, <b>Crouch</b> and <b>Descend</b> ticked.</figcaption>
+</figure>
 
 **Set Movement Input** writes fields of the movement request: what the body asks for this tick. It is the only thing a script does that reaches the server by itself.
 

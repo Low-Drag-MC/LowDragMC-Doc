@@ -6,7 +6,10 @@ Make one as you make an action: **Resources** → **Input** → **Input Context*
 
 ## Default Controls, Row by Row
 
-<!-- media: still, default-controls, Default Controls (es_default_controls) open read-only from the registered folder: Priority 0, Live In Any, the Bindings list with the S row unfolded (Key Source Key Binding, Key Walk Backwards (key.back), Action Move, Modifiers: Negate with only Negate X ticked) and the D row unfolded (Negate X only, then Swizzle YXZ (swap X and Y)); Suppress Vanilla all unticked -->
+<figure>
+<img src="/assets/entitystudio/movement/default-controls.webp" alt="Default Controls open read-only, the S and D bindings unfolded with their modifiers, Suppress Vanilla all unticked">
+<figcaption><b>Default Controls</b>, read-only, the second binding (S) and the fourth (D) unfolded. The <b>Action</b> row shows the action's id, <code>es_move</code>, for <b>Move</b>.</figcaption>
+</figure>
 
 **Default Controls** (`es_default_controls`), in the **registered** folder, is what a new **Input Context** component names. **Priority** 0, **Live In** **Any**, nothing suppressed, eight bindings, every one a **Key Binding**:
 

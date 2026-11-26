@@ -19,7 +19,10 @@ Its numbers start as a vanilla player's: a walk of 4.317 blocks a second, a jump
 
 ## The Inspector
 
-<!-- media: still, character-movement-rows, the Character Movement component in the Inspector scrolled to its own rows, Starting Mode down to Run Particle Speed, with their defaults -->
+<figure>
+<img src="/assets/entitystudio/movement/character-movement-rows.webp" alt="The Character Movement component's own rows in the Inspector, at their defaults">
+<figcaption>The component's own rows, <b>Starting Mode</b> to <b>Run Particle Speed</b>, at their defaults.</figcaption>
+</figure>
 
 The Inspector shows four parts, top to bottom:
 

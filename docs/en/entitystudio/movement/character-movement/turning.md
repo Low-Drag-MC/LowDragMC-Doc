@@ -92,7 +92,10 @@ To slow turning for a while (a heavy swing, a stun), queue a **Scaled Turn Modif
 
 In **Character Movement**'s **Walking** group. Only Walking has one: every other mode turns at **Turn Rate**. Pick a kind, and its rows appear under it.
 
-<!-- media: still, turn-generator-rows, the Character Movement Inspector with the Walking group unfolded: Turn Generator set to Leashed To Look, its Leash 50 and Heading Rate 500 rows under it -->
+<figure>
+<img src="/assets/entitystudio/movement/turn-generator-rows.webp" alt="The Walking group with Turn Generator set to Leashed To Look, Leash 50 and Heading Rate 500 under it">
+<figcaption>The <b>Walking</b> group, <b>Turn Generator</b> set to <b>Leashed To Look</b>: its <b>Leash</b> and <b>Heading Rate</b> rows appear under it.</figcaption>
+</figure>
 
 | Kind | Rows (default) | How it turns |
 | --- | --- | --- |

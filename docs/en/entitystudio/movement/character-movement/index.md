@@ -2,7 +2,10 @@
 
 **Character Movement** is the component that moves a body in place of Minecraft. Each tick it takes what was asked of the body, picks one of its six movement modes, works out the step, and moves the body's box through the world. This section covers the component, its modes and the rules between them, its settings, jumps and stances, turning, the body's box, platforms and gravity, rigid bodies, and debugging.
 
-<!-- media: still, character-movement-inspector, the Inspector of my_character's root object with Character Movement in view, four areas numbered: 1 the component's own rows (Starting Mode to Run Particle Speed), 2 a settings group (Character Movement Settings), 3 a mode group (Walking, with Gameplay Tags and Turn Generator), 4 the folded Transitions group at the bottom -->
+<figure>
+<img src="/assets/entitystudio/movement/character-movement-inspector.webp" alt="Character Movement in the Inspector of my_character's root object, its four parts numbered">
+<figcaption>Character Movement on <code>my_character</code>'s root: 1 its own rows, 2 a settings group (<b>Character Movement Settings</b>), 3 a mode group (<b>Walking</b>), 4 <b>Transitions</b>. The other settings and mode groups are folded here to fit.</figcaption>
+</figure>
 
 ## What It Does Each Tick
 
