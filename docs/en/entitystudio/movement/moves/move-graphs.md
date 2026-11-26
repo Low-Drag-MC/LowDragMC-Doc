@@ -30,8 +30,8 @@ Only the Walking mode has a **Turn Generator**; see [Turning](../character-movem
 4. **Save**.
 
 <figure>
-<img src="/assets/entitystudio/movement/move-graph-my-hop.webp" alt="The my_hop move graph: Movement Vector (Reading Forward) and Get speed into Vector × Scale; Movement Value (Reading Elapsed) into Multiply by 12, subtracted from 6, into Make Vector's Y; both into Vector +, into the Velocity of the selected Proposed Move, whose rows read Preferred Mode es:falling, Mix Mode Override All, Duration 0.5">
-<figcaption><code>my_hop</code> (the <a href="#example-a-hop">example below</a>): forward at <code>speed</code> above, the rise below, both summed into the <b>Proposed Move</b>'s <b>Velocity</b>. The node's own rows hold its settings: <b>Preferred Mode</b> <code>es:falling</code>, <b>Mix Mode</b> <b>Override All</b>, <b>Duration</b> 0.5.</figcaption>
+<img src="/assets/entitystudio/movement/move-graph-my-hop.webp" alt="The my_hop move graph: Movement Vector (Reading Forward) and Get speed into Vector × Scale; Movement Value (Reading Elapsed) into Multiply by 12, subtracted from 6, into Make Vector's Y; both into Vector +, into the Velocity of the selected Proposed Move, whose rows read Preferred Mode Falling, Mix Mode Override All, Duration 0.5">
+<figcaption><code>my_hop</code> (the <a href="#example-a-hop">example below</a>): forward at <code>speed</code> above, the rise below, both summed into the <b>Proposed Move</b>'s <b>Velocity</b>. The node's own rows hold its settings: <b>Preferred Mode</b> <b>Falling</b>, <b>Mix Mode</b> <b>Override All</b>, <b>Duration</b> 0.5.</figcaption>
 </figure>
 
 The **Proposed Move** node cannot be deleted, and a second one cannot be added: a graph answers once. Nothing nests in a move graph (no subgraphs), and dropping another move graph onto the canvas does nothing.
@@ -158,7 +158,7 @@ Once queued, the move is an ordinary layered move: it mixes, ends, is cancelled 
 2. **Movement Vector**, **Reading** **Forward** → **Vector × Scale**, scaled by **Get Float Variable** `speed`.
 3. **Movement Value**, **Reading** **Elapsed** → **Multiply** by 12 → **Subtract** it from 6 → **Make Vector** with X 0, that as Y, Z 0.
 4. **Vector +** of the two → **Proposed Move** → **Velocity**.
-5. On **Proposed Move**: **Preferred Mode** `es:falling`, **Mix Mode** **Override All**, **Duration** 0.5. **Save**.
+5. On **Proposed Move**: **Preferred Mode** **Falling** (`es:falling`), **Mix Mode** **Override All**, **Duration** 0.5. **Save**.
 
 | Over the 0.5 s | |
 | --- | --- |
@@ -228,7 +228,7 @@ A graph that does not compile is still saved and can be opened and fixed. The lo
 | The move does nothing visible | **Duration** 0 (one tick), or **Contributed** off |
 | The body freezes in place | An override with **Velocity** unwired: that proposes a stop |
 | The body stops turning while the move runs | An override: the graph's turn (0 unless wired) replaces the mode's |
-| An upward move never leaves the ground | Walking keeps the body on its floor: set **Preferred Mode** to `es:falling` |
+| An upward move never leaves the ground | Walking keeps the body on its floor: set **Preferred Mode** to **Falling** |
 | A value seems to run 20 times too fast or slow | A per-second value multiplied by the wrong thing: rates are per second, steps are rate × **Delta Seconds** |
 | A **Set State** variable resets to 0 | Its **Value** is unwired somewhere in its chain: unwired writes 0 |
 | A pin on **Queue Layered Move** disappeared, or the log says the graph `no longer declares` it | The variable was renamed, deleted, or became state. Pick the move again on the node |

@@ -93,9 +93,7 @@ The body moves only within the plane while it runs: a side-scrolling section, a 
 
 ## Example: Slow While Aiming
 
-<!-- check: pending the user's decision (dev-assets issue 144): a player's own key goes through the server here, a round trip late -->
-
-Holding the right mouse button slows `my_character` to 40 % and gives it the tag `my.aiming`, which its Animation Blueprint can read to play an aiming pose.
+Holding the right mouse button slows `my_character` to 40 % and gives it the tag `my.aiming`, which its Animation Blueprint can read to play an aiming pose. The key asks the server, which queues the slow: it arrives a round trip after the press, not on the press itself.
 
 1. Define the tag `my.aiming` in a Tags asset (Resources → **Tags**; see the abilities chapter). <!-- check: link the GAS chapter's tags page once it exists -->
 2. A new Input Action `my_aim` (**Digital (Bool)**, no triggers), bound in your context `my_keys` to the raw key `key.mouse.right`. Suppress the vanilla right-click there if the hand should not use items while aiming, see [Input Contexts](../input/input-contexts.md).
@@ -105,11 +103,24 @@ Holding the right mouse button slows `my_character` to 40 % and gives it the tag
 4. A **Server RPC** entry `aim_start` → **Queue Movement Modifier**: **Scaled Speed Modifier**, **Speed Scale** 0.4, **Gameplay Tags** `my.aiming`, **Duration** −1.
 5. A **Server RPC** entry `aim_end` → **Cancel Features With Tag**: **Tag To Cancel** `my.aiming`.
 
-Hold the right button and walk: the body slows; release, and it walks normally again. The debugger's **Mover** section lists `Scaled Speed Modifier` under **Modifiers** while it runs.
+Hold the right button and walk: the body slows from 4.32 to 1.73 blocks a second; release, and it walks at 4.32 again. The debugger's **Mover** section (and **F3 + E**'s card) lists `es:scaled_speed` under **Modifiers** while it runs, with its tag `[my.aiming]`, and `my.aiming` under **Tags**.
 
-<!-- media: video, aim-slow, in game with the debugger window open beside it: walk normally; hold the right mouse button, the body slows and the Mover section's Modifiers block shows the Scaled Speed Modifier with the my.aiming tag; release, it walks at full speed again and the line goes -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/aim-slow.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/aim-slow.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/aim-slow.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/aim-slow.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>With <b>F3 + E</b> on: walking at <code>speed 4.32</code>; the right button held, the card lists <code>es:scaled_speed #1 … until cancelled [my.aiming]</code> under <b>Modifiers</b> and the speed drops to 1.73; let go, the line goes and the walk is back to 4.32. The client line counts one correction as the slow starts and one as it ends.</figcaption>
+</figure>
 
-<!-- check: verify in game: the player sees at most one small correction as the slow starts and one as it ends -->
+| When | What the player sees (singleplayer) |
+| --- | --- |
+| The press | The slow on the next tick: the server queues it for the tick it is running, which the player's game has already moved past at full speed |
+| The slow starts | One correction, 0.39 blocks back: the ticks the player ran at full speed, run again slowed |
+| The release | One more, 0.39 blocks, the other way round |
+
+With lag the two corrections grow with it: each is the difference in speed over the time the player's game runs ahead of the server.
 
 Tagged and cancelled by tag, the slow cannot be left behind: pressing again while it runs asks for a second one, which is refused (same kind, same tags), and the release ends the one running.
 

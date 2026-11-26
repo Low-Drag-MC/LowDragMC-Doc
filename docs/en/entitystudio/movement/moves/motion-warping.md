@@ -203,7 +203,7 @@ flowchart LR
 ```
 
 1. **The clip.** Resources → **Animation** → **Animation Clip**: right-click `sprint_forward` → **Create Editable Copy**, name it `dash_run`. Open it, tick **Enable Root Motion**, **Save**.
-2. **The montage.** A new montage `dash`. Drag `dash_run` onto **DefaultSlot**; select the segment and set its **End Time** to 0.3: a short piece. See [Segment Settings](../../animation/montages/editor.md#segment-settings).
+2. **The montage.** A new montage `dash`. Drag `dash_run` onto **DefaultSlot**; select the segment and set its **End Time** to 0.3: a short piece. See [Segment Settings](../../animation/montages/editor.md#segment-settings). In **Basic Settings**, set **Blend In** **Time** and **Blend Out** **Time** to 0.05, see [Blend In and Blend Out](../../animation/montages/blending.md#blend-in-and-blend-out).
 3. **The window.** On the montage's **Notifies** row, **Add Notify State...** → **Script Root Motion**, from 0 to 0.3 s. **Event**: `dash`. **Save**.
 4. **The key.** A new Input Action `my_dash` (**Digital (Bool)**, trigger **Pressed**), bound in your context `my_keys` to the raw key `key.keyboard.v`. See [Input Actions](../input/input-actions.md).
 5. **The player's game.** In `my_controls`, an **Input Action** entry for `my_dash` → **Triggered** → **Play Montage**: **Montage To Play** `dash`, **Prediction Key** 0 → **Call Server RPC** `dash`, with an Integer parameter `Key` wired from the **Key** of **Play Montage**'s **Async Task**.
@@ -213,15 +213,12 @@ flowchart LR
 | Why | |
 | --- | --- |
 | −10 × **Dt** on Z | −Z is forward in the animation's space: 10 blocks a second. The travel runs from the tick after the press to the tick the montage ends, five or six ticks of its 0.3 s: 2.5 to 3 blocks |
+| **Blend In**, **Blend Out** 0.05 | At the default 0.25 s each, a 0.3 s montage never gets above about a fifth of its pose: the body would slide with its legs hardly moving. The travel does not depend on them |
 | **Yaw** 0 | No turn: the body keeps its facing during the dash. Passing **On Root Motion**'s **Yaw** through would keep `sprint_forward`'s own slight turn, about 1° a dash, and the dashes would drift off line |
 | The same script on both sides | **On Root Motion** runs on the server and on the player's game; both write the same travel, so the server agrees with what the player saw |
 | **Prediction Key** | Without it the server's play arrives as a second play and cuts the player's own short, see [Multiplayer](../../animation/montages/multiplayer.md#playing-ahead-of-the-server) |
 
 The dash is stopped by walls like walking is. Off a ledge it keeps its forward travel while gravity pulls (falling leaves the height to the mode). `my_anim` needs a **Slot** node for `DefaultSlot` to show the montage's pose, see [Slots and Groups](../../animation/montages/slots-and-groups.md); the travel happens either way.
-
-::: tip The run barely shows
-With the montage's **Blend In** and **Blend Out** left at 0.25 s, a 0.3 s montage never reaches more than about a fifth of its pose: the body slides with its legs hardly moving. Shorten both, to 0.05 s say, for the run to show. The travel does not depend on them.
-:::
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/dash.webp" style="width: 100%">
@@ -229,7 +226,7 @@ With the montage's **Blend In** and **Blend Out** left at 0.25 s, a 0.3 s montag
 <track kind="captions" src="/assets/entitystudio/movement/dash.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/movement/dash.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>The entries of steps 5 to 7 in <code>my_controls</code>, then the game in third person: V, and the body dashes two and a half blocks at once; V again toward a wall, and the dash stops at it. The server's copy travelled the same on every tick, with no correction.</figcaption>
+<figcaption>The entries of steps 5 to 7 in <code>my_controls</code>, then the game in third person: V, and the body runs two and a half blocks at once, the run pose at full weight; V again toward a wall, and the dash stops at it. The server's copy travelled the same on every tick, with no correction.</figcaption>
 </figure>
 
 ## Example: a Lunge onto a Villager

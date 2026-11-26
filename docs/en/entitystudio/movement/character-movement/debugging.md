@@ -9,7 +9,7 @@ How to see what a body's movement is doing while the game runs: which mode it is
 | The debugger: `/es debugger`, or **Runtime** while simulating | The **Character Movement** component's **Mover** and **Character Mover** sections; **Player Input** has its own | "Why does the body do that?" with the numbers in front of you |
 | **F3 + E** | The same lines, on a card at the right of the screen, for you and the body under your crosshair | A look without opening anything |
 | `/es movelog true` | Each correction written to the log, with what the two sides disagreed about first | A player who keeps being pulled back |
-| `/es status` | What a body wears, which mover moves it and in which mode, which way it faces | "Is my prefab even driving this body?" |
+| `/es status` | What a body wears, which mover moves it and the id of its mode (`es:walking`), which way it faces | "Is my prefab even driving this body?" |
 | **F3 + B** | Every entity's box, which for a body with a **Body Shape** is that box; **F3 + V** steps through the extra outlines ES adds, warp targets among them | Checking the box shrinks in a crouch, or where a warp target is |
 
 The debugger and **F3 + E** need a singleplayer world or operator permission; without it, the chat says `[es] the debugger needs a singleplayer world or operator permission`. What they show is the server's view, read five times a second; one line, marked `this client`, is the player's own game.
@@ -160,7 +160,7 @@ Each line also gives where each side put the body, the yaw and the mode of both,
 | `/es status` | You: what you wear, and for each prefab its tree, `mover: character_movement (es:walking, 4.32 b/s), producer: player_input`, `facing: body …, look …, facing the travel` (or `the camera`; `the travel in third person, the camera in first` when **Player Input** turns the body differently in the two), and `driving this entity: true` when it moves you |
 | `/es status <target>` | The same for another entity |
 
-Like every `/es` command, they need operator permission. `/es status` reports the server's view: `NO TREE` means the server could not read the prefab.
+Like every `/es` command, they need operator permission. `/es status` reports the server's view, in English whatever the game's language, with the mode by its id: `NO TREE` means the server could not read the prefab.
 
 ## Common Symptoms
 

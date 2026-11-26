@@ -92,7 +92,7 @@ The nodes are on [Instant Effects](../moves/instant-effects.md#gravity-and-up):
 
 | To | Use | On |
 | --- | --- | --- |
-| Turn a player's body, the same on the server and on their game | **Schedule Instant Movement Effect As Authority** with **Set Gravity Effect** or **Set Up Direction Effect** | The server. It lands about 0.3 s later (**Event Scheduling Min Delay**) on both, with no correction |
+| Turn a player's body, the same on the server and on their game | **Schedule Instant Movement Effect As Authority** with **Set Gravity Effect** or **Set Up Direction Effect** | The server. It lands **Event Scheduling Min Delay** (0.3 s) after the server's tick, on the same tick on both sides, with no correction |
 | Change a body the server alone moves (a mob) | **Set Gravity Override** / **Set Up Direction Override** | The server, next tick |
 | Read it | **Get Gravity Acceleration**, **Get Up Direction** | Anywhere |
 
@@ -121,9 +121,7 @@ Turned with **Set Up Direction Effect** alone, a body whose up points sideways s
 
 ## Example: Walking on a Wall
 
-<!-- check: pending the user's decision (dev-assets issue 144): a player's own key goes through the server here, a round trip late -->
-
-Pressing **G** pulls `my_character` toward a wall east of it, so it lands on the wall and walks along it; pressing **G** again gives the world's gravity back. The change is the server's, scheduled so the player's game makes it on the same tick: a fraction of a second late, never pulled back.
+Pressing **G** pulls `my_character` toward a wall east of it, so it lands on the wall and walks along it; pressing **G** again gives the world's gravity back. The key asks the server, and the server schedules the change **Event Scheduling Min Delay** (0.3 s) ahead, so the player's game makes it on the same tick as the server: a fraction of a second after the press, never pulled back.
 
 1. A new Input Action `my_wall`: **Digital (Bool)**, trigger **Pressed**. Bind it to the raw key `key.keyboard.g` in your context `my_keys`, see [Your Own Keys](../input/input-contexts.md#your-own-keys).
 2. In `my_controls`, a Boolean variable `on_wall`, and an **Input Action** entry for `my_wall`: **Triggered** → **Call Server RPC** `wall`.
@@ -132,11 +130,26 @@ Pressing **G** pulls `my_character` toward a wall east of it, so it lands on the
    - **True** → **Schedule Instant Movement Effect As Authority**, **Set Gravity Effect**, **Override Gravity** off → set `on_wall` to false.
 4. Stand two blocks west of a wall at least five blocks high, and press **G**.
 
-About 0.3 s later the body falls sideways onto the wall, its up turns to (−1, 0, 0), and the camera turns over with it in half a second. **W** walks along the wall. **G** again: the body falls back to the ground and turns upright. For a wall in another direction, point **Gravity Acceleration** at it: (0, 0, 32) for a wall to the south.
+A moment later (4 ticks, 0.2 s, after the press in singleplayer) the body falls sideways onto the wall, its up turns to (−1, 0, 0), and the camera turns over with it in half a second. **W** walks along the wall. To come down, **Space** jumps away from the wall, and **G** in the air gives the world's gravity back: the body turns upright and lands beside the wall. For a wall in another direction, point **Gravity Acceleration** at it: (0, 0, 32) for a wall to the south.
 
-<!-- media: video, wall-walk, in game about 25 s: walk up to a 5-block wall, press G; about 0.3 s later the body drops sideways onto the wall and the camera turns over with it; walk a few steps along the wall with W; press G again and the body falls back to the ground, upright -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/wall-walk.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/wall-walk.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/wall-walk.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/wall-walk.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Two blocks west of a five-block wall: G, and a moment later the body falls sideways onto the wall and the camera turns over; W walks along it; Space jumps off, G in the air, and the body turns upright and lands. No correction from start to end.</figcaption>
+</figure>
 
-<!-- check: verify in game: the wall walk above, that the player sees no correction (the debugger's correction count stays still), and that the Boolean variable keeps its value between two presses on the server's copy of the script -->
+| Measured (singleplayer) | |
+| --- | --- |
+| Press to change | 4 ticks (0.2 s) on the player's game, the same tick on the server: the change is scheduled 0.3 s ahead of the server's tick for the body, which runs behind the player's own |
+| Corrections | None, onto the wall or off it |
+| `on_wall` | Kept between the two presses: the second **G** took the **True** branch |
+
+::: warning Jump off before giving the gravity back
+The body turns upright where its feet are. Pressed while standing on the wall, **G** stands the box up with its feet at the wall's face, so half of it is inside the wall, and the camera behind with it.
+:::
 
 ## Pitfalls
 

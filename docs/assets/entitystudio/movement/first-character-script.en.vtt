@@ -1,25 +1,25 @@
 WEBVTT
 
-00:00:00.033 --> 00:00:18.433
+00:00:00.033 --> 00:00:18.667
 Resources, Scripts, Script: in global, right-click, Add a New Resource, and rename it my_controls.
 
-00:00:18.433 --> 00:00:21.800
+00:00:18.667 --> 00:00:22.033
 Double-click it: it opens in a tab of its own, empty.
 
-00:00:21.800 --> 00:00:27.367
+00:00:22.033 --> 00:00:27.700
 Right-click the canvas, Add Node, type input action, and double-click Input Action.
 
-00:00:27.367 --> 00:00:38.767
+00:00:27.700 --> 00:00:38.967
 Open the graph's Inspector, select the node, and under Options pick Move, in the registered folder.
 
-00:00:38.767 --> 00:00:49.567
-Add Node, Set Movement Input. Select it, and under Fields tick Move: it becomes Set Character Input (Move).
+00:00:38.967 --> 00:00:49.700
+Add Node, Set Movement Input. Select it, and under Fields tick Move: it becomes Set Movement Input (Character Input: Move).
 
-00:00:49.567 --> 00:00:57.433
+00:00:49.700 --> 00:00:57.600
 Wire Triggered into it, and Value into Move.
 
-00:00:57.433 --> 00:01:03.767
+00:00:57.600 --> 00:01:03.933
 The other four the same way: Jump, Sprint, Sneak with Crouch and Descend, Toggle Flight.
 
-00:01:03.767 --> 00:01:07.500
+00:01:03.933 --> 00:01:07.667
 Save.

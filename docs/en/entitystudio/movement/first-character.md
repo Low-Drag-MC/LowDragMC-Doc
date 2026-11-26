@@ -116,9 +116,16 @@ Left on **Auto**, **Play as Player** would wear this prefab as Replace too, beca
 
 ## 6. Play It
 
-<!-- media: video, first-character-play, editor Game view, Play as Player with Worn As As the Prefab Says, about 35 s: walk; sprint; jump up a one-block step; crouch-walk to the edge of a ledge and stop there; Runtime Settings, Game Mode Creative; double-tap Space and take off; hold Shift and come down until the feet touch and the flight ends -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/first-character-play.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/first-character-play.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/first-character-play.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/first-character-play.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_character</code> played in the Game view, on <b>This World</b> by a one-block step: a walk, a sprint, up the step, and from the side a crouch-walk that stops at the edge; then <b>Creative</b>, Space twice to take off, and Shift to come down without crouching until the feet touch. The body here wears a blueprint with a clip for each thing the legs do; <code>my_anim</code> plays its walk for all of them (see the tip below).</figcaption>
+</figure>
 
-1. Click the **Game** tab. Set the mode to **Play as Player** (it is marked **(Recommended)**: the prefab has **Player Input**) and **Worn As** to **As the Prefab Says**.
+1. Click the **Game** tab. Set the mode to **Play as Player** (it is marked **(Recommended)**: the prefab has **Player Input**) and **Worn As** to **As the Prefab Says**. For a step to jump up and a drop to crouch to, stand by some in your world and set the stage to **This World**: the sandbox is a copy of the world you are in, and you start where you stand. See [Stages](../editor/simulation.md#stages).
 2. Press **Play** and click into the picture.
 
 | Do | Key | What happens |
@@ -129,7 +136,7 @@ Left on **Auto**, **Play as Player** would wear this prefab as Replace too, beca
 | Crouch | **Shift** | Slower, lower. Crouch-walk to the edge of a drop and you stop at it |
 | See yourself | **F5** | In third person the body turns to face the way it walks |
 
-3. Open **Runtime Settings** (beside the Hierarchy) → **Player** → **Game Mode** → **Creative**.
+3. Press **Esc**, and set the game mode list at the left of the Game view's bar to **Creative** (the same setting as **Runtime Settings**, beside the Hierarchy → **Player** → **Game Mode**). Click into the picture again.
 
 | Do | Key | What happens |
 | --- | --- | --- |

@@ -2,7 +2,14 @@
 
 How a key press becomes a step of the body. An entity with no **Character Movement** is moved by Minecraft, as a prefab worn as **Skin** is. Give its prefab Character Movement and wear it as **Replace**, and ES works out every step itself: walking, falling, swimming, climbing, flying and gliding, the keys that steer it and the camera that follows it.
 
-<!-- media: video, overview, about 30 s in game, recorded once the chapter is done: my_character with the shoulder camera on the show ground; walk, sprint, jump up a one-block step, climb the ladder, jump into the pool and swim, climb out onto the bank, press V for the dash -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/overview.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/overview.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/overview.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/overview.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_character</code> as this chapter leaves it, behind its shoulder camera: a walk, a sprint, up two one-block steps, up a ladder, into a pool and out at its bank, and the dash on V.</figcaption>
+</figure>
 
 ## From a Key to a Step
 

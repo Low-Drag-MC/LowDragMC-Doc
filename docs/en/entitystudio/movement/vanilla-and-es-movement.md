@@ -77,11 +77,11 @@ A prefab worn as **Replace** with no **Toggle Flight** entry cannot fly, even in
 
 ## Who Is Moving This Body
 
-<figure><img src="/assets/entitystudio/movement/es-status.webp" alt="The chat after /es status wearing my_character as Replace: 'body' replace -> es:my_character, 29 objects and 10 components, mover character_movement (es:walking, 0.00 b/s), producer player_input, facing body 0.0, look 0.0, facing the travel in third person, the camera in first, driving this entity: true"><figcaption><code>/es status</code> wearing <code>my_character</code> as Replace: its mover, what steers it, which way it faces, and <code>driving this entity: true</code>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/es-status.webp" alt="The chat after /es status wearing my_character as Replace: 'body' replace -> es:my_character, 29 objects and 10 components, mover character_movement (es:walking, 0.00 b/s), producer player_input, facing body 0.0, look 0.0, facing the travel in third person, the camera in first, driving this entity: true"><figcaption><code>/es status</code> wearing <code>my_character</code> as Replace: its mover with the id of its mode, <code>es:walking</code>, what steers it, which way it faces, and <code>driving this entity: true</code>.</figcaption></figure>
 
 | Ask | Shows |
 | --- | --- |
-| `/es status` | Each prefab you wear: its name, how it is worn and the prefab. Under it, its mover (the component, the mode it is in and its speed), what steers it (`player_input`), which way the body and the look point and which of the two it faces (both rules, `the travel in third person, the camera in first`, when **Player Input** turns the body differently in the two perspectives), and, for a prefab worn to move you, `driving this entity: true` when its movement is the one moving you |
+| `/es status` | Each prefab you wear: its name, how it is worn and the prefab. Under it, its mover (the component, the id of the mode it is in, such as `es:walking`, and its speed), what steers it (`player_input`), which way the body and the look point and which of the two it faces (both rules, `the travel in third person, the camera in first`, when **Player Input** turns the body differently in the two perspectives), and, for a prefab worn to move you, `driving this entity: true` when its movement is the one moving you |
 | **F3 + E** | The summary of the ES entity you are, component by component, see [Debugger](../editor/debugger.md#f3-e) |
 
 No `driving this entity` line, or `false`, means Minecraft moves you: the prefab is worn as Skin, or its **Character Movement** is switched off. A mover listed under a Skin prefab is there, but moves nothing.

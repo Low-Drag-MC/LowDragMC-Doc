@@ -23,7 +23,7 @@ Both are drawn where the game would put them for a body standing still at the pr
 <track kind="captions" src="/assets/entitystudio/movement/camera-preview-overlay.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/movement/camera-preview-overlay.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption><code>follow_camera</code>'s preview moved to the top-left corner, sized and pinned; then <code>fp_camera</code>'s comes up beside it, made for <b>First Person</b>, its footer giving the first-person layer's angle.</figcaption>
+<figcaption><code>follow_camera</code>'s preview moved to the top-left corner, sized and pinned; then <code>fp_camera</code>'s comes up where the first was left, made for <b>First Person</b>, its footer giving the first-person layer's angle, its lens drawn at the eyes.</figcaption>
 </figure>
 
 Select an object with a running **Camera**, and a small window in a corner of the Scene shows what that camera sees in the game. It follows every edit as you make it: the arm's length and offsets, the Camera object's own position and tilt, the roll, the field of view.
