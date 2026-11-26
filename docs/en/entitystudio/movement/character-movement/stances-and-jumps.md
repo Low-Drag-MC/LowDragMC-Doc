@@ -134,7 +134,7 @@ Minecraft's own flags follow: the body is shown sneaking to every player, and wh
 1. **The action and the key.** The action `my_prone` (a **Hold** of 0.3 s, so a tap of C does nothing and holding it keeps the body down) is made on [Input Actions](../input/input-actions.md#example-my-prone-and-my-dash), and bound to C in the context `my_keys` on [Your Own Keys](../input/input-contexts.md#your-own-keys).
 2. **The script.** In `my_controls`, an **Input Action** entry for `my_prone`: **Triggered** → **Set Movement Input** with **Prone** ticked, which then reads **Set Movement Input (Character Input: Prone)**.
 3. **The box.** Nothing to do: the **Body Shape**'s prone row is 0.6 high by default, see [Body Shape](./body-shape.md).
-4. **The animation.** `es_player.glb` has the `crawl_*` clips (`crawl_idle`, `crawl_forward`, `crawl_left`, `crawl_right`, `crawl_backward`, and `crawl_enter` / `crawl_exit`). Switch to them on **Has Gameplay Tag** `mover.stance.is_prone`, see [Movement Reads](../../animation/animation-blueprint/event-graph.md#movement-reads).
+4. **The animation.** `es_player.glb` has the `crawl_*` clips (`crawl_idle`, `crawl_forward`, `crawl_left`, `crawl_right`, `crawl_backward`). Switch to them on **Has Gameplay Tag** `mover.stance.is_prone`, see [Movement Reads](../../animation/animation-blueprint/event-graph.md#movement-reads).
 
 Save, **Play as Player**, and hold C at the one-block gap on the show ground.
 

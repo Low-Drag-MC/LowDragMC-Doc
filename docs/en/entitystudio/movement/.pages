@@ -7,4 +7,5 @@ nav:
   - character-movement
   - camera
   - moves
+  - case-playable-character.md
   - java

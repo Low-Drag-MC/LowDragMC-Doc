@@ -161,6 +161,7 @@ Hold **W**, then press **Space**, on `my_character` from [Your First Character](
 | Dust when the body lands | [Tags and Events](./moves/tags-and-events.md#example-dust-on-landing) |
 | A lunge that lands on its target | [Motion Warping](./moves/motion-warping.md) |
 | A move none of the built-ins makes | [Move Graphs](./moves/move-graphs.md) |
+| Everything above in one character, animated by mode | [Case: a Playable Character](./case-playable-character.md) |
 | All of it from Java | [Movement in Java](./java/movement.md), [Input in Java](./java/input.md) |
 
 ## In This Chapter
@@ -173,6 +174,7 @@ Hold **W**, then press **Space**, on `my_character` from [Your First Character](
 | [Character Movement](./character-movement/index.md) | The component, its modes and settings, stances, turning, the body's box, platforms and gravity, rigid bodies, debugging |
 | [Camera](./camera/index.md) | Spring Arm, Camera, first and third person, the camera in the editor, scripts and shakes |
 | [Moves from Scripts](./moves/index.md) | Layered moves, instant effects, modifiers, tags and events, move graphs, Motion Warping |
+| [Case: a Playable Character](./case-playable-character.md) | The chapter put together on `my_character`, with a state machine that animates every mode |
 | Java: [Movement](./java/movement.md), [Input](./java/input.md) | Every call behind the nodes, and how a mod adds modes, moves, triggers and inputs of its own |
 
 | You are | Read |
