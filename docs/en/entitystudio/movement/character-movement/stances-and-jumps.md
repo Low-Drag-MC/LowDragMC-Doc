@@ -1,0 +1,196 @@
+# Jumps and Stances
+
+What each movement button does to a body Character Movement moves: jump and double jump, crouch, prone, sprint, creative flight, and up and down in water and on ladders. For each: the button, the settings, how the body's box changes, and what an Animation Blueprint reads.
+
+The buttons are fields of **Set Movement Input**, written from a script's **Input Action** entries, see [Input in Scripts](../input/input-in-scripts.md). `my_character` from [Your First Character](../first-character.md) already writes all but **Prone**.
+
+| Button | `my_character`'s key | Does | Settings | Box | The animation reads |
+| --- | --- | --- | --- | --- | --- |
+| **Jump** | Space | Jumps from the ground; up in water and in flight; climbs a ladder | **Jump Speed**, **Handle Jump**, **Air Jumps** | Unchanged | **Is Falling**, **Is Airborne** |
+| **Crouch** | Shift | Walks slowly, lower; a player's body stops at edges | **Sneak Multiplier** | Crouch row: 1.5 high | **Is Crouching** |
+| **Prone** | None yet: [the example](#example-prone-to-crawl-through-a-gap) binds C | Crawls, lower still; wins over **Crouch** | **Prone Speed Multiplier** | Prone row: 0.6 high | **Has Gameplay Tag** `mover.stance.is_prone` |
+| **Sprint** | Ctrl, or W twice | Runs, by Minecraft's sprint rules | **Sprint Multiplier**, **Flight Sprint Multiplier** | Unchanged | **Is Sprinting**, **Get Ground Speed** |
+| **Descend** | Shift | Down in water and in flight | **Swim Up/Down Speed**, **Flight Climb Speed** | | |
+| **Toggle Flight** | Space twice | Flight on or off, where the game allows it | **Flight Settings** | | **Is Flying** |
+
+The boxes are the **Body Shape**'s rows, see [Body Shape](./body-shape.md). The reads are on [Movement Reads](../../animation/animation-blueprint/event-graph.md#movement-reads); `es_player.glb` has clips for each (`jump_start`, `jump_air`, `jump_land`, `sneak_*`, `crawl_*`, `swim_*`, `climb_*`, `fly_*`, `glide`).
+
+## Jump
+
+**Jump** is held, not pressed: the movement takes the moment it goes down. With **Handle Jump** on and the body on the ground (its mode carries `mover.is_on_ground`), that moment is a jump:
+
+| | |
+| --- | --- |
+| Mode | Into **Air Mode** (Falling) |
+| Speed up | Set to **Jump Speed**, replacing what the body had that way, so a jump is the same whenever it is pressed |
+| Speed across | Kept: a running jump goes somewhere. The velocity of a platform it leaves is added |
+| First tick | Gravity does not pull yet, as in Minecraft: why 8.4 clears a one-block step |
+
+### How High
+
+Under normal gravity, stepped a tick at a time as the movement does it:
+
+| **Jump Speed** | Rises about | Clears |
+| --- | --- | --- |
+| 6 | 0.72 blocks | A slab |
+| 8.4 (default) | 1.32 blocks | One block |
+| 10 | 1.82 blocks | One block and a half |
+| 11 | 2.17 blocks | Two blocks |
+| 12 | 2.56 blocks | Two blocks and a half |
+
+<!-- check: heights worked out from the falling mode's tick stepping (8.4 → 1.32); confirm 11 clears a two-block wall in game -->
+
+The height goes roughly with the square of the speed: twice the height takes about 1.4 times the speed.
+
+What else changes it while the game runs: a **Scaled Speed Modifier**'s **Jump Scale**, and the body's `es:jump_height_scale` attribute. Minecraft's Jump Boost effect is not read by this jump. <!-- check: issue 94, verify in game -->
+
+### Double Jump
+
+Set **Air Jumps** on Character Movement to 1. Then:
+
+| | |
+| --- | --- |
+| From the ground | The first press jumps as usual |
+| In the air | The next press jumps again at **Jump Speed**, replacing the fall. Pressed at the top of the first jump, the two rise about 2.6 blocks together |
+| Walked off an edge | The jump in the air is there to use too |
+| Out of jumps | Pressing does nothing until the body stands again |
+| Higher numbers | 2 is a triple jump, up to 8 |
+
+It needs **Handle Jump** on. Both sides make the jumps from the same request, so a player's double jump is predicted with no delay.
+
+<!-- media: video, double-jump, in game, about 15 s: my_character with Air Jumps 1 walks to the two-block platform on the show ground, jumps once and falls short, then jumps and presses Space again at the top: lands on the platform; then walks off its edge and jumps once in the air -->
+<!-- check: verify in game that a double jump pressed at the top clears the two-block platform -->
+
+### When Jump Does Something Else
+
+| The body is | **Jump** |
+| --- | --- |
+| Swimming | Rises at **Swim Up/Down Speed** while held. No jump: the body is not on the ground, even standing on the bottom |
+| Flying | Rises at **Flight Climb Speed** while held |
+| Climbing | Climbs while held, as pushing into the ladder does |
+| In the air with no jumps left | Nothing |
+
+These go on with **Handle Jump** off; only the jump itself stops. Turn **Handle Jump** off for a body whose jump is a montage or an ability of its own.
+
+## Crouch
+
+| | |
+| --- | --- |
+| Speed | **Walk Speed** × **Sneak Multiplier**: 1.3 blocks a second |
+| Box | The **Body Shape**'s crouch row: 1.5 high, eyes at 1.27. The camera comes down with the eyes |
+| Under a ceiling | A body that has no room to stand up stays in the crouch box until it has, see [Body Shape](./body-shape.md) |
+| At an edge | A player's body does not walk off an edge while crouching, as in Minecraft. Other bodies do |
+| On a ladder or vine | Holds the body still. On scaffolding, it lets the body down |
+| In the air | Still a crouch: a pose, not tied to the ground |
+| A sprint | Goes on: crouching does not end a sprint, and the two multiply. A sprint cannot start while crouching |
+
+Minecraft's own flags follow: the body is shown sneaking to every player, and what reads sneaking (a name tag, scaffolding) sees it.
+
+## Prone
+
+**Prone** lies the body down: slower and lower than a crouch, and it wins over **Crouch** when both are held.
+
+| | |
+| --- | --- |
+| Speed | **Walk Speed** × **Prone Speed Multiplier**: 0.65 blocks a second |
+| Box | The **Body Shape**'s prone row: 0.6 high, eyes at 0.4. Through a gap one block high |
+| Pose | Minecraft's swimming pose, out of water: the crawl |
+| A sprint | Cannot start while prone; one already going goes on |
+| The animation | No ready-made node: **Has Gameplay Tag** `mover.stance.is_prone`. With the **Vanilla Player** Java Update, a prone body is its **Crawl** state (`Base` 9), see [Java Updates](../../animation/animation-blueprint/java-updates.md#vanilla-player) <!-- check: verify Vanilla Player shows Crawl for a prone body worn as Replace --> |
+
+**Default Controls** binds nothing to it. Add a key of your own:
+
+### Example: Prone to Crawl Through a Gap
+
+1. **The action and the key.** The action `my_prone` (a **Hold** of 0.3 s, so a tap of C does nothing and holding it keeps the body down) is made on [Input Actions](../input/input-actions.md#example-my-prone-and-my-dash), and bound to C in the context `my_keys` on [Your Own Keys](../input/input-contexts.md#your-own-keys).
+2. **The script.** In `my_controls`, an **Input Action** entry for `my_prone`: **Triggered** → **Set Movement Input** with **Prone** ticked, which then reads **Set Character Input (Prone)**.
+3. **The box.** Nothing to do: the **Body Shape**'s prone row is 0.6 high by default, see [Body Shape](./body-shape.md).
+4. **The animation.** `es_player.glb` has the `crawl_*` clips (`crawl_idle`, `crawl_forward`, `crawl_left`, `crawl_right`, `crawl_backward`, and `crawl_enter` / `crawl_exit`). Switch to them on **Has Gameplay Tag** `mover.stance.is_prone`, see [Movement Reads](../../animation/animation-blueprint/event-graph.md#movement-reads).
+
+Save, **Play as Player**, and hold C at the one-block gap on the show ground.
+
+<!-- media: video, prone, in game with F3+B showing the box, about 25 s: walk to the one-block-high gap → hold C: the box drops to 0.6 → crawl through → let go of C inside: there is a block overhead, so the box stays low → crawl out the other side: the body stands up -->
+<!-- check: verify the prone example in game: holding C for 0.3 s drops the box to 0.6 and the body crawls through the one-block gap -->
+
+::: warning Let go under a ceiling
+With no room above, the box and the pose stay low until there is room to stand. The speed and the stance tag do not wait: they follow the key at once, so a body that lets go of **Prone** in a low tunnel moves at walking speed in the prone box, and `mover.stance.is_prone` reads false. The same holds for **Crouch** under a ceiling lower than 1.8: walking speed in the crouch box, **Is Crouching** false. <!-- check: verify in game; the code holds only the box and pose (BodyShapes.settle) -->
+:::
+
+## Sprint
+
+**Sprint** follows Minecraft's sprint rules: it is a state that starts and then holds, not a key held.
+
+| Starts | |
+| --- | --- |
+| **Sprint** held | While pushing forward (at least most of a full push), not crouching or prone, not using an item, not blind, not gliding, and fed (food above 6, or allowed to fly). In water only when fully under it |
+| Forward twice | The forward push let go and pressed again within 6 ticks, on the ground or under water, from keys a person taps |
+
+| Ends | Does not end |
+| --- | --- |
+| Pushing forward stops | Letting go of **Sprint** |
+| Food runs down to 6 or below | Crouching, or going prone |
+| Running head-on into a wall (brushing along one does not) | Jumping |
+| Wading: in water but not under it, unless swimming | |
+| Leaving the water while swimming | |
+| A sprinting attack, as in Minecraft | |
+
+| While | Speed |
+| --- | --- |
+| Walking | **Walk Speed** × **Sprint Multiplier**: 5.6 blocks a second |
+| Flying | **Flight Speed** × **Flight Sprint Multiplier**: 21.8 |
+| Under water | About twice **Swim Speed**, as Minecraft's fast swimming |
+
+**Is Sprinting** is true only while the body is also asked to move: the key held standing still is no sprint. **Run Particles** kicks up dust by how fast the body actually goes, see [Run Particles](./component.md#run-particles-and-run-particle-speed). How the rules compare with a body Minecraft moves is on [Vanilla or ES Movement](../vanilla-and-es-movement.md).
+
+## Flight
+
+**Toggle Flight** switches creative flight on or off. It flips once per press, however long it is held, and only where the game allows flight: creative mode, or anything else that lets a player fly. In survival the body does not fly.
+
+| | |
+| --- | --- |
+| Up | **Jump** held, at **Flight Climb Speed** |
+| Down | **Descend** held, at the same speed |
+| Level | Toward **Flight Speed**, twice that sprinting |
+| Coasting | **Flight Drag** and **Flight Vertical Drag**: it slows to a stop rather than stopping dead |
+| Ends | Touching down, **Toggle Flight** again, or the game no longer allowing it |
+
+Minecraft's own double tap of jump, and its fly-up and fly-down keys, are off for a body ES moves: a script that does not write **Toggle Flight**, **Jump** and **Descend** cannot fly. `my_character` writes all three; **Default Controls** puts **Toggle Flight** on a double tap of Space.
+
+A body put in Flying by the game (**Queue Next Mode**, **Starting Mode**) flies with no permission and no toggle, until something asks for another mode. See [Flying](./modes.md#flying).
+
+::: warning Shift is Crouch and Descend
+`my_character` writes **Crouch** and **Descend** from the same key. Flying down, the body also holds the crouch: its crouch box, **Is Crouching**, and Minecraft's sneaking pose, for as long as Shift is down. <!-- check: verify in game whether a flying body holding Crouch takes the crouch box; the code does not exclude flight (CharacterMovementComponent.requestedStance) --> In water the swimming box wins, but the crouch tag is still held: an animation should ask for the mode first (**Is Swimming**, **Is Flying**) and the stance second.
+:::
+
+## Up and Down in Water
+
+| Held | In water |
+| --- | --- |
+| **Jump** | Rises at **Swim Up/Down Speed** (2 blocks a second) |
+| **Descend** | Sinks at the same speed |
+| Neither | Sinks slowly at **Sink Speed** (0.6) |
+| Pushing at a bank | Near the surface, with room above, the body is lifted out at **Out of Water Speed** |
+
+A body that does not write **Jump** and **Descend** cannot swim up: it sinks.
+
+## On a Ladder
+
+| Do | On a ladder or vine |
+| --- | --- |
+| Push into it, or hold **Jump** | Climbs, about 2.4 blocks a second at the defaults |
+| Hold **Crouch** | Holds on: no sliding. On scaffolding, goes down |
+| Nothing | Slides down, never faster than **Climb Slide Speed** |
+| Walk out of its block | Lets go, into the air mode |
+
+## Pitfalls
+
+| Symptom | Cause |
+| --- | --- |
+| The body never jumps | **Handle Jump** off, **Jump Speed** 0, the script does not write **Jump**, or Walking's **Gameplay Tags** lost `mover.is_on_ground` |
+| A jump does not clear one block | **Jump Speed** below about 8, or a **Scaled Speed Modifier** with a low **Jump Scale** |
+| No double jump | **Air Jumps** is 0, or **Handle Jump** is off |
+| The body will not swim up | The script writes neither **Jump** nor **Descend** in water |
+| No flying in creative | The script does not write **Toggle Flight** |
+| A sprint will not start | Crouching or prone, using an item, hungry, blind, gliding, or not pushing forward enough |
+| Prone does nothing to the box | No **Body Shape** row for `mover.stance.is_prone`, or a row above it in the list that the body also holds |
+| A crouching mob walks off an edge | Edge holding is for a player's body only |
