@@ -49,7 +49,7 @@ These are Minecraft's own key mappings, so a player who moved Walk Forwards to a
 
 ### A Binding
 
-Each row of **Bindings** is a **Binding**:
+Each row of **Bindings** is a binding, titled by its key and its action as the player knows them: **Space → Jump**, **C → my_prone**. A **Key Binding** is titled by the key it is on now, so a player's rebind in Controls shows there too. A row with no key and no action yet reads **Binding**.
 
 | Row | Default | What it does |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Changing the action of a binding keeps its triggers and modifiers.
 | **Key Source** | The **Key** is | The player can rebind it | Notes |
 | --- | --- | --- | --- |
 | **Key Binding** | One of Minecraft's key mappings, by name: `key.jump`, `key.attack`. Every mod's mappings are in the list too | Yes, in Controls, with Minecraft's conflict warnings | Minecraft still does whatever else it does with that key: bound to `key.drop`, the key still drops the held item too. Only the mouse clicks can be stopped, with **Suppress Vanilla** |
-| **Raw Key** | A physical key or button by its name: `key.keyboard.c`, `key.mouse.left` | No | Fires beside anything else on that key, Minecraft's own use included. Reads as up while a screen is open, so typing in chat presses nothing |
+| **Raw Key** | A physical key or button by its name: `key.keyboard.c`, `key.mouse.left` | No | Minecraft's own use of that key goes on beside it. Reads as up while a screen is open, so typing in chat presses nothing |
 | **Axis** | One of the four axes below | No | |
 
 ::: info Your own action cannot get a key the player rebinds
@@ -113,7 +113,7 @@ Contexts are given their keys highest **Priority** first. The first live context
 | --- | --- |
 | Two live contexts bind the same key | The higher **Priority** takes it. The lower one's binding of that key does nothing, whatever action it feeds (the Input Context debugger says `masked by`) |
 | One context binds a key to two actions | Both get it. Default Controls puts Space on **Jump** and on **Toggle Flight** |
-| The same physical key, two sources | Not the same key: a **Raw Key** `key.keyboard.space` does not mask the **Key Binding** `key.jump`. Both fire |
+| The same physical key, two sources | The same key: a **Key Binding** counts as the key it is on now. A **Raw Key** `key.keyboard.space` masks the **Key Binding** `key.jump` while Jump is on Space, and the other way round. Rebound in Controls, the binding is its new key's |
 | The higher context is not live in this perspective | It masks nothing; the lower one gets the key |
 | A binding has no action | It swallows the key: taken from every context below, and nothing fires. On purpose, with no warning; the Input Context debugger says `swallowed`. With a high **Priority**, this is how a context blocks a key |
 | A binding's action cannot be found | The key is still taken from every context below it, and the log says so once. The Input Context debugger says `action not found` |
@@ -146,7 +146,7 @@ Add each binding when you reach the page that needs it; an action that does not 
 | C | Save Hotbar Activator, which does something only together with a number key, in creative |
 | Right button | Use Item / Place Block: it still does that while you aim, unless a context ticks the right-click rows of [Suppress Vanilla](#left-and-right-clicks) |
 
-A raw key fires beside anything else on it, so a player who moved one of Minecraft's keys onto C, V or G gets both.
+A player who moves one of Minecraft's keys that Default Controls binds (Jump, Sneak, Sprint, the walk keys) onto C, V or G has two contexts binding one key: only one of them gets it, see [Sharing a Key](#sharing-a-key).
 
 <!-- check: verify in the Key picker that the raw key list offers key.mouse.right and key.keyboard.g under these names -->
 
@@ -210,7 +210,7 @@ The perspective is the player's own, read on their game. One context for one per
 | Symptom | Cause |
 | --- | --- |
 | A key does nothing | A higher-priority live context binds the same key; or the binding has no action; or the context is not live in this perspective. The Input Context debugger names which |
-| A key fires two actions you meant as one or the other | Both bindings are live: same key in one context, or a **Raw Key** and a **Key Binding** of the same physical key in two. Use a [Chord Blocker](./triggers-and-modifiers.md#chord-and-chord-blocker), or one source |
+| A key fires two actions you meant as one or the other | Both bindings are in one context: within a context a key feeds every action bound to it, a **Raw Key** and the **Key Binding** on the same key too. Use a [Chord Blocker](./triggers-and-modifiers.md#chord-and-chord-blocker), or move one into a context of its own |
 | The left click still breaks blocks | Binding a mouse button stops nothing by itself: tick **Suppress Vanilla** |
 | The left click is Minecraft's in first person | **Live In** is **Third Person**, as intended. Use **Any** to take it in both |
 | The camera stopped turning | A live context binds **Mouse X** or **Mouse Y** and nothing wires **Look** into **Add Control Rotation** |

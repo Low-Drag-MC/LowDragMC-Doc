@@ -112,7 +112,7 @@ Every entry and field is on [Input in Scripts](./input/input-in-scripts.md).
 | **Skin**, as `my_first_entity` is worn | Hidden | Minecraft. The prefab's **Character Movement** does nothing |
 | **Replace** | Hidden | The prefab's **Character Movement** |
 
-Left on **Auto**, **Play as Player** would wear this prefab as Replace too, because it has **Player Input**, but `/es mount` without a way named wears an Auto prefab as Additive. Setting **Replace** makes both agree. The other ways, and what each changes, are on [Vanilla or ES Movement](./vanilla-and-es-movement.md).
+Left on **Auto**, the prefab would be worn as Replace anyway, by **Play as Player** and by `/es mount` without a way named alike, because it has **Player Input** (an Auto prefab without one is worn as Additive). Setting **Replace** says so outright, whatever components it gets later. The other ways, and what each changes, are on [Vanilla or ES Movement](./vanilla-and-es-movement.md).
 
 ## 6. Play It
 

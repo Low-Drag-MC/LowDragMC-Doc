@@ -121,7 +121,7 @@ They are in the **registered** folder of Resources → **Scripts** → **Move Gr
 
 | Move | In one line | Default **Mix Mode** | Default **Duration** |
 | --- | --- | --- | --- |
-| [Linear Velocity](#linear-velocity) | A velocity for a while | **Additive Velocity** | 0 (one tick) |
+| [Linear Velocity](#linear-velocity) | A velocity for a while | **Additive Velocity** | 1 |
 | [Jump Impulse](#jump-impulse) | An upward speed held for a while | **Override Velocity** | 0 (one tick) |
 | [Jump To](#jump-to) | An arc: this far, this high, in this long | **Override Velocity** | 1 |
 | [Move To](#move-to) | A straight line to a place, in a set time | **Override Velocity** | 1 |
@@ -135,7 +135,7 @@ They are in the **registered** folder of Resources → **Scripts** → **Move Gr
 | Pin | Default | What it does |
 | --- | --- | --- |
 | **Velocity** | 0, 0, 0 | Blocks per second. In the world's axes, unless one of the two below is on |
-| **Duration** | 0 | Seconds. 0 is one tick: a knockback. Give a dash or a push a real duration |
+| **Duration** | 1 | Seconds. 0 is one tick: a knockback |
 | **Velocity Start Relative** | Off | **Velocity** is relative to where the body faces on the move's first tick (+Z forward, +Y up, +X to its left), then fixed: turning afterwards does not steer it |
 | **Velocity Always Relative** | Off | Relative to where the body faces every tick: turning steers it. Wins over **Velocity Start Relative** when both are on |
 
@@ -146,7 +146,7 @@ They are in the **registered** folder of Resources → **Scripts** → **Move Gr
 | Wind, conveyor | **Duration** −1 or long, **Additive Velocity**: the body can walk against it |
 
 ::: warning Duration 0 is one tick
-A 20 blocks-per-second push for one tick moves the body one block. Most pushes want a duration.
+A 20 blocks-per-second push for one tick moves the body one block. Set 0 only for a knockback that is meant to be a single kick.
 :::
 
 ### Jump Impulse
@@ -198,7 +198,7 @@ The line still starts where the body was queued, so a target that runs away make
 | **Location** | 0, 0, 0 | The centre, world position |
 | **Location Actor** | None | An entity to be the centre instead, read every tick |
 | **Radius** | 1 | How far from the centre a body is reached, blocks |
-| **Magnitude** | 0 | Blocks per second at full strength. **0 pushes nothing**: set it |
+| **Magnitude** | 8.4 | Blocks per second at full strength. 8.4 is a normal jump's speed; 0 pushes nothing |
 | **Is Push** | On | Away from the centre; off pulls toward it |
 | **No Vertical Velocity** | Off | Nothing along the body's up: a push that keeps feet on the ground |
 | **Use Fixed World Direction** | Off | Push along the two angles below instead of away from the centre |
@@ -212,9 +212,9 @@ A body outside **Radius** gets nothing from it (not a stop: the move simply does
 | Pin | Default | What it does |
 | --- | --- | --- |
 | **Launch Velocity** | 0, 0, 0 | Blocks per second, world axes |
-| **Force Movement Mode** | Empty | A mode to put the body in first, picked from the list of modes, such as Falling (`es:falling`). Empty for none <!-- check: issue 88 being fixed; confirm this pin is a mode picker once the fix lands (before the fix it is a text pin: type es:falling) --> |
+| **Force Movement Mode** | Empty | A mode to put the body in first, picked from the list of modes, such as **Falling**. Empty for none |
 
-A launch pad: one tick, overriding, by default. Naming `es:falling` matters for a launch from the ground: in walking, ground friction would brake the launch on the same tick.
+A launch pad: one tick, overriding, by default. Picking **Falling** matters for a launch from the ground: in walking, ground friction would brake the launch on the same tick.
 
 ### Multi Jump
 
@@ -247,12 +247,12 @@ The [debugger](../character-movement/debugging.md)'s **Mover** section lists the
 | --- | --- |
 | Nothing happens when the key is pressed | Queued in an **Input Action** entry, on the player's game. Queue it in a **Server RPC** entry |
 | A player's dash starts late, or the player is pulled forward | Queued on the server for the player's own move. Use a predicted montage, see [Example: a Dash](./motion-warping.md#example-a-dash) |
-| A push barely moves the body | **Duration** 0 (one tick) on **Linear Velocity** or **Radial Impulse** |
-| **Radial Impulse** does nothing | **Magnitude** is 0, or the body is outside **Radius** |
+| A push barely moves the body | **Duration** 0 (one tick): **Radial Impulse**'s default, or set on **Linear Velocity** |
+| **Radial Impulse** does nothing | **Magnitude** set to 0, or the body is outside **Radius** |
 | **Jump Impulse** does nothing, log says so | Its **Mix Mode** was changed from **Override Velocity** |
 | **Jump To** or **Move To** does nothing, log says so | **Duration** 0 |
-| A launch from the ground goes nowhere | Walking braked it: set **Force Movement Mode** to `es:falling` |
+| A launch from the ground goes nowhere | Walking braked it: set **Force Movement Mode** to **Falling** |
 | A wind stops pushing during a knockback | Expected: an override skips every additive move while it runs |
 | The body cannot turn during a move | A move graph or montage under an override proposes its own turn, zero included. Built-in moves never take the turn away |
-| The node returns false | No move picked, run on a client, 8 moves already running, or a move graph that does not compile (the log names its errors) |
+| The node returns false | No move picked, run on a client, 8 moves already running, or a move graph that does not compile (its editor marks the node at fault and lists the errors in the diagnostics bar) |
 | The log says `Queue Layered Move has a '…' pin that '…' no longer declares` | The move graph was edited and lost that parameter. Pick the move again on the node to refresh its pins |

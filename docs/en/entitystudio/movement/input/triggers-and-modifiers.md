@@ -65,7 +65,7 @@ Every trigger is updated every frame, even while another one blocks the action, 
 | **Chord** | **Chord Action** empty | | While its key is down and the other action is triggered | See [Chord and Chord Blocker](#chord-and-chord-blocker) |
 | **Chord Blocker** | **Chord Action** empty | | | Refuses the action while the other action is triggered |
 
-The **Type** menu lists them by id, which is close to alphabetical: Chord, Chord Blocker, Down, Hold, Hold And Release, Pressed, Pulse, Released, Repeated Press, Repeated Tap, Tap.
+The **Type** menu lists them by name, with another mod's kinds among them: Chord, Chord Blocker, Down, Hold, Hold And Release, Pressed, Pulse, Released, Repeated Press, Repeated Tap, Tap. The modifiers' menu is in the same order as the table below.
 
 ### Hold
 
@@ -117,7 +117,7 @@ Between pulses the action is **Ongoing**, so letting go almost always ends it wi
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Chord Action** | Empty | The other action, typed by its reference: a built-in's id (`es_sneak`), or for one of yours its path, as right-click → **Copy Path** in Resources gives it <!-- check: verify that a Copy Path of an authored action pasted into Chord Action matches it in game --> |
+| **Chord Action** | Empty | The other action, picked as a binding's **Action** row picks one: click to pick, or drag one from Resources |
 
 | Trigger | The action |
 | --- | --- |
@@ -126,16 +126,16 @@ Between pulses the action is **Ongoing**, so letting go almost always ends it wi
 
 A **Chord** only qualifies its own binding's key. While that key is up, the chord says nothing: holding the chord's key alone (Shift, with no Space) fires nothing and starts nothing. A **Chord** with no other trigger beside it fires every frame both are held; put a **Pressed** next to it to fire once per press.
 
-::: warning Chord Action is free text
-A typo, or an empty row, matches nothing and nothing says so: a **Chord** then refuses its action for good, a **Chord Blocker** never blocks. The other action must also be bound in a live context; one nobody binds is never triggered.
+::: warning An empty Chord Action
+Left empty, a **Chord** refuses its action for good and a **Chord Blocker** never blocks. The other action must also be bound in a live context; one nobody binds is never triggered.
 :::
 
 Shift + Space for a dodge, Space alone for a jump, in an editable copy of **Default Controls** (the copy is needed because the Jump binding changes):
 
 | Binding | **Triggers** |
 | --- | --- |
-| **Key Binding** `key.jump` → `my_dodge` (new) | **Pressed**, **Chord** with **Chord Action** `es_sneak` |
-| **Key Binding** `key.jump` → **Jump** (already there) | **Chord Blocker** with **Chord Action** `es_sneak` |
+| **Key Binding** `key.jump` → `my_dodge` (new) | **Pressed**, **Chord** with **Chord Action** **Sneak** |
+| **Key Binding** `key.jump` → **Jump** (already there) | **Chord Blocker** with **Chord Action** **Sneak** |
 
 Without the blocker, Shift + Space would dodge and jump at once. The chord reads the other action as it stood this frame or, if that one has not been worked out yet, the frame before: chord on something held, like Shift, not on an action that triggers for a single frame.
 
@@ -233,7 +233,7 @@ An action's own triggers are on its line in the **Player Input** section (`Trigg
 
 | Symptom | Cause |
 | --- | --- |
-| The action never fires after adding a trigger | A **Chord** with an empty or mistyped **Chord Action** |
+| The action never fires after adding a trigger | A **Chord** with an empty **Chord Action**, or one whose action no live context binds |
 | A chorded action fires every frame both keys are held | A **Chord** with nothing beside it. Add a **Pressed** |
 | The combination fires both actions | No **Chord Blocker** on the plain action |
 | A Down on the action does not make a held key fire sooner | The action's triggers only narrow the binding's |

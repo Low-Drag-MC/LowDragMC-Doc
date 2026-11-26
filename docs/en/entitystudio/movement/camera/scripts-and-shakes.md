@@ -45,7 +45,7 @@ A change is made on the copy of the prefab the script runs on, and nothing about
 
 ## Example: A Wider View on a Dash
 
-The dash of [Layered Moves](../moves/layered-moves.md) starts from the `my_dash` action's entry, on the player's own game. Add to the same entry:
+The [dash](../moves/motion-warping.md#example-a-dash) starts from the `my_dash` action's entry, on the player's own game. Add to the same entry:
 
 | Node | Pins |
 | --- | --- |
@@ -57,7 +57,7 @@ The dash of [Layered Moves](../moves/layered-moves.md) starts from the `my_dash`
 
 The view jumps to 90° for a fifth of a second, then back to the player's own. While it is 90, Minecraft's own sprint widening is replaced, not added to.
 
-<!-- check: link to the page that finally builds the my_dash entry (layered-moves.md or another movement/moves page), and verify in game that a Delay inside an Input Action entry resumes and resets the field of view -->
+<!-- check: verify in game that a Delay inside an Input Action entry resumes and resets the field of view -->
 
 ## More Recipes
 

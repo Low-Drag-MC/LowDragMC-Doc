@@ -36,7 +36,7 @@ How a call reaches the other copies depends on what it changes. The same rule fo
 
 | What it changes | Calls | Made on the server alone | Made on the steering client alone |
 | --- | --- | --- | --- |
-| The replicated state | `queueLayeredMove`, `cancelLayeredMove(s)`, `clearLayeredMoves`, `cancelMovementEffects`, `queueModifier`, `cancelModifier(s)` | Holds. The steering player is corrected once: a small snap, a round trip late | Refused (false, 0, `NO_HANDLE`) and logged once, unless called from inside the simulation <!-- check: the cancel calls' side check is in master's working tree, not yet committed, at the time of writing --> |
+| The replicated state | `queueLayeredMove`, `cancelLayeredMove(s)`, `clearLayeredMoves`, `cancelMovementEffects`, `queueModifier`, `cancelModifier(s)` | Holds. The steering player is corrected once: a small snap, a round trip late | Refused (false, 0, `NO_HANDLE`) and logged once, unless called from inside the simulation |
 | The replicated state | `cancelFeaturesWithTag` | Holds. The steering player is corrected once | Undone by the next correction |
 | One tick's event | `queueInstantEffect`, `scheduleInstantEffect`, `scheduleLayeredMove`, `queueNextMode`, `setGravityOverride`, `setUpDirectionOverride` | Holds. The steering player is corrected once | A prediction: kept only if the server's own code makes the same call for the same frame |
 | Both, on the same frame | `scheduleInstantEffectAsAuthority`, `scheduleLayeredMoveAsAuthority` | Holds on the server and the steering client together, about 0.3 s later, with no correction | Refused (false) |
@@ -208,7 +208,7 @@ mover.scheduleInstantEffectAsAuthority(
 | `boolean queueNextMode(String mode)`, `queueNextMode(String mode, boolean reenter)` | Into that mode on the next tick (a `ChangeModeEffect`). A request: the mode's rules still run after. `reenter` runs its exit and enter even when the body is in it |
 | `boolean setGravityOverride(boolean override, Vector3fc gravity)` | Gravity, blocks per second squared, from the next tick; `false` goes back to the world's |
 | `boolean setUpDirectionOverride(boolean override, Vector3fc up)` | Which way is up, from the next tick |
-| `int teleports()` | How many times an effect has teleported the body on this copy |
+| `int teleports()` | How many times the body has been teleported on this copy: by an effect, or by the server itself (a command, a pearl). A change since you last looked is a jump |
 
 | Class | Id | Made with |
 | --- | --- | --- |
@@ -417,7 +417,9 @@ modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(()
 }));
 ```
 
-Registering an id a second time keeps the first, in every registry here but `TurnGenerators`, which throws.
+Registering an id a second time keeps the first, in every registry here; `TurnGenerators` also says so once in the log.
+
+A component kind registered with `displayName(key)` is named by that key; where no language file has it (or no key was given), the editor names it from its id's path in words: `mymod:parachute_movement` reads **Parachute Movement**, in Add Component, the Inspector and the debugger alike.
 
 ### A Movement Mode
 
@@ -522,8 +524,7 @@ Put **Parachute Movement** on the prefab in place of **Character Movement** (one
 
 `super.buildModes(table)` keeps the shipped modes and rules; `put` under a shipped id (`es:gliding`) replaces that mode and keeps the rules added for the id. A rule added for a mode id is asked only while that mode runs, before the rules asked whatever runs, in the order added; the first that names a mode wins. A mode of your own has none of the shipped rules unless you add them. Each rule has the rows **Allow Mode Reentry** and **First Sub Step Only** (`allowModeReentry`, `firstSubStepOnly`).
 
-A mode's name in the editor is the lang key `es.movement_mode.<namespace>_<path>` (`es.movement_mode.mymod_parachute`); its rows are its `@Configurable` fields.
-<!-- check: issue 87 being fixed: the mode's group title uses this key -->
+A mode's name in the editor (its group's title, the mode pickers) is the lang key `<namespace>.movement_mode.<path>`, under your own namespace: `mymod.movement_mode.parachute`. A rule's is `<namespace>.movement_transition.<path>` (`mymod.movement_transition.deploy_parachute`). Without the key, the id is shown. A mode's rows are its `@Configurable` fields.
 
 ### A Settings Bundle
 

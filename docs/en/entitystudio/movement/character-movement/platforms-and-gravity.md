@@ -17,7 +17,7 @@ A platform is looked for only under a body standing on something, along the body
 
 | When | The body |
 | --- | --- |
-| Standing on it | Is carried along, swept so that a wall stops the carry. Its own walk is added on top. To Minecraft it stands on the ground the whole time, and the carry is not walked: no footsteps, no view bobbing, and a body standing still on a sailing boat is drawn standing: the **Vanilla Player** update of an animation blueprint reads it as standing, and Minecraft's own model does not walk in place <!-- check: the vanilla model's legs resting while carried is in master's working tree, not yet committed, at the time of writing --> |
+| Standing on it | Is carried along, swept so that a wall stops the carry. Its own walk is added on top. To Minecraft it stands on the ground the whole time, and the carry is not walked: no footsteps, no view bobbing, and a body standing still on a sailing boat is drawn standing: the **Vanilla Player** update of an animation blueprint reads it as standing, and Minecraft's own model does not walk in place |
 | It turns | The body's facing turns with it, unless **Ignore Base Rotation**, and so does the last direction it was pushed (**Finish Turns**). Its momentum does not turn: a body running across a turning deck keeps running the way it was going |
 | Walking or jumping off | Keeps the platform's velocity where it stood, the swing of a turning platform included |
 | In the air off it | Is no longer carried, but is still measured against it while it falls, up to 16 blocks from where it left: a jump on a moving deck that lands on it again is not corrected |
@@ -112,7 +112,7 @@ Turned with **Set Up Direction Effect** alone, a body whose up points sideways s
 
 | | |
 | --- | --- |
-| The box | Stands along the up: feet on the wall, head away from it |
+| The box | Stands along the up: feet on the wall, head away from it. Turned, it is put where it fits, as Minecraft pushes a body out of blocks when its pose changes size: stood up off a wall, the body ends beside the wall, not half inside it |
 | Walking, jumping, stepping | In the body's own frame: forward on a wall is forward along the wall, a jump goes away from it |
 | The eyes and the look | Up the body's up: looking "up" from a wall looks away from it |
 | The drawing | Turns over smoothly in **Up Blend Time** (on **Character Movement**, default 0.5 s, 0 to 5) for a quarter turn or more, a smaller turn in its share of it. Drawing only: the movement turned on the tick the change landed |
@@ -130,7 +130,7 @@ Pressing **G** pulls `my_character` toward a wall east of it, so it lands on the
    - **True** → **Schedule Instant Movement Effect As Authority**, **Set Gravity Effect**, **Override Gravity** off → set `on_wall` to false.
 4. Stand two blocks west of a wall at least five blocks high, and press **G**.
 
-A moment later (4 ticks, 0.2 s, after the press in singleplayer) the body falls sideways onto the wall, its up turns to (−1, 0, 0), and the camera turns over with it in half a second. **W** walks along the wall. To come down, **Space** jumps away from the wall, and **G** in the air gives the world's gravity back: the body turns upright and lands beside the wall. For a wall in another direction, point **Gravity Acceleration** at it: (0, 0, 32) for a wall to the south.
+A moment later (4 ticks, 0.2 s, after the press in singleplayer) the body falls sideways onto the wall, its up turns to (−1, 0, 0), and the camera turns over with it in half a second. **W** walks along the wall. To come down, press **G** again: the world's gravity is back, and the body stands up beside the wall. For a wall in another direction, point **Gravity Acceleration** at it: (0, 0, 32) for a wall to the south.
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/wall-walk.webp" style="width: 100%">
@@ -138,7 +138,7 @@ A moment later (4 ticks, 0.2 s, after the press in singleplayer) the body falls 
 <track kind="captions" src="/assets/entitystudio/movement/wall-walk.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/movement/wall-walk.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Two blocks west of a five-block wall: G, and a moment later the body falls sideways onto the wall and the camera turns over; W walks along it; Space jumps off, G in the air, and the body turns upright and lands. No correction from start to end.</figcaption>
+<figcaption>Two blocks west of a five-block wall: G, and a moment later the body falls sideways onto the wall and the camera turns over; W walks along it; G again, and the body stands up beside the wall. No correction from start to end.</figcaption>
 </figure>
 
 | Measured (singleplayer) | |
@@ -146,10 +146,6 @@ A moment later (4 ticks, 0.2 s, after the press in singleplayer) the body falls 
 | Press to change | 4 ticks (0.2 s) on the player's game, the same tick on the server: the change is scheduled 0.3 s ahead of the server's tick for the body, which runs behind the player's own |
 | Corrections | None, onto the wall or off it |
 | `on_wall` | Kept between the two presses: the second **G** took the **True** branch |
-
-::: warning Jump off before giving the gravity back
-The body turns upright where its feet are. Pressed while standing on the wall, **G** stands the box up with its feet at the wall's face, so half of it is inside the wall, and the camera behind with it.
-:::
 
 ## Pitfalls
 

@@ -77,7 +77,8 @@ A graph always proposes a turn, even zero:
 | --- | --- | --- |
 | **Elapsed** | Number | Seconds the move has run. 0 on its first tick; 0 in a turn graph |
 | **Duration** | Number | The move's **Duration** |
-| **Remaining** | Number | The part of this tick the move still covers: **Delta Seconds**, or less on its last tick. Not the seconds left |
+| **Remaining This Slice** | Number | The part of this step the move still covers: **Delta Seconds**, or less on its last tick. Not the seconds left: that is **Time Left** |
+| **Time Left** | Number | Seconds until the move ends: its **Duration** less **Elapsed**, never below 0. −1 for a move that runs until cancelled |
 | **Delta Seconds** | Number | Seconds this step covers. Usually a tick (0.05), but a mode change splits a tick in two: divide by this, not by 0.05 |
 | **Horizontal Speed** | Number | The body's speed along the ground, blocks per second |
 | **Velocity** | Vector | The body's velocity, blocks per second (the default of **Movement Vector**) |
@@ -172,7 +173,7 @@ Once queued, the move is an ordinary layered move: it mixes, ends, is cancelled 
 To try it, queue it on the server: an action of your own → **Call Server RPC** `hop` → in the **Server RPC** entry `hop`, **Queue Layered Move** with **Move** `my_hop`. The node grows a `speed` pin, at 6.
 
 <figure>
-<img src="/assets/entitystudio/movement/move-graph-queue-pins.webp" alt="A Queue Layered Move node with Move set to my_hop.move_graph: its pins are Body, speed with 6 in it, and Gameplay Tags; there is no Mix Mode or Duration pin">
+<img src="/assets/entitystudio/movement/move-graph-queue-pins.webp" alt="A Queue Layered Move node with Move set to my_hop: its pins are Body, speed with 6 in it, and Gameplay Tags; there is no Mix Mode or Duration pin">
 <figcaption><b>Move</b> set to <code>my_hop</code>: one pin of its own, <code>speed</code>, at its default 6. No <b>Mix Mode</b> or <b>Duration</b> pin: the graph's <b>Proposed Move</b> carries those.</figcaption>
 </figure>
 
@@ -192,7 +193,7 @@ Declare a number variable `rate` and use it in place of 360, and it becomes a ro
 
 ## Compile Errors
 
-A graph that does not compile is still saved and can be opened and fixed. The log names the errors: `[es] the movement graph '…' did not compile: …`; a script queueing it says so once.
+A graph that does not compile is still saved and can be opened and fixed. The editor checks it on every edit, as the game will: the diagnostics bar under the canvas lists the errors, and the node at fault is drawn with a red edge and a `!` badge on its corner that shows the message when the pointer is over it (yellow for a warning). In the game, the log names them too: `[es] the movement graph '…' did not compile: …`; a script queueing it says so once.
 
 | Error | Means |
 | --- | --- |
@@ -207,8 +208,6 @@ A graph that does not compile is still saved and can be opened and fixed. The lo
 | `unknown function: '…'` | **Call Function** names a function that does not exist. The message lists the ones that do |
 | `unknown variable: '…'` | A getter for a variable that was deleted |
 | `expression cycle` | A value feeds itself. Memory goes through **Set State** |
-
-<!-- check: confirm whether the move graph editor shows compile errors itself, or only the log does -->
 
 ## Limits
 
@@ -232,4 +231,4 @@ A graph that does not compile is still saved and can be opened and fixed. The lo
 | A value seems to run 20 times too fast or slow | A per-second value multiplied by the wrong thing: rates are per second, steps are rate × **Delta Seconds** |
 | A **Set State** variable resets to 0 | Its **Value** is unwired somewhere in its chain: unwired writes 0 |
 | A pin on **Queue Layered Move** disappeared, or the log says the graph `no longer declares` it | The variable was renamed, deleted, or became state. Pick the move again on the node |
-| A turn graph turns the body not at all | It cannot be found or does not compile (the log says which), or it answers only a velocity |
+| A turn graph turns the body not at all | It cannot be found or does not compile (its editor's diagnostics bar says why), or it answers only a velocity |

@@ -55,7 +55,7 @@ All of them are in **Add Component** → **Control**.
 | --- | --- | --- |
 | **Player Input** | **Orient To Movement (Third Person)**, **Orient To Movement (First Person)**, **Finish Turns**, **Base Relative Movement**; see [Turning](../character-movement/turning.md) | Lets the player at the keyboard steer this body. It knows no keys: a Script's **Input Action** entries say what each action means. Adding it adds an **Input Context** and a **Controller** too. Needs **Character Movement** on its object or one above it |
 | **Input Context** | **Input Context**, default **Default Controls** | Makes one context's keys live while the prefab is worn, and takes them away when it comes off. Several per object; see [Input Contexts](./input-contexts.md) |
-| **Controller** | None | Holds where the body is aimed (for a player, their camera) and the two input locks. Nothing to set; scripts use it, see [The View](./input-in-scripts.md#the-view) and [Input Locks](./input-in-scripts.md#input-locks) |
+| **Controller** | None; the Inspector shows a line saying what it is for | Holds where the body is aimed (for a player, their camera) and the two input locks. Nothing to set; scripts use it, see [The View](./input-in-scripts.md#the-view) and [Input Locks](./input-in-scripts.md#input-locks) |
 | **Walk Forward** | **Speed**, default 0 | Walks the body straight ahead at **Speed** blocks a second with nobody steering: a test dummy, a moving prop. At 0 it asks for nothing. Never more than **Walk Speed**. Beside Player Input, their pushes add up, to no more than a full push |
 | **Script** | **Script** | Holds the graph whose **Input Action** entries hear the actions. It has to be in a prefab that has Player Input |
 

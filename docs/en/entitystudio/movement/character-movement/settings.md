@@ -7,7 +7,7 @@ The numbers Character Movement moves by live in **settings bundles**: named grou
 <figcaption><b>Character Movement Settings</b> at its defaults. Clicked, <b>Ground Mode</b> lists the modes; type to search them.</figcaption>
 </figure>
 
-The defaults are a vanilla player's, turned from Minecraft's per-tick numbers into per-second ones, so a body moves like a Minecraft player out of the box.
+The defaults are a vanilla player's, turned from Minecraft's per-tick numbers into per-second ones, so a body walks, sprints, swims and flies at a Minecraft player's speeds out of the box. Its jumps carry further than Minecraft's, see [How High](./stances-and-jumps.md#how-high).
 
 ## Which Mode Reads Which
 
@@ -56,7 +56,7 @@ A modifier (a slow, a speed cap) changes the bundles for the ticks it runs, and 
 | **Sneak Multiplier** | 0.3 | 0–2 | **Walk Speed** while crouching: 1.3 |
 | **Prone Speed Multiplier** | 0.15 | 0–2 | **Walk Speed** while prone: 0.65. Keep it below **Sneak Multiplier**, or a crawl reads as a crouch |
 
-Prone takes the place of crouch; sprint multiplies on top of either, as in Minecraft: a body that crouches while sprinting goes at 0.3 × 1.3 of the walk. Walking reads these, and so does Falling for the speed air control steers toward: a sprint jump keeps the sprint's pace in the air. See [Jumps and Stances](./stances-and-jumps.md). <!-- check: Falling reading the stance is in master's working tree, not yet committed, at the time of writing -->
+Prone takes the place of crouch; sprint multiplies on top of either, as in Minecraft: a body that crouches while sprinting goes at 0.3 × 1.3 of the walk. Walking reads these, and so does Falling for the speed air control steers toward: a sprint jump keeps the sprint's pace in the air. See [Jumps and Stances](./stances-and-jumps.md).
 
 ## Falling Settings
 

@@ -29,7 +29,7 @@ The Inspector shows four parts, top to bottom:
 | # | Part | Holds | Folded |
 | --- | --- | --- | --- |
 | 1 | The component's own rows | **Starting Mode** to **Run Particle Speed**, [below](#every-row) | |
-| 2 | A group per settings bundle | **Character Movement Settings**, **Climbing Settings**, **Falling Settings**, **Flight Settings**, **Planar Constraint**, **Stance Settings**, **Swimming Settings**, in that order (by id). See [Settings](./settings.md) | Open |
+| 2 | A group per settings bundle | **Planar Constraint**, **Character Movement Settings**, **Stance Settings**, **Falling Settings**, **Swimming Settings**, **Climbing Settings**, **Flight Settings**, in that order: the component's own first, then each as the first mode that reads it comes. See [Settings](./settings.md) | Open |
 | 3 | A group per mode | **Walking**, **Falling**, **Swimming**, **Climbing**, **Flying**, **Gliding**. Each has its **Gameplay Tags**; **Walking** adds **Turn Generator**, **Gliding** five numbers of its own. See [Movement Modes](./modes.md) | Open |
 | 4 | **Transitions** | A group per rule on each mode, titled by both, such as **Walking > Leave Ground**, each with **Allow Mode Reentry** and **First Sub Step Only**. See [The Rules](./modes.md#the-rules) | Folded, and each rule in it too |
 
@@ -51,7 +51,7 @@ Every row is saved with the prefab. A [variant](../../prefabs/nested-prefabs.md#
 | **Handle Jump** | On | | Jump when **Jump** goes down and the body stands on the ground |
 | **Air Jumps** | 0 | 0–8 | Jumps the body may make in the air before it stands again. 1 is a double jump. Read only while **Handle Jump** is on |
 | **Run Particles** | On | | Whether running kicks up Minecraft's dust at the feet |
-| **Run Particle Speed** | 0.9 | 0–2 | How fast the body has to go for the dust, as a share of its sprint speed (**Walk Speed** × **Sprint Multiplier**) |
+| **Run Particle Speed** | 0.9 | 0–2 | How fast the body has to go for the dust, as a share of its sprint speed (**Walk Speed** × **Sprint Multiplier**, as whatever slows or hastens the body leaves it now) |
 
 ### Starting Mode
 
@@ -105,7 +105,7 @@ Turn **Handle Jump** off for a body whose jump something else decides: a script 
 
 The dust goes by how fast the body actually moves, not by the sprint key. At the defaults the line is 0.9 × 4.317 × 1.3, about 5.05 blocks a second: a sprint (5.6) kicks dust up, a walk (4.3) does not, and a body a dash carries kicks it up too. Against a wall, or in a move that holds the body still, there is none. Minecraft's own conditions still apply: none in water or lava, while crouching, or once dead.
 
-The line is worked out from the settings as authored, not as modifiers and effects leave them: a body under Speed can kick up dust at a walk, and one slowed by a modifier may never reach the line.
+The line follows the sprint the body could do now, under its running modifiers, its speed effects and the block it stands on: a body under Speed does not kick up dust at a walk, and one slowed by a modifier still does at its slower sprint.
 
 ## Pitfalls
 

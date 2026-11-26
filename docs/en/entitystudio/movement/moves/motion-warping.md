@@ -25,7 +25,7 @@ flowchart LR
 Add Component → **Gameplay** → **Motion Warping**, on any object of the prefab (one per prefab). It holds the body's **warp targets**: named places, up to 16. A window whose target the body does not have plays the animation as authored.
 
 ::: info It has no rows
-The component shows nothing in the Inspector: it only holds what scripts put in it. Its contents are listed by `/es warp` and the debugger, see [Debugging](#debugging).
+The component has nothing to set: in the Inspector it shows one line saying so, as it only holds what scripts put in it. Its contents are listed by `/es warp` and the debugger, see [Debugging](#debugging).
 :::
 
 | | |
@@ -238,7 +238,7 @@ A left click lunges `my_character` to just in front of the villager it looks at,
 3. On `lunge`'s **Notifies** row, a **Motion Warping** window over the wind-up, before the strike (about the first 0.2 s). **Warp Target** `target`, **Rotation Type** **Facing**. **Save**.
 4. In `my_controls`, the **Input Action** entry for the attack (`es_attack`, bound to the left button in [Input Contexts](../input/input-contexts.md)) → **Started**. Not **Triggered**: Attack has no trigger of its own, so it triggers on every frame the button is held, and each would start the lunge again.
    - Where the eyes look: **Get Host Entity** → **Entity Info** with the blocks **Eye Position** and **Look Direction**. **Vector Scale** the direction by 8 and **Vector Add** it to the eyes: the end of the line.
-   - **Line Trace By Channel** from the eyes to that end, **Trace Channel** **Vanilla Aim** (`es:vanilla_aim`), the channel Minecraft's crosshair asks. Left on **Visibility**, it passes through a villager: a vanilla mob ignores that channel. Then a **Branch** on its **Hit**, and **Break Hit Result** on its **Blocking Hit**: the **Actor** is the entity looked at. <!-- check: link the scripting chapter's trace page once it exists -->
+   - **Line Trace By Channel** from the eyes to that end. Leave **Trace Channel** at its default, **Vanilla Aim**, the channel Minecraft's crosshair asks: blocks and creatures both stop it, so the line ends on the villager (**Visibility** would pass through every creature). Then a **Branch** on its **Hit**, and **Break Hit Result** on its **Blocking Hit**: the **Actor** is the entity looked at. <!-- check: link the scripting chapter's trace page once it exists -->
    - On **True**: **Add Or Update Warp Target From Entity**: **Name** `target`, **Entity** that actor, **Follow** on, **Direction** **Target to Owner**, **Offset** (1, 0, 0): one block short of it.
    - **Play Montage** `lunge` → **Call Server RPC** `lunge` with the **Key** of its **Async Task** and the actor.
 5. **Server RPC** `lunge` with two parameters, an Integer `Key` and an Entity `Target`: the same **Add Or Update Warp Target From Entity** with **Target**, then **Play Montage** `lunge` with **Prediction Key** ← `Key`.

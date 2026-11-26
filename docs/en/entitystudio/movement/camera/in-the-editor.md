@@ -55,8 +55,7 @@ Where you left it and how big are remembered for the next camera you select. The
 | --- | --- |
 | The front view | Only third person from behind, and first person |
 | **Constrain Aspect Ratio**, depth of field | Neither the bars nor the blur: try them in the game |
-| Walls, lag, the mouse | The body stands still and looks level; there is no level to hit |
-| Much of a first-person view | Looking level from the eyes, the picture passes over the checker floor, which ends 2 blocks from the body: it is mostly the dark backdrop |
+| Walls, lag, the mouse | The body stands still and looks level, on a checker floor 16 blocks out each way; there is no level to hit |
 | Effects in first person | Shown whatever their **Perspective** says |
 | Minecraft's hands | Not drawn in the first-person picture |
 

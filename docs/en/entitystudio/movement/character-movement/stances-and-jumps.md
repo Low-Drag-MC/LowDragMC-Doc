@@ -6,7 +6,7 @@ The buttons are fields of **Set Movement Input**, written from a script's **Inpu
 
 | Button | `my_character`'s key | Does | Settings | Box | The animation reads |
 | --- | --- | --- | --- | --- | --- |
-| **Jump** | Space | Jumps from the ground; up in water and in flight; climbs a ladder | **Jump Speed**, **Handle Jump**, **Air Jumps** | Unchanged | **Is Falling**, **Is Airborne** |
+| **Jump** | Space | Jumps from the ground; up in water and in flight; climbs a ladder; opens an elytra in the air | **Jump Speed**, **Handle Jump**, **Air Jumps** | Unchanged | **Is Falling**, **Is Airborne** |
 | **Crouch** | Shift | Walks slowly, lower; a player's body stops at edges | **Sneak Multiplier** | Crouch row: 1.5 high | **Is Crouching** |
 | **Prone** | None yet: [the example](#example-prone-to-crawl-through-a-gap) binds C | Crawls, lower still; wins over **Crouch** | **Prone Speed Multiplier** | Prone row: 0.6 high | **Has Gameplay Tag** `mover.stance.is_prone` |
 | **Sprint** | Ctrl, or W twice | Runs, by Minecraft's sprint rules | **Sprint Multiplier**, **Flight Sprint Multiplier** | Unchanged | **Is Sprinting**, **Get Ground Speed** |
@@ -17,13 +17,13 @@ The boxes are the **Body Shape**'s rows, see [Body Shape](./body-shape.md). The 
 
 ## Jump
 
-**Jump** is held, not pressed: the movement takes the moment it goes down. With **Handle Jump** on and the body on the ground (its mode carries `mover.is_on_ground`), that moment is a jump:
+**Jump** is held, not pressed: the movement takes the moment it goes down. Held through a landing, it does not jump again; let go and press again (in Minecraft, holding the key jumps again on every landing). With **Handle Jump** on and the body on the ground (its mode carries `mover.is_on_ground`), that moment is a jump:
 
 | | |
 | --- | --- |
 | Mode | Into **Air Mode** (Falling) |
 | Speed up | Set to **Jump Speed** as Minecraft scales a jump (see [How High](#how-high)), replacing what the body had that way, so a jump is the same whenever it is pressed |
-| Speed across | Kept: a running jump goes somewhere. The velocity of a platform it leaves is added. A sprinting jump is also pushed 4 blocks a second along the way the body faces, as in Minecraft, and air control steers it toward the sprint's pace, not the walk's <!-- check: steering toward the sprint's pace in the air is in master's working tree, not yet committed, at the time of writing --> |
+| Speed across | Kept: a running jump goes somewhere. The velocity of a platform it leaves is added. A sprinting jump is also pushed 4 blocks a second along the way the body faces, as in Minecraft, and air control steers it toward the sprint's pace, not the walk's. Jumps carry further than Minecraft's, see [How Far](#how-far) |
 | First tick | Gravity does not pull yet, as in Minecraft: why 8.4 clears a one-block step |
 | Besides | On a player, a jump costs food (more for a sprinting jump) and counts in the Jump statistic. Other mods hear it as any jump |
 
@@ -53,6 +53,17 @@ What else changes it while the game runs:
 
 The jumps in the air of a double jump keep the speed of the jump that started them. AI navigation plans its climbs with the same jump, Jump Boost included, but not the block it stands on now.
 
+### How Far
+
+In the air the body keeps steering toward the pace it walks or sprints at, so its jumps carry further than a Minecraft player's. With the default settings, on flat ground:
+
+| Jump | Carries the body | In Minecraft |
+| --- | --- | --- |
+| A walking jump | 2.59 blocks | 2.04 |
+| A sprinting jump | 4.00 blocks | 3.63 |
+| Sprinting jumps one after another | 4.00 each | Growing to 4.28 |
+| Walking off a ledge 3 blocks high | 2.16 blocks out | 1.49 |
+
 ### Double Jump
 
 Set **Air Jumps** on Character Movement to 1. Then:
@@ -62,7 +73,7 @@ Set **Air Jumps** on Character Movement to 1. Then:
 | From the ground | The first press jumps as usual |
 | In the air | The next press jumps again at **Jump Speed**, replacing the fall. Pressed at the top of the first jump, the two rise about 2.6 blocks together |
 | Walked off an edge | The jump in the air is there to use too |
-| Out of jumps | Pressing does nothing until the body stands again |
+| Out of jumps | Pressing does nothing until the body stands again, unless it wears an elytra: then the press after the last jump opens it, see [Gliding](./modes.md#gliding) |
 | Higher numbers | 2 is a triple jump, up to 8 |
 
 It needs **Handle Jump** on. Both sides make the jumps from the same request, so a player's double jump is predicted with no delay.
@@ -83,9 +94,10 @@ It needs **Handle Jump** on. Both sides make the jumps from the same request, so
 | Swimming | Rises at **Swim Up/Down Speed** while held. No jump: the body is not on the ground, even standing on the bottom |
 | Flying | Rises at **Flight Climb Speed** while held |
 | Climbing | Climbs while held, as pushing into the ladder does |
+| In the air, wearing an elytra, with no air jumps left | Opens the elytra: the body glides, see [Gliding](./modes.md#gliding) |
 | In the air with no jumps left | Nothing |
 
-These go on with **Handle Jump** off; only the jump itself stops. Turn **Handle Jump** off for a body whose jump is a montage or an ability of its own.
+These go on with **Handle Jump** off; only the jump itself stops, and with no air jumps to spend, a press in the air opens an elytra at once. Turn **Handle Jump** off for a body whose jump is a montage or an ability of its own.
 
 ## Crouch
 

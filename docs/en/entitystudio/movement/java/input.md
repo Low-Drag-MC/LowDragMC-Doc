@@ -69,7 +69,7 @@ InputContexts.register("mymod_keys", new InputContextDef()
 
 | Call | Row | Does |
 | --- | --- | --- |
-| `.priority(int)` | **Priority** | Default 0. Of two live contexts binding one key, the higher takes it and the lower does not see it at all; at equal priority, the one added first |
+| `.priority(int)` | **Priority** | Default 0. Of two live contexts binding one key, the higher takes it and the lower does not see it at all; at equal priority, the one added first. One key is one physical key: a key binding counts as the key it is on now (`KeyCatalogue.physicalKey`) |
 | `.perspective(PerspectiveFilter)` | **Live In** | `ANY` (default), `FIRST_PERSON`, `THIRD_PERSON`. A context that is not live binds nothing and suppresses nothing |
 | `.bind(InputBinding)` | **Bindings** | One key feeding one action |
 | `.suppressing(VanillaInteraction...)` | **Suppress Vanilla** | `BREAK_BLOCK`, `ATTACK_ENTITY`, `SWING_AT_NOTHING`, `USE_BLOCK`, `INTERACT_ENTITY`, `USE_ITEM`, `PICK_BLOCK`: what the mouse buttons stop doing while the context is live |
@@ -80,7 +80,7 @@ InputContexts.register("mymod_keys", new InputContextDef()
 | `new InputBinding(KeySpec key, InputMappingDef mapping)` | One row of **Bindings** |
 | `new InputMappingDef(String actionId)` | The action it feeds, with `.trigger(...)` and `.modifier(...)` for this key alone: how one action takes four keys (S negated, A swizzled onto the other axis) |
 | `KeySpec.vanilla(String)` | **Key Binding**: a Minecraft key mapping by its name, `key.jump`. The player can rebind it in Controls |
-| `KeySpec.raw(String)` | **Raw Key**: a physical key by its input name, `key.keyboard.c`, `key.mouse.left`. Not rebindable; fires beside whatever else is on the key |
+| `KeySpec.raw(String)` | **Raw Key**: a physical key by its input name, `key.keyboard.c`, `key.mouse.left`. Not rebindable. Between contexts it is the same key as a key binding that is on it: one masks the other |
 | `KeySpec.axis(String)` | **Axis**: `mouse.x`, `mouse.y` (the mouse; binding one takes the camera over, so something must turn it with Add Control Rotation), `view.turned_yaw`, `view.turned_pitch` (how far the view turned). An axis's value is on X: put a Swizzle on `mouse.y` for the Y of a 2D action |
 
 ### Keys the Player Can Rebind
@@ -208,7 +208,7 @@ InputModifiers.register(ClampModifier.ID, ClampModifier::new);
 | `RepeatedTapTrigger` | `es:repeated_tap` | `taps` 2, `repeatSeconds` 0.5, `releaseSeconds` 0.2 |
 | `RepeatedPressTrigger` | `es:repeated_press` | `presses` 2, `repeatSeconds` 0.3 |
 | `PulseTrigger` | `es:pulse` | `triggerOnStart` true, `intervalSeconds` 1, `limit` 0 |
-| `ChordTrigger`, `ChordBlockerTrigger` | `es:chord`, `es:chord_blocker` | `chordAction` |
+| `ChordTrigger`, `ChordBlockerTrigger` | `es:chord`, `es:chord_blocker` | `chordAction`, an `AssetRef`: `AssetRef.of("es_sneak")` |
 | `DeadZoneModifier` | `es:dead_zone` | `lower` 0.2, `upper` 1, `shape` `RADIAL` |
 | `NegateModifier` | `es:negate` | `x`, `y`, `z`, all true |
 | `ResponseCurveModifier` | `es:response_curve` | `x`, `y`, `z` 1 |
@@ -217,8 +217,7 @@ InputModifiers.register(ClampModifier.ID, ClampModifier::new);
 | `SmoothModifier` | `es:smooth` | `speed` 10 |
 | `SwizzleModifier` | `es:swizzle` | `order` `YXZ` |
 
-How each behaves: [Triggers and Modifiers](../input/triggers-and-modifiers.md). In the editor, the **Type** menu of a trigger or modifier row lists every registered id, yours included.
-<!-- check: issue 85 being fixed: how a mod's own trigger is named in the Type menu -->
+How each behaves: [Triggers and Modifiers](../input/triggers-and-modifiers.md). In the editor, the **Type** menu of a trigger or modifier row lists every registered kind, yours among ES's, by name. The name is the lang key `es.input.trigger.mymod_toggle` (a modifier: `es.input.modifier.mymod_clamp`); with no such key, the menu shows the id.
 
 ## Contexts at Run Time
 
@@ -475,7 +474,7 @@ Load the class in common setup, on both sides, before a packet can arrive (`Para
 | `type.declare(id, Merge, List<Pin>, writer, reader[, clearer[, waitsForRelease]])` | Any other shape. Without a clearer it is not lockable; `waitsForRelease` marks a press (like Jump) that a lock holds back until it is let go |
 | `input.intentBlock(TYPE)` | In a mode, a rule or a pre-simulation hook: this tick's block, or its defaults when the request carried none. Never null |
 
-Field and pin ids are lower snake case. Their names in the editor are lang keys built from the ids: the block `es.move_input.mymod_parachute` (with `.desc`), each field `es.move_input.mymod_parachute.deploy` (with `.desc`), and each pin of a field with several, `es.move_input.mymod_parachute.<field>.<pin>`.
+Field and pin ids are lower snake case. Their names in the editor are lang keys built from the ids, under your mod's own namespace: the block `mymod.move_input.parachute` (with `.desc`), each field `mymod.move_input.parachute.deploy` (with `.desc`), and each pin of a field with several, `mymod.move_input.parachute.<field>.<pin>`.
 
 To press Deploy from a key: a script's **Input Action** entry for `mymod_parachute` → **Set Movement Input** with **Input** Parachute and **Deploy** ticked; or the `onProduceInput` override in [Player Input Subclasses](#player-input-subclasses).
 

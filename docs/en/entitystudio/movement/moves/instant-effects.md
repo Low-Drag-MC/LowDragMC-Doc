@@ -14,7 +14,7 @@ An **instant effect** writes a body's movement state once, on its next tick, and
 All are under Add Node → **Movement**. Each has one setting, **Instant Movement Effect**: pick the kind, and its settings become the node's pins.
 
 <figure>
-<img src="/assets/entitystudio/movement/instant-effect-node.webp" alt="A Schedule Instant Movement Effect As Authority node with Teleport Effect picked in its Instant Movement Effect row: Target Location, Use Actor Rotation and Target Yaw as pins, next and Return Value on the right">
+<img src="/assets/entitystudio/movement/instant-effect-node.webp" alt="A Schedule Instant Movement Effect As Authority node with Teleport Effect picked in its Instant Movement Effect row: Target Location, Use Actor Rotation and Target Yaw as pins, Next and Return Value on the right">
 <figcaption><b>Schedule Instant Movement Effect As Authority</b> with <b>Teleport Effect</b> picked: the kind's settings became pins (<b>Target Location</b>, <b>Use Actor Rotation</b>, <b>Target Yaw</b>), <b>Return Value</b> on the right.</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ Nothing traces the way, so it passes through walls to get there. It does not end
 
 | Pin | Default | What it does |
 | --- | --- | --- |
-| **Upwards Speed** | 0 | Blocks per second along the body's up. **0 does nothing**: 8.4 is a normal jump |
+| **Upwards Speed** | 8.4 | Blocks per second along the body's up. 8.4 is a normal jump; 0 does nothing |
 | **Air Mode** | Empty | The mode the jumping body goes into. Empty: the body's own air mode. Name one only to send this body somewhere else |
 
 It replaces the speed the body had along its up rather than adding to it, so a body already falling gets the same jump as one standing. To add to what the body is doing, use **Apply Velocity Effect** with **Additive Velocity**.
@@ -101,7 +101,7 @@ The same as **Queue Next Mode**, see below.
 | **Override Gravity** | **Off** | On to use **Gravity Acceleration**; off goes back to the world's gravity |
 | **Gravity Acceleration** | 0, 0, 0 | Blocks per second squared, world axes, the way the body falls. Zero with the override on is no gravity |
 
-The body's up turns away from its gravity, unless the up is overridden too.
+The body's up turns away from its gravity, unless the up is overridden too. The body's box turns with the up, about its feet; where the turned box no longer fits (a body stood up off the wall it was walking on), the body is moved to the nearest place it does, beside the wall. The same goes for **Set Up Direction Effect**.
 
 ### Set Up Direction Effect
 
@@ -172,7 +172,7 @@ For an example that turns the body onto a wall, see [Platforms, Gravity and Up](
 
 | Symptom | Cause |
 | --- | --- |
-| A jump effect does nothing | **Jump Impulse Effect**'s **Upwards Speed** defaults to 0 |
+| A jump effect does nothing | **Jump Impulse Effect**'s **Upwards Speed** set to 0 |
 | Gravity or up does not change | **Override Gravity** / **Override Up Direction** left off |
 | The player snaps back after an effect | Queued on the player's game only (an **Input Action** entry). Queue it on the server, ideally **As Authority** |
 | The player snaps forward a moment after an effect | Queued on the server with **Queue**: use **Schedule … As Authority** |

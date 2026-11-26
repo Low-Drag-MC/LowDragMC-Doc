@@ -24,7 +24,7 @@ The debugger is a window of its own beside the game. Its **Character Movement** 
 
 <figure><img src="/assets/entitystudio/movement/movement-debugger-walk.webp" alt="The debugger's Character Movement tab while walking: Mode Walking, Motion speed 4.32 max 4.32, Input move 0.00, 0.00, 1.00 directional intent, held Look, Tapped"><figcaption>Walking: <code>speed 4.32</code>, the top speed reached, and the push under <b>Input</b>.</figcaption></figure>
 
-<figure><img src="/assets/entitystudio/movement/movement-debugger-jump.webp" alt="The debugger's Character Movement tab mid-jump: Mode Falling, from Walking 5 ticks ago [requested], the leave-by rules of falling"><figcaption>A jump: <code>Mode  Falling</code>, <code>from Walking</code>, and the rules that may take it out of falling.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/movement-debugger-jump.webp" alt="The debugger's Character Movement tab mid-jump: Mode Falling, from Walking 6 ticks ago [requested], the leave-by rules of falling"><figcaption>A jump: <code>Mode  Falling</code>, <code>from Walking</code>, and the rules that may take it out of falling.</figcaption></figure>
 
 <figure><img src="/assets/entitystudio/movement/movement-debugger-swim.webp" alt="The debugger's Character Movement tab in water: Mode Swimming, the stance and box lines, the fluid line with eyes under"><figcaption>In a pool: <code>Mode  Swimming</code>, the <code>stance</code> and <code>box</code> lines (<code>swimming</code> and the swimming row only while it sprints under water), and the <code>fluid</code> line under <b>World</b>.</figcaption></figure>
 
@@ -87,7 +87,7 @@ What the movement sampled about the world for this tick, and where the body stan
 | `speed  ×1  block ×1  swim ×1` | What the world multiplies its speed by: effects and attributes, the block it stands on (soul sand, honey), swimming |
 | `ground  friction 0.60  step 0.60` | How slippery the ground is (ice is 0.98), and how high it steps |
 | `fluid` | How deep in water or lava it is; `eyes under` when the eyes are too |
-| `conditions` | `climbable` or `on scaffolding`, `may fly`, `gliding`, `levitating …`, `using an item`, `blind`, `too hungry to sprint` |
+| `conditions` | `climbable` or `on scaffolding`, `may fly`, `may glide` (an elytra that can fly is worn, and the body rides nothing), `levitating …`, `using an item`, `blind`, `too hungry to sprint` |
 
 ### Input, Moves, Modifiers, Tags, State
 
@@ -126,6 +126,8 @@ Hold **F3** and press **E**. The **Mover** and **Character Mover** lines appear 
 ## Corrections
 
 The player's game moves its own body at once, from its own keys, and the server runs the same requests a moment later. When the two end a tick in different places, the server sends a correction: the player's game puts the body back and replays its recent ticks, and the player sees a snap. A few small ones on a laggy connection are normal; a steady stream means the two sides are not doing the same thing.
+
+A teleport by the server (`/tp`, an ender pearl, waking in a bed) is not one: the body stops where it is put, with its velocity cleared, the player's game replays its recent ticks from there, and nothing is counted.
 
 | Cause | Fix |
 | --- | --- |

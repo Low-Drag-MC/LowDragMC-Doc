@@ -49,7 +49,7 @@ Each mode is a group in the Inspector, titled by its name. Every group has **Gam
 | --- | --- |
 | Gravity | The body's own: 32 blocks a second each second for a player and most mobs. Never faster than **Terminal Velocity** |
 | Take-off | On the tick a body leaves the ground going up, gravity does not pull yet, as in Minecraft. That is why a jump of 8.4 clears a one-block step |
-| Steering | **Air Control**, a share of **Acceleration** and **Braking**, toward **Walk Speed** times the stance, as Walking's (with the block underfoot and the speed attribute): a sprint jump keeps the sprint's pace <!-- check: the stance in the air is in master's working tree, not yet committed, at the time of writing --> |
+| Steering | **Air Control**, a share of **Acceleration** and **Braking**, toward **Walk Speed** times the stance, as Walking's (with the block underfoot and the speed attribute): a sprint jump keeps the sprint's pace |
 | Slow Falling | Caps the pull on the way down, as Minecraft's does |
 | Levitation | Lifts the body toward Minecraft's levitation speed in place of gravity |
 | Lands | Into **Ground Mode** on the next tick. While a move or modifier carries `mover.disable_landing`, it rests on the floor in the air mode instead |
@@ -97,13 +97,13 @@ A body with no **Toggle Flight** wired in its script cannot fly: Minecraft's own
 
 | | |
 | --- | --- |
-| Enters | When Minecraft's elytra flag is on (**Enter Glide**). Minecraft opens the elytra, keeps it open and spends its durability, as for any player: **Jump** pressed in the air with one on opens it |
+| Enters | When the body's elytra is open (**Enter Glide**). The movement opens it, by Minecraft's rules: **Jump** pressed in the air with an elytra that can fly on, not flying, not climbing, not in water, not levitating, not riding. With **Air Jumps** left the press is an air jump, and the press after the last one opens the elytra. It stays open until the body touches down, flies, levitates or loses the elytra. Minecraft still spends its durability |
 | Steering | The look alone, as Minecraft's elytra: the movement keys do nothing. A montage's **Turn Window** still decides the turn while it is open, as on the ground |
 | The flight | Minecraft's elytra, term for term: gravity scaled by how level the body is (a quarter of it in level flight, all of it in a dive), sinking turned into speed, speed spent on climbing, the velocity swung toward the look |
 | Pitch | The body really tilts with the look, turned at **Turn Rate**: the only shipped mode that tilts it. It is levelled again on the way out |
 | Fireworks | Boost it, as a push from the world: not with **Pushed By The World** off |
 | Fall damage | None while sinking slower than 10 blocks a second; diving into the ground hurts |
-| Leaves | Once the flag is off (**Leave Glide**): **Ground Mode** on a floor, else **Air Mode**. Into water it swims; surfacing with the flag still on, it glides again |
+| Leaves | Once the elytra is closed (**Leave Glide**): **Ground Mode** on a floor, else **Air Mode**. Into water it swims; surfacing with the elytra still open, it glides again |
 
 Its own rows:
 
@@ -130,12 +130,12 @@ Where a rule is placed is its priority: on every mode it is on, **Enter Flight**
 | **Leave Ground** | **Air Mode** | The body is not standing on anything. Asked by Walking before it moves |
 | **Enter Flight** | Flying | Flight is allowed and switched on with **Toggle Flight** |
 | **Enter Fluid** | **Swimming Mode** | Water or lava overlaps the body to **Swim Depth** or more |
-| **Enter Glide** | Gliding | Minecraft's elytra flag is on |
+| **Enter Glide** | Gliding | The elytra is open |
 | **Levitation** | **Air Mode** | The body has the Levitation effect, standing on a floor or not |
 | **Enter Climbable** | Climbing | Its feet are inside a climbable block, and it is not levitating |
 | **Leave Fluid** | **Air Mode** | No fluid overlaps the body at all |
 | **Leave Climbable** | **Air Mode** | Its feet are not in a climbable block |
-| **Leave Glide** | **Ground Mode** or **Air Mode** | The elytra flag is off. The ground mode when it stands on something |
+| **Leave Glide** | **Ground Mode** or **Air Mode** | The elytra is closed. The ground mode when it stands on something |
 | **Leave Flight** | **Ground Mode** or **Air Mode** | Flight is no longer allowed, or switched off. Not for a body the game put in Flying |
 
 **Ground Mode**, **Air Mode** and **Swimming Mode** are rows of **Character Movement Settings** (Walking, Falling and Swimming by default), so a mover whose walk is a mode of a mod's own can reuse every rule. See [Settings](./settings.md#character-movement-settings).
