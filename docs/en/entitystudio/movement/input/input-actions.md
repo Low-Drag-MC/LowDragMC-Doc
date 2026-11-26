@@ -90,7 +90,7 @@ All of them are **Digital (Bool)** with **Take Highest Absolute Value**, no modi
 | **Confirm** | `es_confirm` | | `input.confirm` | Not bound |
 | **Cancel** | `es_cancel` | | `input.cancel` | Not bound |
 
-The Resources panel, asset rows and tab titles show the name; the debugger and Java use the id.
+The Resources panel, asset rows, tab titles, an **Input Action** entry's title (**Input Action: Jump**) and the debugger's **Player Input** section show the name; Java and the debugger's **Input Context** section use the id.
 
 | Why | |
 | --- | --- |

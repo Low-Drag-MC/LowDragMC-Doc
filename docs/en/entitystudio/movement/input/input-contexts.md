@@ -8,7 +8,7 @@ Make one as you make an action: **Resources** → **Input** → **Input Context*
 
 <figure>
 <img src="/assets/entitystudio/movement/default-controls.webp" alt="Default Controls open read-only, the S and D bindings unfolded with their modifiers, Suppress Vanilla all unticked">
-<figcaption><b>Default Controls</b>, read-only, the second binding (S) and the fourth (D) unfolded. The <b>Action</b> row shows the action's id, <code>es_move</code>, for <b>Move</b>.</figcaption>
+<figcaption><b>Default Controls</b>, read-only, the second binding (S) and the fourth (D) unfolded. The <b>Action</b> row shows <b>Move</b>.</figcaption>
 </figure>
 
 **Default Controls** (`es_default_controls`), in the **registered** folder, is what a new **Input Context** component names. **Priority** 0, **Live In** **Any**, nothing suppressed, eight bindings, every one a **Key Binding**:
@@ -42,7 +42,7 @@ These are Minecraft's own key mappings, so a player who moved Walk Forwards to a
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Priority** | 0 | Of two live contexts that bind the same key, the higher takes it and the lower does not see it at all. Only between contexts; within one, a key feeds every action it is bound to. See [Sharing a Key](#sharing-a-key) |
+| **Priority** | 0 | Of two live contexts that bind the same key, the higher takes it and the lower does not see it at all; at equal priority, the one added first keeps it. Only between contexts; within one, a key feeds every action it is bound to. See [Sharing a Key](#sharing-a-key) |
 | **Live In** | **Any** | **Any**, **First Person**, or **Third Person** (either view **F5** gives behind or in front). A context that is not live binds nothing and suppresses nothing: its keys go to a lower context, or back to Minecraft. See [Live In](#live-in) |
 | **Bindings** | Empty | Which key feeds which action. The **+** adds a row with no key and no action |
 | **Suppress Vanilla** | All off | What Minecraft's mouse clicks stop doing while this context is live. See [Left and Right Clicks](#left-and-right-clicks) |
@@ -53,15 +53,13 @@ Each row of **Bindings** is a **Binding**:
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Key Source** | **Key Binding** | Which kind of key, see [Key Sources](#key-sources). Changing it replaces the key with the first one of the new kind |
+| **Key Source** | **Key Binding** | Which kind of key, see [Key Sources](#key-sources). Changing it clears the **Key**: pick one of the new kind below. Until you do, the row has no key and takes none from a lower context |
 | **Key** | Empty | The key. Type to search by name or by id: `walk` finds Walk Forwards (`key.forward`). The list shows the name with the id after it |
-| **Action** | None | The action it feeds: click to pick, or drag one from Resources |
+| **Action** | None | The action it feeds: click to pick, or drag one from Resources. Left empty, the key does nothing, and no context below this one sees it either |
 | **Triggers** | Empty | When this key alone counts: a **Hold** here makes only this key need holding. Run before the action's own. The **+** adds a **Pressed** |
 | **Modifiers** | Empty | Shaping for this key alone, before the action's own: what lets S negate and A swizzle while both feed **Move**. The **+** adds a **Negate**, all three axes ticked |
 
 Changing the action of a binding keeps its triggers and modifiers.
-
-**Key Source**, **Action** and the trigger and modifier **Type** rows have no tooltips; this page is their description.
 
 ## Key Sources
 
@@ -117,8 +115,9 @@ Contexts are given their keys highest **Priority** first. The first live context
 | One context binds a key to two actions | Both get it. Default Controls puts Space on **Jump** and on **Toggle Flight** |
 | The same physical key, two sources | Not the same key: a **Raw Key** `key.keyboard.space` does not mask the **Key Binding** `key.jump`. Both fire |
 | The higher context is not live in this perspective | It masks nothing; the lower one gets the key |
-| A binding's action cannot be found | The key is still taken from every context below it, and the log says so. With a high **Priority** and no action, a binding swallows a key |
-| Two contexts with the same **Priority** bind one key | Which one keeps it is not defined. Give them different priorities |
+| A binding has no action | It swallows the key: taken from every context below, and nothing fires. On purpose, with no warning; the Input Context debugger says `swallowed`. With a high **Priority**, this is how a context blocks a key |
+| A binding's action cannot be found | The key is still taken from every context below it, and the log says so once. The Input Context debugger says `action not found` |
+| Two contexts with the same **Priority** bind one key | The one that went live first keeps it. Two that go live together: **Input Context** components before contexts a script added, each in the order they come. Different priorities say it outright |
 
 A context that overlays the default one (aiming, riding, a menu) gets a higher **Priority** and binds only the keys it changes: every other key falls through to the contexts below.
 
@@ -189,7 +188,7 @@ In third person a left click now breaks nothing and swings nothing; it presses *
 <track kind="captions" src="/assets/entitystudio/movement/context-left-click.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/movement/context-left-click.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>In the game with <b>F3 + E</b> on, its <b>Player Input</b> lines in the corner. Third person: the left button held on a plank reads <code>es_attack triggered</code>, and the plank stays. First person, where <code>my_combat</code> is off: the same click breaks it.</figcaption>
+<figcaption>In the game with <b>F3 + E</b> on, its <b>Player Input</b> lines in the corner. Third person: the left button held on a plank reads <code>Attack  Triggered</code>, and the plank stays. First person, where <code>my_combat</code> is off: the same click breaks it.</figcaption>
 </figure>
 
 <!-- check: seen in game for a block: in third person no break, no swing, es_attack triggered; in first person broken. Attack Entity and Swing At Nothing were not tried on their own -->

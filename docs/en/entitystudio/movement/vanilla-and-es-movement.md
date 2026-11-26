@@ -40,26 +40,26 @@ Once ES moves a player, these behave as a player in Minecraft does:
 | Ladders, vines, scaffolding | Walk into one, or hold **Space**, to climb. Crouch to hold still; on scaffolding, crouching lets you down instead. An open trapdoor over a ladder climbs like a ladder |
 | Elytra | Opened as in Minecraft, by jumping in the air with one on; steered by looking, not by W A S D; worn down as it flies |
 | Potions | Speed and Slowness change the walk; Slow Falling caps the fall; Levitation lifts. Dolphin's Grace and Depth Strider speed up swimming. Blindness stops a sprint from starting |
-| Slow blocks | Soul sand and honey slow the walk; cobwebs, sweet berry bushes and powder snow hold the body |
+| Slow blocks | Soul sand and honey slow the walk, and so does a mod's block that slows; Soul Speed takes soul sand's slowdown away. Cobwebs, sweet berry bushes and powder snow hold the body |
+| Jumping | Jump Boost, the jump strength attribute and honey change the jump's height as in Minecraft. A sprinting jump pushes the body forward and keeps the sprint's pace in the air. Other mods hear the jump as a player's <!-- check: keeping the sprint's pace in the air is in master's working tree, not yet committed, at the time of writing --> |
 | Knockback and explosions | They reach the body, and so do fireworks, water currents, bubble columns and other entities shoving it. Knockback resistance still lowers them. **Pushed By The World**, on **Character Movement** and on by default, switches all of them off |
 | Fall damage | Taken on landing as in Minecraft. Climbing and creative flight clear the fall; a glide sinking slower than 10 blocks a second lands safely, a faster one hurts |
 | The vanilla flags | Sneaking, swimming, sprinting and flying are written back onto the player every tick, so Minecraft and other mods read them as usual: fall damage, the flying speed, a crouching player's name tag |
 | Crouching at an edge | Stops you at the drop, as sneaking does |
-| Hunger and statistics | Walking, sprinting and swimming make you hungry and count toward the statistics and advancements as before |
+| Hunger and statistics | Walking, sprinting, swimming and jumping make you hungry and count toward the statistics and advancements as before |
 | Riding | In a boat or a minecart or on a horse, the vehicle moves you, as in Minecraft |
 
 ## What Is Different
 
 | | With ES's movement | Why |
 | --- | --- | --- |
-| Creative flight | Only through the prefab's script: a **Toggle Flight** request to take off, **Jump** and **Descend** to go up and down. Minecraft's double tap on Space, and its Space and Shift in flight, are switched off for a body ES moves. **Default Controls** binds **Toggle Flight** to a double tap on Space, and [Your First Character](./first-character.md#_3-write-the-controls) writes the three | A body flies because its prefab says it can, not because it is a player. The game mode still decides whether flight is allowed |
-| Swimming | **Jump** swims up, **Descend** down; with neither held the body sinks slowly (**Sink Speed**, 0.6 blocks a second). Once the water covers more than **Swim Depth** of the body (0.6 blocks) it swims, with the 0.6 high swimming box, and a vanilla model drawn under **Moves Only** takes Minecraft's swimming pose | Up and down are asked for, not worked out from floating |
+| Creative flight | Only through the prefab's script: a **Toggle Flight** request to take off, **Jump** and **Descend** to go up and down. Minecraft's double tap on Space, and its Space and Shift in flight, are switched off for a body ES moves. **Default Controls** binds **Toggle Flight** to a double tap on Space, and [Your First Character](./first-character.md#_3-write-the-controls) writes the three | A body flies because its prefab says it can, not because it is a player. The game mode still decides whether flight is allowed: a double tap where it is not does nothing, and is not remembered for later |
+| Swimming | **Jump** swims up, **Descend** down; with neither held the body sinks slowly (**Sink Speed**, 0.6 blocks a second). Once the water covers more than **Swim Depth** of the body (0.6 blocks) it is in **Swimming**, upright, as a player wading or treading water is. It lies flat, with the 0.6 high swimming box and Minecraft's swimming pose, only while it sprints with its head under water, as in Minecraft | Up and down are asked for, not worked out from floating |
 | Run particles | The dust at the feet comes from how fast the body actually goes: from 0.9 of its sprint speed (**Run Particle Speed**), not from the sprint flag. None while sprinting into a wall; some on a dash a montage carries. **Run Particles** off: none | A sprint flag stays up where the body is not going anywhere |
 | Gliding | The body really pitches nose down and up with the glide: every player sees it, and an animation blueprint reads it (**Get Actor Pitch**) | Minecraft only tilts the drawn model |
 | Fireworks, currents, blows | Decided by the server and put on your movement a moment later, on the same tick on both sides, so there is no correction. A rocket's boost or a current is felt slightly late. Bubble columns and slime blocks, met during the body's own move, act at once | Only the server has the world as it is; a push your game worked out from what it sees would be one the server never made |
 | Facing | In third person the body turns to face the way it walks (**Orient To Movement (Third Person)** on **Player Input**); in first person it faces where you look | Set on **Player Input**, see [Turning](./character-movement/turning.md) |
-| Ice and slippery blocks | Slippery by ES's own grip rule: the body takes longer to speed up and to stop, close to Minecraft's feel without matching it tick for tick | |
-| Jump Boost | A Jump Boost potion does not raise the jump: the body leaves the ground at **Jump Speed**, 8.4 blocks a second, and rises about 1.3 blocks with the effect or without it | The jump's height is **Jump Speed**'s, see [How High](./character-movement/stances-and-jumps.md#how-high) |
+| Ice and slippery blocks | Slippery by ES's own grip rule: the body takes longer to speed up and to stop, close to Minecraft's feel without matching it tick for tick. How slippery a block is, a mod's block included, is read as Minecraft reads it | |
 | Where you are | Your game moves you at once, the server moves you too from the same keys, and its answer wins: your game no longer reports a position of its own. Where they disagree you are corrected | See [Two Sides](./index.md#two-sides) |
 
 
@@ -77,11 +77,11 @@ A prefab worn as **Replace** with no **Toggle Flight** entry cannot fly, even in
 
 ## Who Is Moving This Body
 
-<figure><img src="/assets/entitystudio/movement/es-status.webp" alt="The chat after /es status wearing my_character as Replace: 'body' replace -> es:my_character, 29 objects and 10 components, mover character_movement (es:walking, 0.00 b/s), producer player_input, facing body 0.0, look 0.0, facing the travel, driving this entity: true"><figcaption><code>/es status</code> wearing <code>my_character</code> as Replace: its mover, what steers it, which way it faces, and <code>driving this entity: true</code>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/es-status.webp" alt="The chat after /es status wearing my_character as Replace: 'body' replace -> es:my_character, 29 objects and 10 components, mover character_movement (es:walking, 0.00 b/s), producer player_input, facing body 0.0, look 0.0, facing the travel in third person, the camera in first, driving this entity: true"><figcaption><code>/es status</code> wearing <code>my_character</code> as Replace: its mover, what steers it, which way it faces, and <code>driving this entity: true</code>.</figcaption></figure>
 
 | Ask | Shows |
 | --- | --- |
-| `/es status` | Each prefab you wear: its name, how it is worn and the prefab. Under it, its mover (the component, the mode it is in and its speed), what steers it (`player_input`), which way the body and the look point, and, for a prefab worn to move you, `driving this entity: true` when its movement is the one moving you |
+| `/es status` | Each prefab you wear: its name, how it is worn and the prefab. Under it, its mover (the component, the mode it is in and its speed), what steers it (`player_input`), which way the body and the look point and which of the two it faces (both rules, `the travel in third person, the camera in first`, when **Player Input** turns the body differently in the two perspectives), and, for a prefab worn to move you, `driving this entity: true` when its movement is the one moving you |
 | **F3 + E** | The summary of the ES entity you are, component by component, see [Debugger](../editor/debugger.md#f3-e) |
 
 No `driving this entity` line, or `false`, means Minecraft moves you: the prefab is worn as Skin, or its **Character Movement** is switched off. A mover listed under a Skin prefab is there, but moves nothing.

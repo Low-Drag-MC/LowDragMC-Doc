@@ -10,11 +10,12 @@ A moving body holds **gameplay tags** that say what it is doing: on the ground, 
 | `mover.is_in_air` | The mode has it in the air | Falling, Flying, Gliding |
 | `mover.is_falling` | Falling | Falling |
 | `mover.is_flying` | Flying | Flying |
-| `mover.is_swimming` | Swimming | Swimming |
+| `mover.is_swimming` | In the Swimming mode, wading and treading water included | Swimming |
 | `mover.is_gliding` | Gliding on a wing | Gliding |
 | `mover.is_climbing` | On a ladder, a vine or scaffolding | Climbing |
 | `mover.stance.is_crouching` | Crouching | The legs (the **Crouch** request) |
 | `mover.stance.is_prone` | Flat on the ground | The legs (the **Prone** request) |
+| `mover.stance.is_swimming` | Lying flat in the water, swimming: sprinting with the head under, see [Swimming Flat](../character-movement/stances-and-jumps.md#swimming-flat). Shown as **Swimming Stroke** | The legs |
 | `mover.is_sprinting` | Sprinting: a state that holds once started, not a key held | The legs |
 | `mover.anim_root_motion` | Never held itself: a parent. Asking for it (not exactly) finds the one below | |
 | `mover.anim_root_motion.montage` | A montage's root motion is carrying the body | The montage's travel |
@@ -90,6 +91,7 @@ Under Add Node → the **Movement** entries.
 | Landing | **On Mover Tag Added**, `mover.is_on_ground` |
 | Leaving the ground (jump or walk off) | **On Mover Tag Removed**, `mover.is_on_ground` |
 | Into the water | **On Mover Tag Added**, `mover.is_swimming` |
+| The stroke starts / stops | **Added** / **Removed**, `mover.stance.is_swimming` |
 | Crouch, stand | **Added** / **Removed**, `mover.stance.is_crouching` |
 | A montage starts / stops carrying the body | **Added** / **Removed**, `mover.anim_root_motion` |
 | Your slow starts and ends | **Added** / **Removed**, the slow's own tag |

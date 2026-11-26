@@ -17,8 +17,8 @@ A platform is looked for only under a body standing on something, along the body
 
 | When | The body |
 | --- | --- |
-| Standing on it | Is carried along, swept so that a wall stops the carry. Its own walk is added on top |
-| It turns | The body's facing turns with it, unless **Ignore Base Rotation**. Its momentum does not turn: a body running across a turning deck keeps running the way it was going |
+| Standing on it | Is carried along, swept so that a wall stops the carry. Its own walk is added on top. To Minecraft it stands on the ground the whole time, and the carry is not walked: no footsteps, no view bobbing, and a body standing still on a sailing boat is drawn standing: the **Vanilla Player** update of an animation blueprint reads it as standing, and Minecraft's own model does not walk in place <!-- check: the vanilla model's legs resting while carried is in master's working tree, not yet committed, at the time of writing --> |
+| It turns | The body's facing turns with it, unless **Ignore Base Rotation**, and so does the last direction it was pushed (**Finish Turns**). Its momentum does not turn: a body running across a turning deck keeps running the way it was going |
 | Walking or jumping off | Keeps the platform's velocity where it stood, the swing of a turning platform included |
 | In the air off it | Is no longer carried, but is still measured against it while it falls, up to 16 blocks from where it left: a jump on a moving deck that lands on it again is not corrected |
 | The platform moved after the body's tick (a rigid body, an entity that ticks later) | Is carried again once the level has ticked, unless **Supports Based Movement** is off |
@@ -47,7 +47,7 @@ With **Rigid Bodies** set to **Physics backend (a rigid body)**, the physics car
 
 Nothing to add to `my_character`. Put a boat on a stream of flowing water, stand on top of it and let it drift: the body goes with it and turns with it at the bends. Jump off to the side, and the body flies on at the boat's speed.
 
-<!-- check: carrying, turning and the jump off were seen in game with a boat moved along a still channel (a boat drifting on flowing water was not tried). Seen too: a body pushed by a key since it boarded does not turn with the boat, Finish Turns keeps it on the last pushed way in world space (OrientationPolicy.lastAffirmative); reported, page text to follow the fix -->
+<!-- check: carrying, turning and the jump off were seen in game with a boat moved along a still channel (a boat drifting on flowing water was not tried) -->
 
 
 ### In Scripts
@@ -143,7 +143,7 @@ About 0.3 s later the body falls sideways onto the wall, its up turns to (−1, 
 | Symptom | Cause |
 | --- | --- |
 | The body turns but floats, or slides off the wall | Only the up was changed: turn the gravity |
-| Nothing happens | **Override Gravity** / **Override Up Direction** left off; or **Schedule … As Authority** called on the player's game, where it does nothing |
+| Nothing happens | **Override Gravity** / **Override Up Direction** left off; or **Schedule … As Authority** called on the player's game, where it does nothing and the log says so once |
 | The player is pulled back after the change | **Set Gravity Override** / **Set Up Direction Override** ran on the player's game only |
 | The player snaps a moment after the change | It was queued on the server without **As Authority**: the player's game was corrected into it |
 | The facing spins with the boat | Expected: **Ignore Base Rotation** on keeps it |

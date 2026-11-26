@@ -16,7 +16,7 @@ A **movement mode** is one way a body moves, with its own physics: walking on a 
 | Mode | Id | The body is | In Minecraft | Reads | Tags it gives |
 | --- | --- | --- | --- | --- | --- |
 | **Walking** | `es:walking` | On the ground | Walking, sprinting, sneaking | **Character Movement Settings**, **Stance Settings** | `mover.is_on_ground` |
-| **Falling** | `es:falling` | In the air, under gravity | A jump, a fall, levitation | **Character Movement Settings**, **Falling Settings** | `mover.is_in_air`, `mover.is_falling`, `mover.skip_vertical_anim_root_motion` |
+| **Falling** | `es:falling` | In the air, under gravity | A jump, a fall, levitation | **Character Movement Settings**, **Falling Settings**, **Stance Settings** | `mover.is_in_air`, `mover.is_falling`, `mover.skip_vertical_anim_root_motion` |
 | **Swimming** | `es:swimming` | In water or lava | Swimming | **Character Movement Settings**, **Swimming Settings** | `mover.is_swimming` |
 | **Climbing** | `es:climbing` | Inside a ladder, a vine or scaffolding | Climbing | **Character Movement Settings**, **Climbing Settings** | `mover.is_climbing` |
 | **Flying** | `es:flying` | Flying under its own power, no gravity | Creative flight | **Character Movement Settings**, **Flight Settings** | `mover.is_in_air`, `mover.is_flying` |
@@ -35,7 +35,7 @@ Each mode is a group in the Inspector, titled by its name. Every group has **Gam
 
 | | |
 | --- | --- |
-| Speed | **Walk Speed**, times the stance (**Sprint Multiplier**, **Sneak Multiplier**, **Prone Speed Multiplier**), times the block underfoot (soul sand and honey: 0.4), times the body's own speed attribute (the Speed and Slowness effects) |
+| Speed | **Walk Speed**, times the stance (**Sprint Multiplier**, **Sneak Multiplier**, **Prone Speed Multiplier**), times the block the feet are in or stand on (soul sand and honey: 0.4; a mod's block, its own factor; Soul Speed takes soul sand's back toward 1), times the body's own speed attribute (the Speed and Slowness effects) |
 | Getting there | **Acceleration** toward that speed, **Braking** with nothing asked. Both are scaled by the ground's grip: on ice about a quarter, so the body slides |
 | On the floor | A small downward press keeps it there. After every move, a floor within **Floor Sweep Distance** below is where it is put back: a drop that shallow is stepped down, not fallen |
 | Up a step | As high as the body's step height: 0.6 for a player, see [Body Shape](./body-shape.md) |
@@ -49,7 +49,7 @@ Each mode is a group in the Inspector, titled by its name. Every group has **Gam
 | --- | --- |
 | Gravity | The body's own: 32 blocks a second each second for a player and most mobs. Never faster than **Terminal Velocity** |
 | Take-off | On the tick a body leaves the ground going up, gravity does not pull yet, as in Minecraft. That is why a jump of 8.4 clears a one-block step |
-| Steering | **Air Control**, a share of **Acceleration** and **Braking**, toward **Walk Speed** (with the block underfoot and the speed attribute) |
+| Steering | **Air Control**, a share of **Acceleration** and **Braking**, toward **Walk Speed** times the stance, as Walking's (with the block underfoot and the speed attribute): a sprint jump keeps the sprint's pace <!-- check: the stance in the air is in master's working tree, not yet committed, at the time of writing --> |
 | Slow Falling | Caps the pull on the way down, as Minecraft's does |
 | Levitation | Lifts the body toward Minecraft's levitation speed in place of gravity |
 | Lands | Into **Ground Mode** on the next tick. While a move or modifier carries `mover.disable_landing`, it rests on the floor in the air mode instead |
@@ -61,6 +61,7 @@ Each mode is a group in the Inspector, titled by its name. Every group has **Gam
 | Enters | When water or lava overlaps the body to **Swim Depth** or more, measured up from the bottom of its box (**Enter Fluid**) |
 | Across | Toward **Swim Speed**. In lava, **Lava Factor** times everything about swimming. Faster under Dolphin's Grace and the water-efficiency attribute (Depth Strider), and about twice as fast sprinting under water, as in Minecraft |
 | Up and down | **Jump** rises and **Descend** sinks, at **Swim Up/Down Speed**. With neither held it sinks at **Sink Speed** |
+| Upright or flat | Upright, wading or treading water, in its standing box. It lies flat, in the swimming box and pose, only while it sprints with its head under water, as a player does. See [Swimming Flat](./stances-and-jumps.md#swimming-flat) |
 | Drag | **Water Drag** pulls the velocity toward what was asked, harder the faster the body goes: entering fast is not entering slowly |
 | The bank | Pushed against something with room 0.6 higher and out of the water, it is lifted at **Out of Water Speed**: out onto a bank level with the water |
 | A shallow pool | Standing on the bottom it is still swimming; **Is Grounded** is true |
@@ -85,6 +86,7 @@ Each mode is a group in the Inspector, titled by its name. Every group has **Gam
 | Enters | When flight is allowed (creative mode, or anything else that lets a player fly) and the body has switched it on with **Toggle Flight** (**Enter Flight**). On every other mode this rule is asked before any rule but the mode's own check, so flight wins over water, a ladder and an elytra |
 | Level | Toward **Flight Speed**, or that times **Flight Sprint Multiplier** while sprinting, closing in at **Flight Drag** |
 | Up and down | **Jump** and **Descend** at **Flight Climb Speed**, closing in at **Flight Vertical Drag**. No gravity |
+| Stance | Never crouched or prone: **Crouch** and **Prone** are ignored while flying, so the Shift that descends does not also crouch |
 | Leaves | Touching down: **Ground Mode**. **Toggle Flight** again, or flight no longer allowed: **Ground Mode** on a floor, else **Air Mode** (**Leave Flight**) |
 | Put there by the game | A body put in Flying by **Queue Next Mode**, **Starting Mode** or a move's preferred mode stays there without permission, resting on a floor too, until something asks for another mode |
 | Fall damage | None while flying |
@@ -96,7 +98,7 @@ A body with no **Toggle Flight** wired in its script cannot fly: Minecraft's own
 | | |
 | --- | --- |
 | Enters | When Minecraft's elytra flag is on (**Enter Glide**). Minecraft opens the elytra, keeps it open and spends its durability, as for any player: **Jump** pressed in the air with one on opens it |
-| Steering | The look alone, as Minecraft's elytra: the movement keys do nothing |
+| Steering | The look alone, as Minecraft's elytra: the movement keys do nothing. A montage's **Turn Window** still decides the turn while it is open, as on the ground |
 | The flight | Minecraft's elytra, term for term: gravity scaled by how level the body is (a quarter of it in level flight, all of it in a dive), sinking turned into speed, speed spent on climbing, the velocity swung toward the look |
 | Pitch | The body really tilts with the look, turned at **Turn Rate**: the only shipped mode that tilts it. It is levelled again on the way out |
 | Fireworks | Boost it, as a push from the world: not with **Pushed By The World** off |
@@ -203,7 +205,8 @@ The tags are not labels only. The movement reads them:
 | --- | --- |
 | `mover.is_on_ground` | The jump: a body jumps only from a mode carrying it. **Air Jumps** after walking off an edge. **Is On Ground**, AI navigation |
 | `mover.is_falling` | **Air Jumps** after walking off an edge, **Is Falling**, AI navigation |
-| `mover.is_swimming`, `mover.is_gliding` | The body's box and pose (the **Body Shape** rows), the sprint rules in water |
+| `mover.is_gliding` | The body's box and pose while gliding (the **Body Shape** row), **Is Gliding** |
+| `mover.is_swimming` | **Is Swimming**, AI navigation. Not the box: lying flat in the water is the stance tag `mover.stance.is_swimming`, see [Swimming Flat](./stances-and-jumps.md#swimming-flat) |
 | `mover.skip_vertical_anim_root_motion` | A montage's travel leaves the height to gravity |
 | `mover.is_in_air`, `mover.is_flying`, `mover.is_climbing` | **Is Airborne**, **Is Flying**, **Is Climbing**, AI navigation |
 

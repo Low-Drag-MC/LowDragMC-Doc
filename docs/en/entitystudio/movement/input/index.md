@@ -95,19 +95,19 @@ Built-ins are read-only. To change one, copy it (**Create Editable Copy**) and u
 
 ## Watching Input
 
-<figure><img src="/assets/entitystudio/movement/input-debugger.webp" alt="The debugger window on my_character's Player Input while W and Space are held: Steering, steered from this client and its last request; Enhanced Input, third person back, vanilla off for break block, attack entity and swing at nothing; Contexts es_default_controls, my_keys and my_combat, each p=0 ×1 component; Actions with es_jump triggered (true) and es_move triggered (X=1.000 Y=0.000), the others none"><figcaption>The debugger on <code>my_character</code>'s <b>Player Input</b> while W and Space are held: <code>es_move</code> and <code>es_jump</code> triggered, the three contexts the body adds, and the clicks its <code>my_combat</code> context turns off.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/input-debugger.webp" alt="The debugger window on my_character's Player Input while W and Space are held: Steering, steered from this client and its last request; This Client's Input, Third Person (Back), vanilla off for Break Block, Attack Entity and Swing At Nothing; Contexts Default Controls, my_keys and my_combat, each p=0 ×1 component; Actions with Jump Triggered (true) and Move Triggered (X=1.000 Y=0.000), the others none"><figcaption>The debugger on <code>my_character</code>'s <b>Player Input</b> while W and Space are held: <b>Move</b> and <b>Jump</b> triggered, the three contexts the body adds, and the clicks its <code>my_combat</code> context turns off.</figcaption></figure>
 
 Open the [debugger](../../editor/debugger.md) on the body you steer and double-click a component:
 
 | Component | Shows |
 | --- | --- |
-| **Player Input** | Whether this game steers the body and how many **Input Action** entries listen (none is shown in red: the body is asked for nothing). The perspective, `mouse taken` when a context binds a mouse axis, which Minecraft clicks are off. Every context added, highest priority first, with how many things added it (a component, a graph), dimmed when it is off in this perspective. Every action being evaluated: its event this frame, seconds, value, and what its own triggers say (`Hold:0.10/0.30`) |
-| **Input Context** | The context this component names, whether it is live, its priority and **Live In**, and each binding: `live`, `masked by` another context, `held over` (went live with its key already down and waits for the release), `action not found`, or `off in this perspective` |
+| **Player Input** | Whether this game steers the body and how many **Input Action** entries listen, counted entry by entry across every script (none is shown in red: the body is asked for nothing). Under **This Client's Input**: the perspective, `mouse taken` when a context binds a mouse axis, which Minecraft clicks are off. Every context added, highest priority first, with how many things added it (a component, a graph), dimmed when it is off in this perspective. Every action being evaluated: its event this frame, seconds, value, and what its own triggers say (`Hold:0.10/0.30`) |
+| **Input Context** | The context this component names, whether it is live, its priority and **Live In**, and each binding: `live`, `masked by` another context, `held over` (went live with its key already down and waits for the release), `swallowed` (a binding with no action, taking its key from every context below), `action not found`, or `off in this perspective` |
 | **Controller** | Where the body is aimed, and how many locks on walking and on the view are held on this game and on the server |
 
-**F3 + E** shows a line for Player Input: how many entries listen, and the actions doing something right now.
+**F3 + E** shows a line for Player Input: how many scripts listen (`1 listening`, however many entries the script has), and the actions doing something right now.
 
-The debugger's text is English only, and it calls actions by their ids (`es_move`), not their names.
+The **Player Input** section follows the game's language and calls built-in actions and contexts by their names (**Move**, **Default Controls**); actions and contexts of your own appear by their file names (`my_keys`). The **Input Context** section is English only and uses ids (`es_move`).
 
 ## Not in ES
 

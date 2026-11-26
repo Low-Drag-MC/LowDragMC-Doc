@@ -14,7 +14,7 @@ The defaults are a vanilla player's, turned from Minecraft's per-tick numbers in
 | Bundle | Read by |
 | --- | --- |
 | **Character Movement Settings** | Every mode. Walking and Falling take their speeds from it, Climbing its **Acceleration** and **Braking**. Every mode reads **Turn Rate**, **Remain Vertical** and the three mode names; every mode but Gliding **Accelerate To Velocity Input** |
-| **Stance Settings** | Walking |
+| **Stance Settings** | Walking, and Falling for the speed it steers toward |
 | **Falling Settings** | Falling |
 | **Swimming Settings** | Swimming, and the **Enter Fluid** rule (**Swim Depth**) |
 | **Flight Settings** | Flying |
@@ -56,7 +56,7 @@ A modifier (a slow, a speed cap) changes the bundles for the ticks it runs, and 
 | **Sneak Multiplier** | 0.3 | 0–2 | **Walk Speed** while crouching: 1.3 |
 | **Prone Speed Multiplier** | 0.15 | 0–2 | **Walk Speed** while prone: 0.65. Keep it below **Sneak Multiplier**, or a crawl reads as a crouch |
 
-Prone takes the place of crouch; sprint multiplies on top of either, as in Minecraft: a body that crouches while sprinting goes at 0.3 × 1.3 of the walk. Walking alone reads these. See [Jumps and Stances](./stances-and-jumps.md).
+Prone takes the place of crouch; sprint multiplies on top of either, as in Minecraft: a body that crouches while sprinting goes at 0.3 × 1.3 of the walk. Walking reads these, and so does Falling for the speed air control steers toward: a sprint jump keeps the sprint's pace in the air. See [Jumps and Stances](./stances-and-jumps.md). <!-- check: Falling reading the stance is in master's working tree, not yet committed, at the time of writing -->
 
 ## Falling Settings
 
@@ -109,9 +109,9 @@ To lock a body for a while from a script, queue a **Plane Constraint Modifier** 
 
 | Number | Modifiers and attributes | Effects and blocks |
 | --- | --- | --- |
-| **Walk Speed** | **Scaled Speed Modifier** (**Speed Scale**), **Speed Cap Modifier**; the body's `es:move_speed` attribute | The Speed and Slowness effects; soul sand and honey underfoot (0.4) |
-| **Acceleration**, **Braking** | **Scaled Speed Modifier** (**Acceleration Scale**); `es:move_speed` | Ice and other slippery blocks, on the ground |
-| **Jump Speed** | **Scaled Speed Modifier** (**Jump Scale**); the body's `es:jump_height_scale` attribute | Minecraft's Jump Boost effect and jump strength attribute are not read |
+| **Walk Speed** | **Scaled Speed Modifier** (**Speed Scale**), **Speed Cap Modifier**; the body's `es:move_speed` attribute | The Speed and Slowness effects; soul sand and honey underfoot (0.4), a mod's slow block by its own factor; Soul Speed takes soul sand's back |
+| **Acceleration**, **Braking** | **Scaled Speed Modifier** (**Acceleration Scale**); `es:move_speed` | Ice and other slippery blocks, a mod's included, on the ground |
+| **Jump Speed** | **Scaled Speed Modifier** (**Jump Scale**); the body's `es:jump_height_scale` attribute | Minecraft's jump strength attribute, Jump Boost, and honey underfoot (half), see [How High](./stances-and-jumps.md#how-high) |
 | **Swim Speed** | **Speed Scale**, **Speed Cap Modifier** | Dolphin's Grace, Depth Strider, sprinting under water; **Lava Factor** in lava |
 | **Swim Up/Down Speed** | **Speed Scale** | **Lava Factor** in lava |
 | **Flight Speed** | **Speed Scale**, **Speed Cap Modifier** | Not the Speed effect |
@@ -121,7 +121,7 @@ To lock a body for a while from a script, queue a **Plane Constraint Modifier** 
 | **Air Control**, **Terminal Velocity**, **Sink Speed**, **Climb Lift**, **Climb Slide Speed**, the stance multipliers | None | Slow Falling caps the fall; Levitation lifts in place of gravity |
 | Gliding's rows | None: they are on the mode | |
 
-Soul sand and honey underfoot slow every mode but Gliding to 0.4 of its speed. The modifiers are on [Modifiers](../moves/modifiers.md). `es:move_speed` and `es:jump_height_scale` are attributes of the body's **Ability System**: the abilities chapter covers them.
+The block underfoot slows every mode but Gliding by its speed factor: to 0.4 on soul sand and honey, a mod's block by its own. Soul Speed boots take soul sand's slowdown away. The modifiers are on [Modifiers](../moves/modifiers.md). `es:move_speed` and `es:jump_height_scale` are attributes of the body's **Ability System**: the abilities chapter covers them.
 
 ## Changing Settings
 

@@ -20,19 +20,11 @@ Every row has a **Get** and a **Set** node, in the node menu under **Camera**: *
 Unwired, the Target is the first Camera at or below the script's object, in Hierarchy order. On `my_character`, whose script sits on the root, that is `fp_camera` under the head, not `follow_camera`: `es_player` comes first in the tree. Wire the Target from a **Find Object** with the camera object's name.
 :::
 
-Most nodes are named as the Inspector names the row. Three are not:
-
-| Inspector row | Node |
-| --- | --- |
-| **Film Width** | **Get / Set Sensor Width** |
-| **Film Height** | **Get / Set Sensor Height** |
-| **Minecraft's Hands** | **Get / Set Vanilla Hands** |
-
-Both components have a **Follow View Rotation**, so its entries name theirs: **Set Follow View Rotation (Camera Component)**, **Set Follow View Rotation (Spring Arm Component)**.
+The nodes are named as the Inspector names the row: **Get Film Width**, **Set Minecraft's Hands**. Both components have a **Follow View Rotation**, so its entries name theirs: **Set Follow View Rotation (Camera Component)**, **Set Follow View Rotation (Spring Arm Component)**.
 
 | Component | Rows with nodes |
 | --- | --- |
-| Camera | Perspective, Anchor, Field Of View, Focal Length, Sensor Width, Sensor Height, Constrain Aspect Ratio, Aperture, Focus Distance, First Person Field Of View, Vanilla Hands, Roll, Pitch Min, Pitch Max, Follow View Rotation, Hurt Tilt |
+| Camera | Perspective, Anchor, Field Of View, Focal Length, Film Width, Film Height, Constrain Aspect Ratio, Aperture, Focus Distance, First Person Field Of View, Minecraft's Hands, Roll, Pitch Min, Pitch Max, Follow View Rotation, Hurt Tilt |
 | Spring Arm | Target Arm Length, Socket Offset, Target Offset, Do Collision Test, Follow View Rotation, Inherit Yaw, Inherit Pitch, Inherit Roll, Rotation Lag, Position Lag, Lag Max Distance |
 
 A change takes effect on the next frame, all at once: there is no easing between the old value and the new.

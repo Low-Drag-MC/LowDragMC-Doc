@@ -14,14 +14,14 @@ A **layered move** moves a body for a while on top of its movement mode: a knock
 Add Node → **Movement** → **Queue Layered Move**.
 
 <figure>
-<img src="/assets/entitystudio/movement/layered-move-picker.webp" alt="A Queue Layered Move node with Move set to Jump To and Jump To's pins below it; over it, the Select Resource dialog the Move row opens, its registered folder listing the eight built-in moves by id: es:linear_velocity, es:jump_impulse, es:jump_to, es:move_to, es:move_to_dynamic, es:radial_impulse, es:launch, es:multi_jump">
-<figcaption><b>Move</b> set to <b>Jump To</b>: its pins appear on the node. Clicked, the row opens a picker: the eight built-in moves are in its <b>registered</b> folder, by id (<code>es:jump_to</code> is <b>Jump To</b>); your move graphs are in <b>global</b>. Shown as a list here (the folder's right-click menu: <b>List</b>, <b>Small</b>).</figcaption>
+<img src="/assets/entitystudio/movement/layered-move-picker.webp" alt="A Queue Layered Move node with Move set to Jump To and Jump To's pins below it; over it, the Select Resource dialog the Move row opens, its registered folder listing the eight built-in moves by name: Linear Velocity, Jump Impulse, Jump To, Move To, Move To (Moving Target), Radial Impulse, Launch, Multi Jump">
+<figcaption><b>Move</b> set to <b>Jump To</b>: its pins appear on the node. Clicked, the row opens a picker: the eight built-in moves are in its <b>registered</b> folder, by name; your move graphs are in <b>global</b>. Shown as a list here (the folder's right-click menu: <b>List</b>, <b>Small</b>).</figcaption>
 </figure>
 
 | Pin | Default | What it does |
 | --- | --- | --- |
 | **Body** | The hit's target, else this script's body | Who to move. Unwired in an entry that answers a hit (such as **On Hit**), the body the hit struck; anywhere else, the body this script's prefab is on |
-| **Move** | None | Which move: a built-in or one of your [move graphs](./move-graphs.md). Click the row to pick one: the built-ins are in the picker's **registered** folder under their ids (`es:jump_to` is **Jump To**), your move graphs in **global**. Picking one adds its pins to the node |
+| **Move** | None | Which move: a built-in or one of your [move graphs](./move-graphs.md). Click the row to pick one: the built-ins are in the picker's **registered** folder by name, your move graphs in **global**. Picking one adds its pins to the node |
 | **Gameplay Tags** | Empty | Tags the body holds while the move runs. What **Cancel Features With Tag** ends it by and **Has Gameplay Tag** finds, see [Tags and Events](./tags-and-events.md) |
 | (the move's pins) | The move's own defaults | Listed per move below. A move graph's pins are its parameters, by their variable names |
 | **Return Value** | | True when the move was queued. False with no move picked, on a client, on a body nothing can move, for a move this side cannot find, or when 8 are already running |
@@ -29,7 +29,7 @@ Add Node → **Movement** → **Queue Layered Move**.
 It starts on the body's next tick. It works on a body with no **Character Movement** too (a vanilla mob): one is lent for the length of the move, see [Bodies Without Character Movement](./index.md#bodies-without-character-movement).
 
 ::: warning The server's call
-**Queue Layered Move** runs on the server only; on a client it does nothing (the log says so once). A move a player's game started alone would be a guess the server never made, and the next correction would take it away. An **Input Action** entry runs on the player's game: send the press up with **Call Server RPC** and queue the move in the **Server RPC** entry. <!-- check: issue 92 being fixed; confirm the log line once the fix lands -->
+**Queue Layered Move** runs on the server only; on a client it does nothing (the log says so once). A move a player's game started alone would be a guess the server never made, and the next correction would take it away. An **Input Action** entry runs on the player's game: send the press up with **Call Server RPC** and queue the move in the **Server RPC** entry.
 :::
 
 ::: tip Branch before it
@@ -44,18 +44,18 @@ Queue layered moves for what happens *to* a body: a knock-up from a hit, a launc
 
 ## The Pins Every Move Has
 
-After its own pins, every built-in move has these. A move graph carries the same settings on its **Proposed Move** node instead, where they are named **Finish Velocity**, **Settle X / Y / Z** and **Settle Clamp**, see [Move Graphs](./move-graphs.md#the-proposed-move-node).
+After its own pins, every built-in move has these. A move graph carries the same settings on its **Proposed Move** node instead, under the same names except that **Settle Velocity** is split into **Settle X / Y / Z** there, see [Move Graphs](./move-graphs.md#the-proposed-move-node).
 
 | Pin | Default | What it does |
 | --- | --- | --- |
 | **Mix Mode** | The move's own (see each move) | How its velocity combines with the mode's and with other moves', see [Mix Modes](#mix-modes) |
 | **Priority** | 0 | Which of two overriding moves wins. Higher wins; on a tie, the one that has been running longer. Additive moves never compare priorities |
 | **Duration** | The move's own | Seconds. 0 is one tick, below zero until cancelled. Moves that have a **Duration** pin of their own show it once, among their own pins |
-| **Finish Velocity Mode** | **Maintain** | What the body is left moving at on the tick the move ends, see [How a Move Ends](#how-a-move-ends) |
-| **Finish Set Velocity** | 0, 0, 0 | With **Set**: the velocity it ends at, blocks per second |
-| **Finish Clamp Velocity** | 0 | With **Clamp**: the speed it is capped at, blocks per second, keeping its direction |
+| **Finish Velocity** | **Maintain** | What the body is left moving at on the tick the move ends, see [How a Move Ends](#how-a-move-ends) |
+| **Settle Velocity** | 0, 0, 0 | With **Set**: the velocity it ends at, blocks per second |
+| **Settle Clamp** | 0 | With **Clamp**: the speed it is capped at, blocks per second, keeping its direction |
 
-The pins have no tooltips in the editor yet; this page is their reference.
+Every pin has its tooltip on the node.
 
 ### Mix Modes
 
@@ -97,11 +97,11 @@ flowchart LR
 | Is a move graph with **Is Finished** | The tick that pin is true, see [Move Graphs](./move-graphs.md#is-finished) |
 | Is cancelled | By **Cancel Features With Tag** (the moves carrying a tag), or **Cancel Movement Effects** (all of them) |
 
-| **Finish Velocity Mode** | On the tick it ends, the body's velocity | Use it for |
+| **Finish Velocity** | On the tick it ends, the body's velocity | Use it for |
 | --- | --- | --- |
 | **Maintain** | Is left as the move had it; the mode takes it from there (walking brakes it, falling lets it fly) | A shove, a launch |
-| **Set** | Becomes **Finish Set Velocity**. A move that left the vertical to the mode leaves it alone here too | `0, 0, 0`: stop dead at the end of a dash |
-| **Clamp** | Keeps its direction, capped at **Finish Clamp Velocity** | A burst of speed that hands back a running pace |
+| **Set** | Becomes **Settle Velocity**. A move that left the vertical to the mode leaves it alone here too | `0, 0, 0`: stop dead at the end of a dash |
+| **Clamp** | Keeps its direction, capped at **Settle Clamp** | A burst of speed that hands back a running pace |
 
 A cancelled move ends the same way as one that ran out: its finish velocity applies.
 
@@ -165,7 +165,7 @@ Each tick it replaces the vertical speed and keeps the horizontal, so a jump tak
 | **Jump Distance** | 4 | How far along the facing the arc ends, blocks. 0 is straight up and down |
 | **Jump Height** | 1.5 | How high the arc peaks, blocks |
 | **Duration** | 1 | Seconds the arc takes. Must be above 0: at 0 it does nothing and the log says so |
-| **Use Actor Rotation** | On | The arc runs along the body's facing, read each tick. Turning the body mid-jump bends the arc |
+| **Use Actor Rotation** | On | The arc runs the way the body faces as the move starts, read once: turning mid-jump does not bend it, as the landing point is decided once <!-- check: the pin's tooltip still says the facing is read as it goes; the code (JumpToMove.onStart) reads it once --> |
 | **Jump Rotation** | 0 | With **Use Actor Rotation** off: the direction of the arc, a yaw in degrees as Minecraft measures it (0 faces south) |
 
 A path, not a force: each tick it proposes the velocity that keeps the body on the arc, so gravity cannot change where it lands. On its first tick it puts the body in falling. When it ends (**Maintain**) the body falls on with the speed it had at the end of the arc.

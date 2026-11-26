@@ -20,12 +20,12 @@ Add Node → **Movement** → **Queue Movement Modifier**. Pick the kind in its 
 | (the kind's pins) | The kind's defaults | Below |
 | **Gameplay Tags** | Empty | Tags the body holds while it runs: what **Cancel Features With Tag** matches and **Has Gameplay Tag** finds, in a script or an Animation Blueprint. Also what tells two of a kind apart, see below |
 | **Duration** | −1 | Seconds. Below zero lasts until cancelled; 0 applies for exactly one tick |
-| **Return Value** | | The modifier's handle, a number to cancel it by. 0 when it was refused |
+| **Return Value** | | The modifier's handle, a number to cancel it by. 0 when it was refused: no kind picked, run on a client, 16 already on the body, or one of the same kind and tags already there |
 
 It becomes active on the body's next tick.
 
 ::: warning The server's call
-**Queue Movement Modifier** runs on the server only; on a client it does nothing (the log says so once). The server decides who is slowed, and a slow a player's game applied alone would be taken back by the next correction. From a key press, send the press up with **Call Server RPC**, as in the example below. <!-- check: issue 92 being fixed; confirm the log line once the fix lands -->
+**Queue Movement Modifier** runs on the server only; on a client it does nothing (the log says so once). The server decides who is slowed, and a slow a player's game applied alone would be taken back by the next correction. From a key press, send the press up with **Call Server RPC**, as in the example below.
 :::
 
 ### Two of a Kind
@@ -33,7 +33,7 @@ It becomes active on the body's next tick.
 | Already running | A new one | Result |
 | --- | --- | --- |
 | None of that kind | Any | Starts |
-| Same kind, **same tags** | Queued | Dropped: not stacked, and the running one is not restarted. Its handle cancels nothing |
+| Same kind, **same tags** | Queued | Refused: not stacked, and the running one is not restarted. The node returns 0, no handle |
 | Same kind, different tags | Queued | Both run. Two **Scaled Speed** multiply (two halves make a quarter); two **Speed Cap** give the lower |
 | Another kind | Queued | Both run |
 
@@ -43,7 +43,7 @@ The scaling kinds apply first, in the order they started; caps apply last, so a 
 
 | Node | Runs on | Pins | What it does |
 | --- | --- | --- | --- |
-| **Cancel Modifier From Handle** | The server only | **Modifier Handle** | Ends the modifier with that handle. Returns false when it had already ended, which is no mistake |
+| **Cancel Modifier From Handle** | The server only | **Modifier Handle** | Ends the modifier with that handle. Returns false when it had already ended, which is no mistake. On a client it does nothing, and the log says so once |
 | **Is Modifier Active Or Queued** | Anywhere | **Modifier Handle** | True while it runs or waits to start: how a script holding a handle learns the slow wore off |
 | **Cancel Features With Tag** | The side that calls it | **Tag To Cancel**, **Require Exact Match** | Ends every modifier and layered move carrying the tag (or a tag under it). A queued one never starts |
 
@@ -111,7 +111,7 @@ Hold the right button and walk: the body slows; release, and it walks normally a
 
 <!-- check: verify in game: the player sees at most one small correction as the slow starts and one as it ends -->
 
-Tagged and cancelled by tag, the slow cannot be left behind: pressing again while it runs queues a second one that is dropped (same kind, same tags), and the release ends whichever is running.
+Tagged and cancelled by tag, the slow cannot be left behind: pressing again while it runs asks for a second one, which is refused (same kind, same tags), and the release ends the one running.
 
 ## Watching Modifiers
 
@@ -122,8 +122,8 @@ The [debugger](../character-movement/debugging.md)'s **Mover** section lists the
 | Symptom | Cause |
 | --- | --- |
 | Nothing happens on the key | Queued in an **Input Action** entry, on the player's game. Queue it in a **Server RPC** entry |
-| A second slow does nothing | Same kind and same tags as one already running: dropped. Give it other tags to stack it |
-| **Cancel Modifier From Handle** does nothing | The handle came from another machine, or from a modifier that was dropped as a duplicate. Cancel by tag |
+| A second slow does nothing, its handle is 0 | Same kind and same tags as one already running: refused. Give it other tags to stack it |
+| **Cancel Modifier From Handle** does nothing | The handle came from another machine, or is 0 (the modifier was refused); or it ran on a client. Cancel by tag |
 | The slow never ends | **Duration** −1 (the default) and nothing cancels it |
 | A sprinting body goes faster than the **Speed Cap** | Expected: the cap is on the base speed, and the sprint multiplies it |
 | **Scaled Turn Modifier** does nothing | The body turns by a **Turn Generator**, or its **Turn Rate** is negative |

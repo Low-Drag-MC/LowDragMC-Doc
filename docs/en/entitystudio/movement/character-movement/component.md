@@ -49,7 +49,7 @@ Every row is saved with the prefab. A [variant](../../prefabs/nested-prefabs.md#
 | **Supports Based Movement** | On | | Whether the body is carried a second time after the level has ticked, so it keeps up with a platform that moves later in the tick |
 | **Rigid Bodies** | **Walls (default)** | **Walls (default)**, **Pushes (as a vanilla entity)**, **Physics backend (a rigid body)** | What the body is to the level's rigid bodies: they stop it like walls; it pushes them with its box; or it is a rigid body itself. See [Rigid Bodies](./rigid-bodies.md) |
 | **Handle Jump** | On | | Jump when **Jump** goes down and the body stands on the ground |
-| **Air Jumps** | 0 | 0–8 | Jumps the body may make in the air before it stands again. 1 is a double jump |
+| **Air Jumps** | 0 | 0–8 | Jumps the body may make in the air before it stands again. 1 is a double jump. Read only while **Handle Jump** is on |
 | **Run Particles** | On | | Whether running kicks up Minecraft's dust at the feet |
 | **Run Particle Speed** | 0.9 | 0–2 | How fast the body has to go for the dust, as a share of its sprint speed (**Walk Speed** × **Sprint Multiplier**) |
 

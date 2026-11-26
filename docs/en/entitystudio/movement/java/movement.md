@@ -36,7 +36,8 @@ How a call reaches the other copies depends on what it changes. The same rule fo
 
 | What it changes | Calls | Made on the server alone | Made on the steering client alone |
 | --- | --- | --- | --- |
-| The replicated state | `queueLayeredMove`, `cancelLayeredMove(s)`, `clearLayeredMoves`, `cancelMovementEffects`, `queueModifier`, `cancelModifier(s)`, `cancelFeaturesWithTag` | Holds. The steering player is corrected once: a small snap, a round trip late | Undone by the next correction |
+| The replicated state | `queueLayeredMove`, `cancelLayeredMove(s)`, `clearLayeredMoves`, `cancelMovementEffects`, `queueModifier`, `cancelModifier(s)` | Holds. The steering player is corrected once: a small snap, a round trip late | Refused (false, 0, `NO_HANDLE`) and logged once, unless called from inside the simulation <!-- check: the cancel calls' side check is in master's working tree, not yet committed, at the time of writing --> |
+| The replicated state | `cancelFeaturesWithTag` | Holds. The steering player is corrected once | Undone by the next correction |
 | One tick's event | `queueInstantEffect`, `scheduleInstantEffect`, `scheduleLayeredMove`, `queueNextMode`, `setGravityOverride`, `setUpDirectionOverride` | Holds. The steering player is corrected once | A prediction: kept only if the server's own code makes the same call for the same frame |
 | Both, on the same frame | `scheduleInstantEffectAsAuthority`, `scheduleLayeredMoveAsAuthority` | Holds on the server and the steering client together, about 0.3 s later, with no correction | Refused (false) |
 | This copy only | `addGameplayTag(s)`, `removeGameplayTag(s)`, `settings()` numbers, the component's own setters, listeners, a mixer | This copy only: never sent, never rolled back | This copy only |
@@ -44,12 +45,10 @@ How a call reaches the other copies depends on what it changes. The same rule fo
 A call made inside the simulation, from a [pre-simulation or mode-change hook](#hooks-inside-the-simulation), runs on every copy that simulates the tick, from the same request, so the server and the steering client make it together: predicted, with no delay and no correction. That is how **Air Jumps** queues its jumps, and the Java way to start a move off a button of the request.
 
 ::: warning Not from the code that hears the key
-A player's keys are read on their own client, so code that reacts to a key runs there, and a layered move or modifier queued there is removed by the next correction. The **Queue Layered Move** and **Queue Movement Modifier** nodes do nothing on a client and say so in the log, once. Send the decision to the server and queue it there, or put a button on the request and queue the move from inside the simulation. A player's own dash is a predicted montage, see [Playing Ahead of the Server](../../animation/montages/multiplayer.md#playing-ahead-of-the-server).
-<!-- check: issue 92 being fixed: both nodes warn once when they run on a client -->
+A player's keys are read on their own client, so code that reacts to a key runs there, and a layered move or modifier queued there would be a guess the server never made. The **Queue Layered Move** and **Queue Movement Modifier** nodes do nothing on a client and say so in the log, once. Send the decision to the server and queue it there, or put a button on the request and queue the move from inside the simulation. A player's own dash is a predicted montage, see [Playing Ahead of the Server](../../animation/montages/multiplayer.md#playing-ahead-of-the-server).
 :::
 
-`MovementComponent.queueLayeredMove(LayeredMove)` itself does not check the side: called on the steering client it returns true, the move runs, and the next correction takes it away; on a watching client the next frame from the server overwrites it.
-<!-- check: issue 92 being fixed: confirm the Java method is left as it is -->
+The Java calls hold to the same rule. `queueLayeredMove(LayeredMove)` and `queueModifier(MovementModifier)`, and the calls that cancel moves and modifiers (all but `cancelFeaturesWithTag`), called on a client between ticks are refused (false, `NO_HANDLE`) and log once: `MovementComponent.queueLayeredMove was called on a client, outside the body's simulation, and did nothing`. Called from a [pre-simulation or mode-change hook](#hooks-inside-the-simulation), they are the simulation's and are taken on every copy that runs it.
 
 Call everything here from the game thread of the copy's side: the server thread for the server's copy, the client thread for a client's. A single-player world runs both in one process, each with its own copy of the body. The getters marked thread-safe below may also be read from an Animation Blueprint's [Java Update](../../animation/animation-blueprint/java-updates.md) on a worker thread.
 
@@ -61,7 +60,7 @@ Call everything here from the game thread of the copy's side: the server thread 
 | `getWorldVelocity()` | `getVelocity()` plus the platform's velocity where the body stands | |
 | `getGroundSpeed()`, `horizontalSpeed()` | Speed along the body's ground, across its own up | ✔ |
 | `verticalSpeed()` | Speed along the body's up | |
-| `getMaxSpeed()`, `maxSpeed()` | The current mode's top speed as authored: what an animation divides its play rate by | ✔ |
+| `getMaxSpeed()`, `maxSpeed()` | The current mode's top speed as authored, for the stance it is in (flying: **Flight Speed**, times **Flight Sprint Multiplier** only while sprinting): what an animation divides its play rate by | ✔ |
 | `modifiedMaxSpeed()` | The same under the running modifiers: what the body actually moves at. Server thread | |
 | `getMovementModeName()`, `modeId()` | The mode id, `es:walking` and so on; empty before it has one | ✔ |
 | `isMovementMode(String)` | Whether it is in that mode. Prefer tags: a mode added later carries the same tag | ✔ |
@@ -108,7 +107,7 @@ These write this copy's input for the next tick, for a body nothing else steers:
 | `commandIntentFlag(int flag, boolean on)` | The same, held over whatever the producers say |
 | `pulseIntentFlag(int flag)` | Holds it for exactly one simulated tick: one jump |
 | `setJumpHeld(boolean)`, `setSprintHeld(boolean)`, `setSneaking(boolean)` | `CharacterMovementComponent`: `setIntentFlag` for those buttons |
-| `jump()` | `CharacterMovementComponent`: queues a jump at the jump speed on this copy's next tick, standing or not. `canActorJump()` says whether it should |
+| `jump()` | `CharacterMovementComponent`: queues a jump on this copy's next tick, standing or not, at the jump speed as Minecraft scales it (jump strength, the block, Jump Boost), with a sprinting jump's forward push. As Minecraft's jump does, it posts NeoForge's `LivingJumpEvent`, and on a server player costs food and counts the Jump statistic; not again on a replay. `canActorJump()` says whether it should |
 | `setSprinting(boolean)` | `CharacterMovementComponent`: starts or stops the sprint itself, past the sprint rules, on the next tick |
 | `isMoveInputIgnored()`, `controller()` | Whether the body's **Controller** holds a move lock; the controller |
 
@@ -137,10 +136,10 @@ That carries the body about 3 blocks forward (20 blocks a second for 0.15 s), ke
 
 | Method | Does |
 | --- | --- |
-| `boolean queueLayeredMove(LayeredMove)` | Starts it on this copy's next tick. False when 8 moves already run or wait |
+| `boolean queueLayeredMove(LayeredMove)` | Starts it on this copy's next tick. False when 8 moves already run or wait, and on a client outside the simulation (see above) |
 | `boolean scheduleLayeredMove(LayeredMove)` | Starts it on this copy **Event Scheduling Min Delay** from now (0.3 s, rounded up to whole ticks). Two copies that both schedule it from their own code start it on the same frame. False on a watching client, and when the queue is full |
 | `boolean scheduleLayeredMoveAsAuthority(LayeredMove)` | Server only: schedules it as above and tells the steering player's client, which starts it on the same frame. False anywhere but the server |
-| `boolean cancelLayeredMove(LayeredMove)` | Ends that very move, if it still runs |
+| `boolean cancelLayeredMove(LayeredMove)` | Ends that very move, if it still runs. This and the calls of the next two rows are refused on a client outside the simulation, as `queueLayeredMove` is |
 | `boolean cancelLayeredMoves(LayeredMoveType<?>)` | Ends every move of a kind: `LinearVelocityMove.TYPE` |
 | `boolean clearLayeredMoves()`, `int cancelMovementEffects()` | End every move, a montage's travel included; the second counts them |
 | `boolean cancelFeaturesWithTag(GameplayTag, boolean exact)` | Ends every move and modifier carrying the tag, see [Tags](#tags) |
@@ -188,7 +187,7 @@ if (jump != null) {
 
 ### Bodies With No Mover
 
-`TemporaryMovers.start(Entity, LayeredMove)` runs a move on any body. One with a mover in charge has it queued; a vanilla mob is lent a small built-in **Character Movement** for the length of the move, its AI and vanilla's knockback suspended, and has it taken away after, see [Bodies Without Character Movement](../moves/index.md#bodies-without-character-movement). Call it on the server: a client lends no mover (false), and a move it queues on a body that has one is removed by the next correction, as above. False too for a body that cannot carry a prefab. Instant effects and modifiers are not lent a mover: on such a body there is nothing to queue them on.
+`TemporaryMovers.start(Entity, LayeredMove)` runs a move on any body. One with a mover in charge has it queued; a vanilla mob is lent a small built-in **Character Movement** for the length of the move, its AI and vanilla's knockback suspended, and has it taken away after, see [Bodies Without Character Movement](../moves/index.md#bodies-without-character-movement). Call it on the server: on a client it does nothing and returns false, whether the body has a mover or not. False too for a body that cannot carry a prefab. Instant effects and modifiers are not lent a mover: on such a body there is nothing to queue them on.
 
 ## Instant Effects
 
@@ -236,9 +235,9 @@ mover.cancelFeaturesWithTag(AIMING, false); // or mover.cancelModifier(handle)
 
 | Method | Does |
 | --- | --- |
-| `int queueModifier(MovementModifier)` | Active from the next tick for its `duration`. Returns its handle, or `MovementModifier.NO_HANDLE` when 16 already run or wait. A second of the same kind with the same tags is dropped as it would start, and the first keeps running |
-| `boolean cancelModifier(int handle)` | Ends that one. The handle is the machine's that queued it: a server's handle means nothing on a client |
-| `boolean cancelModifiers(MovementModifierType<?>)` | Ends every one of a kind |
+| `int queueModifier(MovementModifier)` | Active from the next tick for its `duration`. Returns its handle, or `MovementModifier.NO_HANDLE` (0) when 16 already run or wait, when one of the same kind with the same tags is already there (it keeps running, untouched), or on a client outside the simulation |
+| `boolean cancelModifier(int handle)` | Ends that one. The handle is the machine's that queued it: a server's handle means nothing on a client. Refused on a client outside the simulation |
+| `boolean cancelModifiers(MovementModifierType<?>)` | Ends every one of a kind. Refused on a client outside the simulation |
 | `boolean isModifierActiveOrQueued(int handle)` | False once it wore off or was cancelled |
 | `findMovementModifier(int handle)`, `findMovementModifierByType(Class<T>)` | A copy, or null |
 
@@ -264,7 +263,7 @@ Every modifier has `duration` (seconds; 0 is one tick; negative until cancelled)
 | `boolean cancelFeaturesWithTag(GameplayTag, boolean exact)` | Ends every layered move and modifier carrying it, running, queued or scheduled. Never the mode. False on a watching client |
 | `boolean hasFeaturesWithTag(GameplayTag, boolean exact)` | Whether a move or modifier carries it |
 
-`MoverTags` holds the tags ES gives: `IS_ON_GROUND`, `IS_IN_AIR`, `IS_FALLING`, `IS_FLYING`, `IS_SWIMMING`, `IS_GLIDING`, `IS_CLIMBING`, `IS_CROUCHING` (`mover.stance.is_crouching`), `IS_PRONE`, `IS_SPRINTING`, `ANIM_ROOT_MOTION`, `ANIM_ROOT_MOTION_MONTAGE`, `SKIP_VERTICAL_ANIM_ROOT_MOTION`, `DISABLE_LANDING`.
+`MoverTags` holds the tags ES gives: `IS_ON_GROUND`, `IS_IN_AIR`, `IS_FALLING`, `IS_FLYING`, `IS_SWIMMING`, `IS_GLIDING`, `IS_CLIMBING`, `IS_CROUCHING` (`mover.stance.is_crouching`), `IS_PRONE`, `IS_SWIMMING_STANCE` (`mover.stance.is_swimming`, the stroke, not the mode), `IS_SPRINTING`, `ANIM_ROOT_MOTION`, `ANIM_ROOT_MOTION_MONTAGE`, `SKIP_VERTICAL_ANIM_ROOT_MOTION`, `DISABLE_LANDING`.
 
 ::: warning A loose tag does not stop a landing
 The landing reads only the tags the simulation gives. To keep a body from landing for a while, queue a modifier tagged `MoverTags.DISABLE_LANDING`. Two things do read loose tags, the jump and the vertical part of root motion: on a player's body, add those on both the server and the steering client.
@@ -279,6 +278,7 @@ The landing reads only the tags the simulation gives. To keep a body from landin
 | Before each tick | `addPreSimulationListener((mover, input) -> ...)`, or override `onPreSimulationTick(MoveInput)` | Inside the simulation | Raised again |
 | Impact | `Subscription onMovementImpact(Consumer<MovementImpact>)`; `ON_MOVEMENT_IMPACT` | The server and the steering client | Never |
 | Platform carried it | `Subscription onBasedMovementApplied(Consumer<BasedMovementApplied>)`; `ON_BASED_MOVEMENT_APPLIED` | The server and the steering client, with **Supports Based Movement** on | Never |
+| A jump | NeoForge's `LivingJumpEvent`, as for any jump: a jump of **Handle Jump** or `jump()` | Each copy that runs the jump: the server and the steering client | Never |
 
 A `GameplayTagListener` has two default methods, override either: `onGameplayTagAdded(MovementComponent mover, GameplayTag tag, MoverEventContext context, boolean external)` and `onGameplayTagRemoved(...)`. `context.frame()` is the frame this copy last ran; `external` is true for a loose tag. A `MovementImpact` carries `entity()`, `modeId()`, `normal()`, `attempted()`, `achieved()`, `lostSpeed()` and `landing()`. Close a `Subscription` to stop hearing.
 
@@ -641,7 +641,14 @@ MoveGraphs.register(ResourceLocation.fromNamespaceAndPath("mymod", "hop"), new M
 ```
 
 Register it from common setup, both sides, as the kind: a script names it on the client while it is drawn and on the server when it runs. `TypeHandles` is LDLib2's (`com.lowdragmc.lowdraglib2.nodegraphtookit.api.type`); `KGTypeHandles.VEC3` gives a vector pin. `Arguments` reads pins with `number`, `vector`, `flag`, `entity`, `text`, `choice`, and `body()` is the body the move is queued on.
-<!-- check: how a registered move's name shows in the Move picker -->
+
+| Name | Lang key |
+| --- | --- |
+| The move, in the **Move** picker | `es.registered.<namespace>.<path>` (`es.registered.mymod.hop`). Without it, the id |
+| Each of its own pins | `es.layered_move.pin.<pin name in lower case, spaces as _>` (`es.layered_move.pin.forward_speed`), and the same with `.tips` for its tooltip. Add both: the node takes the pin's name from that key |
+| The pins every move has | ES's own |
+
+<!-- check: a registered move's pin with no es.layered_move.pin.* key in the mod's lang shows the raw key on the node (MoveGraphs.pinLabel uses Component.translatable with no fallback); confirm in game -->
 
 ### An Instant Effect or a Modifier
 
@@ -747,12 +754,12 @@ A kind registered here appears in its node's kind picker with no other code: its
 
 | Symptom | Cause |
 | --- | --- |
-| A move or slow flickers on, then the body snaps back | Queued on the steering client. Queue it on the server, or from inside the simulation |
+| A move or slow queued from client code does nothing, and the log says `was called on a client, outside the body's simulation` | Queued on the steering client. Queue it on the server, or from inside the simulation |
 | A server-side push makes the player's body jitter every tick | `addInputVector`, flags or `setVelocity` on a player's body from the server. Steer it through the request |
 | A boost the server queues lands a moment late with a small snap | `queueLayeredMove` on a player's body: it reaches their client as a correction. `scheduleLayeredMoveAsAuthority` puts it on the same frame on both, 0.3 s later |
-| `queueLayeredMove` returns false | 8 moves already run or wait on that body |
-| `queueModifier` returns `NO_HANDLE` | 16 modifiers already run or wait |
-| A second slow does nothing | Same kind with the same tags as one running: dropped. Tag them apart |
+| `queueLayeredMove` returns false | 8 moves already run or wait on that body, or it was called on a client |
+| `queueModifier` returns `NO_HANDLE` | 16 modifiers already run or wait, one of the same kind and tags is already there, or it was called on a client |
+| A second slow does nothing | Same kind with the same tags as one running: refused, `NO_HANDLE`. Tag them apart |
 | Setting `settings()` numbers on the server makes a player rubber-band | Settings are not sent: set them on the steering client too, or use a modifier |
 | A velocity written with `setVelocity` on the steering client is gone at the next correction | It writes this copy's state directly, which nothing replays. Use an `ApplyVelocityEffect` or a layered move, on the server |
 | A mode of your own never leaves, or is never entered | It has none of the shipped rules: add them for its id with `transition(modeId, rule)` |

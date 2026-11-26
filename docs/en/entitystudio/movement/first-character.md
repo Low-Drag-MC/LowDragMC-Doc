@@ -44,7 +44,7 @@ A variant is `my_first_entity` plus its own changes: everything on this page cha
 | Component | What it is here | Starts as |
 | --- | --- | --- |
 | **Character Movement** | Moves the body, in place of Minecraft's movement | A vanilla player: **Walk Speed** 4.317 blocks a second and **Jump Speed** 8.4 (**Character Movement Settings**), **Sprint Multiplier** 1.3 and **Sneak Multiplier** 0.3 (**Stance Settings**). Every number is on [Settings](./character-movement/settings.md) |
-| **Body Shape** | The body's box, one per stance | A vanilla player's: **Standing** 0.6 wide and 1.8 high, **Eye Height** 1.62; under **Boxes by Tag**, 1.5 high crouching, 0.6 high swimming, gliding and prone. See [Body Shape](./character-movement/body-shape.md) |
+| **Body Shape** | The body's box, one per stance | A vanilla player's: **Standing** 0.6 wide and 1.8 high, **Eye Height** 1.62; under **Boxes by Tag**, 1.5 high crouching, 0.6 high swimming flat, gliding and prone. See [Body Shape](./character-movement/body-shape.md) |
 | **Player Input** | Lets the player at the keyboard steer this body | **Orient To Movement (Third Person)** on: in third person the body turns to face the way it walks. See [Turning](./character-movement/turning.md) |
 | **Input Context** | Which keys are live while the prefab is worn | **Default Controls**: W A S D, Space, Shift and Ctrl, through Minecraft's own key mappings. See [Input Contexts](./input/input-contexts.md) |
 | **Controller** | Where the body is aimed, and the locks that stop it walking or looking | Nothing to set. See [Input](./input/index.md) |
@@ -61,28 +61,28 @@ A variant is `my_first_entity` plus its own changes: everything on this page cha
 <track kind="captions" src="/assets/entitystudio/movement/first-character-script.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/movement/first-character-script.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption><code>my_controls</code>: the <b>Move</b> entry and its <b>Set Character Input (Move)</b> made by hand, the other four added at once, then <b>Save</b>.</figcaption>
+<figcaption><code>my_controls</code>: the <b>Move</b> entry and its <b>Set Movement Input (Character Input: Move)</b> made by hand, the other four added at once, then <b>Save</b>.</figcaption>
 </figure>
 
 1. **Resources** → **Scripts** → **Script**. In the **global** folder, right-click empty space → **Add a New Resource**, then right-click the new script → **Rename**, and name it `my_controls`. Double-click it: it opens as a tab of its own, empty.
-2. Right-click the canvas → **Add Node**, type `input action`, double-click **Input Action** (in **Input**). Open the graph's **Inspector** panel (its title is at the top right of the canvas) and select the node. Under **Options**, click the action row and pick **Move** (`es_move`, in the **registered** folder); the node's own **Input Action** row does the same. The node's **Value** pin becomes a two-number vector: X forward, Y to the side.
-3. Right-click → **Add Node** → **Set Movement Input** (also in **Input**). It is titled **Set Character Input**: it writes the part of the request every character has. Select it; in the graph's **Inspector** panel, leave **Input** on **Character Input**, and under **Fields** tick **Move**. It is now **Set Character Input (Move)**, with a **Move** pin.
-4. Wire the entry's **Triggered** into **Set Character Input (Move)**, and its **Value** into **Move**.
+2. Right-click the canvas → **Add Node**, type `input action`, double-click **Input Action** (in **Input**). Open the graph's **Inspector** panel (its title is at the top right of the canvas) and select the node. Under **Options**, click the **Input Action** row and pick **Move** (`es_move`, in the **registered** folder); the node's own **Input Action** row does the same. The node is now titled **Input Action: Move**, and its **Value** pin is a two-number vector: X forward, Y to the left.
+3. Right-click → **Add Node** → **Set Movement Input** (also in **Input**). It is titled **Set Movement Input (Character Input)**: it writes the part of the request every character has. Select it; in the graph's **Inspector** panel, leave **Input** on **Character Input**, and under **Fields** tick **Move**. It is now **Set Movement Input (Character Input: Move)**, with a **Move** pin.
+4. Wire the entry's **Triggered** into **Set Movement Input (Character Input: Move)**, and its **Value** into **Move**.
 5. Make the other four the same way, one **Input Action** and one **Set Movement Input** each:
 
 | # | **Input Action** | Wire from | **Fields** ticked | The node reads |
 | --- | --- | --- | --- | --- |
-| 1 | **Move** (`es_move`) | **Triggered**, and **Value** into **Move** | **Move** | **Set Character Input (Move)** |
-| 2 | **Jump** (`es_jump`) | **Triggered** | **Jump** | **Set Character Input (Jump)** |
-| 3 | **Sprint** (`es_sprint`) | **Triggered** | **Sprint** | **Set Character Input (Sprint)** |
-| 4 | **Sneak** (`es_sneak`) | **Triggered** | **Crouch**, **Descend** | **Set Character Input (Crouch, Descend)** |
-| 5 | **Toggle Flight** (`es_toggle_fly`) | **Triggered** | **Toggle Flight** | **Set Character Input (Toggle Flight)** |
+| 1 | **Move** (`es_move`) | **Triggered**, and **Value** into **Move** | **Move** | **Set Movement Input (Character Input: Move)** |
+| 2 | **Jump** (`es_jump`) | **Triggered** | **Jump** | **Set Movement Input (Character Input: Jump)** |
+| 3 | **Sprint** (`es_sprint`) | **Triggered** | **Sprint** | **Set Movement Input (Character Input: Sprint)** |
+| 4 | **Sneak** (`es_sneak`) | **Triggered** | **Crouch**, **Descend** | **Set Movement Input (Character Input: Crouch, Descend)** |
+| 5 | **Toggle Flight** (`es_toggle_fly`) | **Triggered** | **Toggle Flight** | **Set Movement Input (Character Input: Toggle Flight)** |
 
 6. **Save**.
 
 <figure>
-<img src="/assets/entitystudio/movement/first-character-script-done.webp" alt="The finished my_controls: five Input Action entries in a column, each Triggered wired into its Set Character Input node, Move's Value into Move">
-<figcaption>The finished <code>my_controls</code>: each entry's <b>Triggered</b> into its <b>Set Character Input</b>, and <b>Move</b>'s <b>Value</b> into <b>Move</b>.</figcaption>
+<img src="/assets/entitystudio/movement/first-character-script-done.webp" alt="The finished my_controls: five Input Action entries in a column, each Triggered wired into its Set Movement Input node, Move's Value into Move">
+<figcaption>The finished <code>my_controls</code>: each entry's <b>Triggered</b> into its <b>Set Movement Input</b>, and <b>Move</b>'s <b>Value</b> into <b>Move</b>.</figcaption>
 </figure>
 
 | Why | |
@@ -90,7 +90,7 @@ A variant is `my_first_entity` plus its own changes: everything on this page cha
 | **Triggered** | Fires every frame the action is on: while W is held, while Space is held. **Toggle Flight** comes with a trigger of its own, two presses within 0.3 s, so its **Triggered** fires once, on the second press |
 | No wire into **Jump**, **Sprint** and the rest | A button field's pin starts ticked. The node runs only while its key is down, and that presses the button for the tick |
 | No entry for letting go | The request is built from nothing every tick: a key nobody pressed this tick is up, a push nobody made is zero |
-| **Crouch** and **Descend** on one key | **Crouch** crouches on the ground; **Descend** goes down while swimming or flying, as **Jump** goes up there |
+| **Crouch** and **Descend** on one key | **Crouch** crouches on the ground; **Descend** goes down while swimming or flying, as **Jump** goes up there. A flying body never crouches, so in flight Shift only takes it down |
 
 Every entry and field is on [Input in Scripts](./input/input-in-scripts.md).
 

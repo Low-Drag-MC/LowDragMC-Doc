@@ -22,14 +22,14 @@ The debugger and **F3 + E** need a singleplayer world or operator permission; wi
 
 The debugger is a window of its own beside the game. Its **Character Movement** tab at three moments:
 
-<figure><img src="/assets/entitystudio/movement/movement-debugger-walk.webp" alt="The debugger's Character Movement tab while walking: Mode es:walking, Motion speed 4.32 max 4.32, Input move 0.00, 0.00, 1.00 directional intent, held look, tapped"><figcaption>Walking: <code>speed 4.32</code>, the top speed reached, and the push under <b>Input</b>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/movement-debugger-walk.webp" alt="The debugger's Character Movement tab while walking: Mode Walking, Motion speed 4.32 max 4.32, Input move 0.00, 0.00, 1.00 directional intent, held Look, Tapped"><figcaption>Walking: <code>speed 4.32</code>, the top speed reached, and the push under <b>Input</b>.</figcaption></figure>
 
-<figure><img src="/assets/entitystudio/movement/movement-debugger-jump.webp" alt="The debugger's Character Movement tab mid-jump: Mode es:falling, from es:walking 5 ticks ago [requested], the leave-by rules of falling"><figcaption>A jump: <code>Mode es:falling</code>, <code>from es:walking</code>, and the rules that may take it out of falling.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/movement-debugger-jump.webp" alt="The debugger's Character Movement tab mid-jump: Mode Falling, from Walking 5 ticks ago [requested], the leave-by rules of falling"><figcaption>A jump: <code>Mode  Falling</code>, <code>from Walking</code>, and the rules that may take it out of falling.</figcaption></figure>
 
-<figure><img src="/assets/entitystudio/movement/movement-debugger-swim.webp" alt="The debugger's Character Movement tab in water: Mode es:swimming, stance swimming, box mover.is_swimming, the fluid line with eyes under"><figcaption>In a pool: <code>Mode es:swimming</code>, the swimming box, and the <code>fluid</code> line under <b>World</b>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/movement-debugger-swim.webp" alt="The debugger's Character Movement tab in water: Mode Swimming, the stance and box lines, the fluid line with eyes under"><figcaption>In a pool: <code>Mode  Swimming</code>, the <code>stance</code> and <code>box</code> lines (<code>swimming</code> and the swimming row only while it sprints under water), and the <code>fluid</code> line under <b>World</b>.</figcaption></figure>
 
-::: info English text and ids
-The lines of the **Mover**, **Character Mover** and **Player Input** sections are English whatever the game's language (only the section titles are translated), and they name modes, rules, moves and tags by their ids (`es:walking`, `es:leave_ground`), not by the names the Inspector shows (**Walking**, **Leave Ground**).
+::: info Names and ids
+The **Mover**, **Character Mover** and **Player Input** sections follow the game's language, and name modes, rules, held buttons and built-in actions as the editor does (**Walking**, **Leave Ground**, **Jump**). The **World** and **State** blocks, layered moves, modifiers and tags are English and by id (`es:turn_override`, `mover.is_in_air`).
 :::
 
 ## The Mover Section
@@ -52,8 +52,8 @@ Lines are white, grey when they say nothing is happening, light blue when someth
 
 | Line | Means |
 | --- | --- |
-| `Mode  es:walking` | The mode now |
-| `from es:falling, 12 ticks ago` | The mode before, and how long ago it changed |
+| `Mode  Walking` | The mode now, by its name |
+| `from Falling, 12 ticks ago` | The mode before, and how long ago it changed |
 | `[requested]` | The mode was entered at the movement's own request (**Queue Next Mode**, an instant effect, a layered move's preferred mode), not by the modes' rules |
 | `modes: …` | Every mode this body has |
 | `leaves by: …` | The rules that may take it out of this mode, in the order they are asked; `(global)` for rules that hold in every mode |
@@ -68,7 +68,7 @@ What the modes and rules are: [Movement Modes](./modes.md).
 | `velocity …` | Blocks per second, world axes |
 | `intent …` | Which way the body decided it is trying to go |
 | `facing … pitch … roll …` | Where it faces, degrees |
-| `turning …, …, … °/s` | How fast it turns: pitch, yaw, roll. Only while it turns. See [Turning](./turning.md) |
+| `turning …  pitch …  roll … °/s` | How fast it turns, yaw first as on the `facing` line. Only while it turns. See [Turning](./turning.md) |
 
 ### World
 
@@ -77,7 +77,7 @@ What the movement sampled about the world for this tick, and where the body stan
 | Line | Means |
 | --- | --- |
 | `at` | Where the body is |
-| `stance` | `standing`, `crouching`, `prone`, `swimming` or `gliding` |
+| `stance` | `standing`, `crouching`, `prone`, `swimming` (flat, sprinting under water; wading is `standing`) or `gliding` |
 | `box` | Which **Body Shape** box it wears: `standing`, or the tag of its row. See [Body Shape](./body-shape.md) |
 | `base`, `on it at`, `base captured`, `carried`, `base speed` | The platform it stands on, where on it, how far it was carried this tick and after the level ticked, and how fast it moves. `(in the air off it, not carried)` after a jump off it. See [Platforms, Gravity and Up](./platforms-and-gravity.md) |
 | `after the level  off (Supports Based Movement)` | **Supports Based Movement** is off |
@@ -93,11 +93,11 @@ What the movement sampled about the world for this tick, and where the body stan
 
 | Block | Shows |
 | --- | --- |
-| **Input** `#…` | The request the server last ran, by tick number. `nothing asked` when there was none. `move …` and how it was asked (`directional intent` or `velocity`); `held:` the buttons (`jump`, `crouch`, `sprint`, `descend`, `prone`, `look`, `toggle flight`, `tapped`); `suggested mode:`; `face …`, the facing asked for; then any other part of the request by id, such as `es:turn_override` while a Turn Window is open |
+| **Input** `#…` | The request the server last ran, by tick number. `nothing asked` when there was none. `move …` and how it was asked (`directional intent` or `velocity`); `held:` the buttons (`Jump`, `Crouch`, `Sprint`, `Descend`, `Prone`, `Look`, `Toggle Flight`, `Tapped`); `suggested mode:` by name; `face …`, the facing asked for; then any other part of the request, by its name or by id where it has none, such as `es:turn_override` while a Turn Window is open |
 | **Layered moves** | Each move running: its kind, how it mixes, the time run over its duration (`until cancelled` for none), `p…` its priority when not 0, `then …` how it ends when it changes the velocity, and its tags. See [Layered Moves](../moves/layered-moves.md) |
 | **Modifiers** | Each modifier: its kind, `#` its handle, the time run, `[queued]` before it starts, its tags. See [Modifiers](../moves/modifiers.md) |
 | **Tags** | Every tag the mover holds. See [Tags and Events](../moves/tags-and-events.md) |
-| **State** | Every block of the movement's state, field by field: `es:character` holds the legs (on the ground, crouching, sprinting…) |
+| **State** | Every block of the movement's state, field by field: `es:character` holds the legs (on the ground, crouching, swimming flat, sprinting…) |
 
 ## The Character Mover Section
 
@@ -115,13 +115,13 @@ The rows behind these are on [The Character Movement Component](./component.md) 
 
 ## The Player Input Section
 
-**Player Input** has a debugger of its own (double-click it the same way). Its **Steering** block says whether the body is steered from your game and how many **Input Action** entries listen (red when none does: no request is made), the last request's tick, and how the body faces: `faces where it moves` or `where it looks`, `finishes turns`, `relative to what it stands on`. The rest of it, contexts and actions, is on [Input](../input/index.md).
+**Player Input** has a debugger of its own (double-click it the same way). Its **Steering** block says whether the body is steered from your game and how many **Input Action** entries listen, counted across every script (red when none does: no request is made), the last request's tick, and how the body faces: `faces where it moves` or `where it looks`, `finishes turns`, `relative to what it stands on`. The rest of it, contexts and actions, is on [Input](../input/index.md).
 
 ## F3 + E
 
 Hold **F3** and press **E**. The **Mover** and **Character Mover** lines appear on a card at the right of the screen, for the body you are and the one under your crosshair; **Player Input** gives a summary line and the actions firing. See [F3 + E](../../editor/debugger.md#f3-e).
 
-<figure><img src="/assets/entitystudio/movement/movement-f3e.webp" alt="Mid-jump wearing my_character with F3 + E on: the right-hand card reads Mode es:falling, from es:walking, the Motion and World lines, the tags mover.is_in_air and mover.is_falling, and Character airborne, falling"><figcaption>Mid-jump with <b>F3 + E</b>: the Character Movement card on the right, <code>Mode es:falling</code>, <code>from es:walking</code>, and <code>Character airborne, falling</code>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/movement/movement-f3e.webp" alt="Mid-jump wearing my_character with F3 + E on: the right-hand card reads Mode Falling, from Walking, the Motion and World lines, the tags mover.is_in_air and mover.is_falling, and Character airborne, falling"><figcaption>Mid-jump with <b>F3 + E</b>: the Character Movement card on the right, <code>Mode  Falling</code>, <code>from Walking</code>, and <code>Character airborne, falling</code>.</figcaption></figure>
 
 ## Corrections
 
@@ -129,7 +129,7 @@ The player's game moves its own body at once, from its own keys, and the server 
 
 | Cause | Fix |
 | --- | --- |
-| A script queued a layered move or modifier on the player's game | Queue it on the server, from a **Server RPC** entry. **Queue Layered Move** and **Queue Movement Modifier** do nothing in a client's script and say so once in the log: `… ran in a script on a client and did nothing there …` |
+| A script queued a layered move or modifier on the player's game | Queue it on the server, from a **Server RPC** entry. **Queue Layered Move** and **Queue Movement Modifier** do nothing in a client's script and say so once in the log: `… ran in a script on a client and did nothing there …`. From Java, `queueLayeredMove` and `queueModifier` refuse a call on a client the same way, outside the body's own simulation |
 | A tag added to the mover on one side only | Add it where both sides run it, see [Tags and Events](../moves/tags-and-events.md) |
 | A movement setting changed by a script on one side only | Settings are not sent: change them on both, or use a modifier, see [Modifiers](../moves/modifiers.md) |
 | A **Body Shape** size set on one side only | Set it on every copy, see [Body Shape](./body-shape.md) |
@@ -157,7 +157,7 @@ Each line also gives where each side put the body, the yaw and the mode of both,
 | --- | --- |
 | `/es movelog true` / `false` | Logs every movement correction, or stops |
 | `/es movelog` | How many corrections the server issued and this game applied since logging was turned on |
-| `/es status` | You: what you wear, and for each prefab its tree, `mover: character_movement (es:walking, 4.32 b/s), producer: player_input`, `facing: body …, look …, facing the travel` (or `the camera`), and `driving this entity: true` when it moves you |
+| `/es status` | You: what you wear, and for each prefab its tree, `mover: character_movement (es:walking, 4.32 b/s), producer: player_input`, `facing: body …, look …, facing the travel` (or `the camera`; `the travel in third person, the camera in first` when **Player Input** turns the body differently in the two), and `driving this entity: true` when it moves you |
 | `/es status <target>` | The same for another entity |
 
 Like every `/es` command, they need operator permission. `/es status` reports the server's view: `NO TREE` means the server could not read the prefab.

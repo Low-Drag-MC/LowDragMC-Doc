@@ -30,7 +30,7 @@ All are under Add Node → **Movement**. Each has one setting, **Instant Movemen
 | The copy does not work out its own movement | Another player's view of a body: it is drawn from the server's ticks |
 | The run answers a hit the other side decides | A client's copy of a hit would apply the effect twice; hits are the server's |
 | The queue is full | 8 for the next tick, 32 scheduled |
-| **As Authority**, called anywhere but the server | |
+| **As Authority**, called anywhere but the server | Also logged once: `… ran in a script on a client and did nothing there` |
 
 ### Which One, for a Player's Body
 
@@ -44,7 +44,7 @@ flowchart LR
 | Called | **Queue** / **Schedule** | **Schedule … As Authority** |
 | --- | --- | --- |
 | On the server only | The server applies it; the player's game is corrected into it a round trip later (a snap) | Both apply it on the same tick, about 0.3 s from now. No snap |
-| On the player's game only | The player's guess: the server never applied it, so the next correction takes it back | Does nothing |
+| On the player's game only | The player's guess: the server never applied it, so the next correction takes it back | Does nothing; the log says so once |
 | By a script that runs on both sides, on the same tick | **Queue** on both: applied on both, no correction. **Schedule** on both: applied on both on the same later tick | |
 | On another player's view of the body | Does nothing | Does nothing |
 

@@ -28,7 +28,7 @@ A long body (a horse, a dragon) cannot have a long box: size it to the trunk and
 | Row | Default | What it does |
 | --- | --- | --- |
 | **Standing** › **Width** | 0.6 | Blocks across, and deep. 0.05 to 16 |
-| **Standing** › **Height** | 1.8 | Blocks from the feet to the top, the whole height. 0.05 to 16. The row has no tooltip |
+| **Standing** › **Height** | 1.8 | Blocks from the feet to the top, the whole height. 0.05 to 16. The body needs this much room to wear the box: a lower row for a stance is how it fits under something lower |
 | **Standing** › **Eye Height** | 1.62 | Where the eyes, and the camera, sit above the feet. 0 to 16 |
 | **Boxes by Tag** | Four rows, see below | The boxes other than standing, each worn while the body's mover holds its tag |
 | **Override Step Height** | Off | On: **Step Height** replaces the entity's own step height. Off, a body keeps stepping what it stepped before (a player 0.6) |
@@ -49,21 +49,21 @@ Each row is a box (**Width**, **Height**, **Eye Height**) and **While Holding**:
 | **While Holding** | Width | Height | Eye Height | Worn while |
 | --- | --- | --- | --- | --- |
 | `mover.is_gliding` | 0.6 | 0.6 | 0.4 | Gliding |
-| `mover.is_swimming` | 0.6 | 0.6 | 0.4 | Swimming |
+| `mover.stance.is_swimming` | 0.6 | 0.6 | 0.4 | Swimming flat: sprinting under water, see [Swimming Flat](./stances-and-jumps.md#swimming-flat). Wading or treading water, the body keeps its standing box |
 | `mover.stance.is_prone` | 0.6 | 0.6 | 0.4 | Prone |
 | `mover.stance.is_crouching` | 0.6 | 1.5 | 1.27 | Crouching |
 
 | Rule | |
 | --- | --- |
-| The first row wins | The first row, top down, whose tag the mover holds is the box. A crouching swimmer wears the swimming box. Drag a row's grip to reorder |
+| The first row wins | The first row, top down, whose tag the mover holds is the box. A crouching body swimming flat wears the swimming box. Drag a row's grip to reorder |
 | None held | **Standing** |
-| Only the movement's own tags count | A mode's tags, the crouch and prone the legs hold, and the tags of a running modifier or layered move. A tag added from outside the movement does not count, so the server and the player's game always reach the same box. See [Tags and Events](../moves/tags-and-events.md#the-tags) |
+| Only the movement's own tags count | A mode's tags, the crouch, prone and swimming stroke the legs hold, and the tags of a running modifier or layered move. A tag added from outside the movement does not count, so the server and the player's game always reach the same box. See [Tags and Events](../moves/tags-and-events.md#the-tags) |
 | A new row | **+** adds a copy of **Standing** with no tag. A row with no tag is never worn |
-| Growing needs room | Shrinking always happens at once. A bigger box is worn only once it fits: a body crouched under a low ceiling stays crouched, and drawn crouched, until there is room to stand |
+| Growing needs room | Shrinking always happens at once. A bigger box is worn only once it fits: a body crouched under a low ceiling stays crouched, at crouching speed and holding the crouch tag, until there is room to stand. See [Let Go Under a Ceiling](./stances-and-jumps.md#let-go-under-a-ceiling) |
 | A body that never crouches | Remove the crouch row: it keeps its standing box while it crouches |
 | A mode another mod adds | Add a row for that mode's tag |
 
-The pose the body is drawn in follows the stance separately: crouching draws Minecraft's crouch, prone and swimming its swimming pose, gliding its elytra pose. Sleeping and dying keep Minecraft's own box and pose.
+The pose the body is drawn in follows the stance separately: crouching draws Minecraft's crouch, prone and swimming flat its swimming pose, gliding its elytra pose. Sleeping and dying keep Minecraft's own box and pose.
 
 For the prone box at work, ducking through a one-block hole, see [Jumps and Stances](./stances-and-jumps.md).
 
@@ -117,8 +117,10 @@ With **Override Step Height** off, the body steps what the entity steps by itsel
 | Symptom | Cause |
 | --- | --- |
 | The box does not change when the body crouches | No crouch row; the Body Shape is not on Character Movement's object or below it; the prefab is worn as **Skin**, so Minecraft moves the body |
-| The body will not stand up | No room above: it stands as soon as there is |
-| A crouch row never shows while swimming | An earlier row (swimming) wins: rows are read top down |
+| The body will not stand up | No room above: it stays crouched or prone, at that speed, and stands as soon as there is room |
+| A crouch row never shows while swimming flat | An earlier row (`mover.stance.is_swimming`) wins: rows are read top down |
+| The swimming box never shows in water | The body is wading or treading water: it lies flat only sprinting with its head under |
+| The box is low in any deep water, the body drawn upright | The row names the mode's tag, `mover.is_swimming`. Pick `mover.stance.is_swimming` |
 | A tag added from a script does not change the box | Only the movement's own tags count |
 | After **Set Body Size** the player rubber-bands | It ran on the server only. Set it on every copy |
 | Adding a Body Shape did not change how high the body steps | **Override Step Height** is off |

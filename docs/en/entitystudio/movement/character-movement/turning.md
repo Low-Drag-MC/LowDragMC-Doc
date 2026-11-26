@@ -29,7 +29,7 @@ The **Player Input** component asks for a facing every tick, after the script's 
 | --- | --- | --- |
 | **Orient To Movement (Third Person)** | On | On: the body faces the way it travels. Off: while it moves, it faces where the camera looks, so the angle between facing and travel becomes a full strafe axis for a 2D blend space |
 | **Orient To Movement (First Person)** | Off | The same choice while the player looks through first person. See [First and Third Person](../camera/first-and-third-person.md) |
-| **Finish Turns** | On | Letting go of the keys mid-turn, the body finishes turning toward the last direction instead of stopping where it was |
+| **Finish Turns** | On | Letting go of the keys mid-turn, the body finishes turning toward the last direction instead of stopping where it was. On something that turns and carries it (a boat, a turntable), that last direction turns with it |
 
 What the body is asked to face, tick by tick:
 
@@ -71,7 +71,7 @@ Windows nest: the last one opened is in force. When a window closes, the body's 
 | A montage carrying the body by root motion | The clip owns the facing: the movement's own turn is dropped unless **Allow Turn During Root Motion** (Character Movement Settings) or the play's **Turn During Root Motion** says otherwise | [Montage Root Motion](../../animation/montages/root-motion.md#turning) |
 | A platform that turns | Turns the body with it, unless **Ignore Base Rotation** | [Platforms, Gravity and Up](./platforms-and-gravity.md) |
 | A layered move or move graph mixed with an override | Its turn replaces the mode's for as long as it runs | [The Turn Under Each Mix Mode](../moves/move-graphs.md#the-turn-under-each-mix-mode) |
-| Gliding | Turns toward where the controller looks, yaw and pitch, at **Turn Rate**, whatever Player Input asks | [Movement Modes](./modes.md) |
+| Gliding | Turns toward where the controller looks, yaw and pitch, at **Turn Rate**, whatever Player Input asks. An open **Turn Window** still decides instead | [Movement Modes](./modes.md) |
 | Nothing at all | The body keeps its facing: nothing turns a body unless something asks | |
 
 ## How Fast It Turns
@@ -148,7 +148,7 @@ On `my_character`'s root object: **Player Input** for the first column, **Charac
 | Where | Line | Means |
 | --- | --- | --- |
 | Debugger, **Mover** → **Motion** | `facing … pitch … roll …` | Where the body faces now |
-| Debugger, **Mover** → **Motion** | `turning … °/s` | How fast it turns, pitch, yaw, roll; only while it turns |
+| Debugger, **Mover** → **Motion** | `turning … pitch … roll … °/s` | How fast it turns, yaw first as on the `facing` line; only while it turns |
 | Debugger, **Mover** → **Input** | `face …` | The facing the request asked for |
 | Debugger, **Mover** → **Input** | `es:turn_override` | A Turn Window is open: its rate |
 | Debugger, **Player Input** | `faces where it moves` / `faces where it looks` · `finishes turns` | Player Input's rows for this perspective |

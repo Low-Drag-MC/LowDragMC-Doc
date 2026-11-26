@@ -7,11 +7,11 @@ All of them are in a Script's **Add Node** menu, most under **Input**. The Scrip
 ## The Input Action Entry
 
 <figure>
-<img src="/assets/entitystudio/movement/input-entry-pins.webp" alt="An Input Action entry for Move selected: its five exits and four pins, and the graph's Inspector panel with Move under Options">
-<figcaption>An <b>Input Action</b> entry for <b>Move</b>, selected: its five exits and four pins, and the graph's <b>Inspector</b> panel with the action under <b>Options</b>.</figcaption>
+<img src="/assets/entitystudio/movement/input-entry-pins.webp" alt="The Input Action: Move entry selected: its five exits and four pins, and the graph's Inspector panel with its Input Action row, Move, under Options">
+<figcaption>The entry <b>Input Action: Move</b>, selected: its five exits and four pins, and the graph's <b>Inspector</b> panel with its <b>Input Action</b> row under <b>Options</b>.</figcaption>
 </figure>
 
-Pick its action on the node's own **Input Action** row, or with the entry selected, on the row under **Options** in the graph's **Inspector** panel: click it, or drag an action from Resources. With no action picked it never runs.
+Pick its action on the node's own **Input Action** row, or with the entry selected, on the **Input Action** row under **Options** in the graph's **Inspector** panel: click it, or drag an action from Resources. The node is then titled after it: **Input Action: Move**, **Input Action: my_dash**. With no action picked it never runs.
 
 | Exit | Runs |
 | --- | --- |
@@ -24,8 +24,8 @@ Pick its action on the node's own **Input Action** row, or with the entry select
 | Pin | Type | Is |
 | --- | --- | --- |
 | **Value** | Taken from the action's **Value Type**: Boolean, Float, Vector 2D or Vector | What the action is worth this frame. **Move**'s wires straight into **Set Movement Input**'s **Move** |
-| **Elapsed Seconds** | Float | How long the action has been going, ongoing and triggered together: a charge bar. 0 on **Canceled** and **Completed** |
-| **Triggered Seconds** | Float | How long it has been triggered; less than **Elapsed Seconds** while a hold is still counting. 0 on **Canceled** and **Completed** |
+| **Elapsed Seconds** | Float | How long the action has been going, ongoing and triggered together: a charge bar. On **Canceled** and **Completed**, how long that press lasted; 0 again from the next one |
+| **Triggered Seconds** | Float | How long it has been triggered; less than **Elapsed Seconds** while a hold is still counting. On **Completed**, how long it triggered; on **Canceled**, 0, as it never did |
 | **Perspective** | Perspective | The view the action fired in: **First Person**, **Third Person (Back)**, **Third Person (Front)**. Wire it into **Switch On View Perspective** |
 
 When a frame fires **Started** and **Triggered** together, the **Started** chain runs to its end first, then the **Triggered** one. Which events each trigger gives is on [The Triggers](./triggers-and-modifiers.md#the-triggers).
@@ -56,8 +56,8 @@ On an action with no trigger, **Triggered** runs every frame the key is down: a 
 ## Set Movement Input
 
 <figure>
-<img src="/assets/entitystudio/movement/set-movement-input.webp" alt="Set Character Input (Crouch, Descend) wired from a Sneak entry's Triggered, selected; the Inspector panel below with Mover, Input and the Fields checklist">
-<figcaption><b>Set Character Input (Crouch, Descend)</b>, run by a <b>Sneak</b> entry's <b>Triggered</b>, selected: below, the graph's <b>Inspector</b> panel with <b>Mover</b>, <b>Input</b> and the <b>Fields</b> checklist, <b>Crouch</b> and <b>Descend</b> ticked.</figcaption>
+<img src="/assets/entitystudio/movement/set-movement-input.webp" alt="Set Movement Input (Character Input: Crouch, Descend) wired from a Sneak entry's Triggered, selected; the Inspector panel below with Mover, Input and the Fields checklist">
+<figcaption><b>Set Movement Input (Character Input: Crouch, Descend)</b>, run by a <b>Sneak</b> entry's <b>Triggered</b>, selected: below, the graph's <b>Inspector</b> panel with <b>Mover</b>, <b>Input</b> and the <b>Fields</b> checklist, <b>Crouch</b> and <b>Descend</b> ticked.</figcaption>
 </figure>
 
 **Set Movement Input** writes fields of the movement request: what the body asks for this tick. It is the only thing a script does that reaches the server by itself.
@@ -66,7 +66,7 @@ On an action with no trigger, **Triggered** runs every frame the key is down: a 
 | --- | --- | --- |
 | **Mover** | **Every mover** | Narrows the **Input** list to what one kind of mover reads |
 | **Input** | **Character Input** | Which part of the request: **Character Input** is what every character has; a mod can add more. Click the help beside it for what each field means and which movers read it |
-| **Fields** | None ticked | In the Inspector only. Each ticked field becomes a pin on the node. Ticked is written, zero included; unticked is left alone. The title follows: `Set Character Input (Crouch, Descend)` |
+| **Fields** | None ticked | In the Inspector only. Each ticked field becomes a pin on the node. Ticked is written, zero included; unticked is left alone. The title follows: **Set Movement Input (Character Input: Crouch, Descend)** |
 | **Target** | The script's own body | Whose request to write: an object with a Player Input at or below it |
 
 ### The Fields of Character Input
@@ -79,11 +79,11 @@ On an action with no trigger, **Triggered** runs every frame the key is down: a 
 | **Control Rotation** | **Yaw**, **Pitch** | 0, 0 | Last write wins | Where the controller looks, which is what **Move** is measured from. Player Input states it from the camera every tick; set it only when forward should not mean "where I look" (a vehicle, a fixed camera). It does not move the camera |
 | **Suggested Movement Mode** | Movement mode | None | Last write wins | A mode to be put into this tick. A request, not an order: the mode's rules still decide. A mode the body does not have is ignored, and the log says so once |
 | **Jump** | Boolean | true | Held if anyone holds it | Held, not pressed: the movement takes the moment it goes down. Also up while swimming or flying |
-| **Crouch** | Boolean | true | Held if anyone holds it | Minecraft's sneak: a crouch on the ground |
+| **Crouch** | Boolean | true | Held if anyone holds it | Minecraft's sneak: a crouch on the ground. Ignored while flying |
 | **Sprint** | Boolean | true | Held if anyone holds it | Minecraft's sprint key: held while moving forward, it starts a sprint; letting go does not end it |
 | **Descend** | Boolean | true | Held if anyone holds it | Down while swimming or flying: **Jump**'s opposite there |
-| **Toggle Flight** | Boolean | true | Held if anyone holds it | Turns creative flight on or off, where the game allows flight. Holding it flips once |
-| **Prone** | Boolean | true | Held if anyone holds it | Lying down: slower than a crouch, and it wins over one |
+| **Toggle Flight** | Boolean | true | Held if anyone holds it | Turns creative flight on or off, where the game allows flight. Holding it flips once. Where flight is not allowed it does nothing, and is not saved up for later |
+| **Prone** | Boolean | true | Held if anyone holds it | Lying down: slower than a crouch, and it wins over one. Ignored while flying |
 
 What each field does to the body: [Movement Modes](../character-movement/modes.md), [Jumps and Stances](../character-movement/stances-and-jumps.md), [Turning](../character-movement/turning.md).
 
@@ -133,7 +133,7 @@ flowchart LR
 <!-- check: link the scripting chapter's RPC page (Call Server RPC, Server RPC) once it exists -->
 
 ::: warning A layered move in an Input Action entry does nothing
-**Queue Layered Move** and **Queue Movement Modifier** run on the server only. In an **Input Action** entry they do nothing, and the log says once: `… ran in a script on a client and did nothing there`. Queue them in a **Server RPC** entry, and do not use them for the player's own dash at all: see [Which Side Queues It](../moves/index.md#which-side-queues-it).
+**Queue Layered Move** and **Queue Movement Modifier** run on the server only, and so do **Cancel Modifier From Handle**, **Cancel Movement Effects** and **Schedule Instant Movement Effect As Authority**. In an **Input Action** entry they do nothing, and the log says once: `… ran in a script on a client and did nothing there`. Queue them in a **Server RPC** entry, and do not use them for the player's own dash at all: see [Which Side Queues It](../moves/index.md#which-side-queues-it).
 :::
 
 ## Reading Actions
@@ -260,7 +260,6 @@ A **Jump** or **Toggle Flight** held through the window waits for the key to com
 | The body never turns | **Orientation Intent** is ticked and unwired: zero means do not turn |
 | A dash or a damage call does nothing on the server | The entry runs on the player's game. **Call Server RPC**; for the player's own dash, a predicted montage |
 | A montage restarts every frame | Played from **Triggered** of an action with no trigger. Use **Started** |
-| **Elapsed Seconds** reads 0 on the release | It is 0 on **Canceled** and **Completed** |
 | The camera froze | A live context binds **Mouse X** or **Mouse Y** and **Look** is not wired into **Add Control Rotation**, or a look lock is held |
 | A lock from an ability does nothing to the player | Taken on the server. Use **Client Ignore Move Input** |
 | Keys stay live after the prefab came off | **Add Mapping Context** with no **Remove Mapping Context** |

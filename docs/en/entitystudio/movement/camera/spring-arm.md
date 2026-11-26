@@ -51,7 +51,7 @@ flowchart LR
 | Eyes | Where Minecraft puts its own camera: the body's eye height, which comes down when it crouches | The same |
 | Pivot | The eyes, moved by the arm object's **Position** (turned with the body) and by **Target Offset** (not turned). **Position Lag** eases it | The same: this is where the first-person lens is |
 | Aim | Where the player looks, or with **Follow View Rotation** off, where the arm's object points. Each axis can be held by the **Inherit** switches. **Rotation Lag** eases it. In **F5**'s front view, the aim is turned round to look back at the body | The same: the first-person view looks along the aim |
-| Reach back | From the pivot, back along the aim by **Target Arm Length** times the body's scale, then across by **Socket Offset** | Skipped: the arm folds onto its pivot |
+| Reach back | From the pivot, back along the aim by **Target Arm Length**, then across by **Socket Offset**, both times the body's scale | Skipped: the arm folds onto its pivot |
 | Wall test | With **Do Collision Test** on, the arm is shortened to where the level is in the way | Skipped |
 | End | Where the arm ends up | The pivot |
 | Camera | A Camera on a child hangs here, moved and tilted by its own object's **Position** and **Rotation** | The Camera sits on the pivot, looking along the aim; its object's own Position and Rotation do not apply |
@@ -66,7 +66,7 @@ flowchart LR
 | Row | Default | Range | What it does | In first person |
 | --- | --- | --- | --- | --- |
 | **Target Arm Length** | 4 | 0–16 | How far back the arm reaches, in blocks, times the body's scale (a body scaled up reaches further, as Minecraft's own camera does). 4 is Minecraft's third person | Not used |
-| **Socket Offset** | (0, 0, 0) | −8–8 each | Where the end sits, in blocks, in the arm's own space: X to the right, Y up, Z further back. It turns with the arm, and the wall test reaches to it. The over-the-shoulder offset | Not used |
+| **Socket Offset** | (0, 0, 0) | −8–8 each | Where the end sits, in blocks, in the arm's own space: X to the right, Y up, Z further back. It turns with the arm, and the wall test reaches to it. Times the body's scale, as **Target Arm Length** is, so a scaled body keeps the same framing. The over-the-shoulder offset | Not used |
 | **Target Offset** | (0, 0, 0) | −8–8 each | Moves where the arm starts, in blocks, without turning with anything: Y is the body's up. Raise the pivot above the head for a high view | Used: moves the first-person lens too |
 | **Do Collision Test** | On | | Shortens the arm rather than let the camera go through a wall, as Minecraft's camera does. Off: full length whatever is in the way | Not used |
 | **Follow View Rotation** | On | | On: the arm points where the player looks, and the arm object's own rotation is ignored. Off: the arm points down its object's −Z, turned with the body: a fixed angle | Used |

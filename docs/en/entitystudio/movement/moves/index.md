@@ -59,10 +59,10 @@ A player's own game runs the body ahead of the server, and the server checks it.
 
 | Node | Runs on | Called only on the server, for a body a player steers | Called only on the player's game |
 | --- | --- | --- | --- |
-| **Queue Layered Move** | The server only | The server moves the body; the player is corrected into it a round trip later | Does nothing |
-| **Queue Movement Modifier**, **Cancel Modifier From Handle** | The server only | Applies; the player is corrected into it | Does nothing |
-| **Cancel Movement Effects** | The server only | Ends every layered move; the player is corrected | Does nothing |
-| **Schedule Instant Movement Effect As Authority** | The server only | Runs on the server and on the player's game on the same tick, about 0.3 s later. No correction | Does nothing |
+| **Queue Layered Move** | The server only | The server moves the body; the player is corrected into it a round trip later | Does nothing; the log says so once |
+| **Queue Movement Modifier**, **Cancel Modifier From Handle** | The server only | Applies; the player is corrected into it | Does nothing; the log says so once |
+| **Cancel Movement Effects** | The server only | Ends every layered move; the player is corrected | Does nothing; the log says so once |
+| **Schedule Instant Movement Effect As Authority** | The server only | Runs on the server and on the player's game on the same tick, about 0.3 s later. No correction | Does nothing; the log says so once |
 | **Queue Instant Movement Effect**, **Schedule Instant Movement Effect** | Whichever side calls it | Runs on the server; the player is corrected into it | The player's guess: the server never ran it, so the next correction takes it back |
 | **Queue Next Mode**, **Set Gravity Override**, **Set Up Direction Override** | Whichever side calls it | As above | As above |
 | **Cancel Features With Tag** | Whichever side calls it | Ends what carries the tag there; the player is corrected | Taken back unless the server does the same |
@@ -71,7 +71,7 @@ A player's own game runs the body ahead of the server, and the server checks it.
 The nodes that run "on whichever side calls it" do nothing on a copy that does not work out its own movement (another player's view of a body), and refuse to run in answer to a hit that the other side decides: hits are the server's, and a client's copy of the hit would apply the effect twice.
 
 ::: warning Queueing from an Input Action entry does nothing on the server's side
-An **Input Action** entry runs only on the player's own game. A **Queue Layered Move** or **Queue Movement Modifier** there does nothing, and the log says so once (`… ran in a script on a client and did nothing there`). Send the key press up with **Call Server RPC** and queue it in the **Server RPC** entry, as on [Modifiers](./modifiers.md#example-slow-while-aiming). <!-- check: issue 92 being fixed; confirm the log line once the fix lands -->
+An **Input Action** entry runs only on the player's own game. A **Queue Layered Move** or **Queue Movement Modifier** there does nothing, and neither do the server-only nodes above; the log says so once for each (`… ran in a script on a client and did nothing there`). Send the key press up with **Call Server RPC** and queue it in the **Server RPC** entry, as on [Modifiers](./modifiers.md#example-slow-while-aiming).
 :::
 
 The only thing a key press sends up by itself is the movement request (**Set Movement Input**, see [Input in Scripts](../input/input-in-scripts.md)). Everything else a script queues stays on the side that queued it.
@@ -108,7 +108,7 @@ A server-queued move reaches the player who steers the body a round trip late, a
 The **Radial Force** component (Add Component → **Movement**) pushes, or pulls, every body within a radius of its object: steadily while it is enabled, or in one shove with **Fire Impulse**.
 
 <figure>
-<img src="/assets/entitystudio/movement/radial-force-rows.webp" alt="The Radial Force component in the Inspector at its defaults: Radius 2, Inner Radius 0, Falloff Constant, Force Strength 10, Impulse Strength 10, Ignore Owning Actor and Ignore Instigator ticked, Affects Non-Living not">
+<img src="/assets/entitystudio/movement/radial-force-rows.webp" alt="The Radial Force component in the Inspector at its defaults: Radius 2, Inner Radius 0, Falloff Constant, Force Strength 10, Impulse Strength 10, Ignore Owning Actor and Ignore Instigator ticked, Affects Non Living not">
 <figcaption><b>Radial Force</b> as added, every row at its default.</figcaption>
 </figure>
 
@@ -121,7 +121,7 @@ The **Radial Force** component (Add Component → **Movement**) pushes, or pulls
 | **Impulse Strength** | 10 | The shove **Fire Impulse** gives, in blocks per second, as a change of velocity |
 | **Ignore Owning Actor** | On | Leaves alone the body this prefab is on |
 | **Ignore Instigator** | On | Leaves alone the one the prefab was spawned for (the **Instigator** of the spawn) |
-| **Affects Non-Living** | Off | Reaches dropped items and arrows too. Off: living bodies only. Simulating rigid bodies are pushed either way |
+| **Affects Non Living** | Off | Reaches dropped items and arrows too. Off: living bodies only. Simulating rigid bodies are pushed either way |
 
 | | |
 | --- | --- |

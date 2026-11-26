@@ -69,7 +69,7 @@ InputContexts.register("mymod_keys", new InputContextDef()
 
 | Call | Row | Does |
 | --- | --- | --- |
-| `.priority(int)` | **Priority** | Default 0. Of two live contexts binding one key, the higher takes it and the lower does not see it at all |
+| `.priority(int)` | **Priority** | Default 0. Of two live contexts binding one key, the higher takes it and the lower does not see it at all; at equal priority, the one added first |
 | `.perspective(PerspectiveFilter)` | **Live In** | `ANY` (default), `FIRST_PERSON`, `THIRD_PERSON`. A context that is not live binds nothing and suppresses nothing |
 | `.bind(InputBinding)` | **Bindings** | One key feeding one action |
 | `.suppressing(VanillaInteraction...)` | **Suppress Vanilla** | `BREAK_BLOCK`, `ATTACK_ENTITY`, `SWING_AT_NOTHING`, `USE_BLOCK`, `INTERACT_ENTITY`, `USE_ITEM`, `PICK_BLOCK`: what the mouse buttons stop doing while the context is live |
@@ -263,7 +263,7 @@ A listener counts as a script listening: with it, Player Input states the look a
 | `value()` | The `InputValue` this frame |
 | `state()` | `TriggerState`: `NONE`, `ONGOING`, `TRIGGERED` |
 | `event()`, `fires(TriggerEvent)` | `TriggerEvent`: `NONE`, `STARTED`, `TRIGGERED`, `ONGOING`, `CANCELED`, `COMPLETED`. A frame that goes straight from nothing to triggered reports Triggered, and `fires(STARTED)` is true on it as well |
-| `elapsedSeconds()`, `triggeredSeconds()` | How long it has been ongoing or triggered; how long triggered |
+| `elapsedSeconds()`, `triggeredSeconds()` | How long it has been ongoing or triggered; how long triggered. On the frame it is `CANCELED` or `COMPLETED`, the first still says how long the press lasted, and on `COMPLETED` the second how long it triggered (0 on `CANCELED`); both are 0 again from the next frame |
 
 `ActionSource.viewPerspective()` is the perspective this machine looks through (`ViewPerspective`, with `isFirstPerson()` and `isThirdPerson()`); `NONE` where there is no camera.
 
@@ -404,7 +404,7 @@ ESComponents.register(PlayerInputComponent.declare(LockOnInput.TYPE, LockOnInput
 | `onSteeringInterrupted()` | Called once per gap in the ticks it spoke for, and before the first: forget anything that belonged to the steering that stopped |
 | `action(String id)` | The action's `ActionInstance` on this client; silent on a server |
 | `intent()`, `externalIntent()` | The frame cache the handlers write into; what other objects ask of this body, see below |
-| `steeredHere()`, `orientsToMovementNow()`, `inputListenerCount()` | Whether this machine steers the body; whether the body faces its movement right now; how many entries listen |
+| `steeredHere()`, `orientsToMovementNow()`, `inputListenerCount()` | Whether this machine steers the body; whether the body faces its movement right now; how many listen: a script counts once however many entries it has, as a Java listener does |
 
 | Row | Get / set |
 | --- | --- |
@@ -487,7 +487,7 @@ To press Deploy from a key: a script's **Input Action** entry for `mymod_parachu
 | `setIgnoreLookInput(boolean)`, `resetIgnoreLookInput()`, `isLookInputIgnored()` | `ControllerComponent` | A counted lock on turning the view |
 | `resetIgnoreInputFlags()` | `ControllerComponent` | Frees both, whoever took them |
 | `clientIgnoreMoveInput(boolean)`, `clientIgnoreLookInput(boolean)`, `clientResetIgnoreInputFlags()` | `ControllerComponent` | From the server: sent to the player whose body it is, where the walk and the view are made; taken at once for any other body |
-| `getControlRotation()`, `setControlRotation(float yaw, float pitch)`, `addYawInput(float)`, `addPitchInput(float)`, `updateRotation()` | `ControllerComponent` | Where the body is aimed. `set` turns it at once and ignores the look lock. The `add` forms respect the lock, take vanilla's mouse units and collect until `updateRotation()` spends them; Player Input spends them after each frame's handlers, so call `updateRotation()` yourself from anywhere else |
+| `getControlRotation()`, `setControlRotation(float yaw, float pitch)`, `addYawInput(float)`, `addPitchInput(float)`, `updateRotation()` | `ControllerComponent` | Where the body is aimed. `set` turns it at once and ignores the look lock. The `add` forms respect the lock, take vanilla's mouse units and collect until `updateRotation()` spends them. On the client steering the body, Player Input spends them at the end of every frame, whether or not anything listens; on a body nothing steers from this machine, call `updateRotation()` yourself |
 | `inputLocks().lock(MoveInputField, boolean)`, `isLocked(field)`, `reset()` | `MovementComponent` | Takes one request field out of every request, whoever wrote it: what an **Input Lock Window** does. A held press waits for its release after the lock goes |
 
 `ESEntityRuntime.drivingController(Entity)` finds the controller of the body a player steers. The controller's locks live on the machine that makes the walk: a player's own client. A lock taken on the server's copy of a player's controller stops nothing; that is what the `client…` forms are for. Request locks (`inputLocks()`) bite where the request is made, too.

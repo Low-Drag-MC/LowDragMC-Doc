@@ -8,7 +8,7 @@ The Scene's **Gizmos** menu has an entry for each, with its **Visible** and **Sh
 
 | Entry | Draws |
 | --- | --- |
-| **Cameras** | The lens: a small box with a nose pointing the way it looks. Selected, also its frustum, at the game's field of view and in the shape of the game window. And what it hangs from: its Spring Arm, or with no arm, Minecraft's own: from the object up to the eyes, then 4 blocks back |
+| **Cameras** | The lens: a small box with a nose pointing the way it looks. Selected, also its frustum, at the game's field of view and in the shape of the game window. And what it hangs from: its Spring Arm, or with no arm, Minecraft's own: from the object up to the eyes, then 4 blocks back. A camera whose **Perspective** is **First Person** is drawn where first person puts it (on a head-bone camera, at the head), not 4 blocks back; one for **Any** or **Third Person**, where third person puts it |
 | **Spring Arms** | The arm: from its object up to the eyes it starts from (a cross: the pivot, which is also where a first-person camera on it sits), then back to its end (a smaller cross: where everything under the object hangs) |
 
 The selected one is drawn in yellow, the others in blue. With **Show All** on, clicking a lens or a pivot selects its object.
@@ -32,7 +32,7 @@ Select an object with a running **Camera**, and a small window in a corner of th
 | --- | --- |
 | The picture | The game's view for a body standing still at the origin, on a checker floor, in the shape of the game window (black around it where the frame is another shape). The body is drawn as the game draws it in that perspective, each renderer's **Perspective** settings included |
 | **Third Person** / **First Person** | For a camera set to **Any**, a button that switches the picture between the two. A camera made for one perspective shows only the word |
-| The field of view | `FOV 70° (the player's)` for a camera at 0, else `FOV 90°`. In first person, the first-person layer's angle beside it: `· first-person layer 70°` |
+| The field of view | The angle the lens draws at: **Focal Length**'s when it is set, else **Field Of View**'s (`FOV 90°`), or `FOV 70° (the player's)` when both are 0. In first person, the first-person layer's angle beside it: `· first-person layer 70°` |
 | In place of the picture | `First Person: looked through fp_camera, not this camera`: another camera of the prefab is the one the game uses in this perspective, so this one is never seen there |
 
 In first person, the picture is drawn as the game draws it: what is set to **World** in the level, then what is set to **First-Person Layer** in front of it at the camera's **First Person Field Of View**, with the bones in **Hidden In First Person** shrunk away.
@@ -57,13 +57,8 @@ Where you left it and how big are remembered for the next camera you select. The
 | **Constrain Aspect Ratio**, depth of field | Neither the bars nor the blur: try them in the game |
 | Walls, lag, the mouse | The body stands still and looks level; there is no level to hit |
 | Much of a first-person view | Looking level from the eyes, the picture passes over the checker floor, which ends 2 blocks from the body: it is mostly the dark backdrop |
-| **Focal Length** in the caption | The picture follows **Focal Length**, but the caption still gives **Field Of View**'s angle (`FOV 70° (the player's)` with Field Of View 0) |
 | Effects in first person | Shown whatever their **Perspective** says |
 | Minecraft's hands | Not drawn in the first-person picture |
-
-::: warning The camera gizmo is always the third-person one
-The **Cameras** gizmo draws every camera where it would be in third person, whatever its **Perspective**. A first-person camera on the head with no arm is drawn 4 blocks behind the head, at the end of Minecraft's own pull-back. Look at it through the Camera Preview, which does show it in first person.
-:::
 
 ## Trying It in the Game
 

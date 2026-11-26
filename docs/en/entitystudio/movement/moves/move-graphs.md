@@ -58,7 +58,7 @@ What the graph answers with, every tick.
 | **Settle X**, **Settle Y**, **Settle Z** | 0 | The velocity **Set** ends at, blocks per second |
 | **Settle Clamp** | 0 | The speed **Clamp** caps at, blocks per second |
 
-On a built-in move the same settings are pins named **Finish Velocity Mode**, **Finish Set Velocity** and **Finish Clamp Velocity**.
+On a built-in move the same settings are pins of the same names, with **Settle X / Y / Z** as one vector pin, **Settle Velocity**.
 
 ### The Turn Under Each Mix Mode
 
@@ -68,8 +68,6 @@ A graph always proposes a turn, even zero:
 | --- | --- |
 | **Additive Velocity** | Is added to the mode's own turning. Zero changes nothing |
 | **Override Velocity**, **Override Except Vertical Velocity**, **Override All** | Replaces the mode's turning. Zero holds the facing for as long as the move runs |
-
-<!-- check: the Turn Yaw / Turn Pitch / Turn Roll tooltips say they are read only under Override All, and the Proposed Move note says turning is ignored under Override Velocity; MoveGraphResult.applyTo always sets the turn and MovementMixer applies it under every mix mode as written above. Confirm in game and fix whichever is wrong -->
 
 ## Readings
 
@@ -102,7 +100,7 @@ A graph always proposes a turn, even zero:
 | **Turn Rate** | Number | The same settings' **Turn Rate** |
 | **Target Yaw**, **Target Pitch**, **Target Roll** | Number | Turn graphs only: where the body has been asked to face. 0 in a layered move |
 
-After these come the values the body's movement keeps, named by the part that keeps them: **Character · Grounded**, **Character · Crouching**, **Character · Sprinting**, **Character · Prone**, **Character · Flying**, **Character · Air Ticks** and more, then what the controls asked this tick, such as **Character · Forward** and **Character · Strafe**. A true/false value reads as 1 or 0. A body without legs (no **Character Movement**) reads 0 for them. A mod that adds such values adds readings too.
+After these come the values the body's movement keeps, named by the part that keeps them: **Character · Grounded**, **Character · Crouching**, **Character · Sprinting**, **Character · Prone**, **Character · Flying**, **Character · Air Ticks** and more, then what the controls asked this tick, named by the input they came in: **Character Input · Forward**, **Character Input · Strafe**, **Character Input · Yaw** and more. A true/false value reads as 1 or 0. A body without legs (no **Character Movement**) reads 0 for them. A mod that adds such values adds readings too.
 
 ## Variables
 
