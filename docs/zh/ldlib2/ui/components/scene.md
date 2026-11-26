@@ -30,7 +30,7 @@
 ```java
 var scene = new Scene();
 
-// 根据关卡创建场景：
+// 根据 level 创建场景：
 scene.createScene(level); // 或 createScene(level, useFBO, size)
 
 // 填充要渲染的方块：
@@ -103,7 +103,7 @@ parent.addChild(s);
 
 | 方法 | 返回 | 描述 |
 | ------ | ------- | ----------- |
-| `createScene(Level)` | `Scene` | 使用给定关卡初始化渲染器（立即模式）。 |
+| `createScene(Level)` | `Scene` | 使用给定的 level 初始化渲染器（立即模式）。 |
 | `createScene(Level, boolean, Size)` | `Scene` | 以给定分辨率初始化，可选 FBO 渲染。 |
 | `setRenderedCore(Collection&lt;BlockPos&gt;)` | `Scene` | 设置要渲染的方块；自动调整相机。 |
 | `setRenderedCore(Collection&lt;BlockPos&gt;, ISceneBlockRenderHook)` | `Scene` | 使用自定义渲染钩子设置方块。 |

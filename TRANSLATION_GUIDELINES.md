@@ -65,6 +65,7 @@
 | `BlockEntity` | 保留英文 |
 | `ItemStack`、`FluidStack` | 保留英文 |
 | `BlockPos`、`BlockState` | 保留英文 |
+| `Level`（Minecraft 的 `Level`、`ServerLevel`、`ClientLevel`） | 译为 `世界` 或保留 `level`，不要译为 `关卡`；页面里 `世界` 已指别的东西（如物理世界）时，保留 `level` |
 | `UUID` | 保留英文 |
 | `Codec` | 保留英文 |
 | `ModularUI` | 保留英文 |
@@ -263,6 +264,7 @@
 | `szie` | `size` | 原文拼写错误可修正 |
 | `remoge` | `remove` | 原文拼写错误可修正 |
 | `boderSize` | `borderSize` | 原文拼写错误可修正 |
+| `level` → `关卡` | `level` → `level` 或 `世界` | Minecraft 的 Level 是一个维度的世界，不是游戏关卡 |
 | `setSlefPosition` | `setSelfPosition` | 原文拼写错误可修正 |
 
 ### 5.3 继承自英文源文件的 bug
