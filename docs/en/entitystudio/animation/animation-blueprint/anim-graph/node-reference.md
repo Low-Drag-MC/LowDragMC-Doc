@@ -18,7 +18,7 @@ Every node of the Anim Graph, grouped as **Add Node** groups them, with every pi
 
 | Where | Which groups **Add Node** offers |
 | --- | --- |
-| The Main Anim Graph, a state's graph | Pose, Skeletal Controls, Control Rig, Variables, Math, Vector, Compare, Logic, Functions |
+| The Main Anim Graph, a state's graph | Pose (with its sub-groups Skeletal Controls and Control Rig), Variables, Math, Vector, Compare, Logic, Functions |
 | An animation layer's graph | The same, plus **Input Pose** |
 | A transition rule | Variables, Math, Vector, Compare, Logic, Functions, Rule |
 | A state machine | None: states come from the right-click menu, **Entry** is there from the start |

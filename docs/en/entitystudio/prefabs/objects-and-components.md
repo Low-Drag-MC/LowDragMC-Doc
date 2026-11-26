@@ -2,7 +2,7 @@
 
 An object is a place in the tree; its components are what it does. This page covers turning them on and off, adding components, the rules for which can go together, and which side of the game each runs on. Selecting, renaming and moving objects are in [Hierarchy and Inspector](../editor/hierarchy-and-inspector.md).
 
-## Three Switches
+## Switches
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/prefabs/switches.webp" style="width: 100%">

@@ -49,7 +49,7 @@ Lengths below are in blocks, speeds per second.
 | **Distance to Ground** | 0.1 | How close to the animation's own ground the foot must be to plant |
 | **Lock Type** | Pivot Around Ball | What a planted foot holds: **Pivot Around Ball** keeps the toes and lets the heel lift; **Pivot Around Ankle** keeps the ankle's position, rotation from the animation; **Lock Rotation** holds both; **Unlocked** never locks |
 | **Unplant Radius** | 0.35 | How far, sideways, the planted foot may be from where the animation now has it before it lets go |
-| **Replant Radius Ratio** | 0.35 | It replants once back within this fraction of the unplant radius. 1: it never lets go, and slides |
+| **Replant Radius Ratio** | 0.35 | It replants once back within this fraction of the unplant radius. At 1 a planted foot is never let go for having drifted: it is held no further than the unplant radius away and slides along with the body |
 | **Unplant Angle** | 45 | Degrees the planted foot may be twisted from the animation before it lets go |
 | **Replant Angle Ratio** | 0.5 | It replants within this fraction of the unplant angle |
 | **Max Extension Ratio** | 0.5 | How much of the leg's remaining reach a plant may use before the foot is pulled back towards the hip. 1 allows a straight leg |

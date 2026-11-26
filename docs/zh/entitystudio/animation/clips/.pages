@@ -1,0 +1,9 @@
+title: 动画片段
+nav:
+  - index.md
+  - clip-editor.md
+  - root-motion.md
+  - additive.md
+  - notifies.md
+  - curves.md
+  - sync-markers.md

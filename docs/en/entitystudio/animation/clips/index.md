@@ -53,7 +53,7 @@ Clips are in Resources → **Animation** → **Animation Clip**. Double-click on
 | A montage | As a segment of a slot track. See [Montages](../montages/index.md) | Ignored: the segment's **Loop Count** says how often it plays |
 | The clip editor | On the **Preview Subject** | Wraps, or stops at the end |
 
-The two components are described in [The Component](../animation-blueprint/component.md).
+The **Animation** component, and the **Animation Blueprint** component that runs a graph, are described in [The Component](../animation-blueprint/component.md).
 
 ## Read-Only Clips and Copies
 

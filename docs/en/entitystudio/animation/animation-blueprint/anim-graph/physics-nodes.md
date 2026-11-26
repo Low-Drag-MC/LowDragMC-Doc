@@ -170,7 +170,7 @@ A spring on a short bone is far stiffer than the same spring on a long one: iner
 
 ## Rigid Body
 
-Simulates a Physics Asset's bodies on the pose. The bodies set to **Simulated** swing; the rest follow the animation; only the simulated bones are written back. With no asset of its own it simulates the one on the character's pose source.
+Simulates a Physics Asset's bodies on the pose. The bodies set to **Simulated** swing; the rest follow the animation; only the simulated bones are written back. With no asset of its own it simulates the one on the Animation Blueprint component (its **Physics Asset** row).
 
 | Pin | Type | Unwired | What |
 | --- | --- | --- | --- |
@@ -183,13 +183,13 @@ Can also be pins: **Override Physics Asset**, **World Gravity**, **Component Lin
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Override Physics Asset** | None | The Physics Asset to simulate. None uses the pose source's (below) |
+| **Override Physics Asset** | None | The Physics Asset to simulate. None uses the component's (below) |
 
 ### Settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Default To Skeletal Mesh Physics Asset** | On | With no **Override Physics Asset**, simulate the physics asset of the character's pose source. In the blueprint's preview of a model, that is the physics asset made for the model; of a prefab, its pose source's |
+| **Default To Skeletal Mesh Physics Asset** | On | With no **Override Physics Asset**, simulate the **Physics Asset** set on the Animation Blueprint component. In the physics asset editor's preview, the asset being edited |
 | **Use Default As Simulated** | Off | Bodies whose **Physics Type** is **Default** simulate too. Off, they follow the animation and only **Simulated** bodies swing |
 | **Override World Gravity** | Off | Use **World Gravity** instead of the world's |
 | **World Gravity** | 0, 0, 0 | The gravity used while the override is on, blocks per second squared, in the world. Minecraft's is 0, −32, 0 |

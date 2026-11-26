@@ -1,0 +1,11 @@
+title: 动画蓝图
+nav:
+  - index.md
+  - editor.md
+  - variables.md
+  - event-graph.md
+  - anim-graph
+  - layers.md
+  - java-updates.md
+  - component.md
+  - debugging-and-performance.md
