@@ -191,7 +191,7 @@ A player's own attack is played ahead on the player's game under a prediction ke
 
 ## Example: a Dash
 
-`my_character` dashes about three blocks forward on **V**. The player's game plays the dash at once; the server plays the same montage under the same prediction key; the travel comes from a **Script Root Motion** window, because `sprint_forward`, like every clip of `es_player.glb`, runs on the spot. No delay, no pull-back.
+`my_character` dashes two and a half to three blocks forward on **V**. The player's game plays the dash at once; the server plays the same montage under the same prediction key; the travel comes from a **Script Root Motion** window, because `sprint_forward`, like every clip of `es_player.glb`, runs on the spot. No delay, no pull-back.
 
 ```mermaid
 flowchart LR
@@ -202,24 +202,35 @@ flowchart LR
     S --> T
 ```
 
-1. **The clip.** Resources → **Animation** → **Animation Clip**: right-click `sprint_forward` → **Create Editable Copy**, name it `dash_run`. Open it, tick **Enable Root Motion**, **Save**. <!-- check: verify in game -->
-2. **The montage.** A new montage `dash`. Drag `dash_run` onto **DefaultSlot**; select the segment and set its **End Time** to 0.3: a short piece. See [Segment Settings](../../animation/montages/editor.md#segment-settings). <!-- check: verify in game -->
-3. **The window.** On the montage's **Notifies** row, **Add Notify State...** → **Script Root Motion**, from 0 to 0.3 s. **Event**: `dash`. **Save**. <!-- check: verify in game -->
-4. **The key.** A new Input Action `my_dash` (**Digital (Bool)**, trigger **Pressed**), bound in your context `my_keys` to the raw key `key.keyboard.v`. See [Input Actions](../input/input-actions.md). <!-- check: verify in game -->
-5. **The player's game.** In `my_controls`, an **Input Action** entry for `my_dash` → **Triggered** → **Play Montage**: **Montage To Play** `dash`, **Prediction Key** 0 → **Call Server RPC** `dash`, with an Integer parameter `Key` wired from the **Key** of **Play Montage**'s **Async Task**. <!-- check: verify in game -->
-6. **The server.** A **Server RPC** entry `dash` with the Integer parameter `Key` → **Play Montage**: **Montage To Play** `dash`, **Prediction Key** ← `Key`. <!-- check: verify in game -->
-7. **The travel.** An **On Root Motion** entry, **Event name** `dash` → **Set Root Motion**: **Travel** ← **Make Vector** (0, 0, −10 × **Dt**); **Yaw** ← **Yaw**. <!-- check: verify in game -->
+1. **The clip.** Resources → **Animation** → **Animation Clip**: right-click `sprint_forward` → **Create Editable Copy**, name it `dash_run`. Open it, tick **Enable Root Motion**, **Save**.
+2. **The montage.** A new montage `dash`. Drag `dash_run` onto **DefaultSlot**; select the segment and set its **End Time** to 0.3: a short piece. See [Segment Settings](../../animation/montages/editor.md#segment-settings).
+3. **The window.** On the montage's **Notifies** row, **Add Notify State...** → **Script Root Motion**, from 0 to 0.3 s. **Event**: `dash`. **Save**.
+4. **The key.** A new Input Action `my_dash` (**Digital (Bool)**, trigger **Pressed**), bound in your context `my_keys` to the raw key `key.keyboard.v`. See [Input Actions](../input/input-actions.md).
+5. **The player's game.** In `my_controls`, an **Input Action** entry for `my_dash` → **Triggered** → **Play Montage**: **Montage To Play** `dash`, **Prediction Key** 0 → **Call Server RPC** `dash`, with an Integer parameter `Key` wired from the **Key** of **Play Montage**'s **Async Task**.
+6. **The server.** A **Server RPC** entry `dash` with the Integer parameter `Key` → **Play Montage**: **Montage To Play** `dash`, **Prediction Key** ← `Key`.
+7. **The travel.** An **On Root Motion** entry, **Event name** `dash` → **Set Root Motion**: **Travel** ← **Make Vector** (0, 0, −10 × **Dt**); leave **Yaw** at 0.
 
 | Why | |
 | --- | --- |
-| −10 × **Dt** on Z | −Z is forward in the animation's space; 10 blocks a second for 0.3 s is 3 blocks |
-| **Yaw** passed through | The clip's own turn (none): the body keeps its facing during the dash |
+| −10 × **Dt** on Z | −Z is forward in the animation's space: 10 blocks a second. The travel runs from the tick after the press to the tick the montage ends, five or six ticks of its 0.3 s: 2.5 to 3 blocks |
+| **Yaw** 0 | No turn: the body keeps its facing during the dash. Passing **On Root Motion**'s **Yaw** through would keep `sprint_forward`'s own slight turn, about 1° a dash, and the dashes would drift off line |
 | The same script on both sides | **On Root Motion** runs on the server and on the player's game; both write the same travel, so the server agrees with what the player saw |
 | **Prediction Key** | Without it the server's play arrives as a second play and cuts the player's own short, see [Multiplayer](../../animation/montages/multiplayer.md#playing-ahead-of-the-server) |
 
 The dash is stopped by walls like walking is. Off a ledge it keeps its forward travel while gravity pulls (falling leaves the height to the mode). `my_anim` needs a **Slot** node for `DefaultSlot` to show the montage's pose, see [Slots and Groups](../../animation/montages/slots-and-groups.md); the travel happens either way.
 
-<!-- media: video, dash, about 30 s: the script editor with the three entries of steps 5 to 7 connected, Save; in game in third person, press V: the body runs forward about three blocks at once and stops; again toward a wall: it stops at the wall -->
+::: tip The run barely shows
+With the montage's **Blend In** and **Blend Out** left at 0.25 s, a 0.3 s montage never reaches more than about a fifth of its pose: the body slides with its legs hardly moving. Shorten both, to 0.05 s say, for the run to show. The travel does not depend on them.
+:::
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/dash.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/dash.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/dash.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/dash.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The entries of steps 5 to 7 in <code>my_controls</code>, then the game in third person: V, and the body dashes two and a half blocks at once; V again toward a wall, and the dash stops at it. The server's copy travelled the same on every tick, with no correction.</figcaption>
+</figure>
 
 ## Example: a Lunge onto a Villager
 
@@ -228,17 +239,25 @@ A left click lunges `my_character` to just in front of the villager it looks at,
 1. Add **Motion Warping** to the root of `my_character`.
 2. **Create Editable Copy** of `swing_right` → `swing_right_rm`; tick **Enable Root Motion**, **Save**. A montage `lunge` with it on **DefaultSlot**.
 3. On `lunge`'s **Notifies** row, a **Motion Warping** window over the wind-up, before the strike (about the first 0.2 s). **Warp Target** `target`, **Rotation Type** **Facing**. **Save**.
-4. In `my_controls`, the **Input Action** entry for the attack (`es_attack`, bound to the left button in [Input Contexts](../input/input-contexts.md)) → **Triggered**:
-   - Find the entity looked at, for example **Line Trace By Channel** from the eyes along the look direction, and the **Actor** of its **Blocking Hit**. <!-- check: link the scripting chapter's trace page once it exists, and verify the chain in game -->
-   - **Add Or Update Warp Target From Entity**: **Name** `target`, **Entity** that actor, **Follow** on, **Direction** **Target to Owner**, **Offset** (1, 0, 0): one block short of it.
-   - **Play Montage** `lunge` → **Call Server RPC** `lunge` with the **Key** and the entity.
-5. **Server RPC** `lunge`: the same **Add Or Update Warp Target From Entity** with the entity it was sent, then **Play Montage** `lunge` with **Prediction Key** ← **Key**. <!-- check: verify that a Server RPC parameter can carry an entity -->
+4. In `my_controls`, the **Input Action** entry for the attack (`es_attack`, bound to the left button in [Input Contexts](../input/input-contexts.md)) → **Started**. Not **Triggered**: Attack has no trigger of its own, so it triggers on every frame the button is held, and each would start the lunge again.
+   - Where the eyes look: **Get Host Entity** → **Entity Info** with the blocks **Eye Position** and **Look Direction**. **Vector Scale** the direction by 8 and **Vector Add** it to the eyes: the end of the line.
+   - **Line Trace By Channel** from the eyes to that end, **Trace Channel** **Vanilla Aim** (`es:vanilla_aim`), the channel Minecraft's crosshair asks. Left on **Visibility**, it passes through a villager: a vanilla mob ignores that channel. Then a **Branch** on its **Hit**, and **Break Hit Result** on its **Blocking Hit**: the **Actor** is the entity looked at. <!-- check: link the scripting chapter's trace page once it exists -->
+   - On **True**: **Add Or Update Warp Target From Entity**: **Name** `target`, **Entity** that actor, **Follow** on, **Direction** **Target to Owner**, **Offset** (1, 0, 0): one block short of it.
+   - **Play Montage** `lunge` → **Call Server RPC** `lunge` with the **Key** of its **Async Task** and the actor.
+5. **Server RPC** `lunge` with two parameters, an Integer `Key` and an Entity `Target`: the same **Add Or Update Warp Target From Entity** with **Target**, then **Play Montage** `lunge` with **Prediction Key** ← `Key`.
 
-`swing_right` stands still, so the window moves the body to the target over the window with **Added Translation Easing**, and turns it to face the villager. With F3+B on, the target is marked while the window warps toward it.
+A click on a block is a hit with no actor: no target is set, and the swing plays where the body stands (the log says once that the window has no target of that name).
 
-<!-- media: video, warp-lunge, about 30 s: the montage editor adding a Motion Warping window on lunge with Warp Target target and Rotation Type Facing; then in game with F3+B on, looking at a villager a few blocks away and clicking: the target marker appears at the villager and the body slides to just in front of it, turning to face it, as the swing plays -->
+`swing_right` stands still, so the window moves the body to the target over the window with **Added Translation Easing**, and turns it to face the villager. With F3+B on, the target is marked while the window warps toward it. The player sees no correction: the server sets the same target from the entity it was sent and carries its own copy the same way, tick for tick.
 
-<!-- check: verify in game: a still clip with Enable Root Motion is carried onto the target by the window (SkewWarpModifier's added translation), with no correction for the player -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/warp-lunge.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/warp-lunge.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/warp-lunge.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/warp-lunge.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Behind the shoulder camera with <b>F3 + B</b> on, looking at a villager five blocks off: a left click, the target is marked, and the body slides to a block short of it in a fifth of a second as the swing plays. The window itself is the still above.</figcaption>
+</figure>
 
 ## Debugging
 

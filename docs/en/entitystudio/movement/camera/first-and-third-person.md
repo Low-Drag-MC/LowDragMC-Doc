@@ -42,12 +42,19 @@ A completely different first-person model (a pair of arms with an animation of t
 
 ## Seeing Your Own Body
 
-<!-- media: video, first-person-body, in game wearing my_character, about 30 s: first person, look down: the legs and arms are there (World), and the head does not fill the view (Hidden In First Person) → walk and strafe: the body keeps facing where you look → F5: the shoulder camera → F5 again: the front view -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/first-person-body.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/first-person-body.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/first-person-body.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/first-person-body.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_character</code> after the steps below, in the game. First person, looking down: the shoulders, arms and legs are drawn, and the head is not in the way. Walking and strafing, the body keeps facing where the view looks. <b>F5</b>: the shoulder camera; <b>F5</b> again: the front view.</figcaption>
+</figure>
 
 On `my_character`, after the [shoulder camera](./spring-arm.md#making-a-shoulder-camera):
 
 1. Unfold `es_player` → `root` down to `head`. Right-click `head` → **Add Child Object**, and rename it `fp_camera`.
-2. Set its **Position** to (0, 0.25, −0.2): up to the eyes, and a little in front of the face, since the bone's −Z is the way the body faces. <!-- check: these are the first-person example's numbers on another player-sized model; confirm in the Camera Preview (First Person) that they sit at es_player's eyes -->
+2. Set its **Position** to (0, 0.25, −0.2): up to the eyes, and a little in front of the face, since the bone's −Z is the way the body faces. <!-- check: these are the first-person example's numbers on another player-sized model. In game (wiki recording move46) they work, but looking 65° down the view is mostly the top of the torso and the shoulders, close up, with the legs only past them; a camera further forward may read better. Confirm in the Camera Preview (First Person) -->
 3. **Add Component → Camera**, and set:
 
    | Row | Value | Why |

@@ -1,13 +1,7 @@
 WEBVTT
 
-00:00:00.133 --> 00:00:06.200
-my_first_entity 以 Skin 方式穿上：身体由 Minecraft 移动。F3 + E 的卡片里没有 Character Movement。
+00:00:00.233 --> 00:00:07.000
+my_first_entity 以 Skin 方式穿上：身体由 Minecraft 移动。F3 + E 没有 Character Movement 的卡片。
 
-00:00:06.200 --> 00:00:10.900
-/es status：以 skin 方式穿着，也没有「驱动这个实体」那一行。
-
-00:00:10.900 --> 00:00:19.200
-my_character 以 Replace 方式穿上：身体由它的 Character Movement 移动，F3 + E 的卡片里有了它的几行。
-
-00:00:19.200 --> 00:00:24.400
-/es status：以 replace 方式穿着，移动组件是 character_movement，driving this entity: true。
+00:00:07.000 --> 00:00:17.233
+my_character 以 Replace 方式穿上：身体由它的 Character Movement 移动，右边出现了它的卡片。

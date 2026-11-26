@@ -113,7 +113,14 @@ A blur over the finished picture: what is off the **Focus Distance** blurs by ho
 Under a shader pack, and with **Fabulous!** graphics, the blur is handed to Photon's own depth of field effect instead: it still works, but coarser.
 :::
 
-<!-- media: video, camera-lens, in game, wearing my_character with the shoulder camera, the Runtime tab's This Client copy of follow_camera selected, about 25 s: Field Of View 0 → 40 (the picture narrows) → Focal Length 50 (narrower still) → Constrain Aspect Ratio on with Film Width 33.46 (bars above and below) → Aperture 2.8, Focus Distance 3 (the background blurs, the body stays sharp). Record in the game, not in the editor's Camera Preview: the preview shows neither the bars nor the blur -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/camera-lens.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/camera-lens.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/camera-lens.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/camera-lens.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>follow_camera</code>'s lens changed row by row on the running copy, in the game behind the shoulder camera: <b>Field Of View</b> 40, then <b>Focal Length</b> 50, then <b>Constrain Aspect Ratio</b> with <b>Film Width</b> 33.46 (the bars), then <b>Aperture</b> 2.8 and <b>Focus Distance</b> 3: the course 20 to 40 blocks behind blurs, the head stays sharp.</figcaption>
+</figure>
 
 ## Pitch Limits
 

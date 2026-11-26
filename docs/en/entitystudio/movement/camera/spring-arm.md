@@ -28,8 +28,6 @@ On `my_character`, the character [made at the start of this chapter](../first-ch
 
 5. Save, then **Play as Player**. Press **F5** for third person.
 
-<!-- check: verify in game that the shoulder camera above is right with es_player's size (arm 3, socket offset (0.6, 0.3, 0)), and that adding objects under a prefab variant's root works as described -->
-
 ::: warning Give the arm an object of its own
 Everything under the arm's object hangs at the arm's end. A Spring Arm put on the root object carries the whole model off to the end of the arm. The editor does not stop you.
 :::
@@ -100,7 +98,14 @@ flowchart LR
 | Where it stops | At the nearest hit, measured from the pivot |
 | With lag | The test starts from the lagged pivot, so a lagging arm still shortens against the wall it is really behind |
 
-<!-- media: video, spring-arm-collision, in game in third person, about 25 s: back up against the 2-block wall and turn the camera: the arm shortens and never goes through → Do Collision Test off (in the Runtime tab, This Client): the camera goes into the wall → on again → Rotation Lag 0, flick the mouse; Rotation Lag 10, flick again: the camera trails -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/spring-arm-collision.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/spring-arm-collision.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/spring-arm-collision.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/spring-arm-collision.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The shoulder camera in the game, rows changed on the running copy. The back a block and a half from a wall: the arm holds the camera just behind the head as the view turns. <b>Do Collision Test</b> off: the camera is inside the wall. On again, a walk away, then a flick of the view with <b>Rotation Lag</b> 0, and with 10.</figcaption>
+</figure>
 
 ## Lag
 

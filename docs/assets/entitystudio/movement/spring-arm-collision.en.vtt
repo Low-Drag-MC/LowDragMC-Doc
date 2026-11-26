@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:08.200
+The back against a wall: turning the camera, the arm shortens and never goes through.
+
+00:00:08.200 --> 00:00:10.900
+Do Collision Test off: the camera goes into the wall.
+
+00:00:10.900 --> 00:00:14.967
+On again.
+
+00:00:14.967 --> 00:00:19.133
+Rotation Lag 0, a flick of the mouse: the camera turns with it at once.
+
+00:00:19.133 --> 00:00:23.300
+Rotation Lag 10, the same flick: the camera trails behind.

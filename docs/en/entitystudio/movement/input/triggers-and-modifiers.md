@@ -208,9 +208,16 @@ A **Negate** added with **+** flips all three axes. Every key gives its value on
 
 ## Watching Triggers
 
-<!-- media: video, trigger-hold, in game with the debugger window beside it, about 20 s: hold C; in the Player Input section the my_prone line counts Hold:0.10/0.30 up, turns from ongoing to triggered, and the body lies down; let go, it stands; press C again and let go at Hold:0.15/0.30: the line shows canceled and the body never goes down -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/trigger-hold.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/trigger-hold.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/trigger-hold.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/trigger-hold.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_prone</code> with <b>F3 + E</b> on, its <b>Player Input</b> lines in the corner: held, the line counts <code>Hold:…/0.30</code> while <code>ongoing</code>, turns <code>triggered</code> and the body lies down; let go, <code>completed</code> for a frame and it stands. Let go at 0.15 s, the line reads <code>canceled</code> for a frame and the body stays up.</figcaption>
+</figure>
 
-The debugger shows what each trigger is counting:
+The debugger and **F3 + E** show what each trigger is counting:
 
 | Trigger | Shows |
 | --- | --- |
@@ -222,7 +229,7 @@ The debugger shows what each trigger is counting:
 | **Repeated Press** | `Repeated Presses:1/2` |
 | **Pulse** | `Triggers:1/0, Interval:0.53/1.00`: pulses so far of **Repeat Limit**, how far to the next |
 
-An action's own triggers are on its line in the **Player Input** section (`Triggers: …`); a binding's are on the binding's line in the **Input Context** section. See [Watching Input](./index.md#watching-input). <!-- check: verify in game that my_prone's action line shows Hold:0.10/0.30 counting up as in the video -->
+An action's own triggers are on its line in the **Player Input** section (`Triggers: …`); a binding's are on the binding's line in the **Input Context** section. See [Watching Input](./index.md#watching-input). `canceled` and `completed` last a single frame; after it, **F3 + E** drops the line (it lists only the actions doing something) and the debugger shows `none`.
 
 ## Pitfalls
 

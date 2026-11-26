@@ -176,14 +176,23 @@ Binding a mouse button to an action does not stop what Minecraft does with the c
 
 `my_character`'s left click becomes **Attack** behind the shoulder and stays Minecraft's in first person.
 
-<!-- media: video, context-left-click, about 35 s: editor: Resources, Input, Input Context, Add a New Resource, rename my_combat, open it; Live In Third Person; Bindings +, Key Source Raw Key, Key key.mouse.left, Action Attack; Suppress Vanilla: tick Break Block, Attack Entity, Swing At Nothing; Save; on my_character's root Add Component, Input Context, pick my_combat; Play as Player in third person: left click a block, it does not break and the arm does not swing, the debugger's Player Input section shows es_attack started and triggered; F5 to first person: left click breaks the block again -->
-
 1. Make the Input Context `my_combat`. **Live In**: **Third Person**.
 2. **Bindings** → **+**: **Key Source** **Raw Key**, **Key** `key.mouse.left`, **Action** **Attack** (`es_attack`).
 3. **Suppress Vanilla**: tick **Break Block (left click a block)**, **Attack Entity (left click a mob)** and **Swing At Nothing (left click air)**. **Save**.
 4. On `my_character`'s root, one more **Input Context** component, set to `my_combat`.
 
-In third person a left click now breaks nothing and swings nothing; it presses **Attack**, which presses the input tag `input.attack`. Press **F5** into first person and the left button mines again. <!-- check: verify in game, Play as Player: the three clicks are stopped in third person only, and es_attack fires in the debugger -->
+In third person a left click now breaks nothing and swings nothing; it presses **Attack**, which presses the input tag `input.attack`. Press **F5** into first person and the left button mines again.
+
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/context-left-click.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/context-left-click.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/context-left-click.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/context-left-click.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>In the game with <b>F3 + E</b> on, its <b>Player Input</b> lines in the corner. Third person: the left button held on a plank reads <code>es_attack triggered</code>, and the plank stays. First person, where <code>my_combat</code> is off: the same click breaks it.</figcaption>
+</figure>
+
+<!-- check: seen in game for a block: in third person no break, no swing, es_attack triggered; in first person broken. Attack Entity and Swing At Nothing were not tried on their own -->
 
 What the click does next is yours: an ability granted with `input.attack` (see the abilities chapter), or an **Input Action** entry for **Attack** that plays a montage, see [Playing Montages](../../animation/montages/playing.md). <!-- check: link the GAS chapter's input tag page once it exists -->
 

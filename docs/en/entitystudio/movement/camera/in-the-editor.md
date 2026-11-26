@@ -80,7 +80,7 @@ The **Cameras** gizmo draws every camera where it would be in third person, what
 
 The **Camera** and **Spring Arm** components each have a debugger: in the **Runtime** tab (double-click the component), in the `/es debugger` window, and as a line on **F3 + E**. See [Debugger](../../editor/debugger.md). Only the game looking through the body has a view: on anybody else's body, both say `not looked through here — only the client looking through it has a view`, and **F3 + E** says nothing.
 
-<!-- media: still, camera-debugger, in game in third person with the back against the 2-block wall: the debugger window's Camera section (in charge, on the arm camera_boom, the point of view, fov the player's) and Spring Arm section (Reach 3.00 → 1.10 blocked, Aim, Pivot on the body) -->
+<figure><img src="/assets/entitystudio/movement/camera-debugger.webp" alt="Two tabs of the debugger window, one above the other, in third person with the back to a wall. Camera of follow_camera: View, in charge, view target Dev, third person on the arm body > Root > camera_boom; Point of view at -31.15, -57.76, 15.94, yaw -180.0 pitch 15.0 roll -0.0, fov the player's (70); Limits, view pitch 15.0 within [-90.0, 90.0]. Spring Arm of camera_boom: Reach 3.07 → 1.79 blocked; Aim yaw 180.0 pitch 15.0 (rotation lag 10/s); Pivot on the body"><figcaption>The debugger's <b>Camera</b> tab on <code>follow_camera</code> and <b>Spring Arm</b> tab on <code>camera_boom</code>, the back a block and a half from a wall: the arm wanted 3.07 (its 3 with the socket offset) and the wall held it at 1.79.</figcaption></figure>
 
 ### The Camera Section
 

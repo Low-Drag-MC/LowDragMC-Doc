@@ -8,7 +8,7 @@ A prefab is worn either over Minecraft's movement or in place of it. This page h
 <track kind="captions" src="/assets/entitystudio/movement/vanilla-vs-es.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/movement/vanilla-vs-es.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>The same stairs climbed twice with <b>F3 + E</b> on: <code>my_first_entity</code> worn as Skin, whose card has no Character Movement, then <code>my_character</code> worn as Replace, whose Character Movement card appears on the right; <code>/es status</code> after each.</figcaption>
+<figcaption>The same stairs climbed twice with <b>F3 + E</b> on: <code>my_first_entity</code> worn as Skin, with no Character Movement card, then <code>my_character</code> worn as Replace, whose Character Movement card appears on the right.</figcaption>
 </figure>
 
 ## Three Ways to Wear It

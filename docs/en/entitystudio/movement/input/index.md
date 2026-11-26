@@ -95,7 +95,7 @@ Built-ins are read-only. To change one, copy it (**Create Editable Copy**) and u
 
 ## Watching Input
 
-<!-- media: still, input-debugger, the debugger window beside the game while my_character holds W and Space: the Player Input section with Steering (5 Input Action entries listen), the Contexts block listing es_default_controls p=0 ×1, and the Actions block with es_move triggered (X=1.000 Y=0.000) and es_jump triggered (true), es_toggle_fly ongoing with Triggers: Repeated Presses:1/2 -->
+<figure><img src="/assets/entitystudio/movement/input-debugger.webp" alt="The debugger window on my_character's Player Input while W and Space are held: Steering, steered from this client and its last request; Enhanced Input, third person back, vanilla off for break block, attack entity and swing at nothing; Contexts es_default_controls, my_keys and my_combat, each p=0 ×1 component; Actions with es_jump triggered (true) and es_move triggered (X=1.000 Y=0.000), the others none"><figcaption>The debugger on <code>my_character</code>'s <b>Player Input</b> while W and Space are held: <code>es_move</code> and <code>es_jump</code> triggered, the three contexts the body adds, and the clicks its <code>my_combat</code> context turns off.</figcaption></figure>
 
 Open the [debugger](../../editor/debugger.md) on the body you steer and double-click a component:
 

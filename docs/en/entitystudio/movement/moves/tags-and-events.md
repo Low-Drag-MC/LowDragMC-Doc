@@ -135,13 +135,20 @@ Stepping off a platform, onto another or off altogether is told once with nothin
 
 1. In `my_controls`, add the entry **On Mover Tag Added**. Set its **Tag** to `mover.is_on_ground`.
 2. Wire it into a **Branch** on **Caused By Rollback**, and go on from **False** only: a correction that rewinds a landing should not puff twice.
-3. On **False**: **Spawn FX**. **Fx**: your dust effect (the hit burst `ares_wither_queen/hit` from the animation chapter's [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip) stands in for one). Leave **Attach To** unwired: the script's own object, the root, at the feet. **Attached** off, so the dust stays on the ground. **Scale** 0.5.
+3. On **False**: **Spawn FX**. **Fx**: your dust effect (the hit burst `ares_wither_queen/hit` from the animation chapter's [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip) stands in for one; the node's field writes it `photon:ares_wither_queen/hit`). Leave **Attach To** unwired: the script's own object, the root, at the feet. **Attached** off, so the dust stays on the ground. **Scale** 0.5.
 
-<!-- check: verify in game: the FX id the Spawn FX picker shows for the zip's hit effect, and that the root object's position is at the feet -->
+<!-- check: the FX id was typed into the field, not picked: confirm the Spawn FX picker lists the zip's hit effect under that id -->
 
 Jump off a two-block ledge: the dust puffs as the feet touch. It runs on every player's game, because the tag event fires on every copy; on the server, **Spawn FX** does nothing.
 
-<!-- media: video, landing-event, about 20 s: the script editor with On Mover Tag Added (Tag mover.is_on_ground) → Branch on Caused By Rollback → Spawn FX; Save; in game, jump down from a two-block ledge and the dust puffs where the feet land; a second player's view shows the same puff -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/landing-event.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/landing-event.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/landing-event.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/landing-event.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The three nodes in <code>my_controls</code>, then the game: off a two-block platform, the burst standing in for dust goes off where the feet land; a jump on the spot lands with another. Seen from the player's own game only.</figcaption>
+</figure>
 
 ::: tip Only hard landings
 The tag arrives on every landing, a one-block drop included. For dust only when the body lands hard, use **On Movement Impact** with **Landing** true and **Lost Speed** above, say, 8. That event fires only on the server and the steering player's game, so on its own it shows the dust to that player alone.
