@@ -132,9 +132,16 @@ On `my_character`'s root object: **Player Input** for the first column, **Charac
 | Third-person action | **Orient To Movement (Third Person)** on | **Turn Rate**, with **Turn Rate** 720 in **Character Movement Settings** | Always faces where it runs, turning fast. The camera turns freely round a standing body | The `locomotion` blend space, forward only |
 | Strafing shooter | **Orient To Movement (Third Person)** off | **Leashed To Look**, **Leash** 0 | Always faces where the camera looks, standing or moving. **A** steps sideways | The 8-way blend space, see [8-Way Locomotion](../../animation/blend-spaces/index.md#_8-way-locomotion) |
 
-<!-- media: video, turning-styles, in game in third person wearing my_character, about 30 s in three parts with a caption each: (1) Orient To Movement on + Turn Rate 720: walk a circle, the body faces the way it goes; (2) Orient To Movement off + Leashed To Look 0: hold A, the body steps sideways facing the camera, the 8-way walk_* blend space playing walk_left; (3) Leashed To Look 50: stand still and turn the camera slowly, the body stays until the camera is 50° away, then is dragged round -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/turning-styles.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/turning-styles.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/turning-styles.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/turning-styles.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The three feels with the camera held still: <b>Orient To Movement</b> on and <b>Turn Rate</b> 720, the body turns to face each way it walks; off with <b>Leash</b> 0, it keeps facing ahead and steps sideways and back; <b>Leash</b> 50, the camera turned 140° drags the body round to 90°.</figcaption>
+</figure>
 
-<!-- check: verify in game that each of the three settings above feels as described, and how close Minecraft's leash comes to a vanilla player's body -->
+<!-- check: how close Minecraft's leash comes to a vanilla player's body was not compared in game; the three feels above were seen as described -->
 
 ## Watching It
 

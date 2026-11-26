@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.167
+my_first_entity worn as Skin: Minecraft moves the body. F3 + E lists no Character Movement.
+
+00:00:06.167 --> 00:00:10.867
+/es status: worn as skin, and no line saying it drives the body.
+
+00:00:10.867 --> 00:00:19.167
+my_character worn as Replace: its Character Movement moves the body, and F3 + E shows its lines.
+
+00:00:19.167 --> 00:00:24.367
+/es status: worn as replace, its mover character_movement, and driving this entity: true.

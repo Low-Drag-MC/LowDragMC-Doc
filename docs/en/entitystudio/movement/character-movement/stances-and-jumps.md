@@ -38,11 +38,10 @@ Under normal gravity, stepped a tick at a time as the movement does it:
 | 11 | 2.17 blocks | Two blocks |
 | 12 | 2.56 blocks | Two blocks and a half |
 
-<!-- check: heights worked out from the falling mode's tick stepping (8.4 → 1.32); confirm 11 clears a two-block wall in game -->
 
 The height goes roughly with the square of the speed: twice the height takes about 1.4 times the speed.
 
-What else changes it while the game runs: a **Scaled Speed Modifier**'s **Jump Scale**, and the body's `es:jump_height_scale` attribute. Minecraft's Jump Boost effect is not read by this jump. <!-- check: issue 94, verify in game -->
+What else changes it while the game runs: a **Scaled Speed Modifier**'s **Jump Scale**, and the body's `es:jump_height_scale` attribute. Minecraft's Jump Boost effect is not read by this jump: under Jump Boost V the body still rises about 1.3 blocks.
 
 ### Double Jump
 
@@ -58,8 +57,14 @@ Set **Air Jumps** on Character Movement to 1. Then:
 
 It needs **Handle Jump** on. Both sides make the jumps from the same request, so a player's double jump is predicted with no delay.
 
-<!-- media: video, double-jump, in game, about 15 s: my_character with Air Jumps 1 walks to the two-block platform on the show ground, jumps once and falls short, then jumps and presses Space again at the top: lands on the platform; then walks off its edge and jumps once in the air -->
-<!-- check: verify in game that a double jump pressed at the top clears the two-block platform -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/double-jump.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/double-jump.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/double-jump.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/double-jump.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><b>Air Jumps</b> 1: one jump falls short of a platform two blocks high, a second press at the top clears it, and walking off its far edge leaves the jump in the air to use.</figcaption>
+</figure>
 
 ### When Jump Does Something Else
 
@@ -96,7 +101,7 @@ Minecraft's own flags follow: the body is shown sneaking to every player, and wh
 | Box | The **Body Shape**'s prone row: 0.6 high, eyes at 0.4. Through a gap one block high |
 | Pose | Minecraft's swimming pose, out of water: the crawl |
 | A sprint | Cannot start while prone; one already going goes on |
-| The animation | No ready-made node: **Has Gameplay Tag** `mover.stance.is_prone`. With the **Vanilla Player** Java Update, a prone body is its **Crawl** state (`Base` 9), see [Java Updates](../../animation/animation-blueprint/java-updates.md#vanilla-player) <!-- check: verify Vanilla Player shows Crawl for a prone body worn as Replace --> |
+| The animation | No ready-made node: **Has Gameplay Tag** `mover.stance.is_prone`. With the **Vanilla Player** Java Update, a prone body is its **Crawl** state (`Base` 9), see [Java Updates](../../animation/animation-blueprint/java-updates.md#vanilla-player) |
 
 **Default Controls** binds nothing to it. Add a key of your own:
 
@@ -109,11 +114,17 @@ Minecraft's own flags follow: the body is shown sneaking to every player, and wh
 
 Save, **Play as Player**, and hold C at the one-block gap on the show ground.
 
-<!-- media: video, prone, in game with F3+B showing the box, about 25 s: walk to the one-block-high gap → hold C: the box drops to 0.6 → crawl through → let go of C inside: there is a block overhead, so the box stays low → crawl out the other side: the body stands up -->
-<!-- check: verify the prone example in game: holding C for 0.3 s drops the box to 0.6 and the body crawls through the one-block gap -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/prone.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/prone.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/prone.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/prone.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>With <b>F3 + B</b> showing the box: C held, the box drops to 0.6 and the body crawls under a beam one block high; let go of C beneath it, the box stays low until the body is out the other side.</figcaption>
+</figure>
 
 ::: warning Let go under a ceiling
-With no room above, the box and the pose stay low until there is room to stand. The speed and the stance tag do not wait: they follow the key at once, so a body that lets go of **Prone** in a low tunnel moves at walking speed in the prone box, and `mover.stance.is_prone` reads false. The same holds for **Crouch** under a ceiling lower than 1.8: walking speed in the crouch box, **Is Crouching** false. <!-- check: verify in game; the code holds only the box and pose (BodyShapes.settle) -->
+With no room above, the box and the pose stay low until there is room to stand. The speed and the stance tag do not wait: they follow the key at once, so a body that lets go of **Prone** in a low tunnel moves at walking speed in the prone box, and `mover.stance.is_prone` reads false. The same holds for **Crouch** under a ceiling lower than 1.8: walking speed in the crouch box, **Is Crouching** false. <!-- check: seen in game for Prone (walking speed, prone box, tag false); the Crouch half not yet tried -->
 :::
 
 ## Sprint
@@ -159,7 +170,7 @@ Minecraft's own double tap of jump, and its fly-up and fly-down keys, are off fo
 A body put in Flying by the game (**Queue Next Mode**, **Starting Mode**) flies with no permission and no toggle, until something asks for another mode. See [Flying](./modes.md#flying).
 
 ::: warning Shift is Crouch and Descend
-`my_character` writes **Crouch** and **Descend** from the same key. Flying down, the body also holds the crouch: its crouch box, **Is Crouching**, and Minecraft's sneaking pose, for as long as Shift is down. <!-- check: verify in game whether a flying body holding Crouch takes the crouch box; the code does not exclude flight (CharacterMovementComponent.requestedStance) --> In water the swimming box wins, but the crouch tag is still held: an animation should ask for the mode first (**Is Swimming**, **Is Flying**) and the stance second.
+`my_character` writes **Crouch** and **Descend** from the same key. Flying down, the body also holds the crouch: its crouch box, **Is Crouching**, and Minecraft's sneaking pose, for as long as Shift is down. In water the swimming box wins, but the crouch tag is still held: an animation should ask for the mode first (**Is Swimming**, **Is Flying**) and the stance second.
 :::
 
 ## Up and Down in Water

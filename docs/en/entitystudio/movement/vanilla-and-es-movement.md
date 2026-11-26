@@ -2,7 +2,14 @@
 
 A prefab is worn either over Minecraft's movement or in place of it. This page helps you pick one for your character, and lists what stays as in Minecraft once ES moves a player, and what does not.
 
-<!-- media: video, vanilla-vs-es, in game, about 30 s: the same stretch of the show ground walked twice with F3+E on; first wearing my_first_entity as Skin (the card lists no Character Movement); then my_character as Replace, the card now with its Character Movement lines; end on /es status for each -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/vanilla-vs-es.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/vanilla-vs-es.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/vanilla-vs-es.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/vanilla-vs-es.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The same stairs climbed twice with <b>F3 + E</b> on: <code>my_first_entity</code> worn as Skin, whose card has no Character Movement, then <code>my_character</code> worn as Replace, whose Character Movement card appears on the right; <code>/es status</code> after each.</figcaption>
+</figure>
 
 ## Three Ways to Wear It
 
@@ -52,10 +59,9 @@ Once ES moves a player, these behave as a player in Minecraft does:
 | Fireworks, currents, blows | Decided by the server and put on your movement a moment later, on the same tick on both sides, so there is no correction. A rocket's boost or a current is felt slightly late. Bubble columns and slime blocks, met during the body's own move, act at once | Only the server has the world as it is; a push your game worked out from what it sees would be one the server never made |
 | Facing | In third person the body turns to face the way it walks (**Orient To Movement (Third Person)** on **Player Input**); in first person it faces where you look | Set on **Player Input**, see [Turning](./character-movement/turning.md) |
 | Ice and slippery blocks | Slippery by ES's own grip rule: the body takes longer to speed up and to stop, close to Minecraft's feel without matching it tick for tick | |
-| Jump Boost | A Jump Boost potion may not raise the jump: the body leaves the ground at **Jump Speed**, 8.4 blocks a second <!-- check: issue 94, verify in game --> | |
+| Jump Boost | A Jump Boost potion does not raise the jump: the body leaves the ground at **Jump Speed**, 8.4 blocks a second, and rises about 1.3 blocks with the effect or without it | The jump's height is **Jump Speed**'s, see [How High](./character-movement/stances-and-jumps.md#how-high) |
 | Where you are | Your game moves you at once, the server moves you too from the same keys, and its answer wins: your game no longer reports a position of its own. Where they disagree you are corrected | See [Two Sides](./index.md#two-sides) |
 
-<!-- check: verify in game: a player in water at least 0.6 deep swims in the lying pose with the 0.6 box (Swim Depth 0.6, mode tag mover.is_swimming → Stance.SWIMMING → Pose.SWIMMING, Body Shape row for mover.is_swimming) -->
 
 ::: tip Fly in creative
 A prefab worn as **Replace** with no **Toggle Flight** entry cannot fly, even in creative. If your character should not fly, that is all it takes; if it should, see [Your First Character](./first-character.md#_3-write-the-controls).
@@ -71,7 +77,7 @@ A prefab worn as **Replace** with no **Toggle Flight** entry cannot fly, even in
 
 ## Who Is Moving This Body
 
-<!-- media: still, es-status, the chat after /es status while wearing my_character as Replace: the mount line 'body' replace -> es:my_character, the object and component counts, the mover line naming character_movement with its mode and speed and the producer player_input, the facing line, and driving this entity: true -->
+<figure><img src="/assets/entitystudio/movement/es-status.webp" alt="The chat after /es status wearing my_character as Replace: 'body' replace -> es:my_character, 29 objects and 10 components, mover character_movement (es:walking, 0.00 b/s), producer player_input, facing body 0.0, look 0.0, facing the travel, driving this entity: true"><figcaption><code>/es status</code> wearing <code>my_character</code> as Replace: its mover, what steers it, which way it faces, and <code>driving this entity: true</code>.</figcaption></figure>
 
 | Ask | Shows |
 | --- | --- |

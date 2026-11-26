@@ -25,7 +25,14 @@ A platform is looked for only under a body standing on something, along the body
 
 With **Rigid Bodies** set to **Physics backend (a rigid body)**, the physics carries the body instead, and it has no platform of its own as far as the nodes below are concerned, see [Rigid Bodies](./rigid-bodies.md).
 
-<!-- media: video, moving-platform, in game about 20 s: my_character stands on top of a boat drifting down a water channel and is carried with it; the boat turns a bend and the body turns with it; the player jumps off sideways and keeps the boat's speed in the air before landing on the bank -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/moving-platform.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/moving-platform.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/moving-platform.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/moving-platform.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_character</code> standing on a boat that moves along a channel: carried with it, turned with it at the bend, and still moving with it in the air after a jump to the bank.</figcaption>
+</figure>
 
 ### The Settings
 
@@ -40,7 +47,8 @@ With **Rigid Bodies** set to **Physics backend (a rigid body)**, the physics car
 
 Nothing to add to `my_character`. Put a boat on a stream of flowing water, stand on top of it and let it drift: the body goes with it and turns with it at the bends. Jump off to the side, and the body flies on at the boat's speed.
 
-<!-- check: verify in game that a boat drifting on flowing water carries and turns a player wearing my_character standing on it, and that the jump off keeps the boat's speed -->
+<!-- check: carrying, turning and the jump off were seen in game with a boat moved along a still channel (a boat drifting on flowing water was not tried). Seen too: a body pushed by a key since it boarded does not turn with the boat, Finish Turns keeps it on the last pushed way in world space (OrientationPolicy.lastAffirmative); reported, page text to follow the fix -->
+
 
 ### In Scripts
 

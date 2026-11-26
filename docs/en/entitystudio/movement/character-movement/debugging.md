@@ -20,7 +20,13 @@ The debugger and **F3 + E** need a singleplayer world or operator permission; wi
 2. Unfold your body down to the object that carries **Character Movement** (on `my_character`, the root object).
 3. Double-click **Character Movement**. Its tab shows the **Mover** section, then the **Character Mover** section.
 
-<!-- media: video, movement-debugger, about 25 s with the /es debugger window beside the game: select your own body, double-click Character Movement; walk (Motion's speed climbs to 4.32, Input shows the push), jump (Mode changes to es:falling, from es:walking, then back), step into water (Mode es:swimming, World shows the fluid line) -->
+The debugger is a window of its own beside the game. Its **Character Movement** tab at three moments:
+
+<figure><img src="/assets/entitystudio/movement/movement-debugger-walk.webp" alt="The debugger's Character Movement tab while walking: Mode es:walking, Motion speed 4.32 max 4.32, Input move 0.00, 0.00, 1.00 directional intent, held look, tapped"><figcaption>Walking: <code>speed 4.32</code>, the top speed reached, and the push under <b>Input</b>.</figcaption></figure>
+
+<figure><img src="/assets/entitystudio/movement/movement-debugger-jump.webp" alt="The debugger's Character Movement tab mid-jump: Mode es:falling, from es:walking 5 ticks ago [requested], the leave-by rules of falling"><figcaption>A jump: <code>Mode es:falling</code>, <code>from es:walking</code>, and the rules that may take it out of falling.</figcaption></figure>
+
+<figure><img src="/assets/entitystudio/movement/movement-debugger-swim.webp" alt="The debugger's Character Movement tab in water: Mode es:swimming, stance swimming, box mover.is_swimming, the fluid line with eyes under"><figcaption>In a pool: <code>Mode es:swimming</code>, the swimming box, and the <code>fluid</code> line under <b>World</b>.</figcaption></figure>
 
 ::: info English text and ids
 The lines of the **Mover**, **Character Mover** and **Player Input** sections are English whatever the game's language (only the section titles are translated), and they name modes, rules, moves and tags by their ids (`es:walking`, `es:leave_ground`), not by the names the Inspector shows (**Walking**, **Leave Ground**).
@@ -115,7 +121,7 @@ The rows behind these are on [The Character Movement Component](./component.md) 
 
 Hold **F3** and press **E**. The **Mover** and **Character Mover** lines appear on a card at the right of the screen, for the body you are and the one under your crosshair; **Player Input** gives a summary line and the actions firing. See [F3 + E](../../editor/debugger.md#f3-e).
 
-<!-- media: still, movement-f3e, in game wearing my_character mid-jump with F3 + E on: the right-hand card with Mode es:falling, from es:walking, the Motion lines, the World block and the Character line airborne, falling -->
+<figure><img src="/assets/entitystudio/movement/movement-f3e.webp" alt="Mid-jump wearing my_character with F3 + E on: the right-hand card reads Mode es:falling, from es:walking, the Motion and World lines, the tags mover.is_in_air and mover.is_falling, and Character airborne, falling"><figcaption>Mid-jump with <b>F3 + E</b>: the Character Movement card on the right, <code>Mode es:falling</code>, <code>from es:walking</code>, and <code>Character airborne, falling</code>.</figcaption></figure>
 
 ## Corrections
 

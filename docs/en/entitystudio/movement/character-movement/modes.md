@@ -2,7 +2,14 @@
 
 A **movement mode** is one way a body moves, with its own physics: walking on a floor, falling under gravity, swimming. Character Movement has six, and **rules** (the **Transitions** in the Inspector) that move a body between them. This page covers each mode, the ten rules and the order they are asked in, and how a script changes the mode.
 
-<!-- media: video, modes-tour, in game, about 45 s, my_character with a recording-only Animation Blueprint that switches clip by mode, the F3+E card open on the right so its Mode line follows along: walk → walk off a step (Falling) → land (Walking) → climb the ladder (Climbing) → jump into the pool (Swimming) → swim to the bank and climb out → switch to creative, double-tap Space (Flying) → switch to survival, put on an elytra, jump off the tower and open it (Gliding) -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/modes-tour.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/modes-tour.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/modes-tour.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/modes-tour.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>All six modes in one walk, with <b>F3 + E</b> on: the card at the right reads the mode as it changes. Off a ledge, up a ladder, into a pool and out at its bank, creative flight up to a tower, and off the tower on an elytra.</figcaption>
+</figure>
 
 ## The Six Modes
 
@@ -88,7 +95,7 @@ A body with no **Toggle Flight** wired in its script cannot fly: Minecraft's own
 
 | | |
 | --- | --- |
-| Enters | When Minecraft's elytra flag is on (**Enter Glide**). Minecraft opens the elytra, keeps it open and spends its durability, as for any player <!-- check: verify in game that pressing jump in mid-air with an elytra on opens it for a body worn as Replace --> |
+| Enters | When Minecraft's elytra flag is on (**Enter Glide**). Minecraft opens the elytra, keeps it open and spends its durability, as for any player: **Jump** pressed in the air with one on opens it |
 | Steering | The look alone, as Minecraft's elytra: the movement keys do nothing |
 | The flight | Minecraft's elytra, term for term: gravity scaled by how level the body is (a quarter of it in level flight, all of it in a dive), sinking turned into speed, speed spent on climbing, the velocity swung toward the look |
 | Pitch | The body really tilts with the look, turned at **Turn Rate**: the only shipped mode that tilts it. It is levelled again on the way out |

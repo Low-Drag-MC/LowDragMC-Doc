@@ -140,10 +140,8 @@ Left on **Auto**, **Play as Player** would wear this prefab as Replace too, beca
 4. Press **Stop**. The game mode goes back as it was.
 
 ::: tip `my_anim` keeps working
-`my_anim`'s **Vanilla Player** Java Update reads where the body went each tick and Minecraft's sneaking, swimming, sprinting and flying flags, and ES writes those flags back every tick, so the blueprint animates the same as it did worn as Skin. To read ES's movement directly instead (speed, direction, **Is Falling**), see [Example: Speed, Direction and Falling](../animation/animation-blueprint/event-graph.md#example-speed-direction-and-falling).
+`my_anim`'s **Vanilla Player** Java Update reads where the body went each tick and Minecraft's sneaking, swimming, sprinting and flying flags, and ES writes those flags back every tick, so the blueprint animates the same as it did worn as Skin. `my_anim` itself only stands and walks by `Speed`: crouching, jumping and flying play that same walk until its graph also switches on `Base`, which already says which of them the body is doing, see [Base](../animation/animation-blueprint/java-updates.md#base). To read ES's movement directly instead (speed, direction, **Is Falling**), see [Example: Speed, Direction and Falling](../animation/animation-blueprint/event-graph.md#example-speed-direction-and-falling).
 :::
-
-<!-- check: verify before recording: my_anim with the Vanilla Player Java Update animates walk, sprint, crouch, jump and flight on my_character worn as Replace -->
 
 | Something is off | Look at |
 | --- | --- |

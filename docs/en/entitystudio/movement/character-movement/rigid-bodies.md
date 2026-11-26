@@ -10,7 +10,14 @@ Crates, planks, lids and ragdolls are bodies of the world's physics: prefabs wit
 | **Pushes (as a vanilla entity)** | Pushes them with its box, as a Minecraft mob does, and its weight presses on the one it stands on | Slide when walked into; a plank tips under it | Each side has its own physics. A body only the server moves (an AI, a boss) pushes as a mob does; a player's body is corrected wherever a push comes out otherwise on the server | Mobs and bosses that should shove props aside |
 | **Physics backend (a rigid body)** | Is a rigid body itself, moved by the physics | Pushed, weighed down, kicked off when it jumps from them | The player's game works out the body and the bodies round it ahead of the server, and runs the physics again where the server disagrees | A player who should push crates, rock planks and feel the props under their feet |
 
-<!-- media: video, rigid-bodies, in game about 30 s, my_character in front of three crate prefabs and a plank laid across a block: Walls, walk into a crate and stop; switch to Pushes, walk on and the crate slides ahead; switch to Physics backend, the crate is knocked over; walk up onto the plank, which tips under the body -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/rigid-bodies.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/rigid-bodies.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/rigid-bodies.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/rigid-bodies.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>One crate each: <b>Walls</b> stops the body; <b>Pushes</b> slides the crate ahead (on the player's own game it moves as the server moves it, a moment late, so the body first seems to walk into it); <b>Physics backend</b>, at a run, shoves it away.</figcaption>
+</figure>
 
 ## How the Physics Backend Moves a Body
 
@@ -49,9 +56,9 @@ A crate: a prefab with a **Rigid Body** on its root object and a box **Collider*
 1. Put three crates in front of you, and a plank across a block.
 2. Wearing `my_character`, walk into a crate: it stops you.
 3. In `my_character`'s **Character Movement**, set **Rigid Bodies** to **Pushes (as a vanilla entity)**, save, run `/es reload` (see [After You Change a Prefab](../../prefabs/in-the-world.md#after-you-change-a-prefab)), and walk into a crate again: it slides ahead of you.
-4. Set **Physics backend (a rigid body)**, save, `/es reload`, and run into one: it tips over. Walk onto the plank: it rocks under your weight.
+4. Set **Physics backend (a rigid body)**, save, `/es reload`, and run into one: it is shoved away. Walk onto the plank: it rocks under your weight.
 
-<!-- check: verify in game the three steps above, and whether a crate whose collider keeps Can Character Step Up On at Yes is stepped onto rather than pushed with Pushes -->
+<!-- check: the crates of steps 2 to 4 were seen in game; the plank rocking was not (seen from behind, walking up it showed no clear tip), nor a low crate with Can Character Step Up On at Yes under Pushes -->
 
 Also in a [simulation](../../editor/simulation.md): save, and it reloads at once.
 

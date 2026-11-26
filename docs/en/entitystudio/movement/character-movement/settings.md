@@ -111,7 +111,7 @@ To lock a body for a while from a script, queue a **Plane Constraint Modifier** 
 | --- | --- | --- |
 | **Walk Speed** | **Scaled Speed Modifier** (**Speed Scale**), **Speed Cap Modifier**; the body's `es:move_speed` attribute | The Speed and Slowness effects; soul sand and honey underfoot (0.4) |
 | **Acceleration**, **Braking** | **Scaled Speed Modifier** (**Acceleration Scale**); `es:move_speed` | Ice and other slippery blocks, on the ground |
-| **Jump Speed** | **Scaled Speed Modifier** (**Jump Scale**); the body's `es:jump_height_scale` attribute | Minecraft's Jump Boost effect and jump strength attribute are not read <!-- check: issue 94, verify in game --> |
+| **Jump Speed** | **Scaled Speed Modifier** (**Jump Scale**); the body's `es:jump_height_scale` attribute | Minecraft's Jump Boost effect and jump strength attribute are not read |
 | **Swim Speed** | **Speed Scale**, **Speed Cap Modifier** | Dolphin's Grace, Depth Strider, sprinting under water; **Lava Factor** in lava |
 | **Swim Up/Down Speed** | **Speed Scale** | **Lava Factor** in lava |
 | **Flight Speed** | **Speed Scale**, **Speed Cap Modifier** | Not the Speed effect |
@@ -129,13 +129,22 @@ Soul sand and honey underfoot slow every mode but Gliding to 0.4 of its speed. T
 | --- | --- |
 | The prefab, in the Inspector | Every body built from it, on every side. The usual way |
 | A [variant](../../prefabs/nested-prefabs.md#variants) | Single numbers for one kind of body; the rest follow the parent |
-| The Simulation's **Runtime** tab | That running copy only. For a body a player steers, a change on **This Client** alone or **Server** alone makes the two disagree, and the player is corrected. See [Runtime](../../editor/simulation.md#runtime) |
+| The Simulation's **Runtime** tab | That running copy only. For a body a player steers, make the same change on **Server** and on **This Client** (the choice at the top of **Runtime**): then both sides walk by it and nothing is corrected. A change on one alone makes the two disagree, and the player is corrected. See [Runtime](../../editor/simulation.md#runtime) |
 | The prefab, while simulating | Saved, it rebuilds everything made from it at once, see [Changing the Prefab While It Runs](../../editor/simulation.md#changing-the-prefab-while-it-runs) |
 | During play | A modifier: settings are never sent or rolled back, a modifier is |
 | From Java | `settings()`, see [Settings and Rows](../java/movement.md#settings-and-rows) |
 
-<!-- media: video, settings-live, the editor while simulating, about 20 s: Play as Player, walk back and forth → in Runtime select my_character's Character Movement, set Acceleration 55 → 10 → walk again: the body starts and stops slowly → set it back to 55 -->
-<!-- check: verify that editing Acceleration on the running copy in the Runtime tab changes the steering player's walk without corrections (or whether it has to be changed on both This Client and Server, or saved into the prefab instead) -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/movement/settings-live.webp" style="width: 100%">
+<source src="/assets/entitystudio/movement/settings-live.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/movement/settings-live.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/movement/settings-live.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Simulating <code>my_character</code>: <b>Acceleration</b> set from 55 to 2 on the <b>Server</b> copy and then on <b>This Client</b> in <b>Runtime</b>, and the walk now takes two seconds to get going. Stopping is <b>Braking</b>'s, so it stays quick. <b>Stop</b> drops the change: the prefab still says 55.</figcaption>
+</figure>
+
+<!-- check: a change on one copy alone was not tried in game; the line above about corrections for it is from the code -->
+
 
 ## Recipes
 
