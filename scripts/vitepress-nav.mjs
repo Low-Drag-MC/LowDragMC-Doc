@@ -5,7 +5,8 @@ export const DEFAULT_MODS = [
   ['ldlib', 'LDLib'],
   ['ldlib2', 'LDLib2'],
   ['multiblocked2', 'Multiblocked2'],
-  ['photon2', 'Photon2']
+  ['photon2', 'Photon2'],
+  ['minebox3d', 'MineBox3D']
 ];
 
 export function parsePagesFile(content) {

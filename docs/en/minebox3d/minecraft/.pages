@@ -1,0 +1,7 @@
+title: Minecraft Integration
+nav:
+  - index.md
+  - terrain.md
+  - entities.md
+  - sync.md
+  - debugging.md

@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.267 --> 00:00:07.400
+Boxes, balls and capsules land on each block's real collision shape
+
+00:00:07.400 --> 00:00:14.533
+Simulated on the server, sent to every client nearby

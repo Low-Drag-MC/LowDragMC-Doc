@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:08.033
+A block changes, and the bodies on it know at once
+
+00:00:08.033 --> 00:00:11.800
+PhysicsWorld.explode pushes every body in reach
+
+00:00:11.800 --> 00:00:15.933
+Blocks placed into bodies push them out

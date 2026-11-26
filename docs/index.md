@@ -26,4 +26,7 @@ features:
   - title: Multiblocked2
     details: Multiblock and KubeJS integration references.
     link: /en/multiblocked2/
+  - title: MineBox3D
+    details: Box3D rigid-body physics for Minecraft, with the world's terrain and entities in the simulation.
+    link: /en/minebox3d/
 ---

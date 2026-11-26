@@ -22,7 +22,8 @@ We are dedicated to developing **creative mods** that offer **customization capa
 2. [**LDLib2 (1.21+)**](ldlib2/index.md)
 3. [**Multiblocked & Multiblocked2**](multiblocked2/index.md)
 4. [**Photon & Photon2**](photon2/index.md)
-5. **Shimmer**  
+5. [**MineBox3D**](minebox3d/index.md)
+6. **Shimmer**  
 
 If you encounter any issues, feel free to **submit an issue**.  
 

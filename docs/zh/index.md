@@ -22,7 +22,8 @@ LowDragMC 并非一个活跃的团队，而是各种有趣模组项目的集合�
 2. [**LDLib2 (1.21+)**](ldlib2/index.md)
 3. [**Multiblocked & Multiblocked2**](multiblocked2/index.md)
 4. [**Photon & Photon2**](photon2/index.md)
-5. **Shimmer**
+5. [**MineBox3D**](minebox3d/index.md)
+6. **Shimmer**
 
 如果你遇到任何问题，欢迎**提交 issue**。
 

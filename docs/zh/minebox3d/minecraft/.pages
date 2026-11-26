@@ -1,0 +1,7 @@
+title: Minecraft 接入
+nav:
+  - index.md
+  - terrain.md
+  - entities.md
+  - sync.md
+  - debugging.md

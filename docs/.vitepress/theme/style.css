@@ -271,3 +271,16 @@
     padding: 12px;
   }
 }
+
+/* An image drawn for one colour scheme (a chart): the other scheme's copy is hidden. */
+.vp-doc img.only-dark {
+  display: none;
+}
+
+.dark .vp-doc img.only-light {
+  display: none;
+}
+
+.dark .vp-doc img.only-dark {
+  display: block;
+}
