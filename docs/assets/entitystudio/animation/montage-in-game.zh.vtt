@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:04.233
+my_anim：Locomotion 状态机，接一个 Slot（DefaultSlot），再到 Output Pose。
+
+00:00:04.233 --> 00:00:24.200
+用 Skin 穿上走起来，swing 在 DefaultSlot 上播放：整个身体都去挥砍，腿在挥砍时停下。
+
+00:00:24.200 --> 00:00:33.500
+换成上半身插槽：locomotion 缓存起来，Slot UpperBody 放在 Layered Blend Per Bone 下，从 spine 往上。
+
+00:00:33.500 --> 00:00:53.467
+同一个挥砍放到 UpperBody 插槽上：手臂挥砍，腿继续走。

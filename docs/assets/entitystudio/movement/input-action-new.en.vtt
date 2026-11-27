@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:18.233
+Resources, Input, Input Action, the global folder: right-click, Add a New Resource, and rename it my_prone.
+
+00:00:18.233 --> 00:00:21.600
+Double-click it: it opens in a tab of its own.
+
+00:00:21.600 --> 00:00:26.567
+Triggers: open it and click +. A Pressed row appears.
+
+00:00:26.567 --> 00:00:35.167
+Open its Type menu and pick Hold, then set Hold Time to 0.3.
+
+00:00:35.167 --> 00:00:42.467
+The tab's title shows *, the status Unsaved changes. Save: the status reads Saved.

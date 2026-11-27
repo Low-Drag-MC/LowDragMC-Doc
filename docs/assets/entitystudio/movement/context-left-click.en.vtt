@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.067
+Third person, my_combat live: a left click presses Attack, and the block stays.
+
+00:00:05.067 --> 00:00:09.700
+F5 to first person: my_combat is off, and the left click breaks the block.

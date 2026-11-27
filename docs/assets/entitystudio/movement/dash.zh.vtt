@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:01.800 --> 00:00:06.500
+my_dash 的入口：当场 Play Montage 播放 dash，带上它自己的预测键；Call Server RPC dash 把这个 Key 发出去。
+
+00:00:06.500 --> 00:00:10.700
+Server RPC dash：播放同一个蒙太奇，Prediction Key 用发来的 Key。
+
+00:00:10.700 --> 00:00:17.533
+On Root Motion，Event name 为 dash：Set Root Motion 写出每个 tick 的位移，每秒向前（−Z）10 格，不转向。
+
+00:00:18.533 --> 00:00:24.233
+在游戏里按 V：身体当场向前冲出两格半，然后停下。
+
+00:00:24.233 --> 00:00:28.933
+再按 V，朝着墙：冲到墙就停下。

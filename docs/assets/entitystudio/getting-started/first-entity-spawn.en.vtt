@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:10.867
+Close the editor with File, Exit. In the game, run /es spawn es:my_first_entity.
+
+00:00:10.867 --> 00:00:13.600
+It appears a few blocks in front of you, facing the way you face.
+
+00:00:13.600 --> 00:00:17.733
+From the front: your entity, walking on the spot.

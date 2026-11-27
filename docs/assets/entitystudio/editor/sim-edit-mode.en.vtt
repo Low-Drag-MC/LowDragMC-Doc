@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.000
+Alt+E: Edit Mode. The camera leaves the player; click a body in the picture to select it.
+
+00:00:07.000 --> 00:00:11.367
+The Runtime pane lists everything in the running world; the Inspector shows the body as it is now.
+
+00:00:11.367 --> 00:00:21.833
+Drag the handles to move it. End puts it back on the floor; F frames it.
+
+00:00:21.833 --> 00:00:24.567
+Alt+E again goes back to the player.

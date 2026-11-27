@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:07.400
+A sword of its own: a new prefab with nothing in it. Name its root sword.
+
+00:00:07.400 --> 00:00:18.267
+Add Component, search item, and double-click Item Renderer: it draws a Minecraft item.
+
+00:00:18.267 --> 00:00:27.533
+Pick the item: type to search, click it.
+
+00:00:27.533 --> 00:00:33.133
+Display Context Held draws it the way a hand holds it.
+
+00:00:33.133 --> 00:00:43.533
+Save it as sword.

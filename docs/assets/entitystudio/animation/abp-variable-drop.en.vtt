@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.933
+Drag a variable onto the Anim Graph: a getter.
+
+00:00:04.933 --> 00:00:15.033
+Onto the Event Graph, it asks whether to get or set it.

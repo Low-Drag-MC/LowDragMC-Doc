@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.333
+Select an object. W, E and R pick the tool: move, rotate, scale.
+
+00:00:04.333 --> 00:00:09.100
+Drag an arrow to move it. The handle shows how far.
+
+00:00:09.100 --> 00:00:14.167
+E: drag a ring to rotate.
+
+00:00:14.167 --> 00:00:19.233
+R: drag a handle to scale.
+
+00:00:19.233 --> 00:00:25.867
+X switches the handles between the world's axes and the object's own. Q hides them.

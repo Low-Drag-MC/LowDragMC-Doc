@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:08.600
+On a copy of walk_forward: the playhead to frame 6, + on Sync Markers, and name it RightFoot.
+
+00:00:08.600 --> 00:00:13.633
+Double-click the lane at frame 18 for another, and name it LeftFoot.
+
+00:00:13.633 --> 00:00:19.533
+Hover a marker to read its name and time.
+
+00:00:19.533 --> 00:00:27.333
+Drag LeftFoot one frame later, then Ctrl+Z: the move is undone.

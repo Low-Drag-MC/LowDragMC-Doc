@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.567 --> 00:00:11.600
+Orient To Movement on, Turn Rate 720: W, D, S, A in turn; the body turns to face the way it walks.
+
+00:00:11.600 --> 00:00:22.733
+Orient To Movement off, Turn Generator Leashed To Look, Leash 0: A, S, D; the body keeps facing where the camera looks.
+
+00:00:22.733 --> 00:00:36.233
+Leashed To Look, Leash 50: turn the camera slowly; the body waits until it is 50° away, then is dragged round.

@@ -1,0 +1,12 @@
+title: Anim Graph
+nav:
+  - index.md
+  - playing-clips-and-blend-spaces.md
+  - blending.md
+  - state-machines.md
+  - skeletal-controls.md
+  - ik.md
+  - feet-and-warping.md
+  - physics-nodes.md
+  - control-rig-node.md
+  - node-reference.md

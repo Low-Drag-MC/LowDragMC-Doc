@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:11.633
+Orient To Movement 打开，Turn Rate 720：依次按 W、D、S、A，身体转向它走的方向。
+
+00:00:11.633 --> 00:00:22.767
+关掉 Orient To Movement，Turn Generator 选 Leashed To Look、Leash 0：按 A、S、D，身体一直朝着镜头看的方向。
+
+00:00:22.767 --> 00:00:36.267
+Leashed To Look、Leash 50：慢慢转镜头；身体先不动，差到 50° 才被拖着转。

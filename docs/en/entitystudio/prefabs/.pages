@@ -1,0 +1,9 @@
+title: Entities and Prefabs
+nav:
+  - index.md
+  - objects-and-components.md
+  - nested-prefabs.md
+  - in-the-world.md
+  - scenes.md
+  - built-in-player.md
+  - components.md

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:08.267
+Each kind of asset has a page in Resources: Source Model, Skeleton, Mesh, Material…
+
+00:00:08.267 --> 00:00:13.033
+Animation, Physics, Input and the rest are groups: click one, then pick a page in it.
+
+00:00:13.033 --> 00:00:18.267
+On the left, the page's folders. built-in and registered come with ES and with Java code; global is yours; cache holds what imports made.
+
+00:00:18.267 --> 00:00:26.800
+Search by name. Select an asset: its file is shown at the bottom.

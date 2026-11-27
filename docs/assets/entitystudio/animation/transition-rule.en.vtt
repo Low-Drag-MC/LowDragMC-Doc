@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:21.600
+Double-click a transition's marker for its rule: here, Speed greater than 0.1.
+
+00:00:21.600 --> 00:00:43.800
+Back up to the state machine, and the same for the way back with Less.
+
+00:00:43.800 --> 00:01:04.100
+Back on the machine, change Speed in Preview Values: the states light up as the machine moves.

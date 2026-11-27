@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:51.600
+Look At turns one bone to face a point. In a new blueprint: idle, then Look At, then Output Pose.
+
+00:00:51.600 --> 00:01:11.933
+Bone to Modify: head. Its axis: the way the face points, (0, 0, -1), not in local space. Clamp 70, 0.2 s to swing.
+
+00:01:11.933 --> 00:01:20.033
+Look At Location: two blocks ahead, at eye height, (0, 1.6, -2).
+
+00:01:20.033 --> 00:01:48.800
+Now ahead and to its right, then behind it, past the clamp, then ahead again.

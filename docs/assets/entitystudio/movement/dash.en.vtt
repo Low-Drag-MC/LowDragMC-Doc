@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:01.767 --> 00:00:06.467
+my_dash's entry: Play Montage dash at once, under a key of its own; Call Server RPC dash sends that Key.
+
+00:00:06.467 --> 00:00:10.667
+The Server RPC dash: the same montage, its Prediction Key the Key it was sent.
+
+00:00:10.667 --> 00:00:17.500
+On Root Motion, Event name dash: Set Root Motion writes each tick's travel, 10 blocks a second forward (−Z), and no turn.
+
+00:00:18.500 --> 00:00:24.200
+In the game, V: the body dashes two and a half blocks at once, and stops.
+
+00:00:24.200 --> 00:00:28.900
+V again, toward the wall: the dash stops at the wall.

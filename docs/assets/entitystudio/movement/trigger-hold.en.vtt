@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.033
+Hold C: my_prone's Hold counts up to 0.30 s, triggers, and the body lies down.
+
+00:00:05.033 --> 00:00:07.733
+Let go: Completed, and the body stands up.
+
+00:00:07.733 --> 00:00:12.233
+Press C again and let go at 0.15 s: Canceled for a frame, and the body stays up.

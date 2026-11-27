@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.767
+Back in my_first_entity, search the Hierarchy for grip: the bones the hands hold things with.
+
+00:00:05.767 --> 00:00:11.367
+Drag the sword's file from the Assets tab onto grip_r. The sword is now nested in the prefab.
+
+00:00:11.367 --> 00:00:17.800
+And once more onto grip_l. Both are the same prefab: its rows are blue.

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:01.600
+W: my_character walks at full speed.
+
+00:00:01.600 --> 00:00:04.533
+Hold the right button: the server queues a Scaled Speed Modifier, 0.4, tagged my.aiming.
+
+00:00:04.533 --> 00:00:07.800
+Let go: the server cancels it by its tag, and the walk is back to full speed.

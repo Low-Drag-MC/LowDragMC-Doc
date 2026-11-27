@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:08.500
+In the Assets tab, right-click my_first_entity and pick Create Prefab Variant.
+
+00:00:08.500 --> 00:00:17.000
+Rename it my_character.esprefab: the name of a file is typed with its extension.
+
+00:00:17.000 --> 00:00:19.967
+Double-click it to open it.
+
+00:00:19.967 --> 00:00:24.033
+Asked whether to open it in a new window, Reject: it opens here.
+
+00:00:24.033 --> 00:00:27.600
+Select the root object.
+
+00:00:27.600 --> 00:00:36.433
+Add Component: type movement and double-click Character Movement.
+
+00:00:36.433 --> 00:00:44.167
+Then body: Body Shape.
+
+00:00:44.167 --> 00:00:53.267
+Then player input: Player Input.
+
+00:00:53.267 --> 00:01:00.100
+Player Input brings Input Context and Controller with it. The Input Context names Default Controls.

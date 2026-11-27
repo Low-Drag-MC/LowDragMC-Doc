@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:11.400
+Foot Placement and Leg IK after the blend space, both at Alpha 0: the feet keep the animation's height.
+
+00:00:11.400 --> 00:00:15.133
+Astride a slab: the right foot hangs in the air.
+
+00:00:15.133 --> 00:00:24.567
+Up the stairs, stopping halfway: the feet go into the steps.
+
+00:00:24.567 --> 00:00:37.767
+Alpha 1 on both, and Save.
+
+00:00:37.767 --> 00:00:42.000
+Astride the slab again: the right foot reaches down to the ground, and the hips drop to let it.
+
+00:00:42.000 --> 00:00:48.467
+Up the stairs, stopping halfway: each foot stands on its own step.

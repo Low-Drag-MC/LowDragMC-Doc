@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:09.333
+A Timed Photon FX trail on hand_r over the swing. Preview x0.25, the effect's Play Rate 0.25 to match. Attached 1: it moves with the hand.
+
+00:00:09.333 --> 00:00:15.167
+Attached as a Curve: 1 for the first half of the window, then 0.
+
+00:00:15.167 --> 00:00:23.867
+Play: halfway through, the trail is let go and stays in the air as the arm swings on.

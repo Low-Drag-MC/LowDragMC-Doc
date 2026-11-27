@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:09.700
+Play as Player: at Acceleration 55 the body is at full walking speed at once.
+
+00:00:09.700 --> 00:00:36.000
+Esc, the Runtime tab, the body's Character Movement: Acceleration 2 on the Server copy, then on This Client.
+
+00:00:36.000 --> 00:00:46.000
+Back in the picture: the body now takes two seconds to reach its walk. It still stops at once: that is Braking.
+
+00:00:46.000 --> 00:00:51.033
+Stop: the running copies go, and the prefab still says 55.

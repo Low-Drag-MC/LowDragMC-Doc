@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:16.667
+my_anim 调用它的 UpperBody 层，层里自己的内容是把 hold_right 叠在走路上。
+
+00:00:16.667 --> 00:00:33.333
+在预制体的 Animation Blueprint 组件上：展开 Layer Overlay，点 +，把 bow_anim 拖进去。
+
+00:00:33.333 --> 00:00:50.933
+保存，再玩一次：bow_anim 填上了这个层，腿还是 my_anim 在走。

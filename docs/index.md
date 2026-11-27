@@ -4,7 +4,7 @@ layout: home
 hero:
   name: LowDragMC
   text: Modding Wiki
-  tagline: Documentation for LDLib, LDLib2, Multiblocked2, Photon2, and related creative modding projects.
+  tagline: Documentation for EntityStudio, LDLib, LDLib2, Multiblocked2, Photon2, and related creative modding projects.
   image:
     src: /assets/icon.png
     alt: LowDragMC
@@ -17,6 +17,9 @@ hero:
       link: /zh/
 
 features:
+  - title: EntityStudio
+    details: Make custom entities in an in-game editor, from model import to animation, movement, abilities, and AI.
+    link: /en/entitystudio/
   - title: LDLib2
     details: Modern UI, editor, sync, configurable, and node graph toolkit documentation.
     link: /en/ldlib2/

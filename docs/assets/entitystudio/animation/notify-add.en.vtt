@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:15.700
+Notifies go on a clip you can edit: open walk_forward, and Make Copy.
+
+00:00:15.700 --> 00:00:22.367
++ on Notifies adds a track. Right-click it where a foot lands: Add Notify, New Notify.
+
+00:00:22.367 --> 00:00:28.967
+It fires each time playback passes it; the Event Graph's On Animation Notify hears it by name.

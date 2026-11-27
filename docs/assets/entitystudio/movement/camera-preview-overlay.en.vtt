@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.133
+Select follow_camera: its Camera Preview comes up in the bottom-right corner of the Scene.
+
+00:00:05.133 --> 00:00:10.300
+Drag its title bar to move it: here to the top-left corner.
+
+00:00:10.300 --> 00:00:17.500
+Drag an edge to size it.
+
+00:00:17.500 --> 00:00:24.600
+Click the pin: the preview stays up while you select something else.
+
+00:00:24.600 --> 00:00:31.867
+Select fp_camera under head: a second preview. Its footer says First Person, and gives the first-person layer's angle.
+
+00:00:31.867 --> 00:00:36.833
+Click follow_camera's pin again: unpinned, it goes, as follow_camera is not selected.

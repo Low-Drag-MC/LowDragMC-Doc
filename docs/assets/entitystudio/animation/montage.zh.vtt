@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:17.733
+蒙太奇：Animation → Montage，新建一个，命名为 swing。
+
+00:00:17.733 --> 00:00:39.567
+预览用 my_first_entity，再把 swing_right 拖到 DefaultSlot 轨道上。
+
+00:00:39.567 --> 00:00:46.567
+播放。

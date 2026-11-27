@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:12.000
+Save the prefab: File, Save, and name it my_first_entity.
+
+00:00:12.000 --> 00:00:24.733
+Now try it without leaving the editor. On the Game tab, pick Play as Player, worn as Skin, and press Play.
+
+00:00:24.733 --> 00:00:28.533
+ES runs it in a sandbox world of its own, shown in the Game view. Nothing here touches your real world.
+
+00:00:28.533 --> 00:00:36.767
+Click into the picture to play: you are wearing it, seen from behind.
+
+00:00:36.767 --> 00:00:43.333
+Esc gives the mouse back to the editor. Press Stop to leave the sandbox.

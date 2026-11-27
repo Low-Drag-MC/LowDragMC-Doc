@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:54.500
+Two Bone IK bends a limb so its end reaches a point. A new blueprint: hold_right, Two Bone IK, Output Pose.
+
+00:00:54.500 --> 00:01:06.533
+IK Bone: hand_l. The effector in Bone Space of grip_r: at zero, the left hand goes to the right hand's grip.
+
+00:01:06.533 --> 00:01:15.067
+The joint target, in the rig's space: out to its left and behind, so the elbow points out.
+
+00:01:15.067 --> 00:01:31.967
+Alpha 0 and back to 1: the animation's hand, then the reach.

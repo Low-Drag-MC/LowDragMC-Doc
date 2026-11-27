@@ -1,0 +1,7 @@
+title: Input
+nav:
+  - index.md
+  - input-actions.md
+  - input-contexts.md
+  - triggers-and-modifiers.md
+  - input-in-scripts.md

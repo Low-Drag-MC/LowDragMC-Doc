@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:03.600
+locomotion into Base, hold_right into Blend 0, Speed 2. Layer 0 Bones: shoulder_r, Depth 0.
+
+00:00:03.600 --> 00:00:08.100
+Only the right arm holds; the rest walks.
+
+00:00:08.100 --> 00:00:23.600
+spine, Depth 2: the whole upper body holds, half on spine and fully from chest up.
+
+00:00:23.600 --> 00:00:45.867
+spine Depth 0, then + and neck Depth -1: the upper body holds, the head keeps the walk's own movement.

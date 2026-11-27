@@ -1,0 +1,8 @@
+title: 编辑器
+nav:
+  - index.md
+  - scene-view.md
+  - hierarchy-and-inspector.md
+  - simulation.md
+  - debugger.md
+  - settings-and-shortcuts.md

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:34.133
+Some settings can become pins. A Sequence Player on a new blueprint, selected.
+
+00:00:34.133 --> 00:00:37.433
+The small toggle at the right of Clip: on, Clip becomes an input pin, and the row hides its editor.
+
+00:00:37.433 --> 00:00:40.500
+Start Position the same way: a Float pin.
+
+00:00:40.500 --> 00:00:45.667
+Off again, and they are settings once more.

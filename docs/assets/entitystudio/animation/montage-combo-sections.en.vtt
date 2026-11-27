@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.167
+combo: swing_right, swing_left, swing_right, with sections Hit1, Hit2, Hit3. Added left to right, each leads to the next: Hit1 &gt; Hit2.
+
+00:00:04.167 --> 00:00:11.367
+Play (at x0.5, Loop off): all three hits, one after another.
+
+00:00:11.367 --> 00:00:17.167
+Basic Settings, Unlink All Sections: Clear. Each marker shows its name alone: it leads nowhere, the montage ends there.
+
+00:00:17.167 --> 00:00:25.800
+Loop on, the playhead in Hit2, Play: Hit2 alone, over and over. No section leads on.
+
+00:00:25.800 --> 00:00:31.867
+Window1 and Window2 on the Notifies row: a press of the attack key inside one continues the chain.

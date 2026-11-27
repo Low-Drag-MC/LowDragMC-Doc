@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.067
+Drag a panel by its tab to dock it somewhere else. Dropped near an edge, it splits that panel.
+
+00:00:06.067 --> 00:00:11.533
+Double-click a tab to fill the editor with its panel; again to put it back.
+
+00:00:11.533 --> 00:00:16.900
+The editor remembers your layout. Here it goes back where it was.

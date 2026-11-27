@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:06.800
+my_first_entity 以 Skin 方式穿上：身体由 Minecraft 移动。F3 + E 没有 Character Movement 的卡片。
+
+00:00:06.800 --> 00:00:17.033
+my_character 以 Replace 方式穿上：身体由它的 Character Movement 移动，右边出现了它的卡片。

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.567 --> 00:00:03.200
+Three crates, rigid bodies of the world's physics. Rigid Bodies: Walls, the default.
+
+00:00:03.200 --> 00:00:07.567
+Walls: the crate stops the body, as a wall would.
+
+00:00:07.567 --> 00:00:16.267
+Pushes: the body shoves the crate along, as a Minecraft mob does.
+
+00:00:16.267 --> 00:00:24.800
+Physics backend: the body is a rigid body itself; at a run it shoves the crate away.

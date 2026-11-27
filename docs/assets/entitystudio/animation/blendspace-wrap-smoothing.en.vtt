@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:05.800
+Smoothing Time 1 on Direction, slow enough to watch: the dim dot now trails the cross.
+
+00:00:05.800 --> 00:00:10.833
+From 170 to -170 with Wrap Input on: the dot goes the short way, out through the edge.
+
+00:00:10.833 --> 00:00:18.500
+Wrap Input off: the same jump sweeps back across the whole grid.
