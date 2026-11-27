@@ -29,7 +29,7 @@ The debugger is a window of its own beside the game. Its **Character Movement** 
 <figure><img src="/assets/entitystudio/movement/movement-debugger-swim.webp" alt="The debugger's Character Movement tab in water: Mode Swimming, the stance and box lines, the fluid line with eyes under"><figcaption>In a pool: <code>Mode  Swimming</code>, the <code>stance</code> and <code>box</code> lines (<code>swimming</code> and the swimming row only while it sprints under water), and the <code>fluid</code> line under <b>World</b>.</figcaption></figure>
 
 ::: info Names and ids
-The **Mover**, **Character Mover** and **Player Input** sections follow the game's language, and name modes, rules, held buttons and built-in actions as the editor does (**Walking**, **Leave Ground**, **Jump**). The **World** and **State** blocks, layered moves, modifiers and tags are English and by id (`es:turn_override`, `mover.is_in_air`).
+The **Mover**, **Character Mover** and **Player Input** sections follow the game's language, and name modes, rules, held buttons and built-in actions as the editor does (**Walking**, **Leave Ground**, **Jump**). What the **World** and **State** blocks, the layered moves, modifiers and tags list is English and by id (`es:turn_override`, `mover.is_in_air`); only their headings follow the language.
 :::
 
 ## The Mover Section

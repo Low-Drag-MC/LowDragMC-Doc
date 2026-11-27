@@ -7,7 +7,7 @@ The numbers Character Movement moves by live in **settings bundles**: named grou
 <figcaption><b>Character Movement Settings</b> at its defaults. Clicked, <b>Ground Mode</b> lists the modes; type to search them.</figcaption>
 </figure>
 
-The defaults are a vanilla player's, turned from Minecraft's per-tick numbers into per-second ones, so a body walks, sprints, swims and flies at a Minecraft player's speeds out of the box. Its jumps carry further than Minecraft's, see [How High](./stances-and-jumps.md#how-high).
+The defaults are a vanilla player's, turned from Minecraft's per-tick numbers into per-second ones, so a body walks, sprints, swims and flies at a Minecraft player's speeds out of the box. Its jumps carry further than Minecraft's, see [How Far](./stances-and-jumps.md#how-far).
 
 ## Which Mode Reads Which
 

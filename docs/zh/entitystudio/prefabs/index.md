@@ -27,8 +27,8 @@ flowchart TD
 | --- | --- | --- |
 | 外观 | **Skinned Mesh Renderer**（蒙皮网格体渲染器）、**Mesh Renderer**（网格体渲染器）、**Item Renderer**（物品渲染器）…… | 渲染 |
 | 动画 | **Animation**（动画），播一个片段；或 **Animation Blueprint**（动画蓝图） | [动画](../animation/index.md) |
-| 移动 | **Character Movement**（角色移动）。没有它，Minecraft 照常移动实体 | 移动、输入与相机 |
-| 碰撞箱大小 | **Body Shape**（身体形状） | 移动、输入与相机 |
+| 移动 | **Character Movement**（角色移动）。没有它，Minecraft 照常移动实体 | 移动、输入与摄像机 |
+| 碰撞箱大小 | **Body Shape**（身体形状） | 移动、输入与摄像机 |
 | 生命值和属性 | **Ability System**（技能系统） | 玩法框架 |
 | 谁操控它 | **Player Input**（玩家输入），或 **AI Controller**（AI 控制器） | 移动、AI |
 | 怎么穿 | 根对象上的 **Worn As**（穿法），或穿上它的那条命令 | [把预制体放进世界](./in-the-world.md) |
