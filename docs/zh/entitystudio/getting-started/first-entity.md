@@ -13,7 +13,7 @@
 | --- | --- |
 | <a href="/LowDragMC-Doc/entitystudio/es_player.glb" download>es_player.glb</a> | Minecraft 风格的玩家：一副骨架、方块网格体和 104 个动画片段 |
 
-换成任何 `.glb` 或 `.gltf` 模型，步骤都一样，只是名字不同。
+换成任何 `.glb` 或 `.gltf` 模型，步骤都一样，只是名字不同。这个模型和它的动画采用 MIT 协议，可以随意用在你自己的项目里。
 
 ## 1. 导入模型
 

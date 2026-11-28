@@ -8,6 +8,8 @@ ES comes with a player model of its own, `es:player`: the same model as `es_play
 
 It is worn as **Skin** unless you say otherwise: your own model is hidden, and Minecraft moves you as always.
 
+A player joining a world for the first time is put in it already, as `body`. Only that once: `/es unmount @s body` takes it off for good, and so does wearing something else as `body`. The server setting `players.wearBuiltInPlayerOnFirstJoin` (in the world's `serverconfig/es-server.toml`) turns this off.
+
 ## What It Is Made Of
 
 | Part | Is |
