@@ -75,6 +75,18 @@ dependencies {
 }
 ```
 
+## 许可证
+
+| 内容 | 许可证 |
+| --- | --- |
+| EntityStudio | [GNU LGPL v3.0](https://github.com/Low-Drag-MC/EntityStudio/blob/master/LICENSE) |
+| EntityStudio 依赖的 Photon 2 | 它自己的：[CC BY-NC-SA 4.0 加附加条款](https://github.com/Low-Drag-MC/Photon/blob/1.21/LICENSE) |
+| 内置玩家模型和它的动画（`es:player`、`es_player.glb`） | MIT |
+
+::: warning 同样要遵守 Photon 2 的许可证
+Photon 2 不属于 EntityStudio，LGPL 也不授予任何 Photon 2 的权利。使用、分发 EntityStudio 或在它之上开发的人，都必须同时遵守 EntityStudio 运行所用的 Photon 2 的许可证，包括其中的非商业条款。
+:::
+
 ## 下一步
 
 正式打开编辑器之前，先看[核心概念](./core-concepts.md)，了解编辑器处理的是什么。
