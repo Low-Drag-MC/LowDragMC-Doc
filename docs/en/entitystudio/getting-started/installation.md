@@ -75,6 +75,18 @@ dependencies {
 }
 ```
 
+## License
+
+| What | License |
+| --- | --- |
+| EntityStudio | [GNU LGPL v3.0](https://github.com/Low-Drag-MC/EntityStudio/blob/master/LICENSE) |
+| Photon 2, which EntityStudio requires | Its own: [CC BY-NC-SA 4.0 with additional terms](https://github.com/Low-Drag-MC/Photon/blob/1.21/LICENSE) |
+| The built-in player model and its animations (`es:player`, `es_player.glb`) | MIT |
+
+::: warning Photon 2's license applies too
+Photon 2 is not part of EntityStudio, and the LGPL grants nothing for it. Anyone who uses, distributes or builds on EntityStudio must also comply with Photon 2's license, including its non-commercial terms, for the Photon 2 it runs with.
+:::
+
 ## Next
 
 [Core Concepts](./core-concepts.md) explains what the editor works with before you open it for real.
