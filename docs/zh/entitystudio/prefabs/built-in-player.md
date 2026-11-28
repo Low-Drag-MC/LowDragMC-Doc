@@ -8,6 +8,8 @@ ES 自带一个玩家模型 `es:player`：和 `es_player.glb` 是同一个模型
 
 不另外指定的话，它按 **Skin**（皮肤）穿：你自己的模型被隐藏，Minecraft 照常移动你。
 
+玩家第一次进入一个世界时会自动穿上它，挂载名是 `body`。只在这一次：用 `/es unmount @s body` 脱掉，或者在 `body` 上换成别的，之后都不会再自动穿回来。服务器设置 `players.wearBuiltInPlayerOnFirstJoin`（在世界的 `serverconfig/es-server.toml` 里）可以关掉这个行为。
+
 ## 它由什么组成
 
 | 部分 | 是 |

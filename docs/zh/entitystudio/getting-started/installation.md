@@ -6,9 +6,14 @@
 | --- | --- |
 | Minecraft | 1.21.1 |
 | 加载器 | NeoForge 21.1.217 或更新 |
-| 要装的模组 | 只要 `entitystudio-1.21.1-<版本>-all.jar`，LDLib2、KilaGraph 和 Photon 都在里面 |
 
-和其他模组一样，把 jar 放进 `mods` 文件夹。
+| 模组 | 从哪里下载 |
+| --- | --- |
+| EntityStudio | `entitystudio-1.21.1-<版本>-all.jar`，KilaGraph 和 MineBox3D 已经在里面 |
+| [LDLib2](../../ldlib2/) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ldlib) · [Modrinth](https://modrinth.com/mod/ldlib) |
+| [Photon](../../photon2/) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/photon) · [Modrinth](https://modrinth.com/mod/photon-editor) |
+
+三个 jar 都放进 `mods` 文件夹，客户端和服务器都要装。LDLib2 或 Photon 没装或版本太旧时，NeoForge 会在游戏启动时告诉你需要哪个版本。
 
 ## 打开编辑器
 
@@ -36,11 +41,11 @@
 
 ## 给模组开发者
 
-ES 发布在 FirstDark 的 Maven snapshots 仓库，依赖会一起带上。
+ES 发布在 FirstDark 的 Maven snapshots 仓库，LDLib2、KilaGraph 和 Photon 会作为编译依赖一起带上。
 
 ```gradle
 repositories {
-    maven { url = "https://maven.firstdark.dev/snapshots" }   // EntityStudio, LDLib2, KilaGraph, Photon
+    maven { url = "https://maven.firstdark.dev/snapshots" }   // EntityStudio, LDLib2, KilaGraph, Photon, MineBox3D
     mavenCentral()                                              // jglTF, Jackson
 }
 
@@ -59,6 +64,8 @@ dependencies {
     ordering = "AFTER"
     side = "BOTH"
 ```
+
+你的模组的玩家要装 EntityStudio、LDLib2 和 Photon，见[需要](#需要)。
 
 想让自己的 Java 方法和字段出现在 ES 的节点图里，再加上注解处理器：
 

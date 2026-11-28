@@ -13,7 +13,7 @@ From a model file to an entity walking in your world: import, build, test in the
 | --- | --- |
 | <a href="/LowDragMC-Doc/entitystudio/es_player.glb" download>es_player.glb</a> | A Minecraft-style player: a skeleton, block meshes and 104 animation clips |
 
-Any `.glb` or `.gltf` model works the same way; only the names differ.
+Any `.glb` or `.gltf` model works the same way; only the names differ. The model and its animations are MIT licensed: use them in your own projects freely.
 
 ## 1. Import the Model
 

@@ -6,9 +6,14 @@
 | --- | --- |
 | Minecraft | 1.21.1 |
 | Loader | NeoForge 21.1.217 or newer |
-| Mods to install | Only `entitystudio-1.21.1-<version>-all.jar`. LDLib2, KilaGraph and Photon are inside it. |
 
-Put the jar in your `mods` folder, as with any mod.
+| Mod | Where to get it |
+| --- | --- |
+| EntityStudio | `entitystudio-1.21.1-<version>-all.jar`. KilaGraph and MineBox3D are inside it |
+| [LDLib2](../../ldlib2/) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ldlib) · [Modrinth](https://modrinth.com/mod/ldlib) |
+| [Photon](../../photon2/) | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/photon) · [Modrinth](https://modrinth.com/mod/photon-editor) |
+
+Put all three jars in your `mods` folder, on the client and on a server. If LDLib2 or Photon is missing or too old, NeoForge names the version it needs when the game starts.
 
 ## Open the Editor
 
@@ -36,11 +41,11 @@ Everything you make is saved under the `ldlib2` folder of your game directory.
 
 ## For Mod Developers
 
-ES is published to the FirstDark Maven snapshots repository. Its dependencies come with it.
+ES is published to the FirstDark Maven snapshots repository. LDLib2, KilaGraph and Photon come with it as compile dependencies.
 
 ```gradle
 repositories {
-    maven { url = "https://maven.firstdark.dev/snapshots" }   // EntityStudio, LDLib2, KilaGraph, Photon
+    maven { url = "https://maven.firstdark.dev/snapshots" }   // EntityStudio, LDLib2, KilaGraph, Photon, MineBox3D
     mavenCentral()                                              // jglTF, Jackson
 }
 
@@ -59,6 +64,8 @@ Declare the dependency in `neoforge.mods.toml`. The mod id is `es`.
     ordering = "AFTER"
     side = "BOTH"
 ```
+
+Players of your mod install EntityStudio, LDLib2 and Photon, as in [Requirements](#requirements).
 
 To expose your own Java methods and fields to ES node graphs, also add the annotation processor:
 
