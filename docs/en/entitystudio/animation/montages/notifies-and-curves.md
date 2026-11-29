@@ -36,8 +36,8 @@ Offered only in the montage editor's notify menus: they are about a montage bein
 | **Montage Notify Window** | Window | **Name** | The same with an end: **On Notify Begin** as it opens, **On Notify End** as it closes |
 | **GameplayCue (Burst)** | Point | **Gameplay Cue** | Plays the cue on the body, at that instant |
 | **GameplayCue (Looping)** | Window | **Gameplay Cue** | Puts the cue on as the window opens and takes it off as it closes, however it closes |
-| **Combo Cancel Point** | Point | **Name** | Used by combo moves, see the gameplay chapter |
-| **Interruptible Window** | Window | **Interruptible By** | Used by abilities, see the gameplay chapter |
+| **Combo Cancel Point** | Point | **Name** | Used by combo moves, see the combat chapter |
+| **Interruptible Window** | Window | **Interruptible By** | Used by abilities, see the combat chapter |
 
 ### Montage Notify and Montage Notify Window
 
@@ -60,11 +60,11 @@ A Montage Notify on a montage nobody started with Play Montage (a **Montage Play
 | Played on | The body the montage animates, with the body as its instigator. When the montage is the one an ability is playing, the cue gets that ability's level |
 | Where | On each game that plays the montage, on that game alone: nothing is sent over the network for it. On the server, where nothing is drawn, the cue plays nothing |
 
-Gameplay cues are covered in the gameplay chapter. <!-- check: link the gameplay chapter's gameplay cue page once it exists -->
+Gameplay cues, and the assets that say what a cue tag looks and sounds like, are on [Gameplay Cues](../../gameplay/cues.md#from-a-montage).
 
 ### Combo Cancel Point and Interruptible Window
 
-Both are used by combo moves and abilities rather than by the montage itself: see the gameplay chapter. <!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
+Both are used by combo moves and abilities rather than by the montage itself: see the combat chapter. <!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
 
 The other combat windows (**Attack Window**, **Tag Window**, **Input Lock Window**, **Turn Window**, **Combo Window**, **Motion Warping**, **Root Motion Scale**…) can be put on a montage too; see [Combat and Gameplay Windows](../clips/notifies.md#combat-and-gameplay-windows). <!-- check: link the gameplay chapter's combo and ability pages once they exist -->
 

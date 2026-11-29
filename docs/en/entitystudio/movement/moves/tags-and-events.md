@@ -64,7 +64,7 @@ A tag from **Add Gameplay Tag** is not part of the movement's state:
 
 To stop a body landing for a while, queue a modifier or layered move carrying `mover.disable_landing`, not an added tag.
 
-A tag of your own (such as `my.aiming`) is defined in a Tags asset first; see the abilities chapter. <!-- check: link the GAS chapter's tags page once it exists -->
+A tag of your own (such as `my.aiming`) is declared in a Tags asset, which gives it a comment and a place in the tag picker; see [Tag Tables](../../gameplay/tags.md#tag-tables).
 
 ## Events
 

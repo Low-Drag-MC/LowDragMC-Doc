@@ -109,7 +109,7 @@ The ability's own montage functions act on the montage it is playing, only while
 | **Montage Set Next Section Name** | Relinks a section; from a player's game, also asks the server. A next name the montage has not got unlinks |
 | **Montage Stop** | Stops it (**Override Blend Out Time**, -1: its own). Not asked of the other side |
 
-Abilities are covered in the gameplay chapter. <!-- check: link the gameplay chapter's ability task page once it exists -->
+What this task does inside an ability is on [Ability Tasks](../../gameplay/abilities/tasks.md#montages); abilities themselves are on [Abilities](../../gameplay/abilities/index.md).
 
 ## Component Functions
 

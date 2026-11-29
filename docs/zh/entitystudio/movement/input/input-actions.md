@@ -27,7 +27,7 @@
 | --- | --- |
 | **Save** | 写入资产。按下之前，改动只存在于这个标签页里；标题显示 `*`，状态显示 **Unsaved changes**（有未保存的更改）。有没保存的改动时关闭标签页，会先问你 |
 | 状态 | **Saved**（已保存）、**Unsaved changes** 或 **Read-only (built-in)**（只读·内置） |
-| **Create Editable Copy**（创建可编辑副本） | 只在内置资产上有：问你要一个文件夹和名字，然后打开副本 |
+| **Create Editable Copy**（创建可编辑副本） | 只在内置资产上有：问你要一个文件夹和名字，把副本放进那个文件夹 |
 
 内置动作在同一页的 **registered** 文件夹里。它们以只读方式打开：各行能展开，但不能编辑，**Save** 一直不可用。要改一个，就 **Create Editable Copy**，然后在所有地方改用副本：指定了内置动作的上下文和入口仍然用内置的那个。
 
@@ -67,7 +67,7 @@ Digital 动作仍然带着键或轴动了多少，所以触发器的 **Actuation
 
 选 `input.attack` 这样的标签。动作开始触发时，玩家操控的那个身体的技能系统会得知每个标签按下了：用这个输入标签授予的技能会启动，已经在运行的会听到这次按下。动作停止触发时，不管是 **Completed**（已完成）还是回到 **Ongoing**（持续中），技能系统都会得知这个标签松开了。两个动作带同一个标签时只按下一次，最后一个停下时才松开。
 
-下面的八个战斗动作自带各自的标签。技能怎么响应输入标签，在技能一章里讲。<!-- check: link the GAS chapter's input tags page once it exists -->
+下面的八个战斗动作自带各自的标签。技能怎么响应输入标签，见[授予与激活](../../../../en/entitystudio/gameplay/abilities/granting-and-activation.md#input-tags)。<!-- check: point this at the zh chapter 7 page once it is translated -->
 
 ## 内置动作
 

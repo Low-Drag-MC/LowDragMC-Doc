@@ -1,0 +1,14 @@
+title: Gameplay Framework
+nav:
+  - index.md
+  - first-ability.md
+  - vanilla-health-and-damage.md
+  - tags.md
+  - attributes.md
+  - effects
+  - abilities
+  - cues.md
+  - targeting.md
+  - built-ins
+  - debugging.md
+  - java

@@ -264,7 +264,7 @@ A script notify fires on every side that plays the animation: on a montage that 
 
 **Montage Notify**, **Montage Notify Window**, **GameplayCue (Burst)** and **GameplayCue (Looping)** are offered only in the montage editor's notify menus: they are about a montage being played, which a clip alone is not. Their settings, who hears them, and the **Branching Point** setting every montage notify has are on [Montage Notifies and Curves](../montages/notifies-and-curves.md). The montage events that hear them are on [Montage Events](../montages/events.md).
 
-**Combo Cancel Point** and **Interruptible Window** are montage only as well; they are used by combo moves and abilities, see the gameplay chapter. <!-- check: link the gameplay chapter's combo and ability pages once they exist -->
+**Combo Cancel Point** and **Interruptible Window** are montage only as well; they are used by combo moves and abilities, see the combat chapter. <!-- check: link the gameplay chapter's combo and ability pages once they exist -->
 
 ## Combat and Gameplay Windows
 
@@ -278,8 +278,8 @@ These drive combat and movement rather than sound or sight. Each has many settin
 | **Input Lock Window** | Window | Clip, montage | The body may not walk, jump or crouch inside it; can end the move when the body moves after it |
 | **Turn Window** | Window | Clip, montage | How the body turns inside it: not at all, toward its movement, toward where its controller looks, or toward a warp target |
 | **Combo Window** | Window | Clip, montage | A press inside it goes on to the next move of a combo |
-| **Combo Cancel Point** | Point | Montage | Used by combo moves, see the gameplay chapter |
-| **Interruptible Window** | Window | Montage | Used by abilities, see the gameplay chapter |
+| **Combo Cancel Point** | Point | Montage | Used by combo moves, see the combat chapter |
+| **Interruptible Window** | Window | Montage | Used by abilities, see the combat chapter |
 | **Input Context Window** | Window | Clip, montage | Adds an input context to the player's keys for the window |
 | **Motion Warping** | Window | Clip, montage | Bends the animation's travel so it ends on a named warp target |
 | **Root Motion Scale** | Window | Clip, montage | Multiplies the animation's travel per axis: a lunge that goes twice as far |

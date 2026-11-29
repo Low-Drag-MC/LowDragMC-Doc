@@ -36,8 +36,8 @@
 | **Montage Notify Window**（蒙太奇通知窗口） | 窗口 | **Name** | 同上，但有结束：打开时 **On Notify Begin**，关闭时 **On Notify End**（通知结束时） |
 | **GameplayCue (Burst)**（一次性 Gameplay 提示） | 点 | **Gameplay Cue**（Gameplay 提示） | 在那一刻在身体上播放这个提示 |
 | **GameplayCue (Looping)**（持续 Gameplay 提示） | 窗口 | **Gameplay Cue** | 窗口打开时加上提示，关闭时去掉，不管它是怎样关闭的 |
-| **Combo Cancel Point**（接招点） | 点 | **Name** | 给连招招式用，见玩法章 |
-| **Interruptible Window**（可被打断窗口） | 窗口 | **Interruptible By**（可被谁打断） | 给技能用，见玩法章 |
+| **Combo Cancel Point**（接招点） | 点 | **Name** | 给连招招式用，见战斗章 |
+| **Interruptible Window**（可被打断窗口） | 窗口 | **Interruptible By**（可被谁打断） | 给技能用，见战斗章 |
 
 ### Montage Notify 和 Montage Notify Window
 
@@ -60,11 +60,11 @@
 | 在谁身上播放 | 蒙太奇驱动动画的那个身体，以这个身体为发起者。蒙太奇是某个技能正在播放的那个时，提示会拿到那个技能的等级 |
 | 在哪 | 在每个播放这个蒙太奇的游戏里，只在那一端：不会为它通过网络发送任何东西。在什么都不画的服务端上，提示什么都不播 |
 
-Gameplay 提示在玩法章里讲。<!-- check: link the gameplay chapter's gameplay cue page once it exists -->
+Gameplay 提示，以及说明一个提示标签是什么样子、什么声音的资产，见[Gameplay 提示](../../../../en/entitystudio/gameplay/cues.md#from-a-montage)。<!-- check: point this at the zh chapter 7 page once it is translated -->
 
 ### Combo Cancel Point 和 Interruptible Window
 
-两者都是给连招招式和技能用的，而不是给蒙太奇自己用：见玩法章。<!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
+两者都是给连招招式和技能用的，而不是给蒙太奇自己用：见战斗章。<!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
 
 其他战斗窗口（**Attack Window**、**Tag Window**（标签窗口）、**Input Lock Window**（锁输入窗口）、**Turn Window**（转向窗口）、**Combo Window**（连招窗口）、**Motion Warping**（运动扭曲）、**Root Motion Scale**（根运动缩放）……）也可以放在蒙太奇上；见[战斗和玩法窗口](../clips/notifies.md#战斗与玩法窗口)。<!-- check: link the gameplay chapter's combo and ability pages once they exist -->
 

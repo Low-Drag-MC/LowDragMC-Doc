@@ -197,7 +197,7 @@ flowchart LR
 按键只在玩家自己的游戏里收到。要让服务端和其他玩家也看到这串连招，服务端也得播放并重新链接这个蒙太奇。见[多人游戏](./multiplayer.md#抢在服务端之前操控)。
 :::
 
-连招就是分段加上链接或跳转。输入缓冲、取消窗口和连招图在玩法章里讲。<!-- check: link the gameplay chapter's combo page once it exists -->
+连招就是分段加上链接或跳转。输入缓冲、取消窗口和连招图在战斗章里讲。<!-- check: link the gameplay chapter's combo page once it exists -->
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-combo-sections.webp" style="width: 100%">

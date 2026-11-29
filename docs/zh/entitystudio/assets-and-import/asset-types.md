@@ -10,7 +10,7 @@
 | Skeleton（骨架） | 骨骼和它们的层级 | [模型资产](./model-assets.md#骨架) |
 | Mesh（网格体） | 蒙皮到骨架上的形状 | [模型资产](./model-assets.md#网格体与纹理) |
 | Material（材质） | 网格体怎么画 | [模型资产](./model-assets.md#材质) |
-| Tags（标签） | 一张 Gameplay 标签表 | 技能章 |
+| Tags（标签） | 一张 Gameplay 标签表 | 玩法框架章 |
 | Curves（曲线） | 可以复用的曲线 | 动画章 |
 | UI | 世界 UI 或 HUD 的布局 | UI 章 |
 
@@ -45,12 +45,12 @@
 
 | 类型 | 是 | 详见 |
 | --- | --- | --- |
-| Gameplay Ability（Gameplay 技能） | 实体能做的一件事：一次攻击、一次闪避、一个法术 | 技能章 |
-| Ability Set（技能集） | 一起给出的技能、效果和属性 | 技能章 |
-| Gameplay Effect（Gameplay 效果） | 对属性或标签的改变：伤害、增益、冷却 | 技能章 |
-| Attribute Set（属性集） | 实体拥有的数值：生命、耐力、攻击 | 技能章 |
-| Calculation（计算） | 算出一个值的图，比如伤害 | 技能章 |
-| Gameplay Cues（Gameplay 提示） | 为游戏事件播放的特效和声音 | 技能章 |
+| Gameplay Ability（Gameplay 技能） | 实体能做的一件事：一次攻击、一次闪避、一个法术 | 玩法框架章 |
+| Ability Set（技能集） | 一起给出的技能和效果 | 玩法框架章 |
+| Gameplay Effect（Gameplay 效果） | 对属性或标签的改变：伤害、增益、冷却 | 玩法框架章 |
+| Attribute Set（属性集） | 实体拥有的数值：生命、耐力、攻击 | 玩法框架章 |
+| Calculation（计算） | 算出一个值的图，比如伤害 | 玩法框架章 |
+| Gameplay Cues（Gameplay 提示） | 为游戏事件播放的特效和声音 | 玩法框架章 |
 | Combo Graph（连招图） | 哪个招式能接哪个 | 战斗章 |
 
 ## AI
@@ -61,7 +61,7 @@
 | State Tree Node（状态树节点） | 状态树可以复用的任务或条件 | AI 章 |
 | AI Sense（AI 感官） | AI 怎么看见、听见或用别的方式察觉 | AI 章 |
 | Team Settings（队伍设置） | 谁是朋友、谁是敌人 | AI 章 |
-| Targeting Presets（瞄准预设） | 技能或 AI 怎么选目标 | 技能章 |
+| Targeting Presets（瞄准预设） | 技能或 AI 怎么选目标 | 玩法框架章 |
 
 ## 脚本
 

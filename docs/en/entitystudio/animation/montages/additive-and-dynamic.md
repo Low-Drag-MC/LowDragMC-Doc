@@ -110,7 +110,7 @@ It has no notify outputs: a dynamic montage has no montage notifies. The clip's 
 | Which montage is "its own" | Any made of the same clip: an older task of the same ability can stop a newer play of that clip |
 | Group, prediction key, root motion mix | Not chosen: `DefaultGroup`, the ability's own key, **Override All** |
 
-Abilities are covered in the gameplay chapter. <!-- check: link the gameplay chapter's ability task page once it exists -->
+What this task does inside an ability is on [Ability Tasks](../../gameplay/abilities/tasks.md#montages); abilities themselves are on [Abilities](../../gameplay/abilities/index.md).
 
 ### Other Places That Play Clips as Montages
 

@@ -193,7 +193,7 @@ In third person a left click now breaks nothing and swings nothing; it presses *
 
 <!-- check: seen in game for a block: in third person no break, no swing, es_attack triggered; in first person broken. Attack Entity and Swing At Nothing were not tried on their own -->
 
-What the click does next is yours: an ability granted with `input.attack` (see the abilities chapter), or an **Input Action** entry for **Attack** that plays a montage, see [Playing Montages](../../animation/montages/playing.md). <!-- check: link the GAS chapter's input tag page once it exists -->
+What the click does next is yours: an ability granted with `input.attack` (see [Granting and Activation](../../gameplay/abilities/granting-and-activation.md#input-tags), and [Your First Ability](../../gameplay/first-ability.md) for the whole swing), or an **Input Action** entry for **Attack** that plays a montage, see [Playing a Montage](../../animation/montages/playing.md).
 
 ## Live In
 

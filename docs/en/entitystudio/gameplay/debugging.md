@@ -1,0 +1,221 @@
+# Debugging the Gameplay Framework
+
+How to see what a body's **Ability System** holds while the game runs: its attributes and what is changing them, the effects on it and how long they have left, its abilities and why one will not start, its tags. Then the commands that read and change them, the log lines, and a table of common symptoms. The debugger itself is described on [Debugger](../editor/debugger.md).
+
+## Where to Look
+
+| Tool | Shows | Use it for |
+| --- | --- | --- |
+| **F3 + E** | The Ability System's lines on a card at the left of the screen, for you and the body under your crosshair | A look while you play |
+| `/es debugger`, or **Runtime** while simulating | The same lines in the **Ability System** tab of the debugger | Watching one body closely, beside the game |
+| `/es attr <targets>` | One chat line per body: attributes, abilities, effects, tags | A quick listing, of several bodies at once |
+| `/es tags <targets>` | The tags it holds, by layer | Why a tag condition passes or fails |
+| `/es ability …`, `/es effect …` | Lists, and cheats to grant, start, cancel, apply and remove | Trying an ability or effect without wiring anything |
+| The game's log | Lines starting `[es]` | Something named that does not exist, or a node used where it does nothing |
+
+**F3 + E** and the debugger show the **server's** reading, refreshed five times a second. They need a singleplayer world or operator permission; without it the section says `the server will not say: debugging needs a singleplayer world or operator permission`.
+
+## F3 + E
+
+Hold **F3** and press **E**. A card for the body you are (`You: …`) and one for the body under your crosshair (`Looking at: …`) appear; the **Ability System** lines are on the left-hand card, movement on the right. Press again to hide them. They are not drawn while the F3 screen is up, nor with the interface hidden (**F1**).
+
+<!-- media: still, gas-f3e, the game wearing my_character with F3 + E on, poisoned: the left card You: … with its Ability System block (Attributes with es:health and es:stamina, Effects with my_poison counting down and its tick timer, Abilities, Tags). Crop the Vanilla Player cape lines out of the card -->
+
+The lines are the same as the debugger's, below.
+
+## Opening the Debugger
+
+1. `/es debugger`, or the **Runtime** tab during a [simulation](../editor/simulation.md).
+2. Unfold your body down to the object that carries the **Ability System** (on `my_character`, the root object).
+3. Double-click **Ability System**.
+
+<!-- media: video, gas-debugger, about 25 s, the /es debugger window beside the game: pick yourself, double-click Ability System; swing: under Abilities, my_attack ▶ running with its run and the Play Montage And Wait task line under it, es:stamina going down, my_attack's cooldown counting; then poison yourself: under Effects my_poison counting down with its tick timer, under Attributes the modifier lines -->
+
+## The Ability System Section
+
+Up to six blocks, each only when it has something to say. A body with an **Ability System** and nothing on it reads `an ability system with nothing on it`.
+
+| Colour | Means |
+| --- | --- |
+| Yellow | A heading |
+| White | A plain value |
+| Light blue | Something is acting on it: an attribute not at its base, an ability running |
+| Grey | Quiet: a dormant effect, a reason an idle ability cannot start, the lines under an entry |
+| Purple | `[server only]`, see [What It Cannot Show](#what-it-cannot-show) |
+| Red | Look at this: the cheats, a meta attribute that is not 0, an ability whose input is blocked, a blocked tag |
+
+### 1. Cheats
+
+`Cheats on the server:  cooldowns ignored  costs ignored  ability scale ×0.50`, in red, when any of the [cheats](#cheats) is on. It comes first because it changes what everything below means.
+
+### 2. Attributes
+
+| Line | Means |
+| --- | --- |
+| `es:health  17` | The attribute and its current value |
+| `es:max_health  40  (base 20)` | Current and base differ: something is acting on it (light blue). The base is what instant effects left; the current is the base through every modifier |
+| `      add_base 20  ← my_more_hearts` | Under it, each modifier and the effect it comes from. The operation is one of `add_base`, `multiply_additive`, `divide_additive`, `multiply_compound`, `add_final`, `override` |
+| `← (no active effect)` | A modifier whose effect is gone (red): something is wrong |
+| `es:damage  6  [meta]` | A meta attribute. Shown only when not 0, which between two hits it should be |
+| `es:vanilla_armor  1  [server only]` | An attribute not sent to players' games: the `es:vanilla_*` dials |
+
+Numbers are whole when they are, otherwise two decimals: `es:stamina  25.50`.
+
+### 3. Effects
+
+Headed `Effects  [server only]`.
+
+| Part | Means |
+| --- | --- |
+| `my_poison` | The effect |
+| ` ×2` | Its stacks, when more than one |
+| `  2.50s left of 4.50s` | Time left of its duration. `forever` for an **Infinite** one |
+| `  tick in 0.50s` | Time to its next periodic tick, for an effect with a **Period** |
+| `  level 2` | Its level, when not 1 |
+| `  [dormant]` | Asleep: its conditions are not met. The line turns grey |
+| `      grants state.poisoned` | Under it, the tags it gives |
+| `      es:damage  add_base 1` | Under it, each of its modifiers |
+
+### 4. Abilities
+
+Headed `Abilities  [server only]`. One line per granted ability:
+
+| Part | Means |
+| --- | --- |
+| `my_attack` | The ability |
+| `  level 2` | Its level, when not 1 |
+| `  ▶ running` / `▶ running ×2` | It is running; `×2`, two runs at once (an **Instanced Per Execution** ability started again by a trigger, a script or a command; a key press on a running grant starts nothing) |
+| `  — its input is blocked` | The body holds `state.ability_input_blocked` (red) |
+| `  — on cooldown` | It is not running, and this is the first reason it could not start now (grey). See the table below |
+| `  cooldown 1.40/2s` | Its cooldown: left / total. `cooldown forever` for one that never ends |
+| `  [input 3, held]` | Granted with **Input ID** 3, and that id is pressed |
+| `  ← my_buff` | Granted by that effect |
+| `      run  authority` | Under a running ability, each run. On the server every run reads `authority` |
+| `        PlayMontageAndWait. MontageToPlay: …  (Currently Playing): …` | Under each run, every task it is waiting on, as the task describes itself: `WaitDelay. Time: 2.00. TimeLeft: 0.85` |
+
+| Reason | Means |
+| --- | --- |
+| `on cooldown` | Its cooldown tags are held |
+| `cannot afford the cost` | A **Cost** or **Additional Costs** effect cannot be paid |
+| `blocked by another ability` | A running ability's **Block Abilities With Tag** matches its **Asset Tags** |
+| `blocked by an effect` | An effect's **Block Abilities with Tags** matches them: a stun |
+| `tag requirements not met` | **Activation Blocked Tags** held, or **Activation Required Tags** missing |
+| `the body is dead` | `state.dead` is held and the ability is not tagged `ability.death` |
+| `its Can Activate Ability said no` | Its graph's **Can Activate Ability** answered false |
+| `what it would cancel is outside the windows that let it` | Combat windows (combat chapter) |
+| `the user's ability activation is inhibited` | A script called **Set User Ability Activation Inhibited** |
+| `its ability system is switched off` | The component is switched off |
+
+Only the first reason found is shown. The checks and the order they run in are on [What Is Checked Before It Starts](./abilities/granting-and-activation.md#what-is-checked-before-it-starts).
+
+### 5. Tags
+
+Every tag the body holds, with ` ×3` when held more than once. A tag marked `[server only]` is held in a layer that is not sent: tags added by a script without **Should Replicate**, tags given by effects, and the movement's `mover.*` tags, which each side works out for itself.
+
+### 6. Blocked Ability Tags
+
+Headed `Blocked ability tags  [server only]`. Tags no ability may start with right now, and who says so: `ability.dodge  by an ability running` or `ability.attack (except ability.behavior.usable_while_cc)  by an effect`. The crowd-control effects show five such lines.
+
+### What It Cannot Show
+
+::: info Limits of the reading
+- It is the server's. Your own game's predicted run of an ability is not shown, nor what your game thinks the cooldown is.
+- An ability granted with **Input Tags**, the usual way, shows no key at all: only **Input ID** grants show `[input …]`.
+- `[server only]` on the **Effects** heading and on tags given by effects is not quite right under **Replication Mode** **Full**: there, every player's game gets the effect list and works those tags out for itself.
+- The lines are in English whatever the game's language.
+- There is no view for gameplay cues.
+:::
+
+## Commands
+
+All of `/es` needs operator permission (level 2). Their output is the server's view, in English.
+
+### Reading
+
+| Command | Prints |
+| --- | --- |
+| `/es attr <targets>` | One line per body: `#<entity id> <name>`, then every attribute sorted by id as `es:health=17.0`, with `(base 20.0)` when the base differs; every ability with `[ready]`, `[waiting]` or `[active]` (`x2` for two runs); every effect with ` x2` for stacks, its seconds left for a **Has Duration** one, and `[dormant]`; then `tags [ … ]` |
+| `/es tags <targets>` | `#<entity id> <name> local { … } replicated { … }`: the tags held in each layer, with counts |
+| `/es ability list <targets>` | `granted abilities of <name>:`, then each as `my_attack (LOCAL_PREDICTED - CLIENT_OR_SERVER)`, with `**ACTIVE**` when running |
+| `/es effect list <targets>` | `active gameplay effects on <name>:`, then each as ` [<handle>] my_poison: Active (Stack: 1)` or `Inhibited` |
+
+An ability's three states in `/es attr`:
+
+| State | Means |
+| --- | --- |
+| `[ready]` | Not running |
+| `[waiting]` | Running, and every run is waiting on a task or a delay: a montage playing, a cooldown wait |
+| `[active]` | Running, and some run is waiting on nothing. If it stays like this, its graph reached a dead end without **End Ability**, and the ability will never end by itself |
+
+A body without an **Ability System** answers `#… …: no ability system`.
+
+### Granting, Starting, Applying
+
+| Command | Does |
+| --- | --- |
+| `/es ability grant <targets> <ability>` | Grants it at level 1, with no input. Says so if already granted |
+| `/es ability activate <targets> <ability>` | Starts it as if by name, from the server. Not granted: grants it for one run. When the text is a tag something has already named, starts the granted abilities carrying it instead |
+| `/es ability cancel <targets> <text>` | Cancels every running ability whose id holds the text |
+| `/es effect apply <targets> <effect> [level]` | Applies it from the body itself, at the level (1). Passes **no parameters**: each one the effect reads is its default, or 0, and the chat says so |
+| `/es effect remove <targets> <effect or handle>` | A number is a handle from `/es effect list`; text removes every effect whose id holds it, every stack |
+
+Names are found the way you would hope: the name itself if one has it, else the shortest id that holds what you typed. `/es effect apply @s poison` finds `es:poison`; `/es effect apply @s my_poison` finds yours.
+
+::: warning Ids with a colon need quotes
+`/es effect apply @s es:poison` is not accepted: the colon breaks the word. Type `poison`, or `"es:poison"` in quotes. **Tab** completes names and quotes them for you.
+:::
+
+<!-- check: verify in game that /es effect apply @s my_no_fall and /es effect apply @s my_poison find effects made in the editor's library -->
+
+### Cheats
+
+| Command | Does |
+| --- | --- |
+| `/es ability ignorecooldowns <true/false>` | Cooldowns no longer stop an ability starting. A full **Commit Ability** still puts the cooldown on |
+| `/es ability ignorecosts <true/false>` | Costs no longer stop an ability starting. A full **Commit Ability** still pays them |
+| `/es ability globalscale <0–100>` | Speeds up the montages abilities play and shortens their waits by this factor: 0.5 plays everything at half speed, to watch a swing closely. 1 is normal |
+| `/es ability ignorecooldowns` (no value) | Says what the three are set to |
+
+They are for testing. They apply to every body in the world, every player's game is told, and while one is on, the red line tops every **Ability System** section. Set them back when you are done.
+
+<!-- check: whether the three cheats reset when another world is opened (they are process-wide) -->
+
+## The Log
+
+Lines from the gameplay framework start with `[es]`. Each is written once per game session, however often it happens, so a line from earlier still describes a problem that is still there.
+
+| Line | Means |
+| --- | --- |
+| `no attribute set called '…', in the registry or the library — this body has none of its attributes` | **Attribute Sets** names a set that does not exist |
+| `no ability asset called '…' — this body was not granted it` | An **Abilities** row names an ability that does not exist |
+| `no ability set asset called '…' — this body was not given it` | **Ability Sets** names a set that does not exist |
+| `ability set '…' names an ability '…' the library does not have — that row was not granted` | A row of an ability set |
+| `… names '…', which is not an effect in the library` | An apply node names an effect that does not exist |
+| `… was aimed at a …, which carries no Ability System component; it has no attributes to change` | The **Effects** folder's **Apply Gameplay Effect To Target** was given a body without an **Ability System**: it applies nothing. In an ability, use the **Ability** folder's, which takes Target Data |
+| `… ran on a client outside a prediction window and did nothing: attributes are the server's. Gate the graph on Has Authority.` | An effect applied in a script on a player's game, outside an ability: apply it on the server |
+| `the cost '…' spends '…', which this body has no attribute set for — it can never pay it` | A stamina cost on a body without the `es:stamina` set |
+| `nothing set the magnitude '…' this effect asked for; using 0` | An effect reads a parameter nobody passed, and has no default: `es:stamina_cost` without `data.cost` |
+| `the cooldown effect '…' grants no tags and none were given beside it, …` | **Cooldown Seconds** without **Cooldown Tags**: nothing is cooling down |
+| `the ability '…' has no Activate Ability entry in its graph, so there is nothing to run — open the asset and add one` | The ability's graph lost its **Event Activate Ability** |
+| `'…' declares a period that evaluated to …, so it cannot tick — …` | A **Period** that worked out to 0 or less |
+| `no effect asset called '…' — this body's incoming … is Minecraft's` | **Incoming Damage Effect** or **Incoming Healing Effect** names an effect that does not exist |
+| `Perform Targeting names a targeting preset the library cannot resolve: '…'` | See [Targeting](./targeting.md) |
+
+A cue that nothing answers, a tag nobody declared and a modifier on an attribute the body has not got are skipped without a line.
+
+## Common Symptoms
+
+| Symptom | Look at | Likely cause |
+| --- | --- | --- |
+| Left click does nothing | **Abilities** block; `/es attr @s` | Not granted. The grant's **Input Tags** is not the exact tag the action carries (`input.attack`, not a parent or child). First person: `my_combat` only works in third person. Blocked by a tag, on cooldown, or short of stamina: the reason is on the line |
+| `my_attack` is listed twice | **Abilities**; `/es ability list @s` | Granted twice, by the **Abilities** row and by an ability set: one click starts both grants. Keep one |
+| An ability starts again while running | `▶ running ×2` | **Instanced Per Execution**, started again by a trigger, a script or a command (a key press on a running grant starts nothing): give it **Block Abilities With Tag** with its own asset tag, see [Two Kinds of Instance](./abilities/ability-editor.md#two-kinds-of-instance) |
+| An ability never ends | `/es attr`: `[active]` that stays | The graph reaches no **End Ability** on some path: wire **On Completed**, **On Interrupted** and **On Cancelled** |
+| The zombie takes no damage | The log | The **Effects** folder's apply node was used; the trace missed (too short, wrong channel); the effect is not in the library; the damage came out as 0 (`es:damage` without `data.damage` hits with an attack power of 1, which a zombie's armour of 2 cancels) |
+| The cooldown does not stop a second press | **Abilities**: no `cooldown` | **Cooldown Seconds** set without **Cooldown Tags** |
+| Stamina never comes back | **Effects**: no `es:stamina_regen` | The regeneration is not on the body (put it in an ability set's **Effects**), or the body has no `es:stamina` set |
+| More max health in the set changes nothing | **Attributes**: `es:max_health` | The set's health is used only the first time a player wears the **Ability System**: raise it with an effect, see [Example: Ten More Hearts](./attributes.md#example-ten-more-hearts) |
+| No spark on a zombie | | The cue is named on the effect, and the zombie has no **Ability System**: play it from the ability, see [Example: a Spark Where the Blade Lands](./cues.md#example-a-spark-where-the-blade-lands) |
+| The dash plays twice, or the player is pulled back | `my_controls` | Chapter 6's `my_dash` entry and its Server RPC `dash` are still there beside the ability. Delete them; keep the **On Root Motion** entry |
+| A stunned body still attacks | **Blocked ability tags**; the ability's **Asset Tags** | The ability has none of `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry` |
+| Numbers are back to default after rejoining | | Attributes, effects and tags are not saved: see [Not Saved](./vanilla-health-and-damage.md#not-saved) |
