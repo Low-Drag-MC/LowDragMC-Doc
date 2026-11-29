@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:04.533
+Open my_character and select the root object.
+
+00:00:04.533 --> 00:00:13.933
+Add Component: type ability, and double-click Ability System.
+
+00:00:13.933 --> 00:00:23.400
+Unfold it: eight rows. Attribute Sets starts with three sets: es:vitals, es:combat and es:vanilla.

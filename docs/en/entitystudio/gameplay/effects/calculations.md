@@ -16,7 +16,7 @@ A modifier moves one attribute by one number. Damage needs more: the attacker's 
 
 **Executions** (folded) → **+**.
 
-<!-- media: still, executions-row, my_damage's Executions group unfolded with one row: Calculation reading Damage Formula (es:damage_execution) — built in, Passed-In Tags empty, Scoped Modifiers and Conditional Effects folded -->
+<figure><img src="/assets/entitystudio/gameplay/executions-row.webp" alt="my_damage with its Executions group unfolded: one row, Calculation Damage Formula (es:damage_execution) — built in, Passed-In Tags empty, Scoped Modifiers and Conditional Effects folded"><figcaption><code>my_damage</code> as <a href="#example-armour-counts">Example: Armour Counts</a> leaves it: one <b>Executions</b> row on the <b>Damage Formula</b>.</figcaption></figure>
 
 | Row | Default | What it does |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ A **Calculation** asset is a formula drawn as a graph.
 3. Draw the formula from **Event Calculate**. **Save** in the graph's header saves both panes; the tab title shows `*` while there is something to save.
 4. In an effect's **Executions** row, pick it as the **Calculation**.
 
-<!-- media: still, calculation-editor, A new Calculation asset open: the graph pane with Event Calculate (outputs Level and Stacks) on the left, the Details pane on the right with the Attributes group (Relevant Attributes To Capture, Requires Passed In Tags) and the Scoped Modifiers group (Invalid Scoped Modifier Attributes, Valid Transient Aggregator Identifiers) -->
+<figure><img src="/assets/entitystudio/gameplay/calculation-editor.webp" alt="A new Calculation asset, my_pierce, open in its tab: the Calculation Graph pane with Event Calculate (Next, Level, Stacks) on the left; the Details pane on the right with the Attributes group (Relevant Attributes To Capture, Requires Passed In Tags) and the Scoped Modifiers group (Invalid Scoped Modifier Attributes, Valid Transient Aggregator Identifiers)"><figcaption>A new <b>Calculation</b>, named <code>my_pierce</code> for the example below: <b>Event Calculate</b> already in the graph, and the two groups of <b>Details</b>.</figcaption></figure>
 
 ### Event Calculate
 

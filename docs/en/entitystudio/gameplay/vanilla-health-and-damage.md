@@ -2,7 +2,16 @@
 
 What changes for a body once it has an **Ability System**: which hits still go Minecraft's way, which go through ES, how health, healing and death work, and the eleven `es:vanilla_*` dials that say how much of Minecraft's own rules still apply to it. The example on this page takes the fall damage off `my_character`.
 
-<!-- media: still, ability-system-rows, the Inspector on my_character's root with the Ability System component unfolded, its eight rows numbered: Attribute Sets (es:vitals, es:combat, es:vanilla), Attribute Level, Abilities (my_attack's Grant row), Ability Sets, Incoming Damage Effect, Incoming Healing Effect, Clear On Death, Replication Mode -->
+<figure><img src="/assets/entitystudio/gameplay/ability-system-rows.webp" alt="The Inspector on my_character's root, the Ability System unfolded with its eight rows numbered: Attribute Sets holding es:vitals, es:combat and es:vanilla, Attribute Level 1, Abilities with my_attack's Grant row on input.attack, Ability Sets, Incoming Damage Effect, Incoming Healing Effect, Clear On Death, Replication Mode Full"><figcaption>The <b>Ability System</b> on <code>my_character</code>'s root, as Your First Ability leaves it, its eight rows numbered.</figcaption></figure>
+
+| # | Row | Read more |
+| --- | --- | --- |
+| 1 | **Attribute Sets** | [Giving Sets to a Body](./attributes.md#giving-sets-to-a-body) |
+| 2 | **Attribute Level** | [Giving Sets to a Body](./attributes.md#giving-sets-to-a-body) |
+| 3 | **Abilities** | [The Ability System's Rows](./abilities/granting-and-activation.md#the-ability-system-s-rows) |
+| 4 | **Ability Sets** | [Ability Sets](./abilities/granting-and-activation.md#ability-sets) |
+| 5, 6, 7 | **Incoming Damage Effect**, **Incoming Healing Effect**, **Clear On Death** | [The Three Rows](#the-three-rows), below |
+| 8 | **Replication Mode** | [Replication Mode](./effects/applying.md#replication-mode) |
 
 ## Which Bodies Can Be Hurt
 

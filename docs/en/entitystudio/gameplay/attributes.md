@@ -40,7 +40,7 @@ Every row of a modifier is on [Modifiers and Magnitudes](./effects/modifiers.md)
 
 ## The Attribute Set Editor
 
-<!-- media: still, attribute-set-editor, my_stamina open in its tab, saved: the Attributes list with four rows, es:max_stamina (Base 30, Min 1), es:stamina (Base 30, Min 0, Max Attribute es:max_stamina), es:stamina_regen (Base 6, Min 0), es:stamina_regen_delay (Base 1, Min 0), the first row unfolded to show every row and the folded Level Curve under Base -->
+<figure><img src="/assets/entitystudio/gameplay/attribute-set-editor.webp" alt="my_stamina open in its tab, saved: the Attributes list with four rows, es:max_stamina Base 30 Min 1, es:stamina Base 30 Min 0 Max Attribute es:max_stamina, es:stamina_regen Base 6 Min 0, es:stamina_regen_delay Base 1 Min 0, each with its Level Curve folded under Base"><figcaption><code>my_stamina</code>, from the example at the end of this page: four rows, each unfolded, <b>Level Curve</b> folded under <b>Base</b>. The note in the <b>Max Attribute</b> field, <code>starts at 20.0</code>, is the built-in <code>es:stamina</code> set's value for <code>es:max_stamina</code>, not this set's 30.</figcaption></figure>
 
 **Resources** → **Gameplay Abilities** → **Attribute Set**. Make one as any asset (**Add a New Resource** in your folder, **Rename**, double-click), or start from a built-in: ES's sets are in the read-only **registered** folder; open one and **Create Editable Copy**, or right-click it → **Copy** (see [Starting From a Built-in](./built-ins/index.md#starting-from-a-built-in)). The asset's id is its file name. The tab has **Save** and a status, as an Input Action's does, see [Making One](../movement/input/input-actions.md#making-one).
 

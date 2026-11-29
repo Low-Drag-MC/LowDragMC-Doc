@@ -35,7 +35,14 @@ Put your own tags under a part of your own: `state.my.burning`, `cooldown.my.att
 
 A tag table declares tags: their names and a comment for each. It lives on its own tab of the Resources panel, **Tags**, not under **Gameplay Abilities**.
 
-<!-- media: video, tag-table, the editor, about 25 s: Resources → Tags, Add a New Resource in the global folder, rename it my_tags, double-click it; Tags → + three times, typing cooldown.my.attack, cooldown.my.dash and my.aiming, each with its comment; Save; then my_attack's Details → Costs and Cooldown → Cooldown Tags → + opens the picker, searching my shows the three tags, the right side showing the comment and Declared by -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/tag-table.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/tag-table.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/tag-table.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/tag-table.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_tags</code> made and given its three rows (the last two filled in at speed), then <b>Save</b>. In <code>my_attack</code>, a new <b>Cooldown Tags</b> row's picker searched for <code>my</code>: the three are there, each with its comment and <b>Declared by library</b>.</figcaption>
+</figure>
 
 1. **Resources** → **Tags**, and pick your own folder (**global**, or one you added).
 2. Right-click empty space → **Add a New Resource**. Right-click it → **Rename**.
@@ -62,7 +69,7 @@ A tag table declares tags: their names and a comment for each. It lives on its o
 
 Every tag field opens the same picker.
 
-<!-- media: still, tag-picker, the Gameplay Tags picker open over a tag field, state.cc unfolded, stunned [Stunned] selected; the right side shows state.cc.stunned [Stunned], its description and Declared by es; the name field and Use button below -->
+<figure><img src="/assets/entitystudio/gameplay/tag-picker.webp" alt="The Gameplay Tags picker opened from a field holding state.cc.stunned: the tree unfolded down to state.cc, stunned [Stunned] selected, the panel beside it saying state.cc.stunned [Stunned], Cannot move or act., Declared by es, and the name field with Use below"><figcaption>The picker opened from a field holding <code>state.cc.stunned</code>: the tree unfolded to it, the row selected, its description and <b>Declared by es</b> beside the list, the name field and <b>Use</b> below.</figcaption></figure>
 
 | Part | |
 | --- | --- |
@@ -70,7 +77,7 @@ Every tag field opens the same picker.
 | A row | The tag's last part, with its short name in brackets when it has one: `stunned [Stunned]` |
 | **None** | The first row: empties the field |
 | Search | Finds tags by name or by short name. A well-formed name nobody declared is offered as `my.thing (undeclared)` |
-| The right side | The tag in full, its description or comment (**No comment.** when there is none), and **Declared by** what declared it: `es` for ES's own |
+| The panel beside the list | The tag in full, its description or comment (**No comment.** when there is none), and **Declared by** what declared it: `es` for ES's own, `library` for one of your tag tables. On the list's right, or its left when the picker is near the right edge of the screen |
 | The name field | Follows the selected row. Type over it for a name no table declares yet; **Enter** or **Use** chooses it |
 | Choosing | Double-click a row, or **Enter** |
 
@@ -187,11 +194,9 @@ The tags the rest of this chapter uses, declared with a comment each.
 | `my.aiming` | Held while the right button aims (a movement modifier's tag) |
 
 3. **Save**.
-4. Open any tag field and search `my`: the three come up, and the right side shows each comment and **Declared by**. The first two go on abilities' **Cooldown Tags** in [Costs and Cooldowns](./abilities/costs-and-cooldowns.md).
+4. Open any tag field and search `my`: the three come up, and selecting one shows its comment and **Declared by library** beside the list. The first two go on abilities' **Cooldown Tags** in [Costs and Cooldowns](./abilities/costs-and-cooldowns.md).
 
 `my.aiming` is the tag [Example: Slow While Aiming](../movement/moves/modifiers.md#example-slow-while-aiming) had you declare. If it is already in a table of yours, leave that row where it is or move it here: a tag in two tables is still one tag. It would work in no table at all: declaring a tag only adds the comment and puts it in the picker.
-
-<!-- check: verify in the editor what Declared by reads for a tag from my_tags (the code passes "library" when the editor reads the table, the file path when the server's TagTables reads it) -->
 
 ## Pitfalls
 

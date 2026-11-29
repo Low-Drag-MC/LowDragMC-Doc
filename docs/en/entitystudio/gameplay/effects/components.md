@@ -8,7 +8,7 @@ Everything an effect does besides changing numbers is a component: the tags it g
 
 An effect may hold any number of components, several of one kind included. They act in the order the list shows them; drag a row to reorder.
 
-<!-- media: still, component-kinds, The Components group of an effect unfolded with one row, its Kind dropdown open listing the fourteen kinds from Grant Tags to Target Actor to Apply Vanilla Mob Effect -->
+<figure><img src="/assets/entitystudio/gameplay/component-kinds.webp" alt="An effect's Components group with one new row, its Kind list open on the fourteen kinds, from Grant Tags to Target Actor to Apply Vanilla Mob Effect"><figcaption><b>Components</b> → <b>+</b>, and the new row's <b>Kind</b> list. The list shows five at a time and scrolls; here it is drawn whole.</figcaption></figure>
 
 ## The Fourteen Kinds
 

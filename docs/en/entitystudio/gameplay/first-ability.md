@@ -32,7 +32,14 @@ The dash on **V** stays as it is. [Costs and Cooldowns](./abilities/costs-and-co
 
 ## 2. Add the Ability System
 
-<!-- media: video, first-ability-component, the editor with my_character open, about 15 s: select the root object, Add Component, type ability, double-click Ability System under Gameplay; the Inspector shows its eight rows, Attribute Sets unfolded to show es:vitals, es:combat, es:vanilla -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/first-ability-component.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/first-ability-component.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-component.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-component.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The root selected, <b>Add Component</b>, <code>ability</code>, <b>Ability System</b>. Unfolded, it has eight rows; <b>Attribute Sets</b> already holds <code>es:vitals</code>, <code>es:combat</code> and <code>es:vanilla</code>.</figcaption>
+</figure>
 
 1. Open `my_character` and select the root object.
 2. **Add Component**, type `ability`, double-click **Ability System** (in **Gameplay**).
@@ -59,7 +66,14 @@ The component starts with three attribute sets in **Attribute Sets**, and that i
 
 ## 4. Make the Damage
 
-<!-- media: video, first-ability-effect, the editor, about 20 s: Resources → Gameplay Abilities → Gameplay Effect, Add a New Resource in the global folder, rename it my_damage, double-click it; Duration left on Instant; Modifiers → +, the Attribute picker searched for damage, es:damage (marked meta) picked; Magnitude 6; Save -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/first-ability-effect.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/first-ability-effect.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-effect.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-effect.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_damage</code> made in the <b>global</b> folder: <b>Duration</b> left on <b>Instant</b>, one modifier on <code>es:damage — meta</code>, <b>Magnitude</b> 6, then <b>Save</b>.</figcaption>
+</figure>
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Effect**, and pick your own folder (**global**, or one you added).
 2. Right-click empty space → **Add a New Resource**. Right-click the new asset → **Rename**, and name it `my_damage`.
@@ -92,7 +106,14 @@ A **Montage Notify** calls back whatever played the montage, by name: the abilit
 
 ## 6. Make the Ability
 
-<!-- media: video, first-ability-graph, the ability editor, about 45 s: Resources → Gameplay Abilities → Gameplay Ability, Add a New Resource, rename it my_attack, double-click it; Details → Asset Tags → + → ability.attack picked; in the graph, Play Montage And Wait added after Event Activate Ability and its Montage To Play set to swing; the trace nodes shown being added and wired, sped up; Add Node searched for apply gameplay effect to target, the Ability folder's entry picked (the Effects one visible beside it), my_damage set; On Completed, On Interrupted and On Cancelled each wired to an End Ability; Save -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/first-ability-graph.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/first-ability-graph.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-graph.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-graph.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_attack</code>: <b>Asset Tags</b> <code>ability.attack</code>; <b>Play Montage And Wait</b> on <code>swing</code>; the trace nodes, added at speed; the <b>Ability</b> folder's <b>Apply Gameplay Effect To Target</b> picked beside the <b>Effects</b> one, on <code>my_damage</code>; an <b>End Ability</b> on each of the three exits; <b>Save</b>.</figcaption>
+</figure>
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Ability**. In your folder, **Add a New Resource**, rename it `my_attack`, double-click it.
 2. It opens as a tab: the ability's graph on the left, already holding **Event Activate Ability**, and its **Details** on the right.
@@ -114,7 +135,7 @@ A **Montage Notify** calls back whatever played the montage, by name: the abilit
 
 5. **Save**.
 
-<!-- media: still, first-ability-graph-done, the finished my_attack graph, all nodes visible: Event Activate Ability → Play Montage And Wait (swing); On Notify Begin → Line Trace By Channel → Apply Gameplay Effect To Target (my_damage) fed by Ability Target Data From Hit Result from Blocking Hit; Get Host Entity → Entity Info → Vector Scale / Vector Add feeding Start and End; On Completed, On Interrupted, On Cancelled into End Ability -->
+<figure><img src="/assets/entitystudio/gameplay/first-ability-graph-done.webp" alt="The finished my_attack graph: Event Activate Ability into Play Montage And Wait on swing, its three exits into End Ability, On Notify Begin into Line Trace By Channel fed from Get Host Entity and Entity Info, the trace's Blocking Hit into Ability Target Data From Hit Result, and Apply Gameplay Effect To Target on my_damage"><figcaption>The finished <code>my_attack</code>. Top: <b>Play Montage And Wait</b> on <code>swing</code>, its three exits into <b>End Ability</b>. Middle: the eyes and the point 3 blocks along the look into <b>Line Trace By Channel</b>, which <b>On Notify Begin</b> starts. Bottom: the trace's <b>Blocking Hit</b> made into target data, and <b>Apply Gameplay Effect To Target</b> on <code>my_damage</code>.</figcaption></figure>
 
 | Why | |
 | --- | --- |

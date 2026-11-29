@@ -57,7 +57,7 @@ flowchart LR
 
 ## Making One
 
-<!-- media: still, effect-editor, A new effect open in its own tab, every group folded, with numbers 1 to 7 drawn beside Parameters It Reads, Timing, Modifiers, Stacking, Gameplay Cues, Components, Executions, and the Save button and status line at the top marked -->
+<figure><img src="/assets/entitystudio/gameplay/effect-editor.webp" alt="A new effect, my_effect, open in its own tab with every group folded and numbered 1 to 7: Parameters It Reads, Timing, Modifiers, Stacking, Gameplay Cues, Components, Executions; Save and the status Saved boxed at the top"><figcaption>A new effect in its tab, every group folded: the numbers are those of <a href="#the-seven-groups">The Seven Groups</a> below. Boxed at the top: <b>Save</b> and the status.</figcaption></figure>
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Effect**, and pick your own folder.
 2. Right-click empty space → **Add a New Resource**. Right-click the new asset → **Rename**. The name is the effect's id: `my_damage.es_effect.nbt` is `my_damage`.

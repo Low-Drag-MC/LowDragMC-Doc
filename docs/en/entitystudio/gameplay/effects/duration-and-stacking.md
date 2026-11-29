@@ -121,7 +121,7 @@ A formula's answer (**Executions**) is multiplied by the count whatever this row
 
 Every slash of `my_attack` also poisons what it hits: one damage a second for 4.5 seconds, stacking to three.
 
-<!-- media: still, poison-effect, my_poison open in its tab with Timing and Stacking unfolded: Duration Has Duration, Duration Magnitude Scalable Float with Magnitude 4.5, Period (seconds) 1, Execute On Application on, Period Inhibition Policy Never Reset; Stack Aggregate by Target, Stack Limit 3, the three policies at their defaults, Stacks Scale Modifiers on -->
+<figure><img src="/assets/entitystudio/gameplay/poison-effect.webp" alt="my_poison open with Timing and Stacking unfolded: Duration Has Duration, Duration Magnitude Scalable Float 4.5, Max Duration Magnitude 0, Period (seconds) 1, Execute On Application on, Period Inhibition Policy Never Reset; Stack Aggregate by Target, Stack Limit 3, Refresh on Successful Application, Reset on Successful Application, Clear Entire Stack, Stacks Scale Modifiers on"><figcaption><code>my_poison</code>'s <b>Timing</b> and <b>Stacking</b>: 4.5 seconds, a bite each second from the moment it lands, stacking by target to 3, the three policies as they come.</figcaption></figure>
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Effect** → **Add a New Resource**, named `my_poison`. Open it.
 2. **Timing**: **Duration** **Has Duration**. Leave **Duration Magnitude** on **Scalable Float** and set its **Magnitude** to 4.5. **Period (seconds)** 1. **Execute On Application** stays on.

@@ -6,7 +6,7 @@ An effect asset does nothing until something applies it. Abilities, ability sets
 
 Two folders of **Add Node** hold apply nodes, and two of the nodes share a name. This is the table to keep:
 
-<!-- media: still, apply-nodes, Add Node in an ability graph with the Ability and Effects folders both unfolded, the two nodes named Apply Gameplay Effect To Target side by side, one marked takes Target Data, the other marked takes an entity -->
+<figure><img src="/assets/entitystudio/gameplay/apply-nodes.webp" alt="Add Node in my_attack's graph searched for apply gameplay effect to target, twice: two rows named Apply Gameplay Effect To Target marked 1 and 2. Above, row 1 selected, the panel beside it says Ability and lists Target Data among its pins; below, row 2 selected, the panel says Effects and lists Target Entity"><figcaption><b>Add Node</b> searched for <code>apply gameplay effect to target</code>. Selecting a row names its folder under the title in the panel beside the list. 1 (above) is the <b>Ability</b> folder's, which takes <b>Target Data</b>; 2 (below) is the <b>Effects</b> folder's, which takes a <b>Target Entity</b>.</figcaption></figure>
 
 | Node | Folder | Where it works | Who receives | Reaches a vanilla zombie |
 | --- | --- | --- | --- | --- |

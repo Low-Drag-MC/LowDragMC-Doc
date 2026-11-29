@@ -15,7 +15,7 @@ A modifier is one line of an effect: which attribute, how it combines, and by ho
 
 Lines apply in list order; drag a row to reorder. An instant effect (or a periodic tick) moves the base one line after another, so there the order changes the result: +5 then ×2 on a base of 10 gives 30, ×2 then +5 gives 25. A lasting effect's lines all go into the one formula below, where order matters only for **Override**.
 
-<!-- media: still, magnitude-from, A modifier row of my_damage with the Magnitude From dropdown open, showing Scalable Float, Attribute Based, Custom Calculation and Parameter, and the Attribute field above it reading es:damage — meta -->
+<figure><img src="/assets/entitystudio/gameplay/magnitude-from.webp" alt="my_damage's modifier row: Attribute es:damage — meta, Operation Add (Base), and the Magnitude From list open on Scalable Float, Attribute Based, Custom Calculation and Parameter"><figcaption><code>my_damage</code>'s modifier: <b>Attribute</b> <code>es:damage — meta</code>, and the <b>Magnitude From</b> list open on the four forms.</figcaption></figure>
 
 ## Operations
 

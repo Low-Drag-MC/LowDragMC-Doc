@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:18.033
+Resources, Gameplay Abilities, Gameplay Effect: in global, right-click, Add a New Resource, and rename it my_damage.
+
+00:00:18.033 --> 00:00:21.400
+Double-click it: it opens in a tab of its own.
+
+00:00:21.400 --> 00:00:24.700
+Timing, Duration: leave it on Instant.
+
+00:00:24.700 --> 00:00:34.567
+Modifiers, +. Attribute: type damage, and pick es:damage, marked meta.
+
+00:00:34.567 --> 00:00:39.600
+Operation stays Add (Base), Magnitude From stays Scalable Float. Magnitude: 6.
+
+00:00:39.600 --> 00:00:44.000
+Save.
