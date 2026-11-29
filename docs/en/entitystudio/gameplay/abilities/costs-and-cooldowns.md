@@ -40,8 +40,8 @@ In the node menu's **Ability** folder of an ability's graph.
 
 | Row | What it holds |
 | --- | --- |
-| **Cost** | One effect, and the numbers handed to it. Under the picker, **Reads** lists what the effect reads, each number not given yet marked *Not filled in - reads as 0* with a **Fill In** button; **Fill In** adds it to **Parameters**, where you set its **Value** |
-| **Additional Costs** | More effects, each with its own **Reads** and **Parameters**. All are checked, all are paid together |
+| **Cost** | One effect, and the numbers handed to it. Under the picker, the line **This effect reads:** lists what the effect reads, each number not given yet marked *Not filled in - reads as 0* with a **Fill In** button; **Fill In** adds it to **Parameters**, where you set its **Value** |
+| **Additional Costs** | More effects, each with its own **This effect reads:** line and **Parameters**. All are checked, all are paid together |
 
 An effect rather than a number, so a cost can take any attribute, scale with level, and be changed by other effects. One cost effect that reads its amount from a parameter serves every ability: each gives its own amount in **Parameters**.
 
@@ -96,10 +96,10 @@ While any is on, the top of the body's **Ability System** section in the debugge
 
 `my_attack` costs 4 stamina per swing and has a half-second cooldown. You need `my_stamina` in `my_character`'s **Attribute Sets** (30 stamina, 6 back a second, see [Example: Stamina of Your Own](../attributes.md#example-stamina-of-your-own)) and `cooldown.my.attack` in your tag table `my_tags` (see [Example: `my_tags`](../tags.md#example-my-tags)).
 
-<!-- media: still, costs-group, my_attack's Details with Costs and Cooldown unfolded: Cost es:stamina_cost, its Reads line listing data.cost, Parameters with one row Tag data.cost Value 4, Additional Costs empty, Cooldown Seconds 0.5, Cooldown Tags cooldown.my.attack, no yellow Cooldown Check line, Custom Cooldown Effect folded -->
+<figure><img src="/assets/entitystudio/gameplay/costs-group.webp" alt="my_attack's Costs and Cooldown group: Cost es:stamina_cost, under it This effect reads: data.cost [Cost], modifies es:stamina; Parameters with one row, Tag data.cost, Value 4; Additional Costs empty; Cooldown Seconds 0.5; Cooldown Tags cooldown.my.attack; Custom Cooldown Effect folded"><figcaption><b>Costs and Cooldown</b> after step 1: the cost and its one number, half a second on <code>cooldown.my.attack</code>, and no yellow <b>Cooldown Check</b> line.</figcaption></figure>
 
 1. Open `my_attack`. In **Details** → **Costs and Cooldown**:
-   - **Cost**: pick `es:stamina_cost`. **Reads** lists `data.cost`, not filled in: click **Fill In**. In the new **Parameters** row, set **Value** to 4.
+   - **Cost**: pick `es:stamina_cost`. **This effect reads:** lists `data.cost`, *Not filled in - reads as 0*: click **Fill In**. In the new **Parameters** row, set **Value** to 4.
    - **Cooldown Seconds** 0.5. **Cooldown Tags** → `cooldown.my.attack`.
 2. In the graph, between **Event Activate Ability** and **Play Montage And Wait**:
 

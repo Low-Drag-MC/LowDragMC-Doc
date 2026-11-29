@@ -34,7 +34,7 @@ While a lasting effect is on, the body holds its cue tags. **Is Gameplay Cue Act
 
 ## The Gameplay Cue Asset
 
-<!-- media: still, cue-editor, my_hit_cue open in its tab: Gameplay Cue Tag cue.hit [Hit], Style Burst, Is Override on, Burst Effects unfolded with one Particles row (FX ares_wither_queen/hit) and one Sounds row (minecraft:entity.player.attack.strong, its Play button visible), the other four groups folded -->
+<figure><img src="/assets/entitystudio/gameplay/cue-editor.webp" alt="my_hit_cue open in its tab, Saved: Gameplay Cue Tag cue.hit, Style Burst, Is Override on; Burst Effects open with one Particles row, FX photon:ares_wither_queen/hit, and one Sounds row, Sound minecraft:entity.player.attack.strong with its Preview Play button; Application Effects, Looping Effects, Recurring Effects and Removal Effects folded"><figcaption><code>my_hit_cue</code> from the example below: <b>Burst</b>, one FX and one sound in <b>Burst Effects</b>, the other four groups folded.</figcaption></figure>
 
 Make one in the **Resources** panel: **Gameplay Abilities** → **Gameplay Cues**, your folder, right-click empty space → **Add a New Resource**, and **Rename** it. It is saved as `<name>.es_gameplay_cue.nbt`. Double-click it to open it in a tab of its own, with **Save** and the **Saved** / **Unsaved changes** line, as an effect has. Edits are lost if the tab is closed without saving. A saved cue plays at once in a running game, without a restart.
 
@@ -173,7 +173,7 @@ The **GameplayCue (Burst)** and **GameplayCue (Looping)** notifies play a cue on
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Cues**: in your folder, **Add a New Resource**, rename it `my_hit_cue`, double-click it.
 2. **Gameplay Cue Tag**: `cue.hit` (in the picker under `cue`, shown as `cue.hit [Hit]`). **Style**: **Burst**.
-3. **Burst Effects** → **Particles** → **+**. **FX**: `ares_wither_queen/hit`, the hit burst from the animation chapter's [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip).
+3. **Burst Effects** → **Particles** → **+**. **FX**: type `hit` and pick `photon:ares_wither_queen/hit`, the hit burst from the animation chapter's [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip).
 4. **Burst Effects** → **Sounds** → **+**. **Sound**: `minecraft:entity.player.attack.strong`. Press **Play** to hear it.
 5. **Save**.
 6. Open `my_attack`. Carry on from the last node the trace leads into (the one that applies `my_damage`, or `my_poison` if you added it):
@@ -185,8 +185,6 @@ The **GameplayCue (Burst)** and **GameplayCue (Looping)** notifies play a cue on
    | **Execute GameplayCueWithParams On Owner** | **Gameplay Cue Tag** `cue.hit`; **Gameplay Cue Parameters** ← the node above |
 
 7. **Save**.
-
-<!-- check: the Photon FX picker in the cue editor lists the zip's hit effect as ares_wither_queen/hit -->
 
 In the game, swing at a zombie: the burst and the sound go off where the line met it. A swing at a wall sparks on the wall, because the trace stops on blocks. A swing at nothing plays nothing: without the **Branch**, a miss would play the cue at your own feet, since a missed trace gives the parameters no location.
 

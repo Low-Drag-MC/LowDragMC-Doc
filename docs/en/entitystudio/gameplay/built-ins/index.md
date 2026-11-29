@@ -32,7 +32,7 @@ The standard tags have no folder: browse them in the tag picker that opens from 
 
 Double-click a built-in effect or attribute set to open it read-only: its tab says **Read-only (built-in)**, and **Save** only tells you to use **Create Editable Copy**. A formula opens a box that describes it and lists the parameters it reads. The editor shows no display name or description for built-in effects and attributes: these pages are the reference.
 
-<!-- media: still, registered-folder, the Gameplay Effect page of the Resources panel: the registered folder open with the 29 built-in effects, the right-click menu on es:poison with Copy highlighted, and the Copy Resource To dialog in front with Copy to set to the project library and Name es_poison_copy -->
+<figure><img src="/assets/entitystudio/gameplay/registered-folder.webp" alt="Above: the Gameplay Effect page of the Resources panel on its registered folder, the 29 built-in effects as tiles, the right-click menu on es:poison with Copy highlighted. Below: the Copy Resource To dialog, Copy to global, Name es_poison_copy, Confirm and Cancel"><figcaption>Above, the <b>registered</b> folder of <b>Gameplay Effect</b>, right-clicked on <code>es:poison</code>. Below, the dialog <b>Copy</b> opens, set to make <code>es_poison_copy</code> in <b>global</b>.</figcaption></figure>
 
 ## Starting From a Built-in
 

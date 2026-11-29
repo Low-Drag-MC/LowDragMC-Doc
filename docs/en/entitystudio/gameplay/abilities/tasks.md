@@ -4,7 +4,7 @@ A **task** is a node that waits inside an ability: for a montage to play out, a 
 
 ## What a Task Node Looks Like
 
-<!-- media: still, play-montage-and-wait, a Play Montage And Wait node in my_attack's graph with Montage To Play set to swing and every pin visible: on the left the exec input and its inputs from Task Instance Name to Turn During Root Motion; on the right the exec output, Async Task, On Completed, On Blended In, On Blend Out, On Interrupted, On Cancelled, On Notify Begin, On Notify End and Notify Name -->
+<figure><img src="/assets/entitystudio/gameplay/play-montage-and-wait.webp" alt="A Play Montage And Wait node with Montage To Play swing: on the left Trigger and the inputs from Task Instance Name to Turn During Root Motion; on the right Next, Async Task, On Completed, On Blended In, On Blend Out, On Interrupted, On Cancelled, On Notify Begin, On Notify End and Notify Name"><figcaption><b>Play Montage And Wait</b> in <code>my_attack</code>'s graph: the exec input and the inputs on the left; on the right <b>Next</b>, <b>Async Task</b>, one exec output per result and the value output <b>Notify Name</b>.</figcaption></figure>
 
 | Part | |
 | --- | --- |

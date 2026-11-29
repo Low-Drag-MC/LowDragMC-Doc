@@ -49,7 +49,7 @@ An **Ability Set** is a list of grants and effects that travel together: a chara
 | Row | Each entry | What it does |
 | --- | --- | --- |
 | **Abilities** | A **Grant**, as above | Granted in this order, each at level 1. Several rows may share an input: pressing it starts every one of them that is not running |
-| **Effects** | An **Effect**, its **Reads** line and its **Parameters** | Put on the body after the abilities, at level 1, and taken off with the set. A regeneration such as `es:stamina_regen`, a passive, a rule that should always hold. An instant effect happens once and is not taken back |
+| **Effects** | An **Effect**, its **This effect reads:** line (none for an effect that reads nothing) and its **Parameters** | Put on the body after the abilities, at level 1, and taken off with the set. A regeneration such as `es:stamina_regen`, a passive, a rule that should always hold. An instant effect happens once and is not taken back |
 
 The **Ability System** has no row for effects of its own: what a body should always carry goes in an ability set's **Effects**.
 
@@ -69,7 +69,7 @@ These are in the node menu's **Abilities** folder. They do something only on the
 
 [Your First Ability](../first-ability.md) granted `my_attack` on the **Ability System**'s own **Abilities** row. The rest of the chapter gives `my_character` more abilities and some effects it should always carry, so they go into one set, `my_kit`.
 
-<!-- media: still, ability-set, my_kit open in its tab: Abilities with one Grant row (Ability my_attack, Input ID -1, Input Tags input.attack), Effects with one row (Effect my_no_fall, its Reads line saying it reads no parameters), the status Saved -->
+<figure><img src="/assets/entitystudio/gameplay/ability-set.webp" alt="my_kit open in its tab, Saved: Abilities with one Grant row, Ability my_attack, Input ID -1, Input Tags input.attack; Effects with one row, Effect my_no_fall and an empty Parameters list"><figcaption><code>my_kit</code> after step 4: one grant and one effect. <code>my_no_fall</code> reads no parameters, so no line lists any under it and <b>Parameters</b> stays empty.</figcaption></figure>
 
 1. Resources → **Gameplay Abilities** → **Ability Set**, your folder → right-click empty space → **Add a New Resource**, rename it `my_kit`, double-click it.
 2. **Abilities** → **+**. In the new **Grant**: **Ability** `my_attack`, **Input Tags** `input.attack`. Leave **Input ID** at -1.

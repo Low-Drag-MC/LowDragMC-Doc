@@ -32,7 +32,7 @@ Make one in the **Resources** panel: **AI** → **Targeting Presets**, your fold
 **Targeting Presets** are listed under **AI**, not **Gameplay Abilities**: AI uses them to pick targets too.
 :::
 
-<!-- media: still, targeting-preset, my_sweep open in its tab: the Tasks list with Select: AOE unfolded (Shape Sphere, Radius 1.5, Source Offset 0 1 1.5, Relative Offset on, Ignore Source Actor on) and Filter: Alive below it, the + menu of step kinds open beside it -->
+<figure><img src="/assets/entitystudio/gameplay/targeting-preset.webp" alt="my_sweep open in its tab: Tasks with Select: AOE open (Shape Sphere, Channel es:attack, Source Offset 0 1 1.5, Relative Offset on, Ignore Source Actor on, Radius 1.5) and Filter: Alive below it; under the list the menu the + opens, with the ten kinds of step from Select: AOE to Sort: By Angle"><figcaption><code>my_sweep</code> from the example below, and the menu <b>+</b> opens: every kind of step.</figcaption></figure>
 
 The tab has one list, **Tasks**. **+** asks which kind of step to add, and the rows can be dragged into another order. The steps run top to bottom over one list of results. Nothing enforces an order, so put them as select, then filter, then sort: a filter placed before any selection has nothing to filter.
 

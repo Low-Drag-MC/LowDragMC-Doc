@@ -4,7 +4,7 @@ The 131 standard tags ES declares: what each means, and which ones ES itself rea
 
 There is no list of them in the **Tags** page: open the tag picker from any tag field. Each shows as `name [Short name]`, with its description and **Declared by es** on the right.
 
-<!-- media: still, builtin-tag-tree, the tag picker opened from an ability's Activation Blocked Tags: the tree with state fully unfolded (state.cc and its six children, state.guard, state.regen_paused…), state.cc.stunned selected and its description "Cannot move or act." and Declared by es on the right -->
+<figure><img src="/assets/entitystudio/gameplay/builtin-tag-tree.webp" alt="The Gameplay Tags picker opened from a field holding state.cc.stunned, everything under state unfolded: state.cc with its six children airborne, knocked_down, rooted, silenced, staggered and stunned; state.guard with blocking, broken and parry_window; state.regen_paused with mana, poise and stamina; and the rest of state's tags. stunned is selected, and beside the list: state.cc.stunned [Stunned], Cannot move or act., Declared by es"><figcaption>The picker opened from <b>Activation Blocked Tags</b> on <code>state.cc.stunned</code>, every tag under <code>state</code> unfolded.</figcaption></figure>
 
 ## What ES Itself Reads or Writes
 

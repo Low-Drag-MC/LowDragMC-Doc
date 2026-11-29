@@ -10,7 +10,7 @@ Double-clicking a **Gameplay Ability** opens it in an editor of its own: the gra
 
 ## The Layout
 
-<!-- media: still, ability-editor-layout, my_attack open in its tab: the Ability Graph pane on the left (about three quarters of the width) with Event Activate Ability, Play Montage And Wait and the line-trace chain; the Details pane on the right with its six groups folded; the tab title my_attack with a * after an unsaved edit -->
+<figure><img src="/assets/entitystudio/gameplay/ability-editor-layout.webp" alt="my_attack open in its tab, titled my_attack * after an unsaved edit: the Ability Graph pane on the left, about three quarters of the width, with Event Activate Ability, Play Montage And Wait and its three End Ability nodes, the line trace and what feeds it, and the nodes that apply my_damage and my_poison; the Details pane on the right with its six groups folded"><figcaption><code>my_attack</code> in its tab: the graph on the left, <b>Details</b> on the right, and <code>*</code> on the tab after an unsaved edit.</figcaption></figure>
 
 | Part | |
 | --- | --- |
@@ -23,7 +23,7 @@ A body that was granted the ability before you saved keeps the version it was gr
 
 ## The Details Pane
 
-<!-- media: still, ability-details, my_attack's Details pane with all six groups unfolded and numbered 1 to 6 (Tags, Activation, Triggers, Other Abilities, Costs and Cooldown, Advanced); Asset Tags holds ability.attack, Cost holds es:stamina_cost with data.cost 4, Cooldown Seconds 0.5 and Cooldown Tags cooldown.my.attack -->
+<figure><img src="/assets/entitystudio/gameplay/ability-details.webp" alt="my_attack's Details pane in two columns, every group open and numbered: 1 Tags with Asset Tags ability.attack, 2 Activation and 3 Triggers on the left; 4 Other Abilities, 5 Costs and Cooldown with Cost es:stamina_cost, Parameters data.cost 4, Cooldown Seconds 0.5 and Cooldown Tags cooldown.my.attack, and 6 Advanced on the right"><figcaption><code>my_attack</code>'s <b>Details</b> with the cost and cooldown of Costs and Cooldowns, every group open: 1 to 3 on the left, 4 to 6 on the right.</figcaption></figure>
 
 Six groups, in this order. Hover a group's title or a row's name for its tooltip. **Advanced** starts folded: most abilities keep its defaults.
 
@@ -85,12 +85,12 @@ Cancel is about what is already running, block about what would start next: an a
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Cost** | None | An effect applied to the body by **Commit Ability**, such as `es:stamina_cost`. Under it, **Reads** lists the numbers the effect reads, with a **Fill In** button for each one not given yet, and **Parameters** holds the numbers: one row per number, a **Tag** and a **Value** |
-| **Additional Costs** | Empty | More cost effects, each with its own **Effect**, **Reads** and **Parameters**. Every cost is checked before the ability starts and every one is paid together on commit |
+| **Cost** | None | An effect applied to the body by **Commit Ability**, such as `es:stamina_cost`. Under it, the line **This effect reads:** lists the numbers the effect reads, with a **Fill In** button for each one not given yet, and **Parameters** holds the numbers: one row per number, a **Tag** and a **Value** |
+| **Additional Costs** | Empty | More cost effects, each with its own **Effect**, **This effect reads:** line and **Parameters**. Every cost is checked before the ability starts and every one is paid together on commit |
 | **Cooldown Seconds** | 0 | How long the cooldown lasts, handed to the cooldown effect as `data.duration`. 0 leaves the cooldown effect's own length |
 | **Cooldown Tags** | Empty | Held by the body for as long as the cooldown lasts. The ability may not start while the body holds any of them; two abilities with the same tag share one cooldown |
 | **Cooldown Check** | Hidden | A yellow line, shown only when nothing would ever be cooling down: *"No cooldown tag: nothing is cooling down by this, so the seconds alone never stop it starting again. Give it a Cooldown Tag above."* |
-| **Custom Cooldown Effect** → **Effect** | Empty, folded | An effect of your own whose duration is the cooldown, for what the two rows above cannot say. **Cooldown Seconds** and **Cooldown Tags** are still handed to it. Its **Reads** line shows what it reads |
+| **Custom Cooldown Effect** → **Effect** | Empty, folded | An effect of your own whose duration is the cooldown, for what the two rows above cannot say. **Cooldown Seconds** and **Cooldown Tags** are still handed to it. Its **This effect reads:** line shows what it reads |
 
 How checking and paying work, the built-in cost effects and the cooldown in detail: [Costs and Cooldowns](./costs-and-cooldowns.md).
 

@@ -24,7 +24,7 @@ All 29 at a glance:
 | [Poise](#poise) | `es:poise_damage`, `es:poise_broken`, `es:poise_refill`, `es:poise_regen`, `es:poise_regen_pause` |
 | [Stamina and mana](#stamina-and-mana) | `es:stamina_regen`, `es:stamina_regen_pause`, `es:stamina_cost`, `es:mana_regen`, `es:mana_regen_pause`, `es:mana_cost` |
 
-<!-- media: still, builtin-poison, es:poison open read-only from the registered folder: the Read-only (built-in) status, Parameters It Reads listing data.duration and data.damage, Timing (Has Duration, Period 1, Execute On Application off), the es:damage modifier reading data.damage with its default 1, Stacking Aggregate by Target limit 1 -->
+<figure><img src="/assets/entitystudio/gameplay/builtin-poison.webp" alt="es:poison open from the registered folder, Read-only (built-in) beside Create Editable Copy: Parameters It Reads listing data.damage (unset reads as 1) and data.duration (unset reads as 6); Timing with Duration Has Duration read from data.duration, Period 1 and Execute On Application off; one modifier, es:damage, Add (Base), from the parameter data.damage with default 1; Stacking Aggregate by Target, Stack Limit 1"><figcaption><code>es:poison</code> opened read-only from the <b>registered</b> folder: what it reads, its timing, its one modifier and its stacking.</figcaption></figure>
 
 ## Damage and Healing
 
