@@ -96,7 +96,7 @@ In the world, a left click in third person swings as before, and **F3 + E** list
 | [Triggers](#triggers) | A gameplay event, or the body gaining a tag | Reactions: a death, a hit reaction, "while stunned" |
 | [By name or tag](#by-name-or-tag-from-a-script) | **Try Activate Ability By Class**, **Try Activate Abilities By Tag**, **Try Activate Ability** | An AI, a script that decides when |
 | A combo graph | The presses its moves take | A string of moves on one ability, see [Combos](../combos/index.md) |
-| `/es ability activate <targets> <ability>` | The chat | Testing |
+| `/es ability activate <targets> <ability>` | The chat | Testing. Not for a combo ability, which needs a press: see [Combos](../combos/index.md#how-it-hangs-off-an-ability) |
 
 However it is started, an ability runs where its **Net Execution Policy** says, see [Where It Runs: Net Execution Policy](./index.md#where-it-runs-net-execution-policy). Started on the server, a **Local Predicted** ability of a player's body is handed to that player's game to run.
 

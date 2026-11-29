@@ -25,7 +25,7 @@ Tasks are under **Ability Tasks** in the node menu, and only an ability's graph 
 | Goes on | A wait that answers many times (every event, every change) lasts until the ability ends, unless its **Only Trigger Once** / **Trigger Once** pin is on |
 | The ability ends | Every task still waiting is cancelled, the last started first. A cancelled task says nothing more, except as its own row below says |
 | By name | **Confirm Task By Instance Name**, **End Task By Instance Name** and **Cancel Task By Instance Name** reach tasks given a **Task Instance Name**: **Play Montage And Wait**, **Play Anim And Wait**, **Wait Target Data**, **Visualize Targeting**; a **Start Ability State** is named by its **State Name**. See [Tasks and States](./ability-graph.md#tasks-and-states) |
-| Testing | `/es ability globalscale` speeds up the montages the two montage tasks play and shortens **Wait Delay** |
+| Testing | `/es ability globalscale` scales the play rate of **Play Montage And Wait** and the time of **Wait Delay**. **Play Anim And Wait** and a combo's moves keep their own rate |
 
 | Tasks that make the server wait for the player | |
 | --- | --- |

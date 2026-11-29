@@ -123,7 +123,7 @@ Leave its **Stack** at **None**. A cooldown effect that stacks merges the cooldo
 
 ### On `my_character`
 
-`my_attack` has **Cooldown Seconds** 0.5 and **Cooldown Tags** `cooldown.my.attack`; `my_dodge` has 2 and `cooldown.my.dash`, as [Costs and Cooldowns](../abilities/costs-and-cooldowns.md) built them. Each uses only its own tag, so swinging never delays the dodge.
+`my_attack` has **Cooldown Seconds** 0.5 and **Cooldown Tags** `cooldown.my.attack`; `my_dodge` has 2 and `cooldown.my.dash`, as [Costs and Cooldowns](../abilities/costs-and-cooldowns.md) built them. `my_combo`, which took the left click over in [Your First Combo](../combos/first-combo.md), has no cooldown of its own; its heavy finisher cools down by `cooldown.my.heavy`, on the move ([Finishers, Holds and Charges](../combos/finishers-and-charges.md#_4-add-the-heavy-move)). Each uses only its own tag, so swinging never delays the dodge.
 
 To try clearing every cooldown at once, make an effect `my_refresh`:
 
@@ -164,7 +164,7 @@ For charges, ammunition, rage: make a cost effect of your own.
 
 ### On `my_character`
 
-`my_attack`'s **Cost** is `es:stamina_cost` with `data.cost` 4, on the 30 stamina of `my_stamina`: seven swings, then the eighth is refused until stamina comes back. The walk-through is [Example 1: A Swing That Costs Stamina](../abilities/costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina).
+`my_attack`'s **Cost** is `es:stamina_cost` with `data.cost` 4, on the 30 stamina of `my_stamina`: seven swings, then the eighth is refused until stamina comes back. The walk-through is [Example 1: A Swing That Costs Stamina](../abilities/costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina). `my_combo`, on the left click since [Your First Combo](../combos/first-combo.md), pays the same cost once per string, or once per swing with its moves' **Start Effects**: see [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md#example-1-stamina-for-each-string).
 
 ## Crowd Control
 
@@ -219,7 +219,7 @@ With these, `es:cc_immune` refuses it, `es:cleanse` removes it, death takes it o
 
 ### On `my_character`
 
-`my_attack` carries `ability.attack` and `my_dodge` carries `ability.dodge`, so a stun stops both.
+`my_combo` (on the left click) carries `ability.attack`, as `my_attack` did, and `my_dodge` carries `ability.dodge`, so a stun stops both.
 
 | Do | See |
 | --- | --- |
@@ -271,7 +271,7 @@ A ten-second fire immunity, for example, is a **Has Duration** effect with **Imm
 
 ### On `my_character`
 
-`my_attack` deals its blow through `my_damage`, which [Calculations](../effects/calculations.md#example-armour-counts) sets up to run the Damage Formula with `data.damage` 6. The built-in `es:damage` is the same formula, so the standard way needs no effect of your own. In `my_attack`'s graph, where the hit is applied:
+The left click's blow goes through `my_damage`, which [Calculations](../effects/calculations.md#example-armour-counts) sets up to run the Damage Formula with `data.damage` 6: in `my_combo` at every move's `Hit` ([Your First Combo](../combos/first-combo.md#_4-make-the-ability)), as in `my_attack` before it. The built-in `es:damage` is the same formula, so the standard way needs no effect of your own. In that graph, where the hit is applied:
 
 | Node | Settings / wired to |
 | --- | --- |
@@ -411,16 +411,16 @@ None is bound to a key: bind them in your own input context. Or give an action o
 | Release | A running ability is told; **Wait Input Release** hears it. A release never starts anything |
 | Exact match | `input.attack.heavy` does not start an ability granted on `input.attack` |
 | A press on a running ability | It does not restart it. For "press again to start over", start it by a gameplay event and, on an **Instanced Per Actor** ability, turn on **Retrigger Instanced Ability** |
-| Combo abilities | The grant's row must list every input tag its combo graph uses: a combo hears only those <!-- check: link the combo section's input page once gameplay/combos/ exists --> |
+| Combo abilities | The grant's row must list every input tag its combo graph uses: a combo hears only those. See [How the Next Move Is Chosen](../combos/choosing-the-next-move.md#keys-and-gameplay-events) |
 | Combo **Timing** | **Press** (default); **Release**, with **Min Held** seconds; **Held**: still down as the window opens, so holding the key carries the combo on |
 | Hold to choose | An ordinary ability branches on **Wait Input Release**'s **Time Held**. A combo move lists several **Release** ways, each with its **Min Held**, longest first |
 | Confirm and cancel | While something waits for a confirm (picking a spot), `input.confirm` confirms and `input.cancel` cancels, instead of starting abilities |
-| Other sources | AI and scripts use **Press Input Tag** and **Release Input Tag**. A gameplay event still moves a combo on (as a press; the tag and the tags under it count). **Press Input ID** still works for **Input ID** grants |
+| Other sources | AI and scripts use **Press Input Tag** and **Release Input Tag**. A gameplay event still moves a combo on, as a press: it takes a way on its own tag or on a tag above it. **Press Input ID** still works for **Input ID** grants |
 | One path per key | An action that carries a tag should not also send an event or press an input id for the same key, or the ability hears it twice |
 
 ### On `my_character`
 
-`my_combat` binds the left button to **Attack**, which presses `input.attack`; `my_kit` grants `my_attack` on `input.attack`. `my_dash` on **V** carries `input.dodge`, and `my_kit` grants `my_dodge` on the same tag. See [Input Tags](../abilities/granting-and-activation.md#input-tags).
+`my_combat` binds the left button to **Attack**, which presses `input.attack`, and **R** to **Heavy Attack**, which presses `input.attack.heavy`; `my_kit` grants `my_combo` on both ([Your First Combo](../combos/first-combo.md#_5-grant-it), [Finishers, Holds and Charges](../combos/finishers-and-charges.md#_5-let-the-grant-hear-r)), where it granted `my_attack` on `input.attack` before. `my_dash` on **V** carries `input.dodge`, and `my_kit` grants `my_dodge` on the same tag. See [Input Tags](../abilities/granting-and-activation.md#input-tags).
 
 ## Not in the Standard Yet
 

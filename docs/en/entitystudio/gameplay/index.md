@@ -132,7 +132,7 @@ The prediction itself is covered in the multiplayer chapter. How each ability ch
 
 ## One Click, Step by Step
 
-A left click in third person, with `my_character` as this chapter leaves it, swinging at a zombie:
+A left click in third person, swinging at a zombie. The table follows `my_attack`, the single swing of [Your First Ability](./first-ability.md), with the cost and cooldown [Costs and Cooldowns](./abilities/costs-and-cooldowns.md) gives it and the spark of [Gameplay Cues](./cues.md):
 
 | # | What happens | Where | Read |
 | --- | --- | --- | --- |
@@ -146,6 +146,8 @@ A left click in third person, with `my_character` as this chapter leaves it, swi
 | 8 | `cue.hit` throws sparks where the blow landed | Your game at once; the others when the server says | [Gameplay Cues](./cues.md#example-a-spark-where-the-blade-lands) |
 | 9 | The montage ends; **End Ability** ends the run | Both | [The Ability Graph](./abilities/ability-graph.md#ending) |
 
+From [Your First Combo](./combos/first-combo.md) on, the left click starts `my_combo` instead: one ability plays a whole string of swings and a combo graph picks each next move. Steps 2 and 3 happen once per string, steps 5 to 8 at every move's `Hit`. See [Combos](./combos/index.md).
+
 ## Where to Go
 
 | You want | Read |
@@ -156,12 +158,13 @@ A left click in third person, with `my_character` as this chapter leaves it, swi
 | More hearts, a stamina bar, numbers of your own | [Attributes and Attribute Sets](./attributes.md) |
 | Damage, buffs, a poison, a stun | [Effects](./effects/index.md) |
 | A skill on a key, with a cost and a cooldown | [Abilities](./abilities/index.md) |
+| Three swings on one key, a heavy finisher, a dodge that cuts the string | [Combos](./combos/index.md) |
 | Sparks, sounds, smoke on a hit | [Gameplay Cues](./cues.md) |
 | A swing that hits everything in front | [Targeting](./targeting.md) |
 | The stuns, poisons, regenerations and tags ES ships | [Built-in Assets](./built-ins/index.md) |
 | The recommended way to do cooldowns, costs, stuns, damage, knockback, poise, regeneration and input | [Using the Standard](./built-ins/recommended-usage.md) |
 | To see why an ability will not start, what effects a body has | [Debugging the Gameplay Framework](./debugging.md) |
-| All of it from Java | [Tags, Attributes and Effects in Java](./java/effects.md), [Abilities and Cues in Java](./java/abilities.md) |
+| All of it from Java | [Tags, Attributes and Effects in Java](./java/effects.md), [Abilities and Cues in Java](./java/abilities.md), [Combos in Java](./java/combos.md) |
 
 ## In This Chapter
 
@@ -173,13 +176,14 @@ A left click in third person, with `my_character` as this chapter leaves it, swi
 | [Attributes and Attribute Sets](./attributes.md) | Base and current values, the attribute set editor, the sets ES ships, what reaches Minecraft |
 | [Effects](./effects/index.md) | Modifiers and numbers, duration, period and stacking, the effect components, formulas, applying effects from scripts |
 | [Abilities](./abilities/index.md) | The ability editor, granting and starting, costs and cooldowns, the graph's nodes, tasks |
+| [Combos](./combos/index.md) | Combo graphs: a string of moves on one ability, the combo editor, how the next move is chosen, finishers and charges, the montages' windows, cancels and buffering, multiplayer |
 | [Gameplay Cues](./cues.md) | The cue asset and the four ways to play one |
 | [Targeting](./targeting.md) | Traces, targeting presets, aiming |
-| [Built-in Assets](./built-ins/index.md) | The effects, formulas and tags ES ships, and how to copy one |
+| [Built-in Assets](./built-ins/index.md) | The effects, formulas and tags ES ships, how to copy one, and the recommended way to use them together |
 | [Debugging the Gameplay Framework](./debugging.md) | **F3 + E**, `/es debugger`, the `/es` commands, the log, common symptoms |
-| [Tags, Attributes and Effects in Java](./java/effects.md), [Abilities and Cues in Java](./java/abilities.md) | Every call behind the nodes |
+| [Tags, Attributes and Effects in Java](./java/effects.md), [Abilities and Cues in Java](./java/abilities.md), [Combos in Java](./java/combos.md) | Every call behind the nodes |
 
 | You are | Read |
 | --- | --- |
 | Making content in the editor | From [Your First Ability](./first-ability.md) on, in order. Each page builds on `my_character` |
-| A mod developer | This page, [Effects](./effects/index.md) and [Abilities](./abilities/index.md), then the two Java pages |
+| A mod developer | This page, [Effects](./effects/index.md), [Abilities](./abilities/index.md) and [Combos](./combos/index.md), then the three Java pages |

@@ -8,7 +8,7 @@ Three left clicks, three blows: right arm, left arm, right arm, each one hurting
 | --- | --- |
 | `my_character` with the **Ability System**, the left click in third person on **Attack** (`my_combat`), and the ability set `my_kit` granting `my_attack` on `input.attack` | [Your First Ability](../first-ability.md), [Example: Moving `my_attack` into an Ability Set](../abilities/granting-and-activation.md#example-moving-my-attack-into-an-ability-set) |
 | The montage `swing` (one `swing_right`, 0.3 s), with its **Montage Notify** `Hit` at 0.15 s and its blends at 0.05 and 0.1 | [Your First Ability](../first-ability.md#_5-mark-the-blow-on-swing) |
-| The effect `my_damage` (6 damage) | [Your First Ability](../first-ability.md#_4-make-the-damage) |
+| The effect `my_damage` as the effects pages leave it: the **Damage Formula**, given `data.damage` 6 by the ability, and a push from **Knock Back Target**; and the poison `my_poison` | [Example: Armour Counts](../effects/calculations.md#example-armour-counts), [Example: Knockback on Every Hit](../effects/components.md#example-knockback-on-every-hit), [Example: a Poisoned Blade](../effects/duration-and-stacking.md#example-a-poisoned-blade) |
 | `my_anim` with a **Slot** node for the slot `swing` plays on | [The Slot Node](../../animation/montages/slots-and-groups.md#the-slot-node) |
 
 | Step | You add | It does |
@@ -95,12 +95,12 @@ Every row of a move and of a way on: [The Combo Graph Editor](./combo-editor.md)
 
 ## 4. Make the Ability
 
-<!-- media: still, combo-ability-graph, my_combo in its tab: Event Activate Ability on its own with nothing wired; Event On Combo Move Notify into Line Trace By Channel, fed by Get Host Entity, Entity Info, Vector Scale and Vector Add; the trace's Blocking Hit into Ability Target Data From Hit Result, into Apply Gameplay Effect To Target on my_damage; Details open at Triggers with Combo Graph my_light -->
+<!-- media: still, combo-ability-graph, my_combo in its tab: Event Activate Ability on its own with nothing wired; Event On Combo Move Notify into Line Trace By Channel, fed by Get Host Entity, Entity Info, Vector Scale and Vector Add; the trace on into Set Effect Parameter (data.damage 6) on a Make Outgoing Gameplay Effect Spec of my_damage, then Apply Gameplay Effect Spec To Target and Apply Gameplay Effect To Target on my_poison, both fed by Ability Target Data From Hit Result from the trace's Blocking Hit; Details open at Triggers with Combo Graph my_light -->
 
 1. Resources → **Gameplay Abilities** → **Gameplay Ability**, your folder → **Add a New Resource**. Rename it `my_combo` and double-click it.
 2. **Details** → **Tags** → **Asset Tags** → **+**, and pick `ability.attack`.
 3. **Details** → **Triggers** → **Combo Graph**: pick `my_light`, or drag it from the Resources panel onto the row.
-4. In the graph, leave **Event Activate Ability** where it is, wired to nothing. Add the hit, the same chain as `my_attack`'s, hung on the combo's notify entry instead of the montage task:
+4. In the graph, leave **Event Activate Ability** where it is, wired to nothing. Add the hit, the same chain `my_attack` has once the effects pages are done with it (the trace of [Your First Ability](../first-ability.md#_6-make-the-ability), the spec of [Example: Armour Counts](../effects/calculations.md#example-armour-counts), the poison of [Example: a Poisoned Blade](../effects/duration-and-stacking.md#example-a-poisoned-blade)), hung on the combo's notify entry instead of the montage task:
 
 | Node (right-click → **Add Node**) | Set | Wire |
 | --- | --- | --- |
@@ -109,9 +109,12 @@ Every row of a move and of a way on: [The Combo Graph Editor](./combo-editor.md)
 | **Entity Info**, with the blocks **Eye Position** and **Look Direction** | | |
 | **Vector Scale** | **Look Direction** scaled by 3 | Into **Vector Add** |
 | **Vector Add** | **Eye Position** + the scaled direction | |
-| **Line Trace By Channel** | **Start** ← **Eye Position**, **End** ← **Vector Add**. **Trace Channel** left on **Vanilla Aim** | On into **Apply Gameplay Effect To Target** |
-| **Ability Target Data From Hit Result** (in **Target Data**) | Its input ← the trace's **Blocking Hit** | Into **Target Data** below |
-| **Apply Gameplay Effect To Target** (in **Ability**) | **Gameplay Effect Class** `my_damage` | |
+| **Line Trace By Channel** | **Start** ← **Eye Position**, **End** ← **Vector Add**. **Trace Channel** left on **Vanilla Aim** | On into **Set Effect Parameter** |
+| **Ability Target Data From Hit Result** (in **Target Data**) | Its input ← the trace's **Blocking Hit** | Into the **Target Data** of the two apply nodes below |
+| **Make Outgoing Gameplay Effect Spec** (in **Ability**) | **Gameplay Effect Class** `my_damage` | Into **Set Effect Parameter**'s **Spec Handle** |
+| **Set Effect Parameter** (in **Effects**) | **Data Tag** `data.damage`; **Magnitude** 6 | On into **Apply Gameplay Effect Spec To Target** |
+| **Apply Gameplay Effect Spec To Target** (in **Ability**) | **Effect Spec Handle** ← **Set Effect Parameter**'s output | On into **Apply Gameplay Effect To Target** |
+| **Apply Gameplay Effect To Target** (in **Ability**) | **Gameplay Effect Class** `my_poison` | |
 
 5. **Save**.
 
@@ -120,11 +123,12 @@ Every row of a move and of a way on: [The Combo Graph Editor](./combo-editor.md)
 | **Event Activate Ability** wired to nothing | It still runs first; the combo starts after it, at the move the **Entry**'s way names. A montage played from here would be cut by `Light1`, and an **End Ability** here would end the ability before any move played |
 | No **End Ability** anywhere | The combo ends the ability by itself: when a move plays out with no click waiting, or when something cuts it short |
 | **Event On Combo Move Notify** | Runs for every **Montage Notify** of whichever move is playing: `Hit` in `Light1`, `Light2` and `Light3` alike. Its **Move** pin says which move, its **Notify Name** which notify. `Hit` is the only one here; with several, **Branch** on **Notify Name** |
-| A blow per move of its own | **Branch** on **Move** before the trace, and apply a stronger effect for `Light3` |
+| `data.damage` 6 on a spec | `my_damage` runs the **Damage Formula**, which reads the blow from `data.damage`: applied without it, the blow is the attacker's attack power, 1, which a zombie's armour of 2 cancels |
+| A blow per move of its own | **Branch** on **Move** before the trace, and pass a larger `data.damage` for `Light3` |
 | **Asset Tags** `ability.attack` | The built-in stuns stop abilities tagged `ability.attack`: stunned, the string stops and the click does nothing |
 | No cost, no cooldown | Not needed for a first combo. Stamina per swing, and a cooldown on a move: [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) |
 
-The notify runs on the player's game and on the server alike, as `my_attack`'s **On Notify Begin** did: the zombie is hurt by the server's run. <!-- check: verify in game that Hit, heard through Event On Combo Move Notify on the server's run, damages once per move (three clicks, three hits of 6) -->
+The notify runs on the player's game and on the server alike, as `my_attack`'s **On Notify Begin** did: the zombie is hurt by the server's run. <!-- check: verify in game that Hit, heard through Event On Combo Move Notify on the server's run, damages once per move (three clicks, three blows of 4 on a zombie) -->
 
 ## 5. Grant It
 
@@ -140,22 +144,23 @@ The notify runs on the player's game and on the server alike, as `my_attack`'s *
 
 ## 6. Play It
 
-<!-- media: video, combo-light-in-game, about 20 s, survival at night, third person behind my_character's shoulder, a zombie with the es:health_bar over it, F3 + E on beside the picture: one click, one right-arm swing, the zombie loses 6; then three quick clicks, right, left, right, each landing, the Abilities rows showing my_combo ▶ running and the task line Combo: Light2 @ … → Light3 as it queues; the zombie dies on the fourth blow, Light1 again -->
+<!-- media: video, combo-light-in-game, about 20 s, survival at night, third person behind my_character's shoulder, a zombie with the es:health_bar over it, F3 + E on beside the picture: one click, one right-arm swing, the zombie loses 4 and is pushed back; then three quick clicks, right, left, right, each landing, the Abilities rows showing my_combo ▶ running and the task line Combo: Light2 @ … → Light3 as it queues; a fourth click, Light1 again -->
 
 1. **File → Exit**, and run `/es reload`.
-2. **F5** for third person, a zombie within three blocks in front of you (`/es mount @e[type=zombie] hud es:health_bar additive` shows what it has left).
+2. **F5** for third person, a zombie within three blocks in front of you (`/es mount @e[type=zombie] hud es:health_bar additive` shows what it has left). Each blow pushes it back (the **Knock Back Target** on `my_damage`): keep close, or the later swings of a string reach past it.
 3. Click once; then three times quickly.
 
 | You do | What happens |
 | --- | --- |
-| One click | `Light1`: the right arm swings and the zombie loses 6. The ability ends with the swing |
+| One click | `Light1`: the right arm swings; at `Hit` the zombie loses 4 (6 less its armour of 2), is pushed back, and the poison starts to bite. The ability ends with the swing |
 | Three quick clicks | Right, left, right: `Light1`, `Light2`, `Light3`, each blow landing. The second and third start at the swing before's cancel point, or at once if you click after it |
 | Click, wait, click | Two `Light1`s: the first swing ended before the second click, so the string started over |
 | Click twice within the first 0.05 s of a swing | The second click is lost: `next` was not open yet |
-| Keep clicking | After `Light3`, `Light1` again, and round: see below. The zombie dies on the fourth blow |
+| Keep clicking | After `Light3`, `Light1` again, and round: see below |
 | **F3 + E** while clicking | **Abilities** lists `my_combo  ▶ running`, and under its run a task line such as `Combo: Light2 @ 0.14 → Light3`: the move playing, where its montage is, and the move a click is waiting to start |
 
 <!-- check: verify in game the F3 + E task line text (Combo: <move> @ <seconds> → <next>) and whether the card shows the server's run or the player's -->
+<!-- check: verify in game whether a zombie pushed back by my_damage's Knock Back Target is still inside the 3-block trace for Light2 and Light3 of a quick string -->
 <!-- check: verify in game whether 0.3 s swings with a 0.2 s cancel point read well at Play Rate 1, or look twitchy (try each move's Play Rate at 0.8) -->
 
 ### What Happens After the Third
@@ -175,7 +180,7 @@ The rules behind this, and **After Its Windows** for a move that has ways of its
 | Nothing, and the log says `the ability 'my_combo' names the combo graph '…', which its library does not have` | `my_light` not saved, or renamed after you picked it: pick it again in **Combo Graph** |
 | Only `Light1` ever plays | The clicks come after the swing has ended. Or the way's **Window** names a window the move's montage does not have (renamed since, or the montage not saved after step 2): such a way is never taken, and nothing flags it |
 | The second swing starts only once the first has played out | No **Combo Cancel Point** on the montage, or it was not saved: the move plays out first |
-| The swings play, nothing is hurt | The chain hangs off **Event Activate Ability** instead of **Event On Combo Move Notify**; the **Effects** folder's **Apply Gameplay Effect To Target**; `Hit` placed after the cancel point, so the next swing cuts it first; the zombie further than 3 blocks |
+| The swings play, nothing is hurt | The chain hangs off **Event Activate Ability** instead of **Event On Combo Move Notify**; the **Effects** folder's apply nodes instead of the **Ability** folder's; no **Set Effect Parameter** `data.damage`, so the blow is 0 against the zombie's armour; `Hit` placed after the cancel point, so the next swing cuts it first; the zombie further than 3 blocks |
 | Two swings fight, or one stutters | `my_attack` is still granted on `input.attack` beside `my_combo` |
 | A swing does not show, but the zombie is hurt | `swing_back` is on a slot `my_anim` does not play |
 | `/es ability activate @s my_combo` does nothing | It cannot start a combo: it gives no press. The log says `was started with no press and no move` |

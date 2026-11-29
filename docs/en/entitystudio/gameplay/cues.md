@@ -169,14 +169,14 @@ The **GameplayCue (Burst)** and **GameplayCue (Looping)** notifies play a cue on
 
 ## Example: a Spark Where the Blade Lands
 
-`my_attack` already traces a line and hurts what it hits ([Your First Ability](./first-ability.md)). Now the hit gets a spark and a sound.
+The ability on your left click already traces a line and hurts what it hits: `my_combo`, at every move's `Hit` ([Your First Combo](./combos/first-combo.md#_4-make-the-ability)), or `my_attack` if you skipped the combo section ([Your First Ability](./first-ability.md)). The chain is the same in both. Now the hit gets a spark and a sound.
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Cues**: in your folder, **Add a New Resource**, rename it `my_hit_cue`, double-click it.
 2. **Gameplay Cue Tag**: `cue.hit` (in the picker under `cue`, shown as `cue.hit [Hit]`). **Style**: **Burst**.
 3. **Burst Effects** → **Particles** → **+**. **FX**: type `hit` and pick `photon:ares_wither_queen/hit`, the hit burst from the animation chapter's [es-wiki-fx.zip](/assets/entitystudio/animation/es-wiki-fx.zip).
 4. **Burst Effects** → **Sounds** → **+**. **Sound**: `minecraft:entity.player.attack.strong`. Press **Play** to hear it.
 5. **Save**.
-6. Open `my_attack`. Carry on from the last node the trace leads into (the one that applies `my_damage`, or `my_poison` if you added it):
+6. Open that ability (`my_combo`). Carry on from the last node the trace leads into (the one that applies `my_poison`, or the one that applies `my_damage` if the poison is not there):
 
    | Node | Settings / wired to |
    | --- | --- |
@@ -194,7 +194,7 @@ In the game, swing at a zombie: the burst and the sound go off where the line me
 <track kind="captions" src="/assets/entitystudio/gameplay/hit-spark.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/hit-spark.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Steps 1 to 5 in the editor: <code>my_hit_cue</code> made, <code>cue.hit</code>, <b>Burst</b>, the hit burst and the strong attack sound, <b>Save</b>. Then in the game, with step 6 in <code>my_attack</code>: the burst where the line meets the zombie, on the wall where it meets a wall, and nothing for a swing at the air.</figcaption>
+<figcaption>Steps 1 to 5 in the editor: <code>my_hit_cue</code> made, <code>cue.hit</code>, <b>Burst</b>, the hit burst and the strong attack sound, <b>Save</b>. Then in the game, with step 6 done: the burst where the line meets the zombie, on the wall where it meets a wall, and nothing for a swing at the air.</figcaption>
 </figure>
 
 The cue is played by the attacker's ability, on the attacker's body, at the place the hit gives. That is why it shows on a zombie: an effect's cue would be played on the zombie, which has no **Ability System** and plays none.

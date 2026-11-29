@@ -150,7 +150,7 @@ What an ability is, for its **Asset Tags**. Tag every ability with what it is: t
 
 | Tag | Means | ES | Read by | Example |
 | --- | --- | --- | --- | --- |
-| `ability.attack` [Attack] | A basic attack: a combo's swings | Built-in effects: blocked and cancelled by `es:stun`, `es:stagger`, `es:knockdown`, `es:knockup` | Cancel and block rows, interruptible windows | `my_attack`'s **Asset Tags** |
+| `ability.attack` [Attack] | A basic attack: a combo's swings | Built-in effects: blocked and cancelled by `es:stun`, `es:stagger`, `es:knockdown`, `es:knockup` | Cancel and block rows, interruptible windows | `my_attack`'s and `my_combo`'s **Asset Tags** |
 | `ability.attack.heavy` [Heavy attack] | A heavy attack | As `ability.attack`, being under it | The same | |
 | `ability.skill` [Skill] | A move with a cooldown or a cost | As `ability.attack`, and by `es:silence` | The same | A fireball |
 | `ability.skill.ultimate` [Ultimate] | An ultimate | As `ability.skill` | The same | |

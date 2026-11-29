@@ -131,4 +131,6 @@ A **Local Predicted** ability on a player's body is started by its trigger only 
 | [The Ability Graph](./ability-graph.md) | The entries, the ability's own functions, the Ability System nodes any script can use, which side runs what, what ends an ability |
 | [Ability Tasks](./tasks.md) | Every task node: its pins, outputs and pitfalls |
 
+A string of moves played by one ability (three swings on one key, a heavy finisher) is the next section, [Combos](../combos/index.md).
+
 Starting out? [Your First Ability](../first-ability.md) builds `my_attack` from nothing before these pages take it apart. In Java: [Abilities and Cues in Java](../java/abilities.md).

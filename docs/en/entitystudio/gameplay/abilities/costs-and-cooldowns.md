@@ -85,12 +85,12 @@ For testing only, from the chat (operators). They apply to every body, and every
 
 | Command | Does |
 | --- | --- |
-| `/es ability ignorecooldowns true` | Cooldowns stop nothing. A full commit still starts one, so the debugger still shows it counting |
-| `/es ability ignorecosts true` | Costs stop nothing. A full commit still pays, so stamina still drops, down to its minimum |
-| `/es ability globalscale 0.5` | Montages played by ability tasks run at half speed and **Wait Delay** waits twice as long (0 to 100, 1 normal). For watching a fast ability slowly |
+| `/es ability ignorecooldowns true` | Cooldowns stop nothing. A full commit still starts one, so the debugger still shows it counting; **Commit Ability Cooldown** alone starts none. A combo move's cooldown is neither asked nor put on |
+| `/es ability ignorecosts true` | Costs stop nothing. A full commit still pays, so stamina still drops, down to its minimum; **Commit Ability Cost** alone pays nothing |
+| `/es ability globalscale 0.5` | Montages played by **Play Montage And Wait** run at half speed and **Wait Delay** waits twice as long (0 to 100, 1 normal). For watching a fast ability slowly. **Play Anim And Wait** and a combo's moves are not scaled |
 | `/es ability ignorecooldowns` (no value) | Says what the switches are now |
 
-While any is on, the top of the body's **Ability System** section in the debugger says so in red. Turn them back with `false` and `1`. They are not saved with the world, and leaving it does not reset them: in single player they stay as set until the game is closed, so the next world you open starts with them on. A dedicated server keeps them until it stops.
+Turn them back with `false` and `1`: they stay on until you do, from one world to the next. How the debugger shows them and how long they last: [Cheats](../debugging.md#cheats).
 
 ## Example 1: A Swing That Costs Stamina
 

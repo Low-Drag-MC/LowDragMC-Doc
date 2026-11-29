@@ -166,7 +166,8 @@ Each of these works on a combo move as on any montage. What changes is what "the
 | 0.05 – 0.3 s | **Combo Window** `next` | [Your First Combo](./first-combo.md#_2-mark-the-windows) |
 | 0.15 s | **Montage Notify** `Hit` | [Your First Ability](../first-ability.md#_5-mark-the-blow-on-swing) |
 | 0.2 s | **Combo Cancel Point** | [Your First Combo](./first-combo.md#_2-mark-the-windows) |
-| 0.2 – 0.3 s | **Interruptible Window**, **Interruptible By** `ability.dodge` | [Cancels and Buffering](./cancels-and-buffering.md) |
+| 0.2 – 0.3 s | **Combo Window** `late`, if you built the held heavy | [Variant: Heavy on a Held Click](./finishers-and-charges.md#variant-heavy-on-a-held-click) |
+| 0.2 – 0.3 s | **Interruptible Window**, **Interruptible By** `ability.dodge` | [Example: A Dodge-Cancel](./cancels-and-buffering.md#example-a-dodge-cancel) |
 
 **Blend In** 0.05, **Blend Out** 0.1, **Group** `DefaultGroup`.
 

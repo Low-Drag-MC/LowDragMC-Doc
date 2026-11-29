@@ -105,7 +105,7 @@ Mount the bar over any living thing, vanilla mobs included:
 
 ## Example: Being Stunned
 
-A built-in effect on yourself, straight from the chat. Wear `my_character`, with `my_attack` granted (its **Asset Tags** hold `ability.attack`).
+A built-in effect on yourself, straight from the chat. Wear `my_character`, with `my_combo` on the left click ([Your First Combo](../combos/first-combo.md); `my_attack` if you skipped the combo section). Its **Asset Tags** hold `ability.attack`.
 
 1. `/es effect apply @s stun`. The chat answers `applied 'es:stun' to … — no parameters passed: each it reads is its default, or 0`.
 2. For one second the body neither walks nor jumps, even with **W** held or **Space** pressed, and the left button swings nothing. Then it walks on, and the next click swings.
@@ -114,7 +114,7 @@ A built-in effect on yourself, straight from the chat. Wear `my_character`, with
    | Section | Reads |
    | --- | --- |
    | **Effects** | `es:stun  0.30s left of 1s`, then `grants state.cc.stunned, state.movement_stopped` |
-   | **Abilities** | `my_attack  — blocked by an effect`, and the same for every other ability tagged with one of the five tags below (`my_dodge`) |
+   | **Abilities** | `my_combo  — blocked by an effect`, and the same for every other ability tagged with one of the five tags below (`my_dodge`) |
    | **Tags** | `state.cc.stunned` and `state.movement_stopped` |
    | **Blocked ability tags** | `ability.attack (except ability.behavior.usable_while_cc)  by an effect`, and the same for `ability.block`, `ability.dodge`, `ability.parry`, `ability.skill` |
 

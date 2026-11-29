@@ -93,7 +93,7 @@ Headed `Abilities  [server only]`. One line per granted ability:
 | `  [input 3, held]` | Granted with **Input ID** 3, and that id is pressed |
 | `  ← my_buff` | Granted by that effect |
 | `      run  authority` | Under a running ability, each run. On the server every run reads `authority` |
-| `        PlayMontageAndWait. MontageToPlay: …  (Currently Playing): …` | Under each run, every task it is waiting on, as the task describes itself: `WaitDelay. Time: 2.00. TimeLeft: 0.85` |
+| `        PlayMontageAndWait. MontageToPlay: …  (Currently Playing): …` | Under each run, every task it is waiting on, as the task describes itself: `WaitDelay. Time: 2.00. TimeLeft: 0.85`. A combo ability's run waits on its combo: `Combo: Light2 @ 0.14 → Light3`, see [Watching a Combo](./combos/multiplayer-and-debugging.md#watching-a-combo) |
 
 | Reason | Means |
 | --- | --- |
@@ -158,7 +158,7 @@ The ids above are short for the reader. An asset of your own library is printed 
 | Command | Does |
 | --- | --- |
 | `/es ability grant <targets> <ability>` | Grants it at level 1, with no input. Says so if already granted |
-| `/es ability activate <targets> <ability>` | Starts it as if by name, from the server. Not granted: grants it for one run. When the text is a tag something has already named, starts the granted abilities carrying it instead |
+| `/es ability activate <targets> <ability>` | Starts it as if by name, from the server. Not granted: grants it for one run. When the text is a tag something has already named, starts the granted abilities carrying it instead. A combo ability gives no press this way and does nothing (the log says `was started with no press and no move`) |
 | `/es ability cancel <targets> <text>` | Cancels every running ability whose id holds the text |
 | `/es effect apply <targets> <effect> [level]` | Applies it from the body itself, at the level (1). Passes **no parameters**: each one the effect reads is its default, or 0, and the chat says so |
 | `/es effect remove <targets> <effect or handle>` | A number is a handle from `/es effect list`; text removes every effect whose id holds it, every stack |
@@ -173,9 +173,9 @@ Names are found the way you would hope: the name itself if one has it, else the 
 
 | Command | Does |
 | --- | --- |
-| `/es ability ignorecooldowns <true/false>` | Cooldowns no longer stop an ability starting. A full **Commit Ability** still puts the cooldown on |
-| `/es ability ignorecosts <true/false>` | Costs no longer stop an ability starting. A full **Commit Ability** still pays them |
-| `/es ability globalscale <0–100>` | Speeds up the montages abilities play and shortens their waits by this factor: 0.5 plays everything at half speed, to watch a swing closely. 1 is normal |
+| `/es ability ignorecooldowns <true/false>` | Cooldowns no longer stop an ability starting. A full **Commit Ability** still puts the cooldown on; **Commit Ability Cooldown** alone puts none on. A combo move's cooldown is neither asked nor put on |
+| `/es ability ignorecosts <true/false>` | Costs no longer stop an ability starting. A full **Commit Ability** still pays them; **Commit Ability Cost** alone pays nothing |
+| `/es ability globalscale <0–100>` | Scales the play rate of the montages **Play Montage And Wait** plays, and the time **Wait Delay** waits: 0.5 plays them at half speed, to watch a swing closely. 1 is normal. **Play Anim And Wait** and a combo's moves are not scaled: lower a move's **Play Rate** instead |
 | `/es ability ignorecooldowns` (no value) | Says what the three are set to |
 
 They are for testing. They apply to every body in the world, every player's game is told, and while one is on, the red line tops every **Ability System** section. Set them back when you are done: they are not saved, and leaving a world does not reset them. In single player they stay set until the game is closed, so the next world you open starts with them on; a dedicated server keeps them until it stops.
@@ -219,3 +219,4 @@ A cue that nothing answers, a tag nobody declared and a modifier on an attribute
 | The dash plays twice, or the player is pulled back | `my_controls` | Chapter 6's `my_dash` entry and its Server RPC `dash` are still there beside the ability. Delete them; keep the **On Root Motion** entry |
 | A stunned body still attacks | **Blocked ability tags**; the ability's **Asset Tags** | The ability has none of `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry` |
 | Numbers are back to default after rejoining | | Attributes, effects and tags are not saved: see [Not Saved](./vanilla-health-and-damage.md#not-saved) |
+| A combo's second click does nothing, or a swing fades out at once | The combo's task line | See the combo section's [Symptoms](./combos/multiplayer-and-debugging.md#symptoms) |

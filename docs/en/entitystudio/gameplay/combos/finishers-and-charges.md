@@ -43,7 +43,7 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 <!-- media: still, combo-heavy-montage, the heavy montage in its editor: trident_throw_right on the slot row, 1.33 s; on the Notifies row the Montage Notify Hit where the arm comes forward and the purple Combo Cancel Point marker at 1.0 s; the preview showing the arm over the head at the Hit -->
 
 1. Resources → **Animation** → **Montage**, your folder → **Add a New Resource**, rename it `heavy`, double-click it.
-2. Drag the clip `trident_throw_right` onto the **DefaultSlot** row: 1.33 s, the right arm brought over the head and forward. If `swing` plays on `UpperBody`, set this row's **Slot Name** to `UpperBody` too. Leave **Group** on `DefaultGroup`, and the blends as they are.
+2. Drag the clip `trident_throw_right` (Resources → **Animation Clip**) onto the **DefaultSlot** row: 1.33 s, the right arm brought over the head and forward. If `swing` plays on `UpperBody`, click the **DefaultSlot** header and set its **Slot Name** to `UpperBody` too. In **Basic Settings**, leave **Group** on `DefaultGroup`, and the blends as they are.
 3. Scrub to where the arm comes forward. On the **Notifies** row, right-click there → **Add Notify...** → **Montage Notify**, **Name** `Hit`.
 4. Right-click the track at 1.0 s → **Add Notify...** → **Combo Cancel Point**. Leave its **Name** empty.
 5. **Save**.
@@ -51,7 +51,7 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 | Why | |
 | --- | --- |
 | `trident_throw_right` | `es_player` has no sword clips. The overhand throw reads as a big committed blow beside the 0.3 s swings |
-| `Hit` | `my_combo`'s graph already deals `my_damage` at every **Montage Notify** of the move playing: the heavy hurts with no change to the ability. To hit harder, **Branch** on **Event On Combo Move Notify**'s **Move** and apply a stronger effect for `Heavy`, as [Your First Combo](./first-combo.md) suggests for `Light3` |
+| `Hit` | `my_combo`'s graph already deals `my_damage` at every **Montage Notify** of the move playing: the heavy hurts with no change to the ability. To hit harder, **Branch** on **Event On Combo Move Notify**'s **Move** and pass a larger `data.damage` for `Heavy`, as [Your First Combo](./first-combo.md) suggests for `Light3` |
 | The cancel point at 1.0 s | Nothing goes on from a finisher with no ways of its own, so it marks only where the throw's recovery begins: what a move holds as **Committed Tags** is let go of there, and a way you add out of `Heavy` later would go on there |
 | The same slot and group as `swing` | A move's montage must cut the one before it, and only does within one group |
 
@@ -104,14 +104,14 @@ A combo hears only the keys its grant lists. Without this row **R** reaches noth
 
 | You do | What happens |
 | --- | --- |
-| **R**, nothing playing | `Heavy`: the arm comes over and the zombie loses 6 at `Hit`. The ability ends as the throw plays out |
+| **R**, nothing playing | `Heavy`: the arm comes over and at `Hit` the zombie takes the same blow as from a swing, 4. The ability ends as the throw plays out |
 | **R** again within 3 s | Nothing. **F3 + E** lists `es:cooldown` under **Effects**, granting `cooldown.my.heavy` |
 | Click, then **R** inside the swing | `Light1`, then `Heavy` at `Light1`'s cancel point (at once if you pressed after it) |
 | Click, click, click, **R** | `Light1`, `Light2`, `Light3`, then `Heavy` |
 | **R** in the first 0.05 s of a swing | Nothing: before `next`, and **R** is the swing's own key now |
 | Click, then **R** within 3 s of the last heavy | The swing plays out and nothing follows: its way to `Heavy` is passed over, and **R** does not fall through to the **Entry** |
 | Clicks during the throw | Nothing: `Heavy` is a **Finisher**. Once it ends, a click starts `Light1` |
-| Click and **R** both before a swing's cancel point | Whichever came first. The second press is lost: only the first queued press counts |
+| Click and **R** both inside a swing's `next`, before its cancel point | Whichever came first. The second press is lost: only the first queued press counts |
 
 <!-- check: verify in game that a click during Heavy does nothing and that the first click after it ends starts Light1 -->
 
@@ -226,7 +226,7 @@ On a player's body the player's game decides the release, with the hold it measu
 | --- | --- |
 | **R** does nothing at all | `my_kit`'s grant does not list `input.attack.heavy`; the binding is not in `my_combat`, or you are in first person; the **Entry** has no way on **R** |
 | **R** during a swing does nothing | It came before `next`, or `Heavy` is cooling down, or another press was already queued |
-| **R** works from nothing but never inside the string | The ways from the light moves name a window their montage does not have, or `Light3`... is a **Finisher** with no way of its own on **R** |
+| **R** works from nothing but never inside the string | The ways from the light moves name a window their montage does not have: such a way is never taken, and **R**, being the swing's own key, does not fall through to the **Entry** either |
 | Clicks during the heavy start the string again | **Finisher** is off on `Heavy` |
 | The heavy hurts as much as a swing | Expected: the same `Hit` chain runs for every move. **Branch** on **Move** for a stronger effect |
 | The held click never gives the heavy | `late` not saved on `swing`, or not named; the way's **Timing** is not **Held**; the binding has a **Pressed** trigger |

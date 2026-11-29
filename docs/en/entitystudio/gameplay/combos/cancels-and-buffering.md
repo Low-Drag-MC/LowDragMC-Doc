@@ -73,6 +73,8 @@ On the ability that does the cutting: Details → **Other Abilities** → **Buff
 | `my_combo` running `my_light`, with **Asset Tags** `ability.attack`; the montages `swing` and `swing_back`, each with a **Combo Cancel Point** at 0.2 s | [Your First Combo](./first-combo.md) |
 | Optionally the heavy finisher's montage `heavy` | [Finishers, Holds and Charges](./finishers-and-charges.md) |
 
+If you built [Example 4: No Dodging Out of a Blow's Commit](./cooldowns-costs-and-tags.md#example-4-no-dodging-out-of-a-blow-s-commit), first take `state.committed` out of `my_dodge`'s **Activation Blocked Tags** (the moves' **Committed Tags** may stay). A refusal for a tag is final: with it there, a **V** in the blow is dropped instead of waiting for the recovery.
+
 1. **The windows.** Open `swing`. On the **Notifies** row, right-click a track → **Add Notify State...** → **Interruptible Window**, from 0.2 s (the cancel point) to the end, 0.3 s. In the **Inspector**: **Interruptible By** → **+** → `ability.dodge`. **Save**. Do the same on `swing_back`, and on `heavy` from its cancel point to its end.
 2. **The dodge.** Open `my_dodge`. **Details** → **Other Abilities**:
 

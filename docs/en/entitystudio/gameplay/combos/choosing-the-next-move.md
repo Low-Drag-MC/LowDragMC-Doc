@@ -146,7 +146,7 @@ A way with **Immediate** goes on as soon as it is taken: the move it leaves is c
 
 **Order** is the place of a way among the ways out of the same box (or out of the **Entry**). It shows only when there is more than one. A new way goes last.
 
-Two ways out of `Light2` on `input.attack`, both in `next`:
+Say `Light2` had two ways out on `input.attack`, both in `next`, one of them to a move `Frenzy` of your own:
 
 | **Order** | To | **Required Tags** | A click in `next` |
 | --- | --- | --- | --- |

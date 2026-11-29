@@ -179,15 +179,7 @@ All six are refused by a body holding `state.cc_immune`, are removed by `es:clea
 | A moment of immunity after getting up | Apply `es:cc_immune` with `data.duration` 1 |
 | No flinch during a heavy swing | The swing's **Block Abilities With Tag** `ability.reaction` |
 
-**A crowd control of your own** (a sleep, say) should behave like the built-in ones. The quickest way is to copy `es:stun` ([Starting From a Built-in](./built-ins/index.md#starting-from-a-built-in)) and change what it grants; the copy keeps every rule below. Built from scratch:
-
-| Component | Set to | So that |
-| --- | --- | --- |
-| **Grant Tags to Target Actor** | `state.cc.mymod.asleep`, and `state.movement_stopped` if it stops the body | `state.cc` rules see it, `es:cc_immune` turns it away, the body stands still |
-| **Tags This Effect Has (Asset Tags)** | `effect.debuff`, `effect.remove_on_death` | `es:cleanse` removes it, death ends it |
-| **Require Tags to Apply/Continue This Effect** | **Block (Application)** `state.cc_immune` | A body immune to control refuses it, whatever made it immune |
-| **Block Abilities with Tags** | `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry`; **Except** `ability.behavior.usable_while_cc` | Nothing but a break-free starts while it lasts |
-| **Cancel Abilities with Tags** | The same | What was running stops as it lands |
+**A crowd control of your own** (a sleep, say) should behave like the built-in ones. The quickest way is to copy `es:stun` ([Starting From a Built-in](./built-ins/index.md#starting-from-a-built-in)) and change what it grants (`state.cc.mymod.asleep`): the copy keeps every rule above. Built from scratch, it needs the components listed on [A Control of Your Own](./built-ins/recommended-usage.md#a-control-of-your-own): a tag under `state.cc`, the asset tags `effect.debuff` and `effect.remove_on_death`, **Block (Application)** `state.cc_immune`, and the five ability tags blocked and cancelled with the `ability.behavior.usable_while_cc` exception.
 
 ### Defence and Cleansing
 
@@ -425,7 +417,7 @@ The tags the rest of this chapter uses, declared with a comment each.
 3. **Save**.
 4. Open any tag field and search `my`: the three come up, and selecting one shows its comment and **Declared by library** beside the list. The first two go on abilities' **Cooldown Tags** in [Costs and Cooldowns](./abilities/costs-and-cooldowns.md).
 
-The two cooldown tags follow the standard: the `cooldown` root, then your own part, then the ability. The chapter needs no other tags of its own: the swing is `ability.attack`, the dodge `ability.dodge`, the keys `input.attack` and `input.dodge`, the poison `state.poisoned` and `effect.debuff`, all standard.
+The two cooldown tags follow the standard: the `cooldown` root, then your own part, then the ability. One more joins them in the combo section: `cooldown.my.heavy`, for the heavy finisher of [Finishers, Holds and Charges](./combos/finishers-and-charges.md#_2-declare-the-cooldown-tag). Every other tag the chapter uses is standard: the swings are `ability.attack`, the dodge `ability.dodge`, the keys `input.attack`, `input.attack.heavy` and `input.dodge`, the poison `state.poisoned` and `effect.debuff`.
 
 `my.aiming` is the tag [Example: Slow While Aiming](../movement/moves/modifiers.md#example-slow-while-aiming) had you declare. It breaks rules 2 and 6 of [Naming Your Own](#naming-your-own): the standard's word for it is `state.aiming`. It works the same, and the examples keep it so the two chapters match; in a project of your own, give the modifier `state.aiming`. If `my.aiming` is already in a table of yours, leave that row where it is or move it here: a tag in two tables is still one tag. It would work in no table at all: declaring a tag only adds the comment and puts it in the picker.
 

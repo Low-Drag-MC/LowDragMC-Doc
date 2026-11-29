@@ -143,7 +143,7 @@ With **Allow Async** / **Use Async Targeting** off, the answer comes before the 
 
 ## Example: One Swing Hits Everything in Front
 
-`my_attack`'s line hits only the zombie under the crosshair. A preset hits every one in front of the blade.
+The left click's line hits only the zombie under the crosshair. A preset hits every one in front of the blade. The steps below change `my_combo` ([Your First Combo](./combos/first-combo.md#_4-make-the-ability)), the ability on the left click; in `my_attack`, which the recording below shows, they are the same but for the entry the trace hangs on.
 
 1. **Resources** → **AI** → **Targeting Presets**: in your folder, **Add a New Resource**, rename it `my_sweep`, double-click it.
 2. **Tasks** → **+** → **Select: AOE**:
@@ -159,13 +159,13 @@ With **Allow Async** / **Use Async Targeting** off, the answer comes before the 
    **Channel** stays `es:attack`. The sphere has a radius of 1.5 blocks, centred a block up and a block and a half in front of the body.
 3. **Tasks** → **+** → **Filter: Alive**.
 4. **Save**.
-5. Open `my_attack`. Replace the line trace with the preset:
+5. Open `my_combo`. Replace the line trace with the preset:
 
    | Node | Settings / wired to |
    | --- | --- |
-   | **On Notify Begin** of Play Montage And Wait | → Perform Targeting Request, in place of Line Trace By Channel |
+   | **Event On Combo Move Notify** (in `my_attack`: **On Notify Begin** of **Play Montage And Wait**) | → Perform Targeting Request, in place of Line Trace By Channel |
    | **Perform Targeting Request** | **In Targeting Preset** `my_sweep`; **Allow Async** off |
-   | Its **On Target Ready** | → the nodes that apply `my_damage` and `my_poison`, as before |
+   | Its **On Target Ready** | → the nodes the trace led into: the `my_damage` spec's **Set Effect Parameter** and apply node, and the one that applies `my_poison`, as before |
    | Its **Target Data** | → their **Target Data**, in place of Ability Target Data From Hit Result |
 
    Delete **Line Trace By Channel**, the four nodes that fed it (**Get Host Entity**, **Entity Info**, **Vector Scale**, **Vector Add**) and **Ability Target Data From Hit Result**. The spark from [Example: a Spark Where the Blade Lands](./cues.md#example-a-spark-where-the-blade-lands) read the trace, through its **Branch** and **Make Gameplay Cue Parameters From Hit Result**; for one spark per body, put a **For Each** where the **Branch** was: the apply node before it into its **In**, **Hit Results** into its **List**, its **Item** into **Make Gameplay Cue Parameters From Hit Result**, its **Body** into **Execute GameplayCueWithParams On Owner**. Each spark then plays at that body's feet.
