@@ -39,7 +39,7 @@ The left half of the ability editor is the ability's graph: what it does once it
 | **Is Locally Controlled** | **True**, **False** | Where it is placed | Branches: **True** on the side that steers the body, see [Which Side Runs What](#which-side-runs-what) |
 | **Has Authority** | **True**, **False** | Where it is placed | Branches: **True** on the server's run |
 
-The four combo entries (**Event On Combo Move Starting**, **Started**, **Notify**, **Ended**) belong to combo graphs, covered in the combat chapter.
+The four combo entries (**Event On Combo Move Starting**, **Started**, **Notify**, **Ended**) belong to an ability with a **Combo Graph**: see [Combos](../combos/index.md).
 
 ::: warning The two questions are asked of no run
 **Should Ability Respond To Event** and **Can Activate Ability** are asked before any run exists, on an instance kept for asking (or, **Instanced Per Actor**, on the one instance, which may be running). Answer and do nothing else. A flow that reaches no **Return Node**, or breaks, refuses.

@@ -103,8 +103,8 @@ The applier fills the number in, under a tag. One damage effect then serves ever
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Parameter** | Empty | The tag the number arrives under, picked like any tag: `data.damage`, `data.cost`, `data.duration` |
-| **Coefficient** | 1 | What the passed number is multiplied by. −1 takes it off: a cost passes a positive `data.cost` and its stamina line uses −1 |
+| **Parameter** | Empty | The tag the number arrives under, picked like any tag: `data.damage`, `data.cost`, `data.duration`. Use a [standard name](#the-standard-names) when its meaning fits |
+| **Coefficient** | 1 | What the passed number is multiplied by. −1 takes it off: a cost passes a positive `data.cost` and its stamina line uses −1, as `es:stamina_cost` does. Standard parameters are always positive amounts; the effect decides the sign |
 | **Default When Unset** | Off | Whether this line has a number of its own for when nothing was passed |
 | **Default** | 0 | Shown only with **Default When Unset** on: what it reads unset, before the coefficient. A stun that lasts one second unless the attack says otherwise |
 | **Parameter Name** | | Shown only for a number a Java author named by plain name; not editable |
@@ -151,17 +151,46 @@ An effect that reads nothing says `This effect reads no parameters - whoever app
 | Where | `modifies es:damage`, `duration`, `knockback strength`, `calculation …`, `follow-up effect …` |
 | Unset | What it is worth when nobody passes it: `unset: reads as 0, logged once`, `unset: reads as 1.0` (a **Default**), or what a formula falls back on |
 
+### The Standard Names
+
+The name belongs to the effect that reads it: whoever applies the effect fills in what it asks for. ES declares these, and every built-in effect reads one of them:
+
+| Parameter | Means | Read by |
+| --- | --- | --- |
+| `data.damage` | Damage of one blow, or of one bite of a damage over time | `es:damage` and the Damage Formula (unset: the attacker's attack power); `es:burning`, `es:poison` (unset: 1) |
+| `data.healing` | How much to heal | `es:healing` (unset: 0, logged) |
+| `data.duration` | How long, in seconds | `es:cooldown`, `es:timed_state`, the crowd controls but `es:knockup`, the defensive states, `es:burning`, `es:poison`, `es:poise_broken` (though ES's own poise break passes none). An ability's or combo move's **Cooldown Seconds** arrives under it |
+| `data.cost` | How much a cost takes | `es:stamina_cost`, `es:mana_cost` (unset: 0, logged) |
+| `data.knockback` | How hard a shove is, in Minecraft's knockback units (its melee hit is 0.4) | `es:knockback` (unset: 0.4) |
+| `data.knockup` | How high a throw is, in blocks | `es:knockup` (unset: 1.5) |
+| `data.poise_damage` | How much poise a blow wears | `es:poise_damage` (unset: 10) |
+
+| Rule | |
+| --- | --- |
+| Reuse a standard name | Your own damage effect reads `data.damage`, your own cost `data.cost`, your own timed state `data.duration`. Then an attack window, a combo move or a script fills it in exactly as it would for a built-in, and swapping one effect for another needs no other change |
+| A number of your own | Only when no standard name means it: under your own name, `data.<your mod>.<name>`. The naming rules are on [Gameplay Tags](../tags.md) |
+| Positive amounts | A standard parameter is an amount: `data.cost` 10, `data.poise_damage` 30. The effect takes it off with **Coefficient** −1 |
+| Give every parameter a default | In your own effects, turn on **Default When Unset** for each parameter that has a sensible value, as the built-ins do. Then `/es effect apply`, and an applier that forgot, still get a working effect |
+
 ### Where the numbers come from
 
 | Applier | Where you type the numbers | Page |
 | --- | --- | --- |
 | An ability's cost | **Cost** and **Additional Costs** in the ability's **Details** | [Costs and Cooldowns](../abilities/costs-and-cooldowns.md#costs) |
+| An ability's or combo move's cooldown | **Cooldown Seconds**, handed to the cooldown effect as `data.duration` | [Costs and Cooldowns](../abilities/costs-and-cooldowns.md#cooldowns), [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
 | An ability set's always-on effects | **Effects** rows of an **Ability Set** | [Granting and Activation](../abilities/granting-and-activation.md#ability-sets) |
-| An attack window | Its **Effects** rows | The combat chapter <!-- check: link the combat chapter's attack windows page once it exists --> |
+| An attack window | Its **Effects** rows, under **On Hit** | The combat chapter <!-- check: link the combat chapter's attack windows page once it exists --> |
+| A combo move | Its **Start Effects** rows, put on the body doing the move as it starts | [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
 | A script | **Set Effect Parameter** on a spec | [Applying Effects in Scripts](./applying.md#making-a-spec-first) |
 | `/es effect apply` | Nowhere: it passes none | [Debugging the Gameplay Framework](../debugging.md#granting-starting-applying) |
 
-Every row that names an effect to apply (the first four above) is the same shape:
+| Rule | |
+| --- | --- |
+| Each effect its own numbers | A row's **Parameters** go to that row's effect only. One blow that deals damage and poisons gives `es:damage` `data.damage` 6 and `es:poison` `data.damage` 1: neither sees the other's number |
+| **Hit Parameters** are not effect parameters | An attack window's **Hit Parameters** are numbers the hit carries for scripts answering it (**Get Hit Parameter**: "this blow launches its victim 8 blocks"). No effect reads them; an effect's numbers go in its own row |
+| Follow-up effects | An effect that hands its numbers on (**Apply Additional Effects** with **Copy Data From Original Spec**, its **On Complete** lists, overflow effects) lists what those read in its own **Parameters It Reads**, marked `follow-up effect …` |
+
+Every row that names an effect to apply (the cost, ability set, attack window and combo move rows above) is the same shape:
 
 | Part | What it does |
 | --- | --- |
@@ -178,8 +207,9 @@ Every row that names an effect to apply (the first four above) is the same shape
 | Ten seconds of +10 armour | **Has Duration**, **Magnitude** 10 | `es:armor` **Add (Base)** 10. Minecraft's armour bar shows five more icons while it lasts |
 | Run 30% faster for five seconds | **Has Duration**, **Magnitude** 5 | `es:move_speed` **Multiply (Compound)** 1.3 |
 | A hit that scales with the attacker's attack power | **Instant** | `es:damage` **Add (Base)**, **Attribute Based**, **Coefficient** 2, **Capture Attribute** `es:attack_power`, **Capture From** **Source** |
-| A hit whose size the caller decides | **Instant** | `es:damage` **Add (Base)**, **Parameter** `data.damage` |
-| Heal 4 | **Instant** | `es:healing` **Add (Base)** 4 |
+| A hit whose size the caller decides | **Instant** | `es:damage` **Add (Base)**, **Parameter** `data.damage`. Or use the built-in `es:damage`, which reads `data.damage` and subtracts armour |
+| Heal 4 | **Instant** | `es:healing` **Add (Base)** 4. Or the built-in `es:healing` given `data.healing` 4 |
+| 30% slower for three seconds | **Has Duration**, **Magnitude** 3 | `es:move_speed` **Multiply (Compound)** 0.7, with the asset tag `effect.debuff` so a cleanse removes it. There is no built-in slow yet |
 | Switch off fall damage while it holds | **Infinite** | `es:vanilla_fall_damage` **Override** 0 (`my_no_fall`) |
 
 `es:damage` and `es:healing` are meta attributes: a number set for one hit and turned at once into a real hurt or heal on the body. See [Vanilla Health and Damage](../vanilla-health-and-damage.md).

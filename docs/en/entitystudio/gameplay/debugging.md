@@ -19,7 +19,7 @@ How to see what a body's **Ability System** holds while the game runs: its attri
 
 Hold **F3** and press **E**. A card for the body you are (`You: …`) and one for the body under your crosshair (`Looking at: …`) appear; the **Ability System** lines are on the left-hand card, movement on the right. Press again to hide them. They are not drawn while the F3 screen is up, nor with the interface hidden (**F1**).
 
-<!-- media: still, gas-f3e, the game wearing my_character with F3 + E on, poisoned: the left card You: … with its Ability System block (Attributes with es:health and es:stamina, Effects with my_poison counting down and its tick timer, Abilities, Tags). Crop the Vanilla Player cape lines out of the card -->
+<figure><img src="/assets/entitystudio/gameplay/gas-f3e.webp" alt="Wearing my_character with F3 + E on, a moment after /es effect apply @s my_poison: the left card You: Dev, its Player Input, Input Context, Controller and Script lines, then Ability System — body › Root: Attributes from es:armor to es:vanilla_shield with es:health 18 and es:stamina 30, override 0 ← my_no_fall under es:vanilla_fall_damage; Effects my_no_fall, es:stamina_regen tick in 0.15s, my_poison 2.70s left of 4.50s tick in 0.20s with grants state.poisoned and es:damage add_base 1; Abilities my_attack and my_dodge; Tags cue.hit, mover.is_on_ground and state.poisoned"><figcaption>The left card a moment after <code>/es effect apply @s my_poison</code>: <code>es:health 18</code> after two bites, <code>my_poison  2.70s left of 4.50s  tick in 0.20s</code> with what it grants and changes, and the tags it gives (<code>state.poisoned</code>, and <code>cue.hit</code> from its cue).</figcaption></figure>
 
 The lines are the same as the debugger's, below.
 
@@ -29,7 +29,9 @@ The lines are the same as the debugger's, below.
 2. Unfold your body down to the object that carries the **Ability System** (on `my_character`, the root object).
 3. Double-click **Ability System**.
 
-<!-- media: video, gas-debugger, about 25 s, the /es debugger window beside the game: pick yourself, double-click Ability System; swing: under Abilities, my_attack ▶ running with its run and the Play Montage And Wait task line under it, es:stamina going down, my_attack's cooldown counting; then poison yourself: under Effects my_poison counting down with its tick timer, under Attributes the modifier lines -->
+<figure><img src="/assets/entitystudio/gameplay/gas-debugger-swing.webp" alt="The debugger window: Hierarchy unfolded down to body · my_character, Root, Ability System selected; its tab, server reading: Attributes with es:stamina 26; Effects with es:cooldown 0.30s left of 0.50s granting cooldown.my.attack and es:stamina_regen_pause 0.80s left of 1s; Abilities: my_attack ▶ running cooldown 0.30/0.50s, under it run authority and PlayMontageAndWait. MontageToPlay: swing; my_dodge; Tags cooldown.my.attack"><figcaption>Mid-swing: <code>my_attack  ▶ running  cooldown 0.30/0.50s</code>, its run and the <b>Play Montage And Wait</b> it waits on; <code>es:stamina 26</code> after the cost, and the cooldown and regeneration pause among the <b>Effects</b>.</figcaption></figure>
+
+<figure><img src="/assets/entitystudio/gameplay/gas-debugger-poison.webp" alt="The same tab after /es effect apply @s my_poison: es:health 19; Effects my_poison 3.70s left of 4.50s tick in 0.20s, grants state.poisoned, es:damage add_base 1; Abilities my_attack and my_dodge idle; Tags cue.hit, mover.is_on_ground, state.poisoned"><figcaption>After <code>/es effect apply @s my_poison</code>: <code>my_poison  3.70s left of 4.50s  tick in 0.20s</code> with its lines under it, <code>es:health 19</code> after the first bite. Modifiers that last, such as <code>override 0 ← my_no_fall</code>, show under their attribute.</figcaption></figure>
 
 ## The Ability System Section
 
@@ -102,7 +104,7 @@ Headed `Abilities  [server only]`. One line per granted ability:
 | `tag requirements not met` | **Activation Blocked Tags** held, or **Activation Required Tags** missing |
 | `the body is dead` | `state.dead` is held and the ability is not tagged `ability.death` |
 | `its Can Activate Ability said no` | Its graph's **Can Activate Ability** answered false |
-| `what it would cancel is outside the windows that let it` | Combat windows (combat chapter) |
+| `what it would cancel is outside the windows that let it` | Its **Cancel Abilities With Tag** would end the ability playing the body's montage, and that montage's **Interruptible Window**s do not let it in at this point. With **Buffer When Outside a Window** the press waits for one instead. See [Cancels and Buffering](./combos/cancels-and-buffering.md) |
 | `the user's ability activation is inhibited` | A script called **Set User Ability Activation Inhibited** |
 | `its ability system is switched off` | The component is switched off |
 
@@ -176,9 +178,7 @@ Names are found the way you would hope: the name itself if one has it, else the 
 | `/es ability globalscale <0–100>` | Speeds up the montages abilities play and shortens their waits by this factor: 0.5 plays everything at half speed, to watch a swing closely. 1 is normal |
 | `/es ability ignorecooldowns` (no value) | Says what the three are set to |
 
-They are for testing. They apply to every body in the world, every player's game is told, and while one is on, the red line tops every **Ability System** section. Set them back when you are done.
-
-<!-- check: whether the three cheats reset when another world is opened (they are process-wide) -->
+They are for testing. They apply to every body in the world, every player's game is told, and while one is on, the red line tops every **Ability System** section. Set them back when you are done: they are not saved, and leaving a world does not reset them. In single player they stay set until the game is closed, so the next world you open starts with them on; a dedicated server keeps them until it stops.
 
 ## The Log
 

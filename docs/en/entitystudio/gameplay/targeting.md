@@ -168,14 +168,19 @@ With **Allow Async** / **Use Async Targeting** off, the answer comes before the 
    | Its **On Target Ready** | → the nodes that apply `my_damage` and `my_poison`, as before |
    | Its **Target Data** | → their **Target Data**, in place of Ability Target Data From Hit Result |
 
-   Delete **Line Trace By Channel** and **Ability Target Data From Hit Result**. The spark from [Example: a Spark Where the Blade Lands](./cues.md#example-a-spark-where-the-blade-lands) read the trace, through its **Branch** and **Make Gameplay Cue Parameters From Hit Result**; for one spark per body, run a **For Each** over **Hit Results** into **Make Gameplay Cue Parameters From Hit Result** → **Execute GameplayCueWithParams On Owner**. Each spark then plays at that body's feet.
+   Delete **Line Trace By Channel**, the four nodes that fed it (**Get Host Entity**, **Entity Info**, **Vector Scale**, **Vector Add**) and **Ability Target Data From Hit Result**. The spark from [Example: a Spark Where the Blade Lands](./cues.md#example-a-spark-where-the-blade-lands) read the trace, through its **Branch** and **Make Gameplay Cue Parameters From Hit Result**; for one spark per body, put a **For Each** where the **Branch** was: the apply node before it into its **In**, **Hit Results** into its **List**, its **Item** into **Make Gameplay Cue Parameters From Hit Result**, its **Body** into **Execute GameplayCueWithParams On Owner**. Each spark then plays at that body's feet.
 6. **Save**.
 
-Stand two zombies side by side and swing in front of them: both lose health. "In front" is where the body faces, which on `my_character` is the way it last moved unless something turns it to the camera.
+Stand two zombies side by side and swing in front of them: both lose health, where the line hurt only the one under the crosshair. "In front" is where the body faces, which on `my_character` is the way it last moved unless something turns it to the camera.
 
-<!-- check: verify in game: Select: AOE with its default channel es:attack finds a vanilla zombie (vanilla bodies answer es:attack with Overlap, which the area counts), and both zombies lose health -->
-
-<!-- media: video, sweep, about 20 s. In the game at night, two NoAI zombies side by side with health bars mounted. With the line trace version of my_attack, a swing in front of both: only the one under the crosshair loses health. Cut to the editor: my_sweep with its two steps, then my_attack's graph with Perform Targeting Request in place of the trace, Save. Back in the game: one swing, both bars drop -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/sweep.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/sweep.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/sweep.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/sweep.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>With the line, a swing in front of two zombies hurts only the one under the crosshair. In the editor, <code>my_sweep</code>'s two steps, and <code>my_attack</code> with <b>Perform Targeting Request</b> in place of the trace and a <b>For Each</b> in place of the spark's <b>Branch</b>, saved. Back in the game, one swing and both bars drop.</figcaption>
+</figure>
 
 ## Target Actors
 

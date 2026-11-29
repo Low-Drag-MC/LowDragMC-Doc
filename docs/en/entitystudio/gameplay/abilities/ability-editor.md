@@ -59,7 +59,7 @@ Both are checked only as the ability starts. Losing a required tag halfway throu
 | Row | Default | What it does |
 | --- | --- | --- |
 | **Ability Triggers** | Empty | What starts the ability without anybody naming it: one row per way in, each a **Trigger Tag** and a **Trigger Source** (**Gameplay Event**, **Owned Tag Added** or **Owned Tag Present**). An event that matches several rows starts it once. See [Triggers](./granting-and-activation.md#triggers) |
-| **Combo Graph** | None | The moves the ability plays one after another as presses come in; combo graphs are covered in the combat chapter |
+| **Combo Graph** | None | The moves the ability plays one after another as presses come in, see [Combos](../combos/index.md) |
 | **Source Required Tags** | Empty | When an event starts the ability, whoever caused it must have held all of these: read from the event's **Instigator Tags** |
 | **Source Blocked Tags** | Empty | The same, none of these |
 | **Target Required Tags** | Empty | When an event starts it, whoever the event happened to must have held all of these: read from the event's **Target Tags** |
@@ -76,7 +76,7 @@ A row added with **+** and left without a **Trigger Tag** is removed, without a 
 | Row | Default | What it does | Pitfall |
 | --- | --- | --- | --- |
 | **Cancel Abilities With Tag** | Empty | As this ability starts, abilities already running whose **Asset Tags** match are interrupted | The run that is starting is spared, but other runs of the same ability are cancelled like any other: an attack that names its own tag here cuts its previous swing short |
-| **Buffer When Outside a Window** | 0 | Seconds, 0 to 5: how long a press waits for the interruptible window of what it would cancel. Interruptible windows are covered in the combat chapter | |
+| **Buffer When Outside a Window** | 0 | Seconds, 0 to 5: how long a press waits for the interruptible window of what it would cancel, see [Cancels and Buffering](../combos/cancels-and-buffering.md) | Only that refusal waits: one for a cooldown, a cost or a tag is final |
 | **Block Abilities With Tag** | Empty | While this ability runs, abilities whose **Asset Tags** match may not start, this ability included | Blocks until the run ends. To let the next swing in during the recovery, call **Set Should Block Other Abilities** off in the graph, see [Ending](./ability-graph.md#ending) |
 
 Cancel is about what is already running, block about what would start next: an attack usually wants both.

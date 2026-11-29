@@ -188,9 +188,14 @@ The **GameplayCue (Burst)** and **GameplayCue (Looping)** notifies play a cue on
 
 In the game, swing at a zombie: the burst and the sound go off where the line met it. A swing at a wall sparks on the wall, because the trace stops on blocks. A swing at nothing plays nothing: without the **Branch**, a miss would play the cue at your own feet, since a missed trace gives the parameters no location.
 
-<!-- check: verify in game: the spark from On Notify Begin plays once on the attacking player's game (not twice when the server's copy arrives), and other players see it -->
-
-<!-- media: video, hit-spark, about 25 s. Editor: Resources → Gameplay Abilities → Gameplay Cues → + my_hit_cue, set cue.hit, Burst, add the FX ares_wither_queen/hit and the sound entity.player.attack.strong (press Play), Save. Then in the game at night behind the shoulder camera: swing at a zombie, the burst and the sound at the point the line meets it; one swing at a wall sparks on the wall; one at the air plays nothing -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/hit-spark.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/hit-spark.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/hit-spark.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/hit-spark.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Steps 1 to 5 in the editor: <code>my_hit_cue</code> made, <code>cue.hit</code>, <b>Burst</b>, the hit burst and the strong attack sound, <b>Save</b>. Then in the game, with step 6 in <code>my_attack</code>: the burst where the line meets the zombie, on the wall where it meets a wall, and nothing for a swing at the air.</figcaption>
+</figure>
 
 The cue is played by the attacker's ability, on the attacker's body, at the place the hit gives. That is why it shows on a zombie: an effect's cue would be played on the zombie, which has no **Ability System** and plays none.
 
@@ -200,9 +205,16 @@ The cue is played by the attacker's ability, on the attacker's body, at the plac
 
 1. Open `my_poison`. **Gameplay Cues** → **Cues** → **+**. **Cue Tags**: `cue.hit`. **Save**.
 2. Poison yourself: `/es effect apply @s my_poison`. Each bite plays the burst at your feet and the sound. With **F3 + E** on, the **Effects** line shows the time to the next tick counting down.
-3. Swing at a zombie: it flashes red once a second as the poison bites, and no burst plays on it.
+3. Swing at a zombie: the spark from the first example still plays where the blade lands, but the bites after it play nothing on the zombie: it only flashes red once a second as the poison bites.
 
-<!-- media: video, poison-cue, about 15 s. In the game with F3 + E on: /es effect apply @s my_poison, a burst at the player's feet with each bite while the Effects line counts down; then two swings at a zombie, which flashes red once a second with no burst -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/poison-cue.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/poison-cue.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/poison-cue.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/poison-cue.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>/es effect apply @s my_poison</code>: a burst at your feet with each of its five bites, the <b>Effects</b> line of <b>F3 + E</b> counting down. Then two swings at a zombie: the first example's spark where the blade lands, and the bites after it play nothing on the zombie, which only flashes red.</figcaption>
+</figure>
 
 The poison is periodic, so each bite sends Executed, which a **Burst** cue answers. On yourself the bite has no hit to play at, so it plays on the body, at its feet. On the zombie the bite still lands, as damage, but the zombie has no **Ability System** and plays no cues.
 

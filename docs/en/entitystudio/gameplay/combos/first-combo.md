@@ -1,0 +1,206 @@
+# Your First Combo
+
+Three left clicks, three blows: right arm, left arm, right arm, each one hurting what is in front of `my_character`. On this page the montages get the windows that time a combo, a combo graph `my_light` strings three moves together, and a new ability `my_combo` plays it in place of `my_attack`. Each part is explained on the pages after this one.
+
+**You need:**
+
+| What | From |
+| --- | --- |
+| `my_character` with the **Ability System**, the left click in third person on **Attack** (`my_combat`), and the ability set `my_kit` granting `my_attack` on `input.attack` | [Your First Ability](../first-ability.md), [Example: Moving `my_attack` into an Ability Set](../abilities/granting-and-activation.md#example-moving-my-attack-into-an-ability-set) |
+| The montage `swing` (one `swing_right`, 0.3 s), with its **Montage Notify** `Hit` at 0.15 s and its blends at 0.05 and 0.1 | [Your First Ability](../first-ability.md#_5-mark-the-blow-on-swing) |
+| The effect `my_damage` (6 damage) | [Your First Ability](../first-ability.md#_4-make-the-damage) |
+| `my_anim` with a **Slot** node for the slot `swing` plays on | [The Slot Node](../../animation/montages/slots-and-groups.md#the-slot-node) |
+
+| Step | You add | It does |
+| --- | --- | --- |
+| [1](#_1-make-swing-back) | A montage, `swing_back` | The second blow, with the left arm |
+| [2](#_2-mark-the-windows) | A **Combo Window** and a **Combo Cancel Point** on both montages | When a click counts, and where the next swing starts |
+| [3](#_3-make-the-combo-graph) | A combo graph, `my_light` | Three moves and the ways from one to the next |
+| [4](#_4-make-the-ability) | An ability, `my_combo` | Plays `my_light`, and damages at every `Hit` |
+| [5](#_5-grant-it) | `my_combo` in `my_kit`, in place of `my_attack` | The left click starts the combo |
+| [6](#_6-play-it) | | Three clicks, three blows |
+
+## 1. Make `swing_back`
+
+1. Resources → **Animation** → **Montage**, your folder → right-click empty space → **Add a New Resource**. Rename it `swing_back` and double-click it.
+2. Drag the clip `swing_left` (Resources → **Animation Clip**) onto the **DefaultSlot** row. If `swing` plays on `UpperBody` (from [An Upper-Body Slot](../../animation/montages/slots-and-groups.md#an-upper-body-slot)), click the **DefaultSlot** header and set its **Slot Name** to `UpperBody` too.
+3. **Basic Settings**: **Name** `swing_back`; **Blend In** → **Time** 0.05; **Blend Out** → **Time** 0.1. Leave **Group** on `DefaultGroup`, as `swing` has it.
+4. On the **Notifies** row, right-click the track at about 0.15 s → **Add Notify...** → **Montage Notify**. In the **Inspector**, **Name** `Hit`, **Time** 0.15.
+5. **Save**.
+
+| Why | |
+| --- | --- |
+| Short blends | `swing_left` is 0.3 s long. With the default 0.25 s blends it never reaches full weight, see [Short Montages](../../animation/montages/blending.md#short-montages) |
+| The same slot and group as `swing` | Each move's montage cuts the one before it, which only happens within one group. And a montage on a slot the blueprint does not play does not show |
+| `Hit` | The moment the blow lands. The ability hears it, see step 4 |
+
+<!-- check: verify in game where the left arm comes down in swing_left; move Hit there if 0.15 s is off -->
+
+## 2. Mark the Windows
+
+Do this on `swing`, then on `swing_back`.
+
+1. Open the montage. On the **Notifies** row, right-click the track at about 0.05 s → **Add Notify State...** → **Combo Window**. In the **Inspector**: **Window Name** `next`, **Time** 0.05, **Duration** 0.25, so it runs to the end of the montage.
+2. Right-click the track at 0.2 s → **Add Notify...** → **Combo Cancel Point**. **Time** 0.2. Leave its **Name** empty.
+3. **Save**.
+
+<!-- media: still, combo-montage-windows, the swing montage in its editor: on the Notifies row the purple Combo Window bar reading "next" from 0.05 s to 0.3 s, the Montage Notify Hit at 0.15 s and the purple Combo Cancel Point marker at 0.2 s; the Combo Window selected, Window Name next in the Inspector -->
+
+What each part of `swing` now does with a click:
+
+| Time | On the montage | A click here |
+| --- | --- | --- |
+| 0 – 0.05 s | Before the window | Is lost: too early. It is not kept for later |
+| 0.05 – 0.2 s | `next` open; `Hit` at 0.15 s | Waits for the cancel point: the next swing starts at 0.2 s |
+| 0.2 – 0.3 s | `next` open, past the cancel point | Starts the next swing at once |
+| After 0.3 s | The swing is over | The combo ended with it: the click starts the string again |
+
+| Why | |
+| --- | --- |
+| One name, `next`, on both | A way on names a window by its **Window Name**. Both montages use the same name, so the same way setting works out of either |
+| The window opens early | A click before it is thrown away, not saved for later, so a quick double-click is wanted inside it |
+| The cancel point after `Hit` | The next swing cuts this one at the cancel point, and a notify after the cut never fires. At 0.2 s the blow at 0.15 s has always landed |
+| No **Name** on the cancel point | A name is for a montage with several cancel points that different moves pick from. A move that picks none takes the earliest |
+
+Every setting of both, and the other windows a combo move can carry: [Montages for Combos](./montages-for-combos.md).
+
+## 3. Make the Combo Graph
+
+<!-- media: video, combo-editor-build-my-light, about 30 s: Resources → Gameplay Abilities → Combo Graph, Add a New Resource, rename to my_light, double-click; drag swing, swing_back, swing onto the canvas (boxes swing, swing_back, swing 2); rename them Light1, Light2, Light3 in Details; drag from the Entry pill's frame to Light1, from Light1's frame to Light2, from Light2's frame to Light3 (grey arrows marked ?); click each marker and set Input input.attack, and Window next on the two light ways; the markers read attack, attack [next], attack [next]; Save -->
+
+1. Resources → **Gameplay Abilities** → **Combo Graph** (the last page of the group), your folder → right-click empty space → **Add a New Resource**. Rename it `my_light` and double-click it.
+2. It opens in a tab of its own: the **Graph** pane on the left, with an **Entry** pill on it, and the **Details** pane on the right.
+3. Drag the montage `swing` from Resources → **Animation** → **Montage** onto the empty canvas. A box appears, named `swing`, playing it. Drag `swing_back` beside it, then `swing` again: boxes `swing_back` and `swing 2`.
+4. Rename the three boxes: select one, and in **Details** → **Move** set its **Name** (or right-click it → **Rename Move**). `swing` becomes `Light1`, `swing_back` becomes `Light2`, `swing 2` becomes `Light3`.
+5. Draw the ways on: drag from the **Entry** pill's frame to `Light1`, from `Light1`'s dark outer frame to `Light2`, from `Light2`'s to `Light3`. Each new way is drawn grey, marked `?`: it takes no input yet.
+6. Click each way's round marker and set it in **Details**:
+
+| Way on | **Input** | **Timing** | **Window** |
+| --- | --- | --- | --- |
+| Entry → Light1 | `input.attack` | **Press** (as it comes) | (an **Entry** way has none) |
+| Light1 → Light2 | `input.attack` | **Press** | `next` |
+| Light2 → Light3 | `input.attack` | **Press** | `next` |
+
+7. **Save** (in the bar above the graph).
+
+The markers now read `attack`, `attack [next]` and `attack [next]`: the input tag's last part, and the window in brackets.
+
+| Why | |
+| --- | --- |
+| One move per swing, `swing` twice | A move is a montage played whole. Two moves may play the same montage; they are told apart by their names |
+| **Window** `next` | Picked from the windows on the montage of the move the way leaves. **Whole Move**, the default, would take a click anywhere in the swing |
+| Nothing out of `Light3` | See [What Happens After the Third](#what-happens-after-the-third) |
+
+Every row of a move and of a way on: [The Combo Graph Editor](./combo-editor.md).
+
+## 4. Make the Ability
+
+<!-- media: still, combo-ability-graph, my_combo in its tab: Event Activate Ability on its own with nothing wired; Event On Combo Move Notify into Line Trace By Channel, fed by Get Host Entity, Entity Info, Vector Scale and Vector Add; the trace's Blocking Hit into Ability Target Data From Hit Result, into Apply Gameplay Effect To Target on my_damage; Details open at Triggers with Combo Graph my_light -->
+
+1. Resources → **Gameplay Abilities** → **Gameplay Ability**, your folder → **Add a New Resource**. Rename it `my_combo` and double-click it.
+2. **Details** → **Tags** → **Asset Tags** → **+**, and pick `ability.attack`.
+3. **Details** → **Triggers** → **Combo Graph**: pick `my_light`, or drag it from the Resources panel onto the row.
+4. In the graph, leave **Event Activate Ability** where it is, wired to nothing. Add the hit, the same chain as `my_attack`'s, hung on the combo's notify entry instead of the montage task:
+
+| Node (right-click → **Add Node**) | Set | Wire |
+| --- | --- | --- |
+| **Event On Combo Move Notify** (in **Ability**) | | Into **Line Trace By Channel** |
+| **Get Host Entity** | | Into **Entity Info** |
+| **Entity Info**, with the blocks **Eye Position** and **Look Direction** | | |
+| **Vector Scale** | **Look Direction** scaled by 3 | Into **Vector Add** |
+| **Vector Add** | **Eye Position** + the scaled direction | |
+| **Line Trace By Channel** | **Start** ← **Eye Position**, **End** ← **Vector Add**. **Trace Channel** left on **Vanilla Aim** | On into **Apply Gameplay Effect To Target** |
+| **Ability Target Data From Hit Result** (in **Target Data**) | Its input ← the trace's **Blocking Hit** | Into **Target Data** below |
+| **Apply Gameplay Effect To Target** (in **Ability**) | **Gameplay Effect Class** `my_damage` | |
+
+5. **Save**.
+
+| Why | |
+| --- | --- |
+| **Event Activate Ability** wired to nothing | It still runs first; the combo starts after it, at the move the **Entry**'s way names. A montage played from here would be cut by `Light1`, and an **End Ability** here would end the ability before any move played |
+| No **End Ability** anywhere | The combo ends the ability by itself: when a move plays out with no click waiting, or when something cuts it short |
+| **Event On Combo Move Notify** | Runs for every **Montage Notify** of whichever move is playing: `Hit` in `Light1`, `Light2` and `Light3` alike. Its **Move** pin says which move, its **Notify Name** which notify. `Hit` is the only one here; with several, **Branch** on **Notify Name** |
+| A blow per move of its own | **Branch** on **Move** before the trace, and apply a stronger effect for `Light3` |
+| **Asset Tags** `ability.attack` | The built-in stuns stop abilities tagged `ability.attack`: stunned, the string stops and the click does nothing |
+| No cost, no cooldown | Not needed for a first combo. Stamina per swing, and a cooldown on a move: [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) |
+
+The notify runs on the player's game and on the server alike, as `my_attack`'s **On Notify Begin** did: the zombie is hurt by the server's run. <!-- check: verify in game that Hit, heard through Event On Combo Move Notify on the server's run, damages once per move (three clicks, three hits of 6) -->
+
+## 5. Grant It
+
+1. Open `my_kit`. In **Abilities**, the **Grant** row with `my_attack`: set **Ability** to `my_combo`. **Input Tags** stays `input.attack`.
+2. **Save**.
+
+| Why | |
+| --- | --- |
+| Replace `my_attack`, do not add beside it | Two grants on `input.attack` both start on one click: `my_attack`'s swing and the combo's would cut each other |
+| **Input Tags** `input.attack` | A combo hears only the presses of the tags its grant lists. List every input tag the graph's ways use: here, only `input.attack` |
+
+`my_attack` stays in your library, unused. Nothing else of `my_kit` changes: `my_dodge` on **V** and the effects stay.
+
+## 6. Play It
+
+<!-- media: video, combo-light-in-game, about 20 s, survival at night, third person behind my_character's shoulder, a zombie with the es:health_bar over it, F3 + E on beside the picture: one click, one right-arm swing, the zombie loses 6; then three quick clicks, right, left, right, each landing, the Abilities rows showing my_combo ▶ running and the task line Combo: Light2 @ … → Light3 as it queues; the zombie dies on the fourth blow, Light1 again -->
+
+1. **File → Exit**, and run `/es reload`.
+2. **F5** for third person, a zombie within three blocks in front of you (`/es mount @e[type=zombie] hud es:health_bar additive` shows what it has left).
+3. Click once; then three times quickly.
+
+| You do | What happens |
+| --- | --- |
+| One click | `Light1`: the right arm swings and the zombie loses 6. The ability ends with the swing |
+| Three quick clicks | Right, left, right: `Light1`, `Light2`, `Light3`, each blow landing. The second and third start at the swing before's cancel point, or at once if you click after it |
+| Click, wait, click | Two `Light1`s: the first swing ended before the second click, so the string started over |
+| Click twice within the first 0.05 s of a swing | The second click is lost: `next` was not open yet |
+| Keep clicking | After `Light3`, `Light1` again, and round: see below. The zombie dies on the fourth blow |
+| **F3 + E** while clicking | **Abilities** lists `my_combo  ▶ running`, and under its run a task line such as `Combo: Light2 @ 0.14 → Light3`: the move playing, where its montage is, and the move a click is waiting to start |
+
+<!-- check: verify in game the F3 + E task line text (Combo: <move> @ <seconds> → <next>) and whether the card shows the server's run or the player's -->
+<!-- check: verify in game whether 0.3 s swings with a 0.2 s cancel point read well at Play Rate 1, or look twitchy (try each move's Play Rate at 0.8) -->
+
+### What Happens After the Third
+
+`Light3` has no way on of its own, and the **Entry** does not start it. So for `Light3`, a click of `input.attack` is not one of its own keys: it counts as the start of a new string, and the **Entry**'s way to `Light1` goes on at `Light3`'s cancel point. Keep clicking and the string goes round: right, left, right, right, left, right.
+
+| To | Do |
+| --- | --- |
+| Stop after three | Select `Light3`, turn on **Finisher**. A click during it now does nothing; once it has played out, the next click starts `Light1` |
+| Keep going round | Leave it as it is |
+
+The rules behind this, and **After Its Windows** for a move that has ways of its own: [How the Next Move Is Chosen](./choosing-the-next-move.md).
+
+| Something is off | Look at |
+| --- | --- |
+| A click does nothing at all | `my_kit`'s row: **Ability** not `my_combo`, or **Input Tags** not exactly `input.attack`. The **Entry** → `Light1` way has no **Input** (grey, `?`). You are in first person, where `my_combat` is not live |
+| Nothing, and the log says `the ability 'my_combo' names the combo graph '…', which its library does not have` | `my_light` not saved, or renamed after you picked it: pick it again in **Combo Graph** |
+| Only `Light1` ever plays | The clicks come after the swing has ended. Or the way's **Window** names a window the move's montage does not have (renamed since, or the montage not saved after step 2): such a way is never taken, and nothing flags it |
+| The second swing starts only once the first has played out | No **Combo Cancel Point** on the montage, or it was not saved: the move plays out first |
+| The swings play, nothing is hurt | The chain hangs off **Event Activate Ability** instead of **Event On Combo Move Notify**; the **Effects** folder's **Apply Gameplay Effect To Target**; `Hit` placed after the cancel point, so the next swing cuts it first; the zombie further than 3 blocks |
+| Two swings fight, or one stutters | `my_attack` is still granted on `input.attack` beside `my_combo` |
+| A swing does not show, but the zombie is hurt | `swing_back` is on a slot `my_anim` does not play |
+| `/es ability activate @s my_combo` does nothing | It cannot start a combo: it gives no press. The log says `was started with no press and no move` |
+
+::: info The dodge cuts the string
+**V** during a swing dashes, and the string is over; a click during the dash starts `Light1`, which cuts the dash. Each ability's montage stops the other's. Making them take turns is [Cancels and Buffering](./cancels-and-buffering.md).
+:::
+<!-- check: verify in game that V during a swing ends my_combo (dash's Play Montage And Wait stops the swing, same DefaultGroup) and that a click during the dash cuts it -->
+
+## What You Just Used
+
+| You did | It was | Read more |
+| --- | --- | --- |
+| Put a **Combo Window** `next` on each montage | When a click counts for the ways that name it | [Montages for Combos](./montages-for-combos.md#combo-window) |
+| Put a **Combo Cancel Point** at 0.2 s | Where the next move starts | [Montages for Combos](./montages-for-combos.md#combo-cancel-point) |
+| Made `my_light`, three moves, three ways on | A combo graph | [The Combo Graph Editor](./combo-editor.md) |
+| Picked **Window** `next` on two ways | A click counts only inside that window | [How the Next Move Is Chosen](./choosing-the-next-move.md) |
+| Named `my_light` in `my_combo`'s **Combo Graph** | One ability plays the whole string | [Combos](./index.md#how-it-hangs-off-an-ability) |
+| Hung the hit on **Event On Combo Move Notify** | A **Montage Notify** of whichever move is playing | [Montages for Combos](./montages-for-combos.md#damage-montage-notify) |
+| Granted it on `input.attack` | The grant lists every input the graph's ways use | [Granting and Activation](../abilities/granting-and-activation.md#input-tags) |
+
+## Next
+
+| Read | For |
+| --- | --- |
+| [Finishers, Holds and Charges](./finishers-and-charges.md) | A heavy blow on its own key that ends the string, on a hold, and as a charge |
+| [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) | Stamina per swing, a cooldown on one move |
+| [Cancels and Buffering](./cancels-and-buffering.md) | Dodging out of a swing's recovery, and a dodge pressed too early that waits for it |

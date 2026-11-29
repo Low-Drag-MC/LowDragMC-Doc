@@ -264,11 +264,11 @@
 
 **Montage Notify**、**Montage Notify Window**、**GameplayCue (Burst)** 和 **GameplayCue (Looping)** 只在蒙太奇编辑器的通知菜单里提供：它们针对的是正在播放的蒙太奇，单独的片段不是蒙太奇。它们的设置、谁能听到它们，以及每个蒙太奇通知都有的 **Branching Point**（分支点）设置，见[蒙太奇的通知和曲线](../montages/notifies-and-curves.md)。听它们的蒙太奇事件见[蒙太奇事件](../montages/events.md)。
 
-**Combo Cancel Point**（接招点）和 **Interruptible Window**（可被打断窗口）也只用于蒙太奇；连招的招式和技能会用到它们，见战斗章。<!-- check: link the gameplay chapter's combo and ability pages once they exist -->
+**Combo Cancel Point**（接招点）和 **Interruptible Window**（可被打断窗口）也只用于蒙太奇：连招招式在蒙太奇的接招点上接下一招，见[连招用的蒙太奇](../../../../en/entitystudio/gameplay/combos/montages-for-combos.md)；要打断这一招的技能得等可被打断窗口，见[打断与缓冲](../../../../en/entitystudio/gameplay/combos/cancels-and-buffering.md)。<!-- check: point these two links at the zh chapter 7 pages once they are translated -->
 
 ## 战斗与玩法窗口
 
-这些驱动的是战斗和移动，而不是声音或画面。每种都有很多自己的设置，在战斗一章里完整讲。简单说：
+这些驱动的是战斗和移动，而不是声音或画面。每种都有很多自己的设置，在战斗一章里完整讲，其中三个连招用的见[连招](../../../../en/entitystudio/gameplay/combos/index.md)。<!-- check: point this at the zh chapter 7 page once it is translated -->简单说：
 
 | 类型 | 种类 | 放在 | 一句话 |
 | --- | --- | --- | --- |
@@ -277,9 +277,9 @@
 | **Collision Window**（碰撞窗口） | 窗口 | 片段、蒙太奇 | 在窗口期间打开预制体的某些体积：举起的盾、抓取体积 |
 | **Input Lock Window**（锁输入窗口） | 窗口 | 片段、蒙太奇 | 在里面时身体不能走、跳或潜行；身体在它之后移动时可以结束这个招式 |
 | **Turn Window**（转向窗口） | 窗口 | 片段、蒙太奇 | 身体在里面怎么转向：不转、转向移动方向、转向控制器看的方向，或转向一个扭曲目标 |
-| **Combo Window**（连招窗口） | 窗口 | 片段、蒙太奇 | 在里面按键就接到连招的下一个招式 |
-| **Combo Cancel Point** | 点 | 蒙太奇 | 连招的招式用它，见战斗章 |
-| **Interruptible Window** | 窗口 | 蒙太奇 | 技能用它，见战斗章 |
+| **Combo Window**（连招窗口） | 窗口 | 片段、蒙太奇 | 在里面按键就接到连招的下一个招式。连招只读蒙太奇自己 **Notifies** 行上的：放在片段上，对连招不起作用。见[连招用的蒙太奇](../../../../en/entitystudio/gameplay/combos/montages-for-combos.md) |
+| **Combo Cancel Point** | 点 | 蒙太奇 | 连招招式在这里接下一招，见[连招用的蒙太奇](../../../../en/entitystudio/gameplay/combos/montages-for-combos.md) |
+| **Interruptible Window** | 窗口 | 蒙太奇 | 技能什么时候可以打断这一招，见[打断与缓冲](../../../../en/entitystudio/gameplay/combos/cancels-and-buffering.md) |
 | **Input Context Window**（输入上下文窗口） | 窗口 | 片段、蒙太奇 | 在窗口期间给玩家的按键加一个输入上下文 |
 | **Motion Warping**（运动扭曲） | 窗口 | 片段、蒙太奇 | 弯曲动画的位移，让它结束在一个命名的扭曲目标上 |
 | **Root Motion Scale**（根运动缩放） | 窗口 | 片段、蒙太奇 | 按轴乘动画的位移：走两倍远的突刺 |

@@ -9,7 +9,7 @@ The rows under **Duration** change with it: an **Instant** effect has none, a la
 | Row | Shown for | Default | What it does | Pitfall |
 | --- | --- | --- | --- | --- |
 | **Duration** | Always | **Instant** | **Instant**, **Has Duration** or **Infinite**. See [Three Kinds](./index.md#three-kinds) | |
-| **Duration Magnitude** | **Has Duration** | **Scalable Float**, **Magnitude** 5 | How long, in seconds. Any of the [four forms](./modifiers.md#the-four-forms): a number, a number by level, one read off an attribute, one the applier passes (`data.duration`) | A **Parameter** nobody passed is 0: the effect ends as it lands |
+| **Duration Magnitude** | **Has Duration** | **Scalable Float**, **Magnitude** 5 | How long, in seconds. Any of the [four forms](./modifiers.md#the-four-forms): a number, a number by level, one read off an attribute, one the applier passes (`data.duration`) | A **Parameter** nobody passed is 0: the effect ends as it lands. Read the standard `data.duration` and turn on **Default When Unset**, as every built-in does |
 | **Max Duration Magnitude** | **Has Duration** | **Scalable Float**, **Magnitude** 0 | The longest it may last, in seconds, a stack that extends it included. 0 or less: no limit | |
 | **Period (seconds)** | **Has Duration**, **Infinite** | 0 | How often it executes, and a **Level Curve** under it. 0: it never does, it just holds its modifiers | A curve that brings it to 0 at some level: it cannot tick, and the log says so once |
 | **Execute On Application** | A period above 0 | On | Executes once as it lands instead of waiting out its first period, and on the next tick whenever a new stack starts the period over | Off, a poison does nothing for its first second |
@@ -114,6 +114,22 @@ A formula's answer (**Executions**) is multiplied by the count whatever this row
 | Bursts at five stacks | **Aggregate by Target** | **Stack Limit** 5, **Overflow Effects** your burst effect, **Deny Overflow Application** on, **Clear Stack On Overflow** on |
 | A mark counted, not made stronger | **Aggregate by Target** | **Stacks Scale Modifiers** off; read the count with **Get Active Gameplay Effect Stack Count** ([Applying Effects in Scripts](./applying.md#reading-and-changing-active-effects)) |
 | Every application separate | **None** | |
+| A cooldown effect of your own | **None** | Never stack a cooldown: different abilities' cooldowns would merge into one copy, holding only the newest one's tags and time |
+
+### As the Built-ins Do It
+
+The standard effects use a few shapes. Copy the one that matches when you make an effect of the same kind, so yours behaves like the built-ins next to it.
+
+| Shape | **Duration** | **Duration Magnitude** | Period | **Stack** | Built-ins |
+| --- | --- | --- | --- | --- | --- |
+| A state that restarts when given again | **Has Duration** | **Parameter** `data.duration`, with a **Default** | None | **Aggregate by Target**, **Stack Limit** 1, **On New Stack (Period)** **Never Reset**, the rest as they come | The crowd controls, `es:invulnerable`, `es:super_armor`, `es:cc_immune`, `es:guard_broken`, `es:poise_broken` |
+| A damage over time that restarts | **Has Duration** | **Parameter** `data.duration`, with a **Default** | 1 s, **Execute On Application** off | As above | `es:burning`, `es:poison` |
+| One copy per use | **Has Duration** | **Parameter** `data.duration`, with a **Default** | None | **None** | `es:cooldown`, `es:timed_state` |
+| An always-on regeneration | **Infinite** | | 0.25 s, **Execute On Application** off | **Aggregate by Target**, **Stack Limit** 1 | `es:stamina_regen`, `es:mana_regen`, `es:poise_regen` |
+| A pause as long as an attribute says | **Has Duration** | **Attribute Based** on the target's delay attribute | None | As the states | `es:stamina_regen_pause`, `es:mana_regen_pause`, `es:poise_regen_pause` |
+| As long as a throw flies | **Has Duration** | **Custom Calculation** `es:knockup_flight_time` | None | As the states | `es:knockup` |
+
+Every one of them is listed with its numbers on [Built-in Effects and Formulas](../built-ins/effects.md).
 
 ## Example: a Poisoned Blade
 
@@ -125,7 +141,7 @@ Every slash of `my_attack` also poisons what it hits: one damage a second for 4.
 2. **Timing**: **Duration** **Has Duration**. Leave **Duration Magnitude** on **Scalable Float** and set its **Magnitude** to 4.5. **Period (seconds)** 1. **Execute On Application** stays on.
 3. **Modifiers** → **+**: **Attribute** `es:damage`, **Operation** **Add (Base)**, **Magnitude** 1.
 4. **Stacking**: **Stack** **Aggregate by Target**, **Stack Limit** 3. Leave the rest.
-5. **Components** → **+**: the new row is a **Grant Tags to Target Actor**; set its **Tags** to `state.poisoned`. **+** again, **Kind** **Tags This Effect Has (Asset Tags)**, **Tags** `effect.debuff`. See [Effect Components](./components.md).
+5. **Components** → **+**: the new row is a **Grant Tags to Target Actor**; set its **Tags** to `state.poisoned`. **+** again, **Kind** **Tags This Effect Has (Asset Tags)**, **Tags** `effect.debuff`, `effect.damage.poison` and `effect.remove_on_death`. See [Effect Components](./components.md).
 6. **Save**.
 7. Open `my_attack`. After the node that applies `my_damage` to the hit, add another **Apply Gameplay Effect To Target** from the **Ability** folder: **Target Data** from the same target data, **Gameplay Effect Class** `my_poison`. **Save**.
 
@@ -135,8 +151,8 @@ Every slash of `my_attack` also poisons what it hits: one damage a second for 4.
 | `es:damage`, not `es:health` | A real hurt: the body flashes red, makes its hurt sound, and knows who hurt it. A line on `es:health` would only set the health |
 | **Aggregate by Target**, **Stack Limit** 3 | Three slashes make one effect of three stacks, not three poisons; a fourth keeps it at three and starts its clock over |
 | **Execute On Application** with the default **Reset on Successful Application** | Each new stack bites on the next tick, at the new count |
-| `state.poisoned` | Other rules can ask whether the body is poisoned: an ability's tag requirements, a modifier's **Only When**, a cure. On a vanilla mob the tag is kept in ES's own record of it and only ES's effects see it |
-| `effect.debuff` | What the effect is: the built-in `es:cleanse` removes every effect with this asset tag |
+| `state.poisoned` | The standard tag for a poisoned body, the one `es:poison` gives: every rule that asks whether the body is poisoned (an ability's tag requirements, a modifier's **Only When**, a cure) catches yours and the built-in alike. On a vanilla mob the tag is kept in ES's own record of it and only ES's effects see it |
+| `effect.debuff`, `effect.damage.poison`, `effect.remove_on_death` | What the effect is, in the standard's words: the built-in `es:cleanse` removes every `effect.debuff`, a poison immunity turns away `effect.damage.poison`, and death takes off `effect.remove_on_death`. The same three `es:poison` carries |
 | The **Ability** folder's apply node | It takes the target data, and reaches a zombie. The **Effects** folder's node of the same name does not: see [Applying Effects in Scripts](./applying.md) |
 
 ### Try It

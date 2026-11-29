@@ -1,6 +1,6 @@
 # Effects
 
-A **Gameplay Effect** is the one way anything changes a body's attributes, and the usual way it gives a body tags, stops its abilities or pushes it. A sword hit, a poison, ten seconds of armour, a cooldown, the stamina a swing costs: each is an effect. This section covers what an effect is made of, how long it lasts, what else it can do, the formulas behind damage, and how scripts put one on a body.
+A **Gameplay Effect** is anything that happens to a body and can be described in advance: a sword hit, a poison, ten seconds of armour, a stun, a cooldown, the stamina a swing costs. It is the one way anything changes a body's attributes, and the usual way a body gets tags, has its abilities blocked or is pushed. This section explains what an effect is, then covers what it is made of, how long it lasts, what else it can do, the formulas behind damage, and how scripts put one on a body.
 
 | Page | Covers |
 | --- | --- |
@@ -10,17 +10,68 @@ A **Gameplay Effect** is the one way anything changes a body's attributes, and t
 | [Calculations](./calculations.md) | **Executions**: the built-in damage formula and formulas of your own |
 | [Applying Effects in Scripts](./applying.md) | Which node to use where, specs, removing and reading effects, the events, and what reaches a body with no Ability System |
 
+Before making an effect of your own, look at the 29 ES ships ([Built-in Effects and Formulas](../built-ins/effects.md)) and at how they are meant to be used together ([Using the Standard](../built-ins/recommended-usage.md)).
+
+## What an Effect Is
+
+An effect is a **template**. The asset says what should happen: how long, which attributes change and by how much, which tags the body holds, which abilities are blocked or interrupted. Applying it makes a copy of that template for one body, at one moment, from one applier, and puts the copy on the body. An instant effect does its work and leaves nothing; a lasting one stays on the body as an **active effect** until its time runs out or something removes it.
+
+The same asset can be applied any number of times, to any number of bodies, by anyone: one `es:stun` serves every stun in the game.
+
+### Effects, Attributes and Tags
+
+Three things work together on a body. Effects are the part that acts; attributes and tags are what they act on, and what everything else reads.
+
+```mermaid
+flowchart LR
+    E["Effect"] --> A["Attributes"]
+    E --> T["Tags"]
+    E --> B["Blocks abilities"]
+    T --> R["Abilities, AI, effects decide"]
+    A --> R
+```
+
+| Part | Is | What an effect does to it | Example |
+| --- | --- | --- | --- |
+| [Attributes](../attributes.md) | The body's numbers | Changes them through its **Modifiers** and **Executions** | `es:damage` 6 takes 6 health; `es:armor` +10 for ten seconds |
+| [Tags](../tags.md) | Names that mark what is true of the body now | Gives them while it is on (**Grant Tags to Target Actor**); carries tags of its own that say what it is (asset tags) | `es:stun` gives `state.cc.stunned`, and is itself an `effect.debuff` |
+| [Abilities](../abilities/index.md) | What the body can do | Blocks or interrupts them by their tags, and can grant new ones | `es:stun` blocks every ability tagged `ability.attack` |
+
+Rules are written against tags, not against effects. An ability says "not while `state.cc` is held", not "not while `es:stun` is on"; a cleanse removes "every `effect.debuff`", not a list of effects. So a new stun, from you or from another mod, is stopped by every immunity and removed by every cleanse that already exists, as long as it uses the standard tags. That is why the built-in effects and the standard tag names are the recommended starting point: see [Using the Standard](../built-ins/recommended-usage.md).
+
+### One Application: the Spec
+
+What actually lands on a body is a **spec**: the effect asset, plus everything about this one application.
+
+| Part of a spec | Set by | For |
+| --- | --- | --- |
+| The effect | The applier | What to do |
+| Its level | The applier (1 by default) | Numbers that grow with the level |
+| Where it came from | The applier: who, which ability, which hit | "Scales with the attacker's attack power", kill credit, a formula reading the hit |
+| Parameters | The applier, each under a `data.*` tag | The numbers the effect leaves to whoever applies it |
+| Added tags | The applier | Extra tags this one application gives, or counts as |
+
+**Parameters** make one asset serve many uses. An effect whose number is set to **Magnitude From** **Parameter** reads it from the spec: this blow passes `data.damage` 3 and that one 8, this stun `data.duration` 0.5 and that one 2. The built-in effects all read their numbers this way, each with a default for when nothing is passed (a stun without `data.duration` lasts a second). Each effect gets only the numbers given to it, and the effect editor's **Parameters It Reads** lists what it expects. See [Parameters](./modifiers.md#parameters) for the rows and the standard names, and [Making a Spec First](./applying.md#making-a-spec-first) for building one in a script.
+
+Wherever an effect is named to be applied (an attack window, a combo move's **Start Effects** ([Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md)), an ability's **Cost**, an ability set's **Effects**), the row has a **Parameters** list for exactly this.
+
 ## Three Kinds
 
-The **Duration** row at the top of an effect decides what kind it is. It also decides what its **Modifiers** do to an attribute's two numbers, its base and its current value (see [Attributes and Attribute Sets](../attributes.md#base-and-current)).
+The **Duration** row at the top of an effect decides what kind it is. It also decides what its **Modifiers** do to an attribute's two numbers, its base and its current value (see [Attributes and Attribute Sets](../attributes.md)).
 
-| **Duration** | What its modifiers do | Lasts | Typical use |
-| --- | --- | --- | --- |
-| **Instant** (default) | Move the attribute's **base** once. Nothing stays on the body | One moment | A hit (`my_damage`), a potion, a resource spent |
-| **Has Duration** | Sit on the **current** value while the effect is on, and come off with it. The base never moves | **Duration Magnitude** seconds | Ten seconds of armour, a stun |
-| **Infinite** | The same as Has Duration | Until something takes it off | A passive bonus (`my_more_hearts`), an always-on regeneration |
+| **Duration** | What its modifiers do | Lasts | Typical use | Built-in examples |
+| --- | --- | --- | --- | --- |
+| **Instant** (default) | Move the attribute's **base** once. Nothing stays on the body | One moment | A hit (`my_damage`), a potion, a resource spent | `es:damage`, `es:healing`, `es:stamina_cost`, `es:knockback`, `es:cleanse` |
+| **Has Duration** | Sit on the **current** value while the effect is on, and come off with it. The base never moves | **Duration Magnitude** seconds | Ten seconds of armour, a stun | `es:stun`, `es:cooldown`, `es:invulnerable` |
+| **Infinite** | The same as Has Duration | Until something takes it off | A passive bonus (`my_more_hearts`) | Only with a period: the regenerations |
 
-A lasting effect (**Has Duration** or **Infinite**) given a **Period** works differently: its modifiers are not held at all. Every period it moves the base, as an instant effect would, again and again. That is a damage over time (`my_poison`) or a regeneration. See [Duration, Period and Stacking](./duration-and-stacking.md).
+A lasting effect (**Has Duration** or **Infinite**) given a **Period** is **periodic**, and works differently: its modifiers are not held at all. Every period it moves the base, as an instant effect would, again and again. That is a damage over time (`my_poison`, `es:poison`, `es:burning`) or a regeneration (`es:stamina_regen`: **Infinite**, a period of 0.25 seconds). See [Duration, Period and Stacking](./duration-and-stacking.md).
+
+| Kind | In one sentence |
+| --- | --- |
+| Instant | Happens once and leaves nothing |
+| Lasting | Holds something (numbers, tags, blocks) for as long as it is on |
+| Periodic | Happens again every period for as long as it is on |
 
 | | Example | Kind | Its modifier |
 | --- | --- | --- | --- |

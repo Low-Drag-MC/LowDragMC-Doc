@@ -90,7 +90,7 @@ For testing only, from the chat (operators). They apply to every body, and every
 | `/es ability globalscale 0.5` | Montages played by ability tasks run at half speed and **Wait Delay** waits twice as long (0 to 100, 1 normal). For watching a fast ability slowly |
 | `/es ability ignorecooldowns` (no value) | Says what the switches are now |
 
-While any is on, the top of the body's **Ability System** section in the debugger says so in red. Turn them back with `false` and `1`. <!-- check: verify whether the ability cheat switches reset when leaving the world or stay on until the game is closed -->
+While any is on, the top of the body's **Ability System** section in the debugger says so in red. Turn them back with `false` and `1`. They are not saved with the world, and leaving it does not reset them: in single player they stay as set until the game is closed, so the next world you open starts with them on. A dedicated server keeps them until it stops.
 
 ## Example 1: A Swing That Costs Stamina
 

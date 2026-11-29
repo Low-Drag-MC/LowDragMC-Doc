@@ -67,6 +67,20 @@ A spec is one application of an effect before it is applied: the effect, its lev
 
 The make nodes are pure: they have no execution pins. **Set Effect Parameter** and the apply nodes do. The worked example is `my_attack` passing `data.damage` 6 in [Calculations](./calculations.md#example-armour-counts).
 
+### The Built-ins from a Graph
+
+Most of the time the effect in the spec is a built-in, given its standard parameter. In an ability:
+
+| You want | **Make Outgoing Gameplay Effect Spec** | Then | Apply with |
+| --- | --- | --- | --- |
+| A blow of 8 | `es:damage` | **Set Effect Parameter** `data.damage` 8 | **Apply Gameplay Effect Spec To Target** |
+| A two-second stun | `es:stun` | **Set Effect Parameter** `data.duration` 2 | **Apply Gameplay Effect Spec To Target** |
+| A harder push | `es:knockback` | **Set Effect Parameter** `data.knockback` 1.2 | **Apply Gameplay Effect Spec To Target** |
+| Heal itself by 6 | `es:healing` | **Set Effect Parameter** `data.healing` 6 | **Apply Gameplay Effect Spec To Owner** |
+| Hold `state.casting` for two seconds | `es:timed_state` | **Add Granted Tag** `state.casting`, then **Set Effect Parameter** `data.duration` 2 | **Apply Gameplay Effect Spec To Owner** |
+
+Each spec carries only its own numbers: a blow that damages and stuns is two specs, each with its own **Set Effect Parameter**. `es:timed_state` is the one built-in that needs a script: the rows that name effects elsewhere (an attack window, a **Cost**, an ability set's **Effects**) hand numbers, not tags. Every built-in and what it reads: [Built-in Effects and Formulas](../built-ins/effects.md).
+
 ## Removing
 
 Every removal is the server's. On a client these nodes do nothing.
@@ -82,6 +96,16 @@ Every removal is the server's. On a client these nodes do nothing.
 | **Remove Active Effects Matching Query** | **Query** | Every effect whose asset tags match a tag query: what a cure is made of |
 
 The tag and query nodes return how many effects came off; **Remove Active Gameplay Effect** returns whether there was such an effect. A cure inside an effect is the **Remove Other Effects** component ([Effect Components](./components.md#remove-other-effects)).
+
+Remove by the standard tags rather than by effect names, and the removal reaches yours, the built-ins and other mods' effects alike:
+
+| To end | Node | Tags |
+| --- | --- | --- |
+| Every debuff (a cleanse) | **Remove Active Effects With Tags** | `effect.debuff` |
+| Every buff (a dispel) | **Remove Active Effects With Tags** | `effect.buff` |
+| Every cooldown | **Remove Active Effects With Tags** | `effect.cooldown` |
+| One ability's cooldown | **Remove Active Effects With Granted Tags** | Its cooldown tag, such as `cooldown.my.dash` |
+| Every crowd control | **Remove Active Effects With Granted Tags** | `state.cc` |
 
 ## Reading and Changing Active Effects
 

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.233
+my_attack as Gameplay Cues leaves it traces a line. One swing in front of two zombies…
+
+00:00:04.233 --> 00:00:06.567
+…hurts only the one under the crosshair.
+
+00:00:07.567 --> 00:00:13.267
+In the editor: my_sweep (AI, Targeting Presets). Select: AOE, a Sphere of Radius 1.5, Source Offset 0, 1, 1.5, Relative Offset and Ignore Source Actor on; then Filter: Alive.
+
+00:00:13.700 --> 00:00:19.467
+my_attack: Line Trace By Channel, the four nodes feeding it and Ability Target Data From Hit Result go; Perform Targeting Request on my_sweep takes their place. Sped up.
+
+00:00:19.467 --> 00:00:24.200
+Its On Target Ready runs the apply nodes, and its Target Data feeds both.
+
+00:00:24.200 --> 00:00:28.933
+The spark's Branch becomes a For Each over Hit Results: one spark per body.
+
+00:00:28.933 --> 00:00:33.133
+Save.
+
+00:00:33.567 --> 00:00:37.234
+Back in the game, my_attack runs my_sweep. One swing in front of them…
+
+00:00:37.234 --> 00:00:39.567
+…and both bars drop.

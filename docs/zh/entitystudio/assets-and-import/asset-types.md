@@ -51,7 +51,7 @@
 | Attribute Set（属性集） | 实体拥有的数值：生命、耐力、攻击 | 玩法框架章 |
 | Calculation（计算） | 算出一个值的图，比如伤害 | 玩法框架章 |
 | Gameplay Cues（Gameplay 提示） | 为游戏事件播放的特效和声音 | 玩法框架章 |
-| Combo Graph（连招图） | 哪个招式能接哪个 | 战斗章 |
+| Combo Graph（连招图） | 哪个招式能接哪个 | [连招](../../../en/entitystudio/gameplay/combos/index.md) <!-- check: point this at the zh chapter 7 page once it is translated --> |
 
 ## AI
 

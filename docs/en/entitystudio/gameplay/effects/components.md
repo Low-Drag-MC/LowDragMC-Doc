@@ -33,6 +33,19 @@ An effect may hold any number of components, several of one kind included. They 
 
 These fourteen are all there are. A component a mod writes in Java cannot be saved in an effect asset or picked here: see [Tags, Attributes and Effects in Java](../java/effects.md#components).
 
+## Components and the Standard
+
+Most components take tags, and the tags are where your effect meets everyone else's. Use the standard names, and the rules already built around them apply to your effect too:
+
+| Component | Use | So that |
+| --- | --- | --- |
+| **Grant Tags to Target Actor** | A standard state: `state.cc.*` for a control, `state.movement_stopped` to hold the body still, `state.burning`, `state.poisoned`… | Abilities, AI and other effects that ask for the state see yours |
+| **Tags This Effect Has (Asset Tags)** | `effect.debuff` or `effect.buff`, a damage type `effect.damage.*`, `effect.remove_on_death` | Cleanses, dispels, immunities and death find it |
+| **Block Abilities with Tags**, **Cancel Abilities with Tags** | The ability categories `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry`; **Except** `ability.behavior.usable_while_cc` | It stops the same abilities a built-in control stops, and spares a break-free |
+| **Require Tags to Apply/Continue This Effect** | **Block (Application)** `state.cc_immune` on a control, `state.super_armor` on a stagger or a push | Immunity and super armour work against it |
+
+A full control made this way is on [Using the Standard](../built-ins/recommended-usage.md#a-control-of-your-own); every standard tag is on [Built-in Tags](../built-ins/tags.md).
+
 ## Grant Tags to Target Actor
 
 | Row | Default | What it does |
@@ -40,6 +53,16 @@ These fourteen are all there are. A component a mod writes in Java cannot be sav
 | **Tags** | Empty | The tags the body holds while the effect is awake. **+** adds a `new.tag` row; click it to pick the tag |
 
 The usual way to give a body a state: a stun grants `state.cc.stunned`, and everything that asks for that tag (an ability's **Activation Blocked Tags**, a modifier's **Only When**) reacts without knowing the stun exists. The tags come off as the effect sleeps or comes off. One effect holds each tag once, however many stacks it has; two separate effects granting one tag hold it twice, and it stays until both are gone.
+
+| To give the body | Grant | What ES does with it |
+| --- | --- | --- |
+| A crowd control | A tag under `state.cc` (`state.cc.stunned`…; your own as `state.cc.<your mod>.<name>`) | `es:cc_immune` turns away any effect granting one |
+| No moving | `state.movement_stopped` | Holds back the body's own movement under **Character Movement** |
+| No harm | `state.invulnerable` | Every hit refused (but the void and `/kill`); no push, no throw, no poise worn |
+| No reeling | `state.super_armor` | `es:stagger` and `es:knockback` do not land |
+| No crowd control | `state.cc_immune` | The built-in controls do not land |
+| A status | `state.burning`, `state.poisoned`, `state.guard.broken`… | Nothing itself: for your rules to ask |
+| A state of your own | `state.<your mod>.<name>` | Nothing: for your rules to ask |
 
 On a body without an Ability System (a vanilla zombie) the tags are kept in ES's own record of that body: ES's effects on it see them, nothing else does.
 
@@ -56,6 +79,21 @@ Asset tags are how other rules find an effect without naming it:
 | [Remove Other Effects](#remove-other-effects) and [Immunity to Other Effects](#immunity-to-other-effects) | The built-in `es:cleanse` removes every effect tagged `effect.debuff` |
 | The remove nodes and **Get Active Effects With All Tags** | **Remove Active Effects With Tags** `effect.debuff`. See [Applying Effects in Scripts](./applying.md#removing) |
 | The **Asset Tag** filter of the effect events | **On Gameplay Effect Applied To Self** for poisons only |
+
+The standard asset tags:
+
+| Asset tag | Put it on | Read by |
+| --- | --- | --- |
+| `effect.debuff` | Anything bad for the body: controls, damage over time, a broken guard | `es:cleanse` removes every one |
+| `effect.buff` | Anything good for it: `es:invulnerable`, `es:super_armor`, `es:cc_immune` carry it | A dispel of yours (**Remove Other Effects**, `any(effect.buff)`) |
+| `effect.damage` | Every damage effect; `es:damage` carries it | Immunities and removals of your own |
+| `effect.damage.physical`, `.fire`, `.frost`, `.lightning`, `.poison`, `.magic` | What the damage is made of; `es:burning` carries `.fire`, `es:poison` `.poison` | Immunities and reductions: a fire immunity turns away `any(effect.damage.fire)` |
+| `effect.damage.unblockable` | Damage a guard should let through | Your blocking logic |
+| `effect.damage.vanilla`, `effect.healing.vanilla` | Never by hand: ES gives them to Minecraft's own hurts and heals on a body with an Ability System | An immunity to "everything Minecraft does": `any(effect.damage.vanilla)` |
+| `effect.healing` | Every heal; `es:healing` carries it | Your own rules |
+| `effect.cost` | A cost effect of your own | Your own rules |
+| `effect.cooldown` | A cooldown effect; `es:cooldown` carries it | Removing every `effect.cooldown` ends every cooldown at once |
+| `effect.remove_on_death` | Anything that should not outlive the body; every built-in control, burning, poison and the poise break carry it | ES removes it when the body dies, even when **Clear On Death** is off |
 
 ## Require Tags to Apply/Continue This Effect
 
@@ -99,6 +137,17 @@ What is already running is not stopped; that is the next kind. The block holds o
 A stun blocks `ability.attack`; an attack ability without that tag in its **Asset Tags** still starts while stunned. See [The Ability Editor](../abilities/ability-editor.md).
 :::
 
+Block by the standard ability categories, not by your own ability names, so every ability tagged by the standard answers to your effect:
+
+| Block or cancel | Stops |
+| --- | --- |
+| `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry` | Every action: what the built-in stun, stagger, knockdown and knock-up block |
+| `ability.skill` | Skills only: what `es:silence` blocks |
+| `ability.block`, `ability.parry` | Defending: what `es:guard_broken` blocks |
+| **Except** `ability.behavior.usable_while_cc` | Spares a break-free, as the built-in controls do |
+
+Do not block the whole `ability` root: hit reactions (`ability.reaction`) and death abilities (`ability.death`) should still run.
+
 ## Cancel Abilities with Tags
 
 | Row | Default | What it does |
@@ -134,7 +183,10 @@ The four queries are typed as text, in the tag query grammar (`any(…)`, `all(�
 | You want | Query row |
 | --- | --- |
 | Every debuff | **Effect Tag Query** `any(effect.debuff)` |
+| Every crowd control, anyone's (what `es:cc_immune` asks) | **Owning Tag Query** `any(state.cc)` |
 | Everything that stuns | **Owning Tag Query** `any(state.cc.stunned)` |
+| Fire damage | **Effect Tag Query** `any(effect.damage.fire)` |
+| Minecraft's own hurts (falls, lava, arrows) | **Effect Tag Query** `any(effect.damage.vanilla)` |
 | Whatever slows | **Modifying Attribute** `es:move_speed` |
 | One particular effect | **Effect Definition** `my_poison` |
 | Poison from skills only | **Effect Tag Query** `any(effect.damage.poison)` and **Source Spec Tag Query** `any(ability.skill)` in the same row |
@@ -146,6 +198,13 @@ The four queries are typed as text, in the tag query grammar (`any(…)`, `all(�
 | **Effect Queries** | Empty | Each time this effect lands, every effect on the body that any query matches comes off, every stack of it. Queries as [above](#an-effect-query) |
 
 A cure, a dispel, a stance that replaces another. It never takes off its own effect, so a stance that removes "every stance" leaves itself on. On the server only. Usually an **Instant** effect: an antidote is `Instant` with this component and **Effect Tag Query** `any(effect.damage.poison)`.
+
+| You want | Query row |
+| --- | --- |
+| A cleanse (what `es:cleanse` does) | **Effect Tag Query** `any(effect.debuff)` |
+| A dispel | **Effect Tag Query** `any(effect.buff)` |
+| Every cooldown over | **Effect Tag Query** `any(effect.cooldown)` |
+| Every crowd control off, nothing else | **Owning Tag Query** `any(state.cc)` |
 
 ## Chance To Apply This Effect
 
@@ -198,6 +257,12 @@ On the server only, never for a prediction; the player's client hears of the gra
 
 Once each time the effect lands, on the server. An effect's damage never shoves by itself; a blow that should push carries this component. The body's knockback resistance and its `es:vanilla_knockback` scale the shove ([Vanilla Health and Damage](../vanilla-health-and-damage.md)); a body holding `state.invulnerable` is not moved. It works on vanilla mobs too.
 
+The built-in `es:knockback` is this component reading `data.knockback` (0.4 unset): applied beside a damage effect, it gives every blow its push without an effect of your own.
+
+::: warning Super armour does not stop this component
+Only `state.invulnerable` stops the shove. `es:knockback` is also refused by `state.super_armor` because it carries **Require Tags to Apply/Continue This Effect** with **Block (Application)** `state.super_armor`, `state.invulnerable`. Give your own pushing effect the same row, or a body in super armour is pushed by it. Since that row refuses the whole effect, keep the push on an effect of its own when the damage should still land.
+:::
+
 ## Knock Up Target
 
 | Row | Default | What it does |
@@ -248,6 +313,7 @@ Slash a zombie: it is pushed away from you, about two blocks, as a vanilla sword
 | On `my_damage`, not on a separate effect | Every hit that deals the damage pushes, whatever applies it |
 | 0.4 | A vanilla melee hit. 0.8 throws it twice as far |
 | Not **Knock Up Target** | That one refuses the whole effect on a body it cannot throw, damage included |
+| Super armour | This push moves a body in super armour too. The standard push, `es:knockback` applied beside the damage, does not: see [Knockback and Knock-up](../built-ins/recommended-usage.md#knockback-and-knock-up) |
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/knockback.webp" style="width: 100%">
@@ -268,3 +334,7 @@ Slash a zombie: it is pushed away from you, about two blocks, as a vanilla sword
 | A cure removed nothing | Its query asks the wrong thing: asset tags are asked by **Effect Tag Query**, granted tags by **Owning Tag Query** |
 | Granted tags, blocks or abilities stay after the effect sleeps | They do not: they come off as it sleeps. Check whether another effect holds the same |
 | A granted ability cannot be started from a key | Effect grants have no **Input Tags**; start it another way |
+| `es:cleanse` does not remove your debuff | It has no `effect.debuff` asset tag |
+| Your control lands on a body holding `state.cc_immune` | The tag alone stops only effects that ask for it: add **Block (Application)** `state.cc_immune`. (`es:cc_immune` itself also turns away anything granting a `state.cc` tag, so grant yours under `state.cc`) |
+| Your push moves a body in super armour | **Knock Back Target** checks only `state.invulnerable`: add **Block (Application)** `state.super_armor`, or use `es:knockback` |
+| Your debuff stays on a dead body | It has no `effect.remove_on_death` asset tag, and **Clear On Death** is off |

@@ -159,6 +159,7 @@ A left click in third person, with `my_character` as this chapter leaves it, swi
 | Sparks, sounds, smoke on a hit | [Gameplay Cues](./cues.md) |
 | A swing that hits everything in front | [Targeting](./targeting.md) |
 | The stuns, poisons, regenerations and tags ES ships | [Built-in Assets](./built-ins/index.md) |
+| The recommended way to do cooldowns, costs, stuns, damage, knockback, poise, regeneration and input | [Using the Standard](./built-ins/recommended-usage.md) |
 | To see why an ability will not start, what effects a body has | [Debugging the Gameplay Framework](./debugging.md) |
 | All of it from Java | [Tags, Attributes and Effects in Java](./java/effects.md), [Abilities and Cues in Java](./java/abilities.md) |
 

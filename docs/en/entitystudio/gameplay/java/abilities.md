@@ -105,7 +105,7 @@ The start only checked the cooldown and the cost; `commitAbility()` pays them, s
 | `onGiveAbility(instance)`, `onRemoveAbility(instance)`, `onAvatarSet(instance)` | It was given to a body (on the server and the owner's client), taken away, given a body |
 | `onInputPressed(run)`, `onInputReleased(run)` | The input its grant answers to, while it runs. On the owner's client; on the server only with **Replicate Input Directly** |
 | `onWaitingForConfirmInputBegin(run)`, `onWaitingForConfirmInputEnd(run)` | A task began or stopped waiting on confirm or cancel |
-| `onComboMoveStarting`, `onComboMoveStarted`, `onComboMoveNotify`, `onComboMoveEnded` | Its combo graph's moves, see the combat chapter |
+| `onComboMoveStarting`, `onComboMoveStarted`, `onComboMoveNotify`, `onComboMoveEnded` | Its combo graph's moves, see [Combos in Java](./combos.md) |
 | `boolean onCustomScriptEvent(run, String name, Map<String, Object> args)` | A custom script event called on the run by name. A timer or a listener a Java ability sets calls back directly and does not need it |
 
 The questions asked before a cast exists (`canActivateAbility`, `shouldRespondToEvent`, the cost and cooldown checks) get the instance that answers for the grant: answer, do not act. An exception from a hook refuses the start, or is logged once and passed over, and never stops the body.
@@ -156,7 +156,7 @@ What the ability's **Details** say, a Java ability says with its registration. `
 | `.withCost(EffectEntry)`, `.withAdditionalCosts(List<EffectEntry>)` | **Cost** with its **Parameters**; **Additional Costs** |
 | `.withTriggers(List<AbilityTrigger>)` | **Ability Triggers** |
 | `.withSourceRequirements(GameplayTagRequirements)`, `.withTargetRequirements(...)` | **Source Required / Blocked Tags**, **Target Required / Blocked Tags**: for an event start only |
-| `.withBufferSeconds(float)`, `.withComboGraph(String)` | **Buffer When Outside a Window**, **Combo Graph**: see the combat chapter |
+| `.withBufferSeconds(float)`, `.withComboGraph(String)` | **Buffer When Outside a Window**, **Combo Graph**: see [Cancels and Buffering](../combos/cancels-and-buffering.md) and [Combos in Java](./combos.md) |
 | `.withNet(AbilityNetSettings)` | The **Advanced** group |
 
 ```java

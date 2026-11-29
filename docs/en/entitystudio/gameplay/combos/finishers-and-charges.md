@@ -1,0 +1,235 @@
+# Finishers, Holds and Charges
+
+A heavy blow for `my_character`'s string: first on a key of its own, **R**, ending the string and cooling down for three seconds; then on a held left click; then as a charge on **R** you let go of. On the way you use **Finisher**, a move's cooldown, the **Held** and **Release** timings, **Min Held** and **Immediate**.
+
+**You need:**
+
+| What | From |
+| --- | --- |
+| `my_light` (`Light1`, `Light2`, `Light3`), `my_combo` naming it, and `my_kit` granting `my_combo` on `input.attack` | [Your First Combo](./first-combo.md) |
+| The tag table `my_tags` | [Example: `my_tags`](../tags.md#example-my-tags) |
+| The input context `my_combat`, live in third person | [Example: the Left Click in Third Person](../../movement/input/input-contexts.md#example-the-left-click-in-third-person) |
+
+| Step | You add | It does |
+| --- | --- | --- |
+| [1](#_1-put-heavy-attack-on-r) | **R** → **Heavy Attack** in `my_combat` | **R** presses `input.attack.heavy` |
+| [2](#_2-declare-the-cooldown-tag) | `cooldown.my.heavy` in `my_tags` | The tag the heavy cools down by |
+| [3](#_3-make-the-heavy-montage) | A montage, `heavy` | An overhand throw, its blow, its cancel point |
+| [4](#_4-add-the-heavy-move) | A move `Heavy` and four ways on to it | **R** from nothing, or inside a swing's `next` |
+| [5](#_5-let-the-grant-hear-r) | `input.attack.heavy` on `my_combo`'s grant | The combo hears **R** |
+| [6](#_6-play-it) | | |
+
+Then two variants: [on a held click](#variant-heavy-on-a-held-click), and [as a charge](#variant-a-charged-heavy-on-r).
+
+## 1. Put Heavy Attack on R
+
+1. Open the input context `my_combat`.
+2. **Bindings** → **+**: **Key Source** **Raw Key**, **Key** `key.keyboard.r`, **Action** **Heavy Attack** (`es_attack_heavy`). Add no trigger.
+3. **Save**.
+
+| Why | |
+| --- | --- |
+| **Heavy Attack** | A built-in action that already carries `input.attack.heavy`, see [The Built-in Actions](../../movement/input/input-actions.md#the-built-in-actions) |
+| **R** | Free in Minecraft's default controls, and not used by `my_keys` |
+| `my_combat` | Live in third person, as the left click is: in first person **R** does nothing |
+| No trigger | The action then triggers for as long as the key is down, and its tag stays down with it. The hold and the charge below need that: a **Pressed** or **Tap** trigger would make every press a blip |
+
+## 2. Declare the Cooldown Tag
+
+Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `Held while Heavy cools down`. **Save**.
+
+## 3. Make the `heavy` Montage
+
+<!-- media: still, combo-heavy-montage, the heavy montage in its editor: trident_throw_right on the slot row, 1.33 s; on the Notifies row the Montage Notify Hit where the arm comes forward and the purple Combo Cancel Point marker at 1.0 s; the preview showing the arm over the head at the Hit -->
+
+1. Resources → **Animation** → **Montage**, your folder → **Add a New Resource**, rename it `heavy`, double-click it.
+2. Drag the clip `trident_throw_right` onto the **DefaultSlot** row: 1.33 s, the right arm brought over the head and forward. If `swing` plays on `UpperBody`, set this row's **Slot Name** to `UpperBody` too. Leave **Group** on `DefaultGroup`, and the blends as they are.
+3. Scrub to where the arm comes forward. On the **Notifies** row, right-click there → **Add Notify...** → **Montage Notify**, **Name** `Hit`.
+4. Right-click the track at 1.0 s → **Add Notify...** → **Combo Cancel Point**. Leave its **Name** empty.
+5. **Save**.
+
+| Why | |
+| --- | --- |
+| `trident_throw_right` | `es_player` has no sword clips. The overhand throw reads as a big committed blow beside the 0.3 s swings |
+| `Hit` | `my_combo`'s graph already deals `my_damage` at every **Montage Notify** of the move playing: the heavy hurts with no change to the ability. To hit harder, **Branch** on **Event On Combo Move Notify**'s **Move** and apply a stronger effect for `Heavy`, as [Your First Combo](./first-combo.md) suggests for `Light3` |
+| The cancel point at 1.0 s | Nothing goes on from a finisher with no ways of its own, so it marks only where the throw's recovery begins: what a move holds as **Committed Tags** is let go of there, and a way you add out of `Heavy` later would go on there |
+| The same slot and group as `swing` | A move's montage must cut the one before it, and only does within one group |
+
+<!-- check: verify in game where the arm of trident_throw_right comes forward (the Hit time), and that the throw reads as a heavy blow -->
+
+## 4. Add the Heavy Move
+
+<!-- media: video, combo-heavy-build, about 30 s in the my_light tab: drag heavy from Resources onto the canvas, right of Light3; rename it Heavy; tick Finisher, Cooldown Seconds 3, Cooldown Tags cooldown.my.heavy; drag from the Entry pill's frame to Heavy and set Input input.attack.heavy; drag from Light1, Light2 and Light3 to Heavy and set each Input input.attack.heavy, Window next; the markers read heavy, heavy [next] ×3; Save -->
+
+1. Open `my_light`. Drag the montage `heavy` from Resources onto the canvas. Rename the new box `Heavy`.
+2. With `Heavy` selected, in **Details**:
+
+   | Group | Row | Set to |
+   | --- | --- | --- |
+   | **Move** | **Finisher** | On |
+   | **Cooldown and Effects** | **Cooldown Seconds** | 3 |
+   | **Cooldown and Effects** | **Cooldown Tags** | `cooldown.my.heavy` |
+
+3. Draw four ways to `Heavy`, from the **Entry** pill and from each light move, and set them:
+
+   | Way on | **Input** | **Timing** | **Window** |
+   | --- | --- | --- | --- |
+   | Entry → Heavy | `input.attack.heavy` | **Press** | (none on an **Entry** way) |
+   | Light1 → Heavy | `input.attack.heavy` | **Press** | `next` |
+   | Light2 → Heavy | `input.attack.heavy` | **Press** | `next` |
+   | Light3 → Heavy | `input.attack.heavy` | **Press** | `next` |
+
+4. **Save**.
+
+<!-- media: still, combo-heavy-graph, my_light with Heavy: Entry → Light1 "attack", Light1 → Light2 and Light2 → Light3 "attack [next]", Entry → Heavy "heavy", and Light1, Light2, Light3 → Heavy each "heavy [next]"; Heavy selected, Finisher ticked, Cooldown Seconds 3 and Cooldown Tags cooldown.my.heavy in Details -->
+
+| Why | |
+| --- | --- |
+| **Finisher** | While `Heavy` plays, a left click starts nothing: the string is over until the throw ends. Without it, a click during the throw would start `Light1` at its cancel point |
+| **Cooldown Seconds** 3, **Cooldown Tags** | The built-in `es:cooldown` goes on the body as `Heavy` starts, holding `cooldown.my.heavy` for 3 s. While it is held, no way leads to `Heavy` |
+| Entry → Heavy | **R** with nothing playing starts the ability at `Heavy` |
+| A way from each light move, in `next` | **R** inside a swing's `next` goes on to `Heavy` at that swing's cancel point. **R** becomes one of each swing's own keys, so outside `next` it does nothing; see [Where the Heavy Key Works](#where-the-heavy-key-works) for the other choices |
+| Out of `Light3` too | `Light3` has no way on the left click, but it now has one on **R**: the string can end on the heavy after the third swing |
+
+## 5. Let the Grant Hear R
+
+1. Open `my_kit`. On the **Grant** row of `my_combo`, **Input Tags** → **+** → `input.attack.heavy`. It now lists `input.attack` and `input.attack.heavy`.
+2. **Save**, then `/es reload` in the world.
+
+A combo hears only the keys its grant lists. Without this row **R** reaches nothing, though the graph has ways on it.
+
+## 6. Play It
+
+<!-- media: video, combo-heavy-finisher, about 25 s, survival at night, third person, a zombie with the es:health_bar, F3 + E beside the picture: R alone, the overhand throw lands (es:cooldown granting cooldown.my.heavy appears under Effects); R again at once, nothing; three seconds later, click, click, R: right, left, the throw; clicks during the throw do nothing; after it ends, a click starts Light1 -->
+
+| You do | What happens |
+| --- | --- |
+| **R**, nothing playing | `Heavy`: the arm comes over and the zombie loses 6 at `Hit`. The ability ends as the throw plays out |
+| **R** again within 3 s | Nothing. **F3 + E** lists `es:cooldown` under **Effects**, granting `cooldown.my.heavy` |
+| Click, then **R** inside the swing | `Light1`, then `Heavy` at `Light1`'s cancel point (at once if you pressed after it) |
+| Click, click, click, **R** | `Light1`, `Light2`, `Light3`, then `Heavy` |
+| **R** in the first 0.05 s of a swing | Nothing: before `next`, and **R** is the swing's own key now |
+| Click, then **R** within 3 s of the last heavy | The swing plays out and nothing follows: its way to `Heavy` is passed over, and **R** does not fall through to the **Entry** |
+| Clicks during the throw | Nothing: `Heavy` is a **Finisher**. Once it ends, a click starts `Light1` |
+| Click and **R** both before a swing's cancel point | Whichever came first. The second press is lost: only the first queued press counts |
+
+<!-- check: verify in game that a click during Heavy does nothing and that the first click after it ends starts Light1 -->
+
+The heavy's super armour, and the other things a move can hold while it plays: [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md).
+
+## What Finisher Does
+
+| While the move plays | **Finisher** off | **Finisher** on |
+| --- | --- | --- |
+| A press of a key that is not one of its own | The **Entry**'s way for it, at the move's cancel point | Nothing |
+| Its own key once past its windows, **After Its Windows** **Back to Entry** | The **Entry**'s way for it | Nothing |
+| The same, **Itself (Loop)** | The move again | The move again |
+| Its own ways on | Taken as usual | Taken as usual |
+| Once it has ended | | Every key works again, from the **Entry** |
+
+A finisher closes the string, not the moves after it: give `Heavy` a way on of its own (a follow-up slash on a click in a window of `heavy`) and that way still works.
+
+## Where the Heavy Key Works
+
+Which ways you draw on **R** decides where it works. The rules are on [How the Next Move Is Chosen](./choosing-the-next-move.md).
+
+| Ways on `input.attack.heavy` | **R** from nothing | **R** during `Light1` or `Light2` | **R** during `Light3` |
+| --- | --- | --- | --- |
+| Entry → Heavy only | `Heavy` | `Heavy` at the swing's cancel point, pressed anywhere in the swing: **R** is not the swing's own key, so it starts another string from the **Entry** | The same. Nothing if `Light3` is a **Finisher** |
+| Entry → Heavy, and a way from each light move in `next` (this page) | `Heavy` | `Heavy`, only if pressed inside `next` | `Heavy` inside `next`, **Finisher** or not |
+| Light3 → Heavy in `next` only | Nothing | Nothing | `Heavy` inside `next`: the heavy only ever ends the full string |
+
+## Variant: Heavy on a Held Click
+
+Hold the third click instead of pressing **R**: tap and the string goes round as before; hold and it ends on the heavy.
+
+1. Open `swing`. On the **Notifies** row, add a second **Combo Window** (**Add Notify State...** → **Combo Window**): **Window Name** `late`, **Time** 0.2, **Duration** 0.1, to the end. **Save**.
+2. In `my_light`, draw another way from `Light3` to `Heavy`: **Input** `input.attack`, **Timing** **Held**, **Window** `late`. The marker reads `attack held [late]`. **Save**.
+
+| Why | |
+| --- | --- |
+| **Held** | Taken while the left button is still down as `late` opens, with no new press: the click that started `Light3`, kept down |
+| A window from 0.2 s | A normal click is let go long before: it must not count as a hold. With **Whole Move**, any click held for two ticks would take the way |
+| `late` on `swing` | `Light3` plays `swing`. `Light1` plays it too, but no way out of `Light1` names `late`, so there it does nothing |
+| A tap still goes round | A **Held** way is not a **Press** way: the left click is still not one of `Light3`'s own keys, so a click during `Light3` starts `Light1` at its cancel point, as before |
+
+| Time | Playing | Left button | What happens |
+| --- | --- | --- | --- |
+| 0.00 | Nothing | Down, up at 0.08 | `Light1` |
+| 0.10 | `Light1` at 0.10 | Down, up at 0.18 | `Light2` is queued, and starts at 0.20 |
+| 0.30 | `Light2` at 0.10 | Down, and kept down | `Light3` is queued, and starts at 0.40 |
+| 0.60 | `Light3` at 0.20 | Still down | `late` opens with the button down, at the cancel point: `Heavy` at once |
+| 0.45 instead | `Light3` at 0.05 | Let go | No hold when `late` opens: `Light3` plays out, and the ability ends |
+
+`Heavy`'s cooldown counts here too: held within 3 s of the last heavy, nothing happens.
+
+<!-- media: video, combo-heavy-hold, about 15 s, third person with F3 + E beside the picture: three quick clicks go round (right, left, right, right…); then three clicks with the third held down: right, left, right, and the throw as the third swing reaches 0.2 s -->
+<!-- check: verify in game that ordinary quick clicks never take the Held way, and that holding the third click gives Heavy -->
+
+## Variant: A Charged Heavy on R
+
+**R** from nothing raises the arm and holds it; let go after half a second for the heavy, sooner for a light swing.
+
+```mermaid
+flowchart LR
+    E(["Entry"]) --> C["Charge"]
+    C --> H["Heavy: held 0.5 s"]
+    C --> L["Light1: any release"]
+```
+
+1. **The montage.** A new montage `charge`: drag `trident_aim_right` onto the slot row (the same slot as `swing`). Select the **Default** section marker and set its **Next Section** to `Default`: the label reads `Default (loop)`. No **Montage Notify**, no **Combo Cancel Point**. **Save**.
+2. **The move.** In `my_light`, drag `charge` onto the canvas and rename it `Charge`. Turn on **Finisher**.
+3. **The way in.** Right-click the marker of Entry → Heavy → **Delete Way On**. Draw Entry → Charge: **Input** `input.attack.heavy`, **Timing** **Press**.
+4. **The ways out**, drawn in this order:
+
+   | **Order** | Way on | **Input** | **Timing** | **Min Held** | **Immediate** |
+   | --- | --- | --- | --- | --- | --- |
+   | 1 | Charge → Heavy | `input.attack.heavy` | **Release** | 0.5 | On |
+   | 2 | Charge → Light1 | `input.attack.heavy` | **Release** | 0 | On |
+
+5. **Save**, and `/es reload`.
+
+The markers read `heavy released after 0.5s` and `heavy released`. The ways from the light moves to `Heavy` stay.
+
+| Why | |
+| --- | --- |
+| A looping section | `Charge` holds the raised arm for as long as **R** is down. Nothing ends the loop but a way out, or something cutting the combo |
+| **Release** | Taken as **R** comes up. **Min Held** counts from the moment **R** went down, which is when `Charge` started |
+| Heavy first | A move's release ways are tried in **Order**: the longest **Min Held** first, or the 0 s way would take every release |
+| The 0 s way to `Light1` | Every release leaves the charge. Without it, a release under 0.5 s would leave `Charge` looping on with the key up |
+| **Immediate** | With no **Combo Cancel Point**, a release would wait for the montage's end, which a loop reaches at most as a lap ends: the throw would come late, or never. **Immediate** goes on at the release |
+| **Finisher** on `Charge` | A left click during the charge is another string's press: it would start `Light1` from the **Entry** at the charge's cancel point, its montage's end. As a finisher, the click does nothing |
+| The light moves' ways to `Heavy` stay | **R** inside the string stays an instant heavy; only **R** from nothing charges |
+
+| You do | What happens |
+| --- | --- |
+| Hold **R**, let go after a second | The arm rises and stays up; on release, the throw |
+| Tap **R** | The arm starts to rise; on release, `Light1` |
+| Hold **R** within 3 s of the last heavy, let go after a second | `Light1`: the way to `Heavy` is passed over while it cools down, and the next release way is taken |
+| Click, then **R** inside `next` | `Heavy` at the swing's cancel point, no charge: the light move's own way |
+
+::: warning Keep R off the Entry during a string
+Delete the light moves' ways to `Heavy`, and **R** during a swing starts another string: `Charge`, queued for the swing's cancel point. A quick **R** is let go of while the press is still queued, and a release is not heard while a press is queued. `Charge` then starts with **R** already up, and holds the arm until **R** is pressed and let go again.
+:::
+
+To refuse the charge altogether while `Heavy` cools down, give the Entry → Charge way **Blocked Tags** `cooldown.my.heavy`: **R** then does nothing for those 3 s.
+
+On a player's body the player's game decides the release, with the hold it measured, and the server takes that hold as said. See [Multiplayer and Debugging](./multiplayer-and-debugging.md).
+
+<!-- media: video, combo-charge, about 20 s, third person with F3 + E beside the picture: R held, the arm rises and stays (task line Combo: Charge @ …), let go after a second, the throw; R tapped, a quick right swing; R held again at once, let go, a right swing (Heavy cooling down) -->
+<!-- check: verify in game that the looping charge holds until R is let go, and that both release ways go on at once on the player's game and on the server -->
+<!-- check: verify in game, with Immediate off on Charge → Heavy, whether the release goes on as the charge's lap ends (the cancel point being the montage's end) -->
+
+## Pitfalls
+
+| Symptom | Cause |
+| --- | --- |
+| **R** does nothing at all | `my_kit`'s grant does not list `input.attack.heavy`; the binding is not in `my_combat`, or you are in first person; the **Entry** has no way on **R** |
+| **R** during a swing does nothing | It came before `next`, or `Heavy` is cooling down, or another press was already queued |
+| **R** works from nothing but never inside the string | The ways from the light moves name a window their montage does not have, or `Light3`... is a **Finisher** with no way of its own on **R** |
+| Clicks during the heavy start the string again | **Finisher** is off on `Heavy` |
+| The heavy hurts as much as a swing | Expected: the same `Hit` chain runs for every move. **Branch** on **Move** for a stronger effect |
+| The held click never gives the heavy | `late` not saved on `swing`, or not named; the way's **Timing** is not **Held**; the binding has a **Pressed** trigger |
+| The heavy comes on a normal click | The **Held** way's **Window** is **Whole Move**, or `late` opens too early |
+| The charge never ends | No release way with **Min Held** 0; or **R** was let go while the charge was still queued (see the warning) |
+| Every release gives `Light1` | The `Light1` way is first in **Order**, or `Heavy` is cooling down |

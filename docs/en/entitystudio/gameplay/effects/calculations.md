@@ -42,7 +42,18 @@ They are in the **Calculation** page's **registered** folder; double-click one f
 Unset, raw is the attacker's `es:attack_power`, which is 1 on a body with the default sets. Against a zombie's 2 armour that is 0: the hit lands for nothing. Pass `data.damage`, or raise the attacker's attack power.
 :::
 
-On a body with an Ability System, Minecraft's armour still reduces the formula's result a second time; on a vanilla mob it does not. See [Vanilla Health and Damage](../vanilla-health-and-damage.md).
+On a body with an Ability System, Minecraft's armour still reduces the formula's result a second time; on a vanilla mob it does not. The `es:armor` a formula reads on such a body is the set's base plus what effects add, not the armour it wears. Which bodies should switch Minecraft's reduction off (`es:vanilla_armor` 0: a monster you build that wears nothing) and which must not (a player) is on [Armour and `es:armor`](../vanilla-health-and-damage.md#armour-and-es-armor).
+
+### Which Damage to Use
+
+| You want | Use |
+| --- | --- |
+| An ordinary blow: an amount, minus armour | The built-in effect `es:damage` with `data.damage`. No effect or formula of your own: this is the standard damage |
+| The same, plus a scoped modifier or conditional effects of your own | Your own **Instant** effect with an **Executions** row on the **Damage Formula**, reading `data.damage` (as `my_damage` below) |
+| Minecraft's armour curve instead of a flat subtraction | Your own effect on the **Vanilla Armour Formula**. It still reads `es:armor` and `es:armor_toughness`, not the armour a body with an Ability System wears |
+| Damage armour does not touch (bites, true damage) | A modifier writing `es:damage` directly, as `es:burning` and `es:poison` do; or a formula of your own (`my_pierce`, below) |
+
+Whichever you choose, give the effect the asset tag `effect.damage`, and a damage type under it if it has one (`effect.damage.fire`, `effect.damage.magic`…), so immunities and reductions can find it: see [Tags This Effect Has (Asset Tags)](./components.md#tags-this-effect-has-asset-tags).
 
 ## Scoped Modifiers
 
@@ -146,7 +157,7 @@ Pick `my_pierce` as the **Calculation** of an effect's row instead of the Damage
 `my_damage` takes 6 off whatever it hits, armour or not. Make it go through the Damage Formula, so a zombie's 2 armour takes 2 off each hit.
 
 1. Open `my_damage`. Remove its **Modifiers** row (the `es:damage` line): the formula writes the damage now.
-2. **Executions** → **+** → **Calculation**: type `damage` and pick **Damage Formula**. **Save**. **Parameters It Reads** now lists `data.damage`, unset: the attacker's Attack Power.
+2. **Executions** → **+** → **Calculation**: type `damage` and pick **Damage Formula**. While it is open, **Components** → **+** → **Kind** **Tags This Effect Has (Asset Tags)**, **Tags** `effect.damage`, the standard mark of a damage effect. **Save**. **Parameters It Reads** now lists `data.damage`, unset: the attacker's Attack Power.
 3. Open `my_attack`. Where the graph applies `my_damage`, put a spec in between, so the attack can pass its damage:
 
 | Node | Settings / wired to |
@@ -166,6 +177,7 @@ A zombie now loses 4 a slash, 6 − 2, and dies on the fifth (left without `my_p
 | A spec, then **Set Effect Parameter** | The plain apply node passes no parameters. The spec carries the number to the effect |
 | The **Ability** folder's spec nodes | They take the target data and reach a zombie, and **Make Outgoing Gameplay Effect Spec** runs the ability's **Edit Spec Values** and carries its tags. See [Applying Effects in Scripts](./applying.md) |
 | No change for the knockback or the poison | **Knock Back Target** stays on `my_damage`; `my_poison` keeps its own apply node |
+| `my_damage`, not the built-in `es:damage` | `es:damage` is the same formula reading the same `data.damage`: picking it in **Make Outgoing Gameplay Effect Spec** deals the same 4. `my_damage` is kept here because it also carries the push. With only built-ins, the push is `es:knockback` applied beside it, see [Using the Standard](../built-ins/recommended-usage.md#damage-and-healing) |
 
 ## Pitfalls
 

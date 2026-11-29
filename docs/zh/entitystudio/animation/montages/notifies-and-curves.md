@@ -36,8 +36,8 @@
 | **Montage Notify Window**（蒙太奇通知窗口） | 窗口 | **Name** | 同上，但有结束：打开时 **On Notify Begin**，关闭时 **On Notify End**（通知结束时） |
 | **GameplayCue (Burst)**（一次性 Gameplay 提示） | 点 | **Gameplay Cue**（Gameplay 提示） | 在那一刻在身体上播放这个提示 |
 | **GameplayCue (Looping)**（持续 Gameplay 提示） | 窗口 | **Gameplay Cue** | 窗口打开时加上提示，关闭时去掉，不管它是怎样关闭的 |
-| **Combo Cancel Point**（接招点） | 点 | **Name** | 给连招招式用，见战斗章 |
-| **Interruptible Window**（可被打断窗口） | 窗口 | **Interruptible By**（可被谁打断） | 给技能用，见战斗章 |
+| **Combo Cancel Point**（接招点） | 点 | **Name** | 连招招式在这里接下一招，见[连招用的蒙太奇](../../../../en/entitystudio/gameplay/combos/montages-for-combos.md) |
+| **Interruptible Window**（可被打断窗口） | 窗口 | **Interruptible By**（可被谁打断） | 技能什么时候可以打断这一招，见[打断与缓冲](../../../../en/entitystudio/gameplay/combos/cancels-and-buffering.md) |
 
 ### Montage Notify 和 Montage Notify Window
 
@@ -64,9 +64,16 @@ Gameplay 提示，以及说明一个提示标签是什么样子、什么声音�
 
 ### Combo Cancel Point 和 Interruptible Window
 
-两者都是给连招招式和技能用的，而不是给蒙太奇自己用：见战斗章。<!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
+两者都是给连招招式和技能用的，而不是给蒙太奇自己用：
 
-其他战斗窗口（**Attack Window**、**Tag Window**（标签窗口）、**Input Lock Window**（锁输入窗口）、**Turn Window**（转向窗口）、**Combo Window**（连招窗口）、**Motion Warping**（运动扭曲）、**Root Motion Scale**（根运动缩放）……）也可以放在蒙太奇上；见[战斗和玩法窗口](../clips/notifies.md#战斗与玩法窗口)。<!-- check: link the gameplay chapter's combo and ability pages once they exist -->
+| 通知 | 简单说 | 详见 |
+| --- | --- | --- |
+| **Combo Cancel Point** | 播放这个蒙太奇的连招招式在这里接下一招。蒙太奇上有好几个时，招式按 **Name** 选；不指定名字的招式在最早的那个接 | [连招用的蒙太奇](../../../../en/entitystudio/gameplay/combos/montages-for-combos.md) |
+| **Interruptible Window** | **Interruptible By** 列的是技能标签（`ability.dodge` 放行它下面的所有技能）。蒙太奇上一旦有了它，要打断这一招的技能在列出它的窗口之外都会被拒绝；一个都没有的蒙太奇，什么来打断都会被打断 | [打断与缓冲](../../../../en/entitystudio/gameplay/combos/cancels-and-buffering.md) |
+
+<!-- check: point the links in this section at the zh chapter 7 pages once they are translated -->
+
+其他战斗窗口（**Attack Window**、**Tag Window**（标签窗口）、**Input Lock Window**（锁输入窗口）、**Turn Window**（转向窗口）、**Combo Window**（连招窗口）、**Motion Warping**（运动扭曲）、**Root Motion Scale**（根运动缩放）……）也可以放在蒙太奇上；见[战斗和玩法窗口](../clips/notifies.md#战斗与玩法窗口)。**Combo Window**、**Input Lock Window** 和 **Turn Window** 怎么给连招定时，见[连招用的蒙太奇](../../../../en/entitystudio/gameplay/combos/montages-for-combos.md)。
 
 ## 分支点
 

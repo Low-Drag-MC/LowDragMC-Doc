@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.067
+Walking, F3 + E on: /es effect apply @s stun.
+
+00:00:03.067 --> 00:00:08.500
+Held still: es:stun 0.30s left of 1s, granting state.cc.stunned and state.movement_stopped; my_attack and my_dodge blocked by an effect; five blocked ability tags.
+
+00:00:08.500 --> 00:00:09.933
+For a second the body stops, and a left click swings nothing. The card: es:stun counting down, my_attack blocked by an effect, five blocked ability tags.
+
+00:00:09.933 --> 00:00:13.533
+The stun ends: the body walks on, and the next click swings.

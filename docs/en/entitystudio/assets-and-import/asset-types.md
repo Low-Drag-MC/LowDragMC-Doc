@@ -51,7 +51,7 @@ Every type of asset, in the order of the Resources panel's pages. Types in a gro
 | Attribute Set | Numbers an entity has: health, stamina, attack | [Gameplay Framework](../gameplay/index.md) |
 | Calculation | A graph that works out a value, such as damage | [Gameplay Framework](../gameplay/index.md) |
 | Gameplay Cues | Effects and sounds played for gameplay events | [Gameplay Framework](../gameplay/index.md) |
-| Combo Graph | Which move can follow which | Combat chapter |
+| Combo Graph | Which move can follow which | [Combos](../gameplay/combos/index.md) |
 
 ## AI
 
