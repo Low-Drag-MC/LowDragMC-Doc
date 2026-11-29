@@ -37,8 +37,6 @@ Both clocks count down on the server, a game tick at a time; a client's copy cou
 | 1 s, 2 s, 3 s, 4 s | A bite each |
 | 4.5 s | The duration runs out; it comes off. Five bites in all |
 
-<!-- check: verify in game: my_poison bites five times in 4.5 s, the first as it lands -->
-
 ::: warning Do not make the duration a whole number of periods
 Five seconds with a one-second period puts the last bite and the end in the same tick, and whether that bite happens depends on rounding. Give the duration half a period extra: 4.5 s for five bites, a sure five. The built-in `es:burning` (4 s) and `es:poison` (6 s) are made the risky way.
 :::
@@ -157,11 +155,16 @@ A zombie has 20 health, so three slashes and the bites after them kill it before
 /summon minecraft:zombie ~ ~ ~3 {NoAI:1b,Health:60f,attributes:[{id:"minecraft:generic.max_health",base:60d}]}
 ```
 
-<!-- check: verify in game: the summon command above gives a 60-health zombie in 1.21.1, and three quick slashes show bites of 1, 2, 3 then 3 a second -->
-
 The zombie shows no poison cloud or other cue: a body without an Ability System plays no cues for the effects on it. See [Example: Poison Puffs on Each Bite](../cues.md#example-poison-puffs-on-each-bite).
 
-<!-- media: video, poison, In game, night, two zombies side by side with NoAI and es:health_bar over their heads (the right one with 60 health): one slash on the left zombie, its bar drops by the blade's hit and then by 1 each second, five times, and stops; three quick slashes on the right zombie, bites of 1, 2, 3, then 3 each second -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/poison.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/poison.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/poison.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/poison.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Two zombies with no AI and health bars. One slash on the left one: 6 and a bite of 1 together (13), then a bite a second down to 9. Three quick slashes on the 60-health one: 6 and 1, 6 and 2, 6 and 3, then 3 a second, down to 24.</figcaption>
+</figure>
 
 ## Pitfalls
 

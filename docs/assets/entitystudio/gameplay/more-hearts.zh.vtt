@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.133 --> 00:00:02.433
+/es effect apply @s my_more_hearts
+
+00:00:02.433 --> 00:00:06.567
+多出一排心，是空的。F3 + E：es:max_health 40（base 20），下面是 add_base 20 ← my_more_hearts。
+
+00:00:06.567 --> 00:00:08.867
+用药水效果回血，它们就会填满。
+
+00:00:08.867 --> 00:00:12.233
+/es effect remove @s my_more_hearts：回到一排心，超过 20 的血被削到 20。

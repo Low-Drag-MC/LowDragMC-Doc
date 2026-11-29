@@ -178,6 +178,4 @@ Both sides read the mode from the prefab; it is never sent. A client's **Get Act
 | `/es effect list <targets>` | Lists the active effects with their handles: `[3] my_poison: Active (Stack: 2)` |
 | `/es effect remove <targets> <effect or handle>` | A number removes that handle; text removes every effect whose id contains it, every stack |
 
-The effect is found by name: the exact name, else the shortest id containing what you typed. Type `poison`, not `es:poison`: a name with a colon has to be quoted, which Tab completion does for you. A target without an Ability System (a zombie) says `has no ability system`. The whole `/es` tree needs operator level 2. More on [Debugging the Gameplay Framework](../debugging.md#commands).
-
-<!-- check: verify in game: /es effect apply @s my_poison finds an effect asset made in the editor by its name -->
+The effect is found by name: the exact name, else the shortest id containing what you typed. `/es effect apply @s my_poison` finds the asset you made in the editor, and the chat names it by its file: `applied 'file(./ldlib2/assets/ldlib2/resources/global/my_poison.es_effect.nbt)' to …`; `/es effect list` names it the same way. Type `poison`, not `es:poison`: a name with a colon has to be quoted, which Tab completion does for you. A target without an Ability System (a zombie) says `has no ability system`. The whole `/es` tree needs operator level 2. More on [Debugging the Gameplay Framework](../debugging.md#commands).

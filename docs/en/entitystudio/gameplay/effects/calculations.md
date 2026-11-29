@@ -157,7 +157,7 @@ Pick `my_pierce` as the **Calculation** of an effect's row instead of the Damage
 
 4. Delete the old **Apply Gameplay Effect To Target** for `my_damage`, and **Save**.
 
-A zombie now loses 4 a slash, 6 − 2, and dies on the fifth (left without `my_poison`, which adds its bites). <!-- check: verify in game: with the Damage Formula and data.damage 6, a zombie (2 armour) loses 4 a slash and dies on the fifth -->
+A zombie now loses 4 a slash, 6 − 2, and dies on the fifth (left without `my_poison`, which adds its bites).
 
 | Why | |
 | --- | --- |

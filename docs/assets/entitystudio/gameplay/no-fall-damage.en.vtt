@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.600
+my_character worn as Skin, so Minecraft moves it. Without my_no_fall, off a tower nine blocks high…
+
+00:00:05.600 --> 00:00:07.233
+…three hearts lost.
+
+00:00:07.233 --> 00:00:10.133
+/es effect apply @s my_no_fall
+
+00:00:10.133 --> 00:00:15.800
+Back on top, the same walk off the edge…
+
+00:00:15.800 --> 00:00:17.933
+…and no hearts lost.
+
+00:00:17.933 --> 00:00:19.733
+/es effect remove @s my_no_fall takes it off.

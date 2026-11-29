@@ -138,7 +138,14 @@ There is no node that sets an attribute: an effect changes it, so the change can
 
 `my_character` gets a second row of hearts while an effect is on.
 
-<!-- media: video, more-hearts, in game, survival, F3+E on, about 15 s: /es effect apply @s my_more_hearts, a second row of (empty) hearts appears and the card shows es:max_health 40 (base 20) with add_base 20 ← my_more_hearts under it; then /es effect remove @s my_more_hearts, back to one row -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/more-hearts.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/more-hearts.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/more-hearts.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/more-hearts.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>In survival with <b>F3 + E</b> on: <code>my_more_hearts</code> applied, a second row of empty hearts and <code>es:max_health  40  (base 20)</code> with <code>add_base 20  ← my_more_hearts</code> under it; Instant Health fills four of them (28 health); removed, one row again and health cut to 20.</figcaption>
+</figure>
 
 1. A new Gameplay Effect, `my_more_hearts`: **Duration** **Infinite**; **Modifiers** → **+**: **Attribute** `es:max_health`, **Operation** **Add (Base)**, **Magnitude** 20. **Save**.
 2. In your world:
@@ -155,8 +162,6 @@ There is no node that sets an attribute: an effect changes it, so the change can
 ```
 
 Back to one row; health above 20 is cut to 20.
-
-<!-- check: verify in game that the second row of hearts appears empty, that F3+E shows es:max_health 40 (base 20) with add_base 20 ← my_more_hearts, and that removing the effect cuts health above 20 back to 20 -->
 
 | Why | |
 | --- | --- |
@@ -183,7 +188,7 @@ Back to one row; health above 20 is cut to 20.
 
 **F3 + E** lists four more attributes: `es:max_stamina  30`, `es:stamina  30`, `es:stamina_regen  6`, `es:stamina_regen_delay  1`.
 
-<!-- check: verify in the editor that Create Editable Copy on the registered es:stamina set shows the Copy Resource To dialog (Copy to, Name) and puts the copy in the folder picked, and in game that the four attributes show with the new numbers after /es reload -->
+<!-- check: verify in the editor that Create Editable Copy on the registered es:stamina set shows the Copy Resource To dialog (Copy to, Name) and puts the copy in the folder picked -->
 
 | Why | |
 | --- | --- |

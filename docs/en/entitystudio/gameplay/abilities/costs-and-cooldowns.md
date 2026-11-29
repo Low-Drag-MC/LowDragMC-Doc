@@ -120,9 +120,16 @@ While any is on, the top of the body's **Ability System** section in the debugge
 | 0.5 s cooldown | A click during the 0.3 s swing starts nothing anyway (the running swing is told of the press); the cooldown also refuses a click in the 0.2 s after it, so swings come at most two a second |
 | `es:stamina_regen` in `my_kit` | Stamina comes back by itself, always, with no command |
 
-In the game, with **F3+E** on: each swing takes 4 off `es:stamina`. Clicking as fast as the cooldown lets you, every swing pauses the regeneration again, so stamina only falls: seven swings take it from 30 to 2, and the eighth click does nothing. Stop for a second and it comes back at 6 a second. <!-- check: verify in game that seven swings in a row empty my_stamina from 30 to 2, the eighth click does nothing, and regeneration starts one second after the last swing -->
+In the game, with **F3+E** on: each swing takes 4 off `es:stamina`. Clicking as fast as the cooldown lets you, every swing pauses the regeneration again (the card's **Effects** show `es:stamina_regen … [dormant]` and `es:stamina_regen_pause`), so stamina only falls: seven swings take it from 30 to 2, and the eighth click does nothing (**Abilities** reads `my_attack  — cannot afford the cost`). Stop for a second and it comes back at 6 a second.
 
-<!-- media: video, attack-cost, in the game with F3+E on, about 25 s: left click repeatedly at a zombie, the card's es:stamina going 30, 26, 22 … 2; the next click does nothing; a second's pause, then es:stamina climbing back -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/attack-cost.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/attack-cost.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/attack-cost.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/attack-cost.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Swings at a zombie with <b>F3 + E</b> on, its attribute rows and its <b>Effects</b> and <b>Abilities</b> beside the picture: <code>es:stamina</code> goes 30, 26, 22 … 2 with the regeneration dormant between swings; the eighth click does nothing (<code>cannot afford the cost</code>); a second after the last swing, stamina climbs back to 30.</figcaption>
+</figure>
 
 ## Example 2: A Dodge with a Cooldown
 
@@ -156,9 +163,16 @@ Chapter 6's dash on **V** becomes an ability, `my_dodge`, with a two-second cool
 | Its own cooldown tag | `cooldown.my.dash` is the dodge's alone: swinging does not delay it, and dodging does not delay the swing |
 | `input.dodge` on `my_dash`, not the built-in **Dodge** | `my_dash` is already on **V**. The built-in **Dodge** (`es_dodge`) carries `input.dodge` too: bind it instead if you prefer |
 
-In the game: **V** dashes two and a half to three blocks at once. Pressed again within two seconds, nothing happens; in `/es debugger`, the body's **Abilities** list shows `my_dodge  cooldown 1.40/2s` counting down. After that, **V** dashes again. <!-- check: verify in game that the dash played by my_dodge's Play Montage And Wait still runs my_controls' On Root Motion on both sides, the same place every tick with no correction, and that the debugger shows my_dodge's cooldown counting down -->
+In the game: **V** dashes two and a half to three blocks at once, your game and the server going the same half block a tick, with nothing pulled back. Pressed again within two seconds, nothing happens; with **F3 + E** on, the card's **Abilities** list shows `my_dodge  — on cooldown  cooldown 1.40/2s` counting down, with `es:cooldown` and its `grants cooldown.my.dash` under **Effects** (the **Ability System** tab of `/es debugger` shows the same). After that, **V** dashes again.
 
-<!-- media: video, dash-cooldown, the game beside the /es debugger window on the player's Ability System, about 20 s: V and the body dashes; V again at once and nothing happens while the Abilities list shows my_dodge cooldown 1.60/2s counting down; when it is gone, V dashes again -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/dash-cooldown.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/dash-cooldown.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/dash-cooldown.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/dash-cooldown.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><b>V</b> with <b>F3 + E</b> on, the card's <b>Effects</b> and <b>Abilities</b> beside the picture: <code>my_dodge  ▶ running  cooldown 1.95/2s</code> as the body dashes; <b>V</b> again a second later and nothing moves while <code>— on cooldown</code> counts down; once it is gone, <b>V</b> dashes again.</figcaption>
+</figure>
 
 ## Pitfalls
 

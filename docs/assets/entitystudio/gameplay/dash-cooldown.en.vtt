@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.933
+V starts my_dodge: it plays dash, two and a half to three blocks at once.
+
+00:00:02.933 --> 00:00:05.700
+V again within two seconds: nothing. The card's my_dodge line counts its cooldown down.
+
+00:00:05.700 --> 00:00:09.200
+When it is gone, V dashes again.

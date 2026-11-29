@@ -159,7 +159,7 @@ While the dead body holds `state.dying`, it stays in the world instead of vanish
 | Potions and effects | Resistance, Regeneration, Absorption, Health Boost… all work, the first three through their dials |
 | Worn armour and enchantments | Count, through `es:vanilla_armor` and `es:vanilla_protection` |
 | Shields | Block, through `es:vanilla_shield` |
-| Fall damage | Taken, through `es:vanilla_fall_damage` |
+| Fall damage | Taken, through `es:vanilla_fall_damage`. Not by a player whose body **Character Movement** moves (worn as **Replace**): today such a player takes none at all, see [Example: No Fall Damage](#example-no-fall-damage) |
 | Creative mode | No damage |
 | The void, `/kill` | Kill, even through `state.invulnerable` |
 | A totem of undying | Saves the body from a hit; not from an effect setting `es:health` to 0 |
@@ -182,26 +182,35 @@ A body's attributes, effects and tags are not saved: leave the world, or let the
 
 `my_character` lands from any height unhurt.
 
-<!-- media: video, no-fall-damage, in game, survival, about 20 s: my_character jumps off the 10-block tower and loses three hearts; /es effect apply @s my_no_fall typed in chat; the same jump, no hearts lost; /es effect remove @s my_no_fall -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/no-fall-damage.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/no-fall-damage.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/no-fall-damage.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/no-fall-damage.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption><code>my_character</code> worn as <b>Skin</b>, in survival: off a tower nine blocks high it loses three hearts; with <code>my_no_fall</code> applied, the card shows <code>es:vanilla_fall_damage  0  (base 1)</code> and <code>override 0  ← my_no_fall</code>, and the same fall costs nothing.</figcaption>
+</figure>
+
+::: warning Worn as Replace, a player takes no fall damage today
+Worn as **Replace**, as [Your First Character](../movement/first-character.md) leaves it, `my_character`'s **Character Movement** moves you, and a player moved that way never takes fall damage, with or without this effect: Minecraft's server counts a player's falls only from the moves the player's own game reports. To see the dial at work, wear `my_character` as **Skin** for the test (`/es mount @s body es:my_character skin`): Minecraft moves you again, and the **Ability System** comes with it.
+:::
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Effect**: in your folder, **Add a New Resource**, rename it `my_no_fall`, double-click it.
 2. **Timing** → **Duration**: **Infinite**.
 3. **Modifiers** → **+**: **Attribute** `es:vanilla_fall_damage`, **Operation** **Override**, **Magnitude** 0. **Save**.
-4. In your world, in survival:
+4. In your world, in survival, wearing `my_character` as **Skin** (see the warning above):
 
 ```mcfunction
 /es effect apply @s my_no_fall
 ```
 
-The chat says it was applied. Jump off something high: you land without losing a heart. **F3 + E** shows `es:vanilla_fall_damage  0  (base 1)  [server only]`, and under it the line `override 0  ← my_no_fall`.
+The chat says it was applied, naming the effect by its file: `applied 'file(./ldlib2/assets/ldlib2/resources/global/my_no_fall.es_effect.nbt)' to …`. Walk off something high: you land without losing a heart, where the same nine blocks cost three hearts before. **F3 + E** shows `es:vanilla_fall_damage  0  (base 1)  [server only]`, and under it the line `override 0  ← my_no_fall`.
 
 5. To take it off again:
 
 ```mcfunction
 /es effect remove @s my_no_fall
 ```
-
-<!-- check: verify in game that /es effect apply @s my_no_fall finds an effect made in the library (the command looks the name up among the server's effect references, the shortest that holds it), and that the jump from the 10-block tower takes three hearts without it and none with it -->
 
 | Why | |
 | --- | --- |
@@ -222,4 +231,5 @@ The effect is gone after you leave the world and come back: [Not Saved](#not-sav
 | A poison's bites are eaten by the hurt cooldown | Not with ES's own hits: the cooldown is cleared before each. A Minecraft hit right after still waits out `es:vanilla_hurt_cooldown_ticks` |
 | Knock Back Target does not push a body | Its `es:vanilla_knockback` is 0, or its knockback resistance is 1 |
 | A `/es spawn` body never dies | It was spawned without `alive`: Minecraft cannot hurt it |
+| A player wearing `my_character` never takes fall damage, `my_no_fall` or not | Worn as **Replace**, its **Character Movement** moves the player, and today such a player takes no fall damage: [Example: No Fall Damage](#example-no-fall-damage) |
 | A body keeps its effect's bonus after a reload, then loses it | Attributes, effects and tags are not saved: [Not Saved](#not-saved) |

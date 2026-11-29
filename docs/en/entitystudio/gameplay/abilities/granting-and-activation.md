@@ -83,7 +83,7 @@ These are in the node menu's **Abilities** folder. They do something only on the
 | `my_no_fall` in **Effects** | It is on from the moment the body loads, without `/es effect apply` |
 | Remove the old row | Both left in place are two grants of `my_attack`: one left click starts both runs at once, and `/es ability list @s` lists it twice |
 
-In the world, a left click in third person swings as before, and a jump off the tower costs no health. `/es ability list @s` lists `my_attack` once. <!-- check: verify in game that after moving my_attack into my_kit the left click swings once, the fall costs nothing, and /es ability list @s shows one grant of my_attack; and what two grants of my_attack on one key look like (the second run's Play Montage And Wait, Stop All Montages on, should cut the first run's swing short before its Hit, so one swing and one hit show) -->
+In the world, a left click in third person swings as before, and **F3 + E** lists `my_no_fall` under **Effects** from the moment you load (a fall costs nothing with it; to see it at work, wear `my_character` as **Skin**, see [Example: No Fall Damage](../vanilla-health-and-damage.md#example-no-fall-damage)). `/es ability list @s` lists `my_attack` once, by its file: `file(./ldlib2/assets/ldlib2/resources/global/my_attack.es_ability.nbt) (LOCAL_PREDICTED - CLIENT_OR_SERVER)`. <!-- check: verify in game what two grants of my_attack on one key look like (the second run's Play Montage And Wait, Stop All Montages on, should cut the first run's swing short before its Hit, so one swing and one hit show) -->
 
 [Costs and Cooldowns](./costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina) adds `es:stamina_regen` and a dodge to `my_kit`.
 

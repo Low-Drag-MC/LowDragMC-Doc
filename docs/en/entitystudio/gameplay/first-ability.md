@@ -60,8 +60,6 @@ The component starts with three attribute sets in **Attribute Sets**, and that i
 3. Hold **F3** and press **E**. Your card gains an **Ability System** section listing your attributes: `es:health  20`, `es:max_health  20`, and the `es:vanilla_*` dials marked `[server only]`.
 4. Let the zombie hit you. Your hearts drop (3 health on Normal), and `es:health` in the card drops with them.
 
-<!-- check: verify in game that the zombie's punch reads as es:health 20 → 17 in the F3+E card on Normal, and that the card lists the es:vanilla_* dials marked [server only] -->
-
 `es:health` is Minecraft's own health, read back every tick: a zombie's punch goes through Minecraft's damage as always, and ES's number follows. `/es attr @s` prints the same numbers in the chat. Turn **F3 + E** off again with **F3 + E**.
 
 ## 4. Make the Damage
@@ -171,7 +169,14 @@ The left click in third person presses **Attack**, which carries the input tag `
 
 ## 8. Play It
 
-<!-- media: video, first-ability-play, in game at night in survival, third person, F3+E on, about 30 s: the zombie hits the player and the card's es:health goes from 20 to 17; the player turns and left-clicks three times, the zombie flashing red each time, its es:health_bar dropping a third at a time and the zombie turning on the player; a swing at the air and one at a block do nothing; no sparks yet -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/first-ability-play.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/first-ability-play.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-play.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/first-ability-play.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Survival at night, third person behind <code>my_character</code>'s shoulder camera, the <b>Ability System</b> rows of <b>F3 + E</b> beside the picture. The zombie's punch takes <code>es:health</code> from 20 to 17; four swings, 6 each, and its bar runs out (it keeps punching meanwhile); a swing at the air and one at a planks block hurt nothing.</figcaption>
+</figure>
 
 1. **File → Exit**, `/es reload`.
 2. Put a health bar over zombies, to see what they have left:
@@ -188,11 +193,6 @@ The left click in third person presses **Attack**, which carries the input tag `
 | Four swings | It dies: 20 health, 6 a swing |
 | Swing at the air, or at a block | The swing plays; nothing is hurt, no block breaks |
 | **F5** back to first person, left-click | Minecraft's own click: `my_combat` is live in third person only |
-
-<!-- check: verify in game that one swing takes 6 from a zombie (its 2 armour not taken off again, as PlainBodyTarget stands Minecraft's reductions down for ES's own hits), and that Get Host Entity in the ability graph is the player wearing my_character -->
-
-<!-- check: verify in game that /es reload puts the saved my_character (with its new Ability System and grant) on a player already wearing it -->
-
 
 The zombie's armour (2) does not lower the blow: `my_damage` names a number, and ES's own hits on a body without an Ability System skip Minecraft's armour. Taking armour into account is the [Calculations](./effects/calculations.md) page's built-in damage formula.
 

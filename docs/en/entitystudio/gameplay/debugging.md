@@ -69,7 +69,7 @@ Headed `Effects  [server only]`.
 | --- | --- |
 | `my_poison` | The effect |
 | ` ×2` | Its stacks, when more than one |
-| `  2.50s left of 4.50s` | Time left of its duration. `forever` for an **Infinite** one |
+| `  2.50s left of 4.50s` | Time left of its duration. An **Infinite** one reads `0s left of 0s` today (it is meant to say `forever`): it is not about to run out |
 | `  tick in 0.50s` | Time to its next periodic tick, for an effect with a **Period** |
 | `  level 2` | Its level, when not 1 |
 | `  [dormant]` | Asleep: its conditions are not met. The line turns grey |
@@ -149,6 +149,8 @@ An ability's three states in `/es attr`:
 
 A body without an **Ability System** answers `#… …: no ability system`.
 
+The ids above are short for the reader. An asset of your own library is printed by its whole reference, the file it is in: `file(./ldlib2/assets/ldlib2/resources/global/my_attack.es_ability.nbt)[ready]` in `/es attr`, ` [2] file(./ldlib2/assets/ldlib2/resources/global/my_more_hearts.es_effect.nbt): Active (Stack: 1)` in `/es effect list`. The debugger and **F3 + E** shorten them to `my_attack`.
+
 ### Granting, Starting, Applying
 
 | Command | Does |
@@ -164,8 +166,6 @@ Names are found the way you would hope: the name itself if one has it, else the 
 ::: warning Ids with a colon need quotes
 `/es effect apply @s es:poison` is not accepted: the colon breaks the word. Type `poison`, or `"es:poison"` in quotes. **Tab** completes names and quotes them for you.
 :::
-
-<!-- check: verify in game that /es effect apply @s my_no_fall and /es effect apply @s my_poison find effects made in the editor's library -->
 
 ### Cheats
 

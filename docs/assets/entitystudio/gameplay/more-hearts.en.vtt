@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:02.400
+/es effect apply @s my_more_hearts
+
+00:00:02.400 --> 00:00:06.533
+A second row of hearts, empty. F3 + E: es:max_health 40 (base 20), add_base 20 ← my_more_hearts.
+
+00:00:06.533 --> 00:00:08.833
+Healed by a potion effect, they fill.
+
+00:00:08.833 --> 00:00:12.200
+/es effect remove @s my_more_hearts: back to one row, health above 20 cut to 20.

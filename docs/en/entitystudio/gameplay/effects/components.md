@@ -241,7 +241,7 @@ The id goes in the row labelled **Text**, shared with **UI Data**. There is no p
 2. **Components** → **+** → **Kind** **Knock Back Target**. Leave **Strength** at **Scalable Float**, **Magnitude** 0.4.
 3. **Save**.
 
-Slash a zombie: it is pushed away from you a block or so, as a vanilla sword hit pushes. Use a zombie without `NoAI` for this; a mob with no AI may not move. <!-- check: verify in game: a NoAI zombie is not moved by Knock Back Target, a normal one is pushed about a block -->
+Slash a zombie: it is pushed away from you, about two blocks, as a vanilla sword hit pushes. The change counts from the next slash, with no `/es reload`. Use a zombie without `NoAI` for this: a mob with no AI is not moved at all.
 
 | Why | |
 | --- | --- |
@@ -249,7 +249,14 @@ Slash a zombie: it is pushed away from you a block or so, as a vanilla sword hit
 | 0.4 | A vanilla melee hit. 0.8 throws it twice as far |
 | Not **Knock Up Target** | That one refuses the whole effect on a body it cannot throw, damage included |
 
-<!-- media: video, knockback, In game: the same slash on a normal zombie twice, first with my_damage as it was (the zombie flashes red and stays put), then after adding Knock Back Target (it is pushed back about a block) -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/knockback.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/knockback.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/knockback.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/knockback.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The same slash on a zombie twice (its walking speed set to 0, so it stays where each slash leaves it): with <code>my_damage</code> as it was it flashes red and stays put; with <b>Knock Back Target</b> added and saved it is thrown back about two blocks.</figcaption>
+</figure>
 
 ## Pitfalls
 
