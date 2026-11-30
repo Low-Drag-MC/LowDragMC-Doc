@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.033
+my_character left-clicks a zombie: a spark, its health bar drops, and it is pushed back.
+
+00:00:04.367 --> 00:00:08.700
+Three quick clicks: right, left, right, and the poison stacks up on it.
+
+00:00:09.033 --> 00:00:14.400
+String after string until stamina runs out: at 0 the click does nothing.
+
+00:00:14.733 --> 00:00:18.133
+V dashes forward; V again during its cooldown does nothing.
+
+00:00:18.467 --> 00:00:22.167
+Two zombies side by side: one swing hurts both.

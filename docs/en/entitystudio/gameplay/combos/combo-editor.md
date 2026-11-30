@@ -36,7 +36,7 @@ Every edit is a step of the editor's **History**, undone with **Ctrl+Z** (see [H
 | **Delete Way On** | **Delete Way On** |
 | **Edit Combo Graph** | Any other row |
 
-After saving, run `/es reload` in the world so bodies pick up the saved graph, as for an ability. <!-- check: verify in game whether a saved combo graph reaches a body already granted its ability without /es reload -->
+A saved graph reaches a body already granted its ability without `/es reload`: the next string plays it, on the player's game and on the server alike. A **Press** way on an input the graph did not have before is the exception: gameplay events reach it only once the ability is granted again, see [Keys and Gameplay Events](./choosing-the-next-move.md#keys-and-gameplay-events).
 
 ## The Canvas
 

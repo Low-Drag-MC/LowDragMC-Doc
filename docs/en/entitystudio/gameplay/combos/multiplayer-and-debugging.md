@@ -41,7 +41,7 @@ A press that passes goes on under the player's key, so the server's move is file
 
 | Also | |
 | --- | --- |
-| A move that played out on the server with nothing queued | The server waits 0.25 s more before it ends the combo: a press made just before the end on the player's game may still be on its way. The debugger shows ` (played out)` meanwhile |
+| A move that played out on the server with nothing queued | The server waits up to 0.25 s more before it ends the combo: a press made just before the end on the player's game may still be on its way. The debugger shows ` (played out)` meanwhile; in a single-player world, for a tick or three |
 | The 0.25 s | The same allowance the server gives a player's start inside an **Interruptible Window**: one setting for both (in Java, `AbilitySystemSettings.interruptWindowSlackSeconds`) |
 | Tags and cooldowns | Judged by what the server's body holds. A move's cooldown is put on both sides, so the player's game refuses a cooling move itself, without asking |
 
@@ -97,21 +97,19 @@ A mob, a placed NPC, or a boss with a combo ability: nobody's game is in front o
 | --- | --- |
 | `my_combo  ▶ running` | The combo ability is running: one string, from its first move to its end |
 | `      run  authority` | Its run, on the server |
-| `        Combo: Light2 @ 0.14` | The task the run waits on: the move playing, and where its montage's playhead is on the server, in seconds |
-| `        Combo: Light2 @ 0.14 → Light3` | A press is queued: `Light3` starts at `Light2`'s cancel point |
-| `        Combo: Light3 @ 0.30 (played out)` | The move played out on the server; it waits 0.25 s for a late press from the player before the combo ends |
-| `my_dodge  — what it would cancel is outside the windows that let it` | The dodge was refused by the swing's **Interruptible Window**s |
+| `        Combo: Light2 @ 0.15` | The task the run waits on: the move playing, and where its montage's playhead is on the server, in seconds |
+| `        Combo: Light2 @ 0.15 → Light3` | A press is queued: `Light3` starts at `Light2`'s cancel point |
+| `        Combo: Light3 @ 0.30 (played out)` | The move played out on the server; it keeps the combo up to 0.25 s for a late press from the player. In a single-player world the line shows for a tick or three |
+| `my_dodge  — what it would cancel is outside the windows that let it` | The dodge was refused by the swing's **Interruptible Window**s. With **Buffer When Outside a Window**, the line stays while the press waits |
 
-<!-- media: still, combo-debugger-task-line, the game wearing my_character with F3 + E on, mid-string: the left card's Abilities block with my_combo  ▶ running, run  authority and Combo: Light2 @ 0.14 → Light3 under it, and the Effects block with es:cooldown granting cooldown.my.heavy -->
+<figure><img src="/assets/entitystudio/gameplay/combo-debugger-task-line.webp" alt="The F3 + E card mid-string: under Effects, es:cooldown 0.65s left of 3s granting cooldown.my.heavy; under Abilities, my_combo running, run authority, and the task line Combo: Light2 @ 0.15 → Light3"><figcaption>Mid-string, a second after a heavy: the task line with a queued press, and the heavy's cooldown under Effects.</figcaption></figure>
 
 | Elsewhere | Shows |
 | --- | --- |
 | **Effects** | A move's cooldown, as `es:cooldown` with `grants cooldown.my.heavy` under it; lasting **Start Effects** |
-| **Tags** | A move's **Owned Tags** and **Committed Tags** while they are held on the server |
+| **Tags** | A move's **Owned Tags** and **Committed Tags** while they are held on the server, marked `[server only]`: `state.super_armor  [server only]` while `Heavy` plays |
 | `/es attr @s` | `my_combo` as `[waiting]` while a string runs |
 | The montage editor | The **Combo Window**s light up as the preview's playhead crosses them |
-
-<!-- check: verify in game: the F3 + E task line reads Combo: Light2 @ 0.14 → Light3 while a press is queued, and whether a move's Owned Tags show [server only] in the Tags block -->
 
 | Not there | Instead |
 | --- | --- |

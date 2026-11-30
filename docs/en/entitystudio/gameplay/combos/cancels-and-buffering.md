@@ -86,7 +86,14 @@ If you built [Example 4: No Dodging Out of a Blow's Commit](./cooldowns-costs-an
 
 3. **Save**, and `/es reload` in your world.
 
-<!-- media: video, combo-dodge-cancel, about 20 s, third person behind my_character, a zombie in front, F3 + E on with the Abilities lines beside the picture: (1) left click, then V late in the swing: the dash comes at once and the swing is cut; (2) left click, then V at once in the blow: the swing lands, then the dash comes as the recovery opens; (3) left click, left click (Light2 queued), V: the dash comes at the first swing's cancel point and Light2 never plays; (4) V, then left click during the dash: nothing swings until the dash is over; (5) the swing editor's Notifies row with the Interruptible Window from 0.2 to 0.3, its Interruptible By ability.dodge -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-dodge-cancel.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-dodge-cancel.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-dodge-cancel.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-dodge-cancel.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>V late in the swing dashes at once; V in the blow waits for the recovery (the card's my_dodge line says why); V with Light2 queued takes the cancel point, and Light2 never plays; a click during the dash does nothing. Then swing's Interruptible Window in its editor.</figcaption>
+</figure>
 
 | Why | |
 | --- | --- |
@@ -152,7 +159,7 @@ The reverse is not guarded by the swing's windows: a left click during `dash` st
 
 However it is cut, the playing move is told: **Event On Combo Move Ended** with **Interrupted** true, then the ability's **Event On End Ability**. Its **Owned Tags** and **Committed Tags** are given back.
 
-<!-- check: verify in game: /es effect apply @s stun during a swing of my_combo ends the combo, the swing stops, and a left click does nothing for the second it lasts -->
+`/es effect apply @s stun` during a swing ends `my_combo` on the next tick, on the player's game and on the server: the swing blends out, a left click does nothing while the second of the stun lasts, and the first click after it starts `Light1`.
 
 ## Pitfalls
 

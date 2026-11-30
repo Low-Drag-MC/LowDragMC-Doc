@@ -83,10 +83,8 @@ Leave **Custom Cooldown Effect** empty and fill in the other two: ES then puts t
 | A stamina charge per swing | `es:stamina_cost` with `data.cost`: see the warning below |
 
 ::: warning A cost here is never checked
-**Start Effects** are put on whatever the body holds. `es:stamina_cost` in a move's **Start Effects** takes its `data.cost` even from a body that has less than that: a string goes on at 0 stamina. Nothing on a move or a way can refuse a press for lack of stamina; a way tests tags only. To keep a body without stamina from starting a string at all, give the ability itself a **Cost**, see [The Ability's Own Cost and Cooldown](#the-ability-s-own-cost-and-cooldown).
+**Start Effects** are put on whatever the body holds. `es:stamina_cost` in a move's **Start Effects** takes its `data.cost` even from a body that has less than that: with 2 left and a cost of 4, `es:stamina` goes to 0 (not below), and the string goes on at 0 stamina. Nothing on a move or a way can refuse a press for lack of stamina; a way tests tags only. To keep a body without stamina from starting a string at all, give the ability itself a **Cost**, see [The Ability's Own Cost and Cooldown](#the-ability-s-own-cost-and-cooldown).
 :::
-
-<!-- check: verify in game: es:stamina_cost as a move's Start Effects on a body with 2 stamina left and data.cost 4 leaves es:stamina at 0, not negative -->
 
 ## Tags on a Move
 
@@ -155,12 +153,19 @@ Four stamina a swing, and no string started without four to spend. The ability's
 | You do | `es:stamina` |
 | --- | --- |
 | A three-hit string from 30 | 26, 22, 18 |
-| A string started at 6 | 2 after `Light1`; `Light2` still plays and takes the rest. The string is never refused once started |
-| A first click at 2 | Nothing starts |
+| A string started at 6 | 2 after `Light1`; `Light2` still plays and takes the rest, to 0; `Light3` plays at 0. The string is never refused once started |
+| A first click at 2, or at 0 | Nothing starts: `my_combo  — cannot afford the cost` |
 
 Each payment also pauses the regeneration for a second (`es:stamina_regen_pause`), the start effects' included.
 
-<!-- media: video, combo-stamina, about 20 s, my_character in third person with F3 + E on, its es:stamina row and Abilities beside the picture: two three-hit strings take 30 to 26, 22, 18, then 14, 10, 6; a third string starts at 6 and runs to 0; a left click at 0 does nothing and the Abilities line reads my_combo — cannot afford the cost; a second later stamina climbs back -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-stamina.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-stamina.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-stamina.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-stamina.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Three strings back to back: 30 to 26, 22, 18; 14, 10, 6; then 2 and 0. A click at 0 starts nothing, and a second after the last payment the stamina climbs back.</figcaption>
+</figure>
 
 ## Example 3: The Heavy's Cooldown and Super Armour
 
@@ -176,9 +181,7 @@ The heavy finisher `Heavy` from [Finishers, Holds and Charges](./finishers-and-c
 | --- | --- |
 | Heavy key, and again within 3 s once `Heavy` has ended | The second press does nothing: the **Entry**'s way to `Heavy` is passed over while the body holds `cooldown.my.heavy`. **F3 + E** shows `es:cooldown` under **Effects**, with `grants cooldown.my.heavy` under it |
 | Left click, then the heavy key inside the swing's `next` window, within 3 s of the last heavy | The swing plays out and nothing follows: its way to `Heavy` is passed over, and the heavy key, being one of the swing's own keys, does not fall through to the **Entry**. A second way from the swing on the heavy key, to another move, would be taken instead |
-| `es:stagger` or `es:knockback` lands during `Heavy` | Refused: the body holds `state.super_armor` while the move plays. A stun still lands, and cuts the combo |
-
-<!-- check: verify in game: es:stagger is refused on my_character while Heavy plays with Owned Tags state.super_armor, and lands again once Heavy has ended -->
+| `es:stagger` or `es:knockback` lands during `Heavy` | Refused: the body holds `state.super_armor` while the move plays, and `Heavy` goes on. Once `Heavy` has ended, `es:stagger` lands again. A stun still lands, and cuts the combo |
 
 | Super armour through a move | Held | Seen by |
 | --- | --- | --- |

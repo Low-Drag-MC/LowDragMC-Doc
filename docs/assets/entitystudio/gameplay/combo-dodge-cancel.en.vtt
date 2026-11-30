@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:04.467
+A left click, then V late in the swing: the dash comes at once.
+
+00:00:04.900 --> 00:00:09.667
+A click, then V at once, in the blow: the swing lands, and the dash comes at its cancel point.
+
+00:00:10.100 --> 00:00:14.800
+Click, click (Light2 waits), V: the dash comes at the cancel point, and Light2 never plays.
+
+00:00:15.233 --> 00:00:19.900
+V, then a click during the dash: nothing swings until the dash is over.
+
+00:00:20.233 --> 00:00:24.733
+In swing's montage: the Interruptible Window from 0.2 s to the end, Interruptible By ability.dodge.

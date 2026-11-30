@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:03.233
+F3 + E on, es:stamina 30. A string pays 4 as it starts; Light2 and Light3 pay 4 each as they start.
+
+00:00:03.233 --> 00:00:09.000
+Three strings back to back: 26, 22, 18; 14, 10, 6; and from 6, Light1 leaves 2, and Light2 and Light3 still play and pay.
+
+00:00:09.000 --> 00:00:12.833
+At 0 a click does nothing: my_combo — cannot afford the cost.
+
+00:00:12.833 --> 00:00:15.433
+A second after the last payment, stamina climbs back.

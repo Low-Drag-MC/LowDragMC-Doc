@@ -191,7 +191,14 @@ The event triggers are set as the ability is granted. After adding a **Press** w
 
 ### Clicks Through `my_light`
 
-<!-- media: video, combo-timeline-clicks, about 15 s, my_character in third person with F3 + E on beside the picture, each move of my_light set to Play Rate 0.25 for the recording so the swings run at a quarter speed: a click before next opens is lost (no → on the task line), a click inside next before 0.2 queues (the task line reads Combo: Light1 @ 0.12 → Light2), a second click while queued changes nothing, Light2 starts at 0.20, a click after Light2's cancel point starts Light3 at once, Light3 plays out and my_combo leaves the Abilities list; Play Rate back to 1 afterwards -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-timeline-clicks.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-timeline-clicks.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-timeline-clicks.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-timeline-clicks.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>The first rows of the table at a quarter speed (each move's Play Rate at 0.25, for the recording), held at each click, with the card's task line: a lost click, a queued one, Light2 at the cancel point, Light3 at once, the string played out.</figcaption>
+</figure>
 
 | Time | Playing | You | What happens |
 | --- | --- | --- | --- |

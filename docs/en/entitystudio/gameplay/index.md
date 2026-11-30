@@ -2,7 +2,14 @@
 
 How a body's numbers and actions are kept: its health and stamina, the states it is in, the skills it has, and what happens when one of them hits something. Give a prefab an **Ability System** component, and the body has ES's attributes, effects and abilities; a body without one (a vanilla zombie) can still be hit by ES's effects, but only be hit.
 
-<!-- media: video, overview, in game behind the shoulder camera, about 30 s, recorded once the whole chapter is built: my_character left-clicks a zombie (sparks, its health bar drops, it is pushed back); three swings in a row, the poison stacking up on it; swinging until stamina runs out and the click does nothing; V dashes forward, V again during the cooldown does nothing; two zombies side by side both hurt by one swing -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/overview.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/overview.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/overview.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/overview.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>my_character as the chapter leaves it, the left click on the combo my_combo: a spark and a push, a three-hit string with the poison stacking, strings until stamina runs out, the dash and its cooldown, one swing through two zombies.</figcaption>
+</figure>
 
 ## What Lives Where
 

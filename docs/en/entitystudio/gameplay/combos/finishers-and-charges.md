@@ -44,18 +44,16 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 
 1. Resources → **Animation** → **Montage**, your folder → **Add a New Resource**, rename it `heavy`, double-click it.
 2. Drag the clip `trident_throw_right` (Resources → **Animation Clip**) onto the **DefaultSlot** row: 1.33 s, the right arm brought over the head and forward. If `swing` plays on `UpperBody`, click the **DefaultSlot** header and set its **Slot Name** to `UpperBody` too. In **Basic Settings**, leave **Group** on `DefaultGroup`, and the blends as they are.
-3. Scrub to where the arm comes forward. On the **Notifies** row, right-click there → **Add Notify...** → **Montage Notify**, **Name** `Hit`.
+3. Scrub to 0.9 s, where the arm comes forward: it is drawn back by 0.45 s, held there, and thrown forward from about 0.85 s to 1.05 s. On the **Notifies** row, right-click there → **Add Notify...** → **Montage Notify**, **Name** `Hit`, **Time** 0.9.
 4. Right-click the track at 1.0 s → **Add Notify...** → **Combo Cancel Point**. Leave its **Name** empty.
 5. **Save**.
 
 | Why | |
 | --- | --- |
-| `trident_throw_right` | `es_player` has no sword clips. The overhand throw reads as a big committed blow beside the 0.3 s swings |
+| `trident_throw_right` | `es_player` has no sword clips. The overhand throw reads as a big committed blow beside the 0.3 s swings: the body sinks and draws the arm back for most of a second before it comes through |
 | `Hit` | `my_combo`'s graph already deals `my_damage` at every **Montage Notify** of the move playing: the heavy hurts with no change to the ability. To hit harder, **Branch** on **Event On Combo Move Notify**'s **Move** and pass a larger `data.damage` for `Heavy`, as [Your First Combo](./first-combo.md) suggests for `Light3` |
 | The cancel point at 1.0 s | Nothing goes on from a finisher with no ways of its own, so it marks only where the throw's recovery begins: what a move holds as **Committed Tags** is let go of there, and a way you add out of `Heavy` later would go on there |
 | The same slot and group as `swing` | A move's montage must cut the one before it, and only does within one group |
-
-<!-- check: verify in game where the arm of trident_throw_right comes forward (the Hit time), and that the throw reads as a heavy blow -->
 
 ## 4. Add the Heavy Move
 
@@ -100,7 +98,14 @@ A combo hears only the keys its grant lists. Without this row **R** reaches noth
 
 ## 6. Play It
 
-<!-- media: video, combo-heavy-finisher, about 25 s, survival at night, third person, a zombie with the es:health_bar, F3 + E beside the picture: R alone, the overhand throw lands (es:cooldown granting cooldown.my.heavy appears under Effects); R again at once, nothing; three seconds later, click, click, R: right, left, the throw; clicks during the throw do nothing; after it ends, a click starts Light1 -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-heavy-finisher.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-heavy-finisher.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-heavy-finisher.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-heavy-finisher.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>R alone throws, and es:cooldown appears under Effects; R again does nothing. Three seconds later, click, click, R: right, left, the throw, and clicks during it do nothing until it ends.</figcaption>
+</figure>
 
 | You do | What happens |
 | --- | --- |
@@ -112,8 +117,6 @@ A combo hears only the keys its grant lists. Without this row **R** reaches noth
 | Click, then **R** within 3 s of the last heavy | The swing plays out and nothing follows: its way to `Heavy` is passed over, and **R** does not fall through to the **Entry** |
 | Clicks during the throw | Nothing: `Heavy` is a **Finisher**. Once it ends, a click starts `Light1` |
 | Click and **R** both inside a swing's `next`, before its cancel point | Whichever came first. The second press is lost: only the first queued press counts |
-
-<!-- check: verify in game that a click during Heavy does nothing and that the first click after it ends starts Light1 -->
 
 The heavy's super armour, and the other things a move can hold while it plays: [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md).
 
@@ -163,9 +166,14 @@ Hold the third click instead of pressing **R**: tap and the string goes round as
 
 `Heavy`'s cooldown counts here too: held within 3 s of the last heavy, nothing happens.
 
-<!-- media: video, combo-heavy-hold, about 15 s, third person with F3 + E beside the picture: three quick clicks go round (right, left, right, right…); then three clicks with the third held down: right, left, right, and the throw as the third swing reaches 0.2 s -->
-<!-- check: verify in game that ordinary quick clicks never take the Held way, and that holding the third click gives Heavy -->
-
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-heavy-hold.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-heavy-hold.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-heavy-hold.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-heavy-hold.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Quick clicks go round; with the third click held down, the throw follows as the third swing reaches 0.2 s.</figcaption>
+</figure>
 ## Variant: A Charged Heavy on R
 
 **R** from nothing raises the arm and holds it; let go after half a second for the heavy, sooner for a light swing.
@@ -197,7 +205,7 @@ The markers read `heavy released after 0.5s` and `heavy released`. The ways from
 | **Release** | Taken as **R** comes up. **Min Held** counts from the moment **R** went down, which is when `Charge` started |
 | Heavy first | A move's release ways are tried in **Order**: the longest **Min Held** first, or the 0 s way would take every release |
 | The 0 s way to `Light1` | Every release leaves the charge. Without it, a release under 0.5 s would leave `Charge` looping on with the key up |
-| **Immediate** | With no **Combo Cancel Point**, a release would wait for the montage's end, which a loop reaches at most as a lap ends: the throw would come late, or never. **Immediate** goes on at the release |
+| **Immediate** | With no **Combo Cancel Point**, a release waits for the montage's end, which a loop reaches only as a lap ends: `trident_aim_right` is 2.5 s, so **R** let go 1 s in gives the throw 1.5 s later. **Immediate** goes on at the release |
 | **Finisher** on `Charge` | A left click during the charge is another string's press: it would start `Light1` from the **Entry** at the charge's cancel point, its montage's end. As a finisher, the click does nothing |
 | The light moves' ways to `Heavy` stay | **R** inside the string stays an instant heavy; only **R** from nothing charges |
 
@@ -216,10 +224,14 @@ To refuse the charge altogether while `Heavy` cools down, give the Entry → Cha
 
 On a player's body the player's game decides the release, with the hold it measured, and the server takes that hold as said. See [Multiplayer and Debugging](./multiplayer-and-debugging.md).
 
-<!-- media: video, combo-charge, about 20 s, third person with F3 + E beside the picture: R held, the arm rises and stays (task line Combo: Charge @ …), let go after a second, the throw; R tapped, a quick right swing; R held again at once, let go, a right swing (Heavy cooling down) -->
-<!-- check: verify in game that the looping charge holds until R is let go, and that both release ways go on at once on the player's game and on the server -->
-<!-- check: verify in game, with Immediate off on Charge → Heavy, whether the release goes on as the charge's lap ends (the cancel point being the montage's end) -->
-
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-charge.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-charge.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-charge.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-charge.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>R held a second, the throw; R tapped, a right swing; R held again while Heavy cools down, a right swing. Each release goes on at once on the player's game, and a tick later on the server.</figcaption>
+</figure>
 ## Pitfalls
 
 | Symptom | Cause |
