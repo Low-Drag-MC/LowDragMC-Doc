@@ -40,7 +40,7 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 
 ## 3. Make the `heavy` Montage
 
-<!-- media: still, combo-heavy-montage, the heavy montage in its editor: trident_throw_right on the slot row, 1.33 s; on the Notifies row the Montage Notify Hit where the arm comes forward and the purple Combo Cancel Point marker at 1.0 s; the preview showing the arm over the head at the Hit -->
+<figure><img src="/assets/entitystudio/gameplay/combo-heavy-montage.webp" alt="The heavy montage in its editor, the playhead at 0.900 of 1.333 s: the preview shows es_player bent forward with the right arm brought down in front of the body, mid-throw; on the timeline, trident_throw_right fills the DefaultSlot row, and on the Notifies row the pink Montage Notify Hit sits under the playhead at 0.9 s and the purple Combo Cancel Point at 1.0 s"><figcaption><code>heavy</code> after step 3, the playhead on <code>Hit</code> at 0.9 s: the arm is coming through. The cancel point follows at 1.0 s.</figcaption></figure>
 
 1. Resources → **Animation** → **Montage**, your folder → **Add a New Resource**, rename it `heavy`, double-click it.
 2. Drag the clip `trident_throw_right` (Resources → **Animation Clip**) onto the **DefaultSlot** row: 1.33 s, the right arm brought over the head and forward. If `swing` plays on `UpperBody`, click the **DefaultSlot** header and set its **Slot Name** to `UpperBody` too. In **Basic Settings**, leave **Group** on `DefaultGroup`, and the blends as they are.
@@ -57,7 +57,14 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 
 ## 4. Add the Heavy Move
 
-<!-- media: video, combo-heavy-build, about 30 s in the my_light tab: drag heavy from Resources onto the canvas, right of Light3; rename it Heavy; tick Finisher, Cooldown Seconds 3, Cooldown Tags cooldown.my.heavy; drag from the Entry pill's frame to Heavy and set Input input.attack.heavy; drag from Light1, Light2 and Light3 to Heavy and set each Input input.attack.heavy, Window next; the markers read heavy, heavy [next] ×3; Save -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-heavy-build.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-heavy-build.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-heavy-build.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-heavy-build.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Steps 1 to 4: <code>heavy</code> dropped below the string and renamed <code>Heavy</code>; <b>Finisher</b>, three seconds of cooldown on <code>cooldown.my.heavy</code> (the yellow warning goes as the tag is picked); the ways from the <b>Entry</b> and from <code>Light1</code> set by hand, those from <code>Light2</code> and <code>Light3</code> skipped ahead; saved.</figcaption>
+</figure>
 
 1. Open `my_light`. Drag the montage `heavy` from Resources onto the canvas. Rename the new box `Heavy`.
 2. With `Heavy` selected, in **Details**:
@@ -79,7 +86,7 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 
 4. **Save**.
 
-<!-- media: still, combo-heavy-graph, my_light with Heavy: Entry → Light1 "attack", Light1 → Light2 and Light2 → Light3 "attack [next]", Entry → Heavy "heavy", and Light1, Light2, Light3 → Heavy each "heavy [next]"; Heavy selected, Finisher ticked, Cooldown Seconds 3 and Cooldown Tags cooldown.my.heavy in Details -->
+<figure><img src="/assets/entitystudio/gameplay/combo-heavy-graph.webp" alt="my_light with Heavy: Light1, Light2 and Light3 in a row joined by ways marked attack and attack [next]; Heavy below them, reached by a way marked heavy from the Entry and one marked heavy [next] from each light move; Heavy selected, its Details with Name Heavy, Montage heavy, Cancel Point Earliest (1.00 s on the montage), Finisher ticked, Cooldown Seconds 3 and Cooldown Tags cooldown.my.heavy"><figcaption><code>my_light</code> after step 4, <code>Heavy</code> selected: <b>Finisher</b> on, <b>Cooldown Seconds</b> 3, <b>Cooldown Tags</b> <code>cooldown.my.heavy</code>, and its cancel point read off <code>heavy</code> at 1.00 s.</figcaption></figure>
 
 | Why | |
 | --- | --- |

@@ -75,8 +75,6 @@ A mob, a placed NPC, or a boss with a combo ability: nobody's game is in front o
 | **Try Activate Combo At** | Pins **Ability Tags** and **Move**. Starts the combo at the named move, or makes the running combo go to it now | Refused for a move the graph has not got, or one cooling down. The ability's gates are still asked at a start. Returns whether it went |
 | **Get Combo Move** | Pin **Ability Tags**. The name of the move playing, or empty | Empty **Ability Tags**: any combo of the body |
 
-<!-- check: verify in the node menu that the three combo nodes are titled Try Activate Combo At, Get Combo Move and Set Combo Move Turn, and the pins Ability Tags and Move -->
-
 | Policy on a player's body | A press on the player's game |
 | --- | --- |
 | **Local Predicted** (default) | Judged there, as above |

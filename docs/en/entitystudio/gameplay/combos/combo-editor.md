@@ -2,7 +2,7 @@
 
 Double-clicking a **Combo Graph** opens it in an editor tab of its own: a canvas of moves and the ways on between them, and a **Details** pane for whatever is selected. This page covers making a graph, the tab, every gesture on the canvas, and every row of a move and of a way on. What the rows do to a press, in time, is on [How the Next Move Is Chosen](./choosing-the-next-move.md).
 
-<!-- media: still, combo-editor-layout, the my_light tab after Finishers, Holds and Charges: on the Graph pane the green Entry pill and the boxes Light1, Light2, Light3 and Heavy, the markers "attack", "attack [next]", "heavy", "heavy [next]"; Light2 selected (orange border), its Move, Cooldown and Effects and Tags groups in the Details pane on the right; the bar above with Save greyed and the status Saved; numbered callouts 1 bar, 2 Graph, 3 Details -->
+<figure><img src="/assets/entitystudio/gameplay/combo-editor-layout.webp" alt="my_light open in its tab, three parts numbered: 1 the bar, with Save greyed and the status Saved; 2 the Graph pane, with the green Entry pill, Light1, Light2 and Light3 in a row joined by ways marked attack, attack [next] and attack [next], and Heavy below them, reached by a way marked heavy from the Entry and one marked heavy [next] from each light move; Light2 selected, with an orange border; 3 the Details pane with Light2's Move group open and Cooldown and Effects and Tags folded"><figcaption><code>my_light</code> after <a href="./finishers-and-charges.html">Finishers, Holds and Charges</a>, <code>Light2</code> selected: 1 the bar, 2 <b>Graph</b>, 3 <b>Details</b> (dragged a little wider than its 30 %, two of its groups folded).</figcaption></figure>
 
 ## Making One
 
@@ -19,9 +19,9 @@ One graph usually holds a character's whole move set, light string, heavy blow a
 | Part | |
 | --- | --- |
 | The tab's title | The graph's name, with ` *` while it has unsaved changes. Double-clicking a graph that is already open brings its tab forward: one tab per graph |
-| The bar | **Save**, lit only while there is something to save, and the status **Saved** or **Unsaved changes**. A read-only graph shows **Read-only (built-in)** in yellow and **Create Editable Copy**, below |
-| **Graph** (left) | The canvas, 70 % of the width. Drag the border between the panes to resize them, from 30 % to 90 % |
-| **Details** (right) | The rows of the selected move or way on. Empty when nothing is selected, and when the **Entry** pill is: the pill has no settings |
+| 1 The bar | **Save**, lit only while there is something to save, and the status **Saved** or **Unsaved changes**. A read-only graph shows **Read-only (built-in)** in yellow and **Create Editable Copy**, below |
+| 2 **Graph** (left) | The canvas, 70 % of the width. Drag the border between the panes to resize them, from 30 % to 90 % |
+| 3 **Details** (right) | The rows of the selected move or way on. Empty when nothing is selected, and when the **Entry** pill is: the pill has no settings |
 | Closing | With unsaved changes, a dialog asks to save first |
 
 Every edit is a step of the editor's **History**, undone with **Ctrl+Z** (see [History](../../editor/hierarchy-and-inspector.md#history)). A run of edits on one row (typing a number, browsing a picker) is one step. Undoing back to what was saved makes the tab clean again.
@@ -42,7 +42,14 @@ A saved graph reaches a body already granted its ability without `/es reload`: t
 
 The canvas is the one state machines are drawn on (see [Adding, Linking, Deleting](../../animation/animation-blueprint/anim-graph/state-machines.md#adding-linking-deleting)), with moves for states.
 
-<!-- media: video, combo-editor-gestures, about 25 s on an empty graph: drag the montage swing from Resources onto the canvas (box "swing", selected, its rows in Details); right-click empty space → Add Move (box "Move"); drag from swing's dark outer frame, which lights green, to Move (a grey marker "?"); drag from the Entry pill's frame to swing; drag a box by its lighter inside; right-click the marker → Delete Way On; right-click Move → Delete Move; wheel to zoom, drag empty space to pan -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-editor-gestures.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-editor-gestures.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-editor-gestures.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-editor-gestures.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>On an empty graph: <code>swing</code> dropped on, <b>Add Move</b>, a way pulled from the green-lit frame and one from the <b>Entry</b> pill, a box moved, <b>Delete Way On</b> and <b>Delete Move</b>, then the wheel and a drag on empty space.</figcaption>
+</figure>
 
 | To | Do |
 | --- | --- |
@@ -56,9 +63,7 @@ The canvas is the one state machines are drawn on (see [Adding, Linking, Deletin
 | Delete a move | Right-click it → **Delete Move**. Every way to and from it goes with it |
 | Delete a way on | Right-click its marker → **Delete Way On** |
 | Pan | Drag empty space, or drag with the middle button |
-| Zoom | Mouse wheel. On opening, the graph is framed, never zoomed in past 1:1 |
-
-<!-- check: verify in the editor that a left drag on empty canvas pans (as well as the middle button) -->
+| Zoom | Mouse wheel. On opening, the graph is framed, but never zoomed in past 1:1 nor out past 0.8: a graph wider than the canvas at 0.8 opens cut off at the sides. Wheel out to see it all |
 
 | Not on this canvas | |
 | --- | --- |
@@ -86,7 +91,7 @@ Two inputs whose tags end in the same part (`input.attack` and `event.my.attack`
 
 ## Move Details
 
-<!-- media: still, combo-move-details, Light2 selected in my_light, the Details pane with all three groups open: Move (Name Light2, Montage swing_back, Play Rate 1, Cancel Point Earliest with the read-out 0.20 s (on the montage), After Its Windows Nothing, Finisher off, Root Motion Mix Mode Override All, Turn During Root Motion Character Movement's Setting), Cooldown and Effects (Cooldown Seconds 0, Cooldown Tags empty, Custom Cooldown Effect folded, Start Effects empty), Tags (three empty rows) -->
+<figure><img src="/assets/entitystudio/gameplay/combo-move-details.webp" alt="Light2's Details, every group open: Move with Name Light2, Montage swing_back, Play Rate 1, Cancel Point Earliest and under it 0.20 s (on the montage), After Its Windows Nothing, Finisher off, Root Motion Mix Mode Override All and Turn During Root Motion Character Movement's Setting; Cooldown and Effects with Cooldown Seconds 0, an empty Cooldown Tags list, Custom Cooldown Effect folded and an empty Start Effects list; Tags with empty Cancel Abilities with Tag, Owned Tags and Committed Tags lists"><figcaption><code>Light2</code>'s rows as a new move has them, but for its name and montage. The read-out under <b>Cancel Point</b> says where the earliest marker on <code>swing_back</code> is.</figcaption></figure>
 
 Select a box. Three groups, all open. Hover a row's name for its tooltip.
 
@@ -137,7 +142,7 @@ Every tag row opens the tag picker, see [Gameplay Tags](../tags.md). These tags 
 
 ## Way-On Details
 
-<!-- media: still, combo-way-details, the marker of Light1 → Light2 selected (orange) in my_light, the Details pane titled "Light1 → Light2": Input input.attack, Timing Press, Window next (its list open: Whole Move, next), Immediate off, Required Tags and Blocked Tags empty, Order 1 -->
+<figure><img src="/assets/entitystudio/gameplay/combo-way-details.webp" alt="my_light with the way Light1 → Light2 selected: its marker and its label attack [next] drawn orange; the Details pane titled Light1 → Light2 with Input input.attack, Timing Press, Window next, Immediate off, empty Required Tags and Blocked Tags lists, and Order 1"><figcaption>The way <code>Light1 → Light2</code>. <b>Order</b> shows because <code>Light1</code> has a second way, to <code>Heavy</code>. The <b>Window</b> list here offers <b>Whole Move</b> and <code>next</code>, the one window on <code>swing</code>.</figcaption></figure>
 
 Select a way's marker. The group is titled with where it goes: `Light1 → Light2`, `Entry → Light1`.
 
@@ -178,9 +183,7 @@ A graph from a library you cannot write to, or one a mod registers in Java (in t
 | The bar | **Save** greyed, the status **Read-only (built-in)** in yellow, and **Create Editable Copy** |
 | The canvas | Selecting works; nothing can be added, moved, drawn or deleted, and the right-click menus are empty |
 | **Details** | Shows the rows, which take no edits |
-| **Create Editable Copy** | Copies the graph into a library you can write to and opens the copy |
-
-<!-- check: verify that Create Editable Copy on a graph in the registered folder makes an editable copy -->
+| **Create Editable Copy** | Asks **Copy to** (a library you can write to, **global** first) and **Name** (the graph's id with `_copy`: `mymod:light` becomes `mymod_light_copy`), then copies it there on **Confirm**. The copy does not open by itself, though the button's tooltip says it does: double-click it in that folder, and close the read-only tab |
 
 ES ships no combo graphs of its own.
 

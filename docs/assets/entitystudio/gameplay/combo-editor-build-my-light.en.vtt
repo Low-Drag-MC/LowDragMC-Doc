@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.833 --> 00:00:19.700
+Resources, Gameplay Abilities, Combo Graph: in global, Add a New Resource, rename it my_light, and double-click it.
+
+00:00:19.700 --> 00:00:35.233
+Drag swing, swing_back and swing again from Animation, Montage onto the graph: a move each, named after its montage.
+
+00:00:35.233 --> 00:00:42.700
+Select a box and set its Name in Details: Light1. Then Light2 and Light3 the same way (sped up).
+
+00:00:42.700 --> 00:00:51.867
+Drag from the Entry pill's frame to Light1, then from each box's dark outer frame to the next: grey ways, marked ?.
+
+00:00:51.867 --> 00:01:08.733
+Click a marker and pick its Input: input.attack. The ways between swings also get Window next.
+
+00:01:08.733 --> 00:01:11.367
+Light2 → Light3 the same way (sped up).
+
+00:01:11.367 --> 00:01:16.033
+Save. The markers read attack, attack [next] and attack [next].

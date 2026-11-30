@@ -2,7 +2,7 @@
 
 A combo graph says which move follows which; each move's montage says when. This page covers what a montage needs to be a good combo move, every setting of the **Combo Window** and the **Combo Cancel Point**, where the damage goes, and how the other windows (**Input Lock Window**, **Turn Window**, **Interruptible Window**, attack windows) behave inside a combo.
 
-<!-- media: still, combo-montage-track, the swing montage in its editor after this section: on the Notifies row the purple Combo Window "next" from 0.05 s to the end, the Montage Notify Hit at 0.15 s, the purple Combo Cancel Point at 0.2 s and the green Interruptible Window "ability.dodge" from 0.2 s to the end; Blend In 0.05 and Blend Out 0.1 in Basic Settings -->
+<figure><img src="/assets/entitystudio/gameplay/combo-montage-track.webp" alt="The swing montage in its editor: Basic Settings on the left with Name swing, Group DefaultGroup, Blend In Time 0.05 and Blend Out Time 0.1; on the timeline's Notifies row, track 1 holds the pink Montage Notify Hit at 0.15 s and the purple Combo Cancel Point at 0.2 s, track 2 the purple Combo Window next from 0.05 s to the end, and track 3 the green Interruptible Window ability.dodge from 0.2 s to the end"><figcaption><code>swing</code> as this section leaves it: <code>Hit</code> and the cancel point on the first track, <code>next</code> on the second, the dodge's <b>Interruptible Window</b> on the third; <b>Blend In</b> 0.05 and <b>Blend Out</b> 0.1 on the left.</figcaption></figure>
 
 ## What Each Move's Montage Needs
 
@@ -69,7 +69,7 @@ In the montage editor's preview a window lights up while the playhead is inside 
 
 A marker where the next move starts. It does nothing as the playhead crosses it; the combo reads where it is.
 
-**Adding one:** right-click the **Notifies** track → **Add Notify...** → **Combo Cancel Point**. Montage only: it is not offered on a clip. Drawn in purple, labelled with its name.
+**Adding one:** right-click the **Notifies** track → **Add Notify...** → **Combo Cancel Point**. Montage only: it is not offered on a clip. Drawn as a small purple point; hold **Ctrl**, or hover it, to read its name.
 
 | Setting | Default | What it does |
 | --- | --- | --- |

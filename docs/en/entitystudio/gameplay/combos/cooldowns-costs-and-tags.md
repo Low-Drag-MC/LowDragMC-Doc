@@ -175,7 +175,7 @@ The heavy finisher `Heavy` from [Finishers, Holds and Charges](./finishers-and-c
 2. **Tags** → **Owned Tags** → **+** → `state.super_armor`.
 3. **Save**.
 
-<!-- media: still, combo-move-heavy-rows, the combo editor with my_light open and Heavy selected: the Details pane's Cooldown and Effects group (Cooldown Seconds 3, Cooldown Tags cooldown.my.heavy, no yellow Cooldown Check line, Custom Cooldown Effect folded, Start Effects empty) and its Tags group (Owned Tags state.super_armor) -->
+<figure><img src="/assets/entitystudio/gameplay/combo-move-heavy-rows.webp" alt="Heavy selected in my_light, its Details with the Move group folded: Cooldown and Effects with Cooldown Seconds 3, Cooldown Tags cooldown.my.heavy, no yellow Cooldown Check line, Custom Cooldown Effect folded and an empty Start Effects list; Tags with an empty Cancel Abilities with Tag list, Owned Tags state.super_armor and an empty Committed Tags list"><figcaption><code>Heavy</code> after this example: three seconds of cooldown holding <code>cooldown.my.heavy</code>, so no <b>Cooldown Check</b> warning, and <code>state.super_armor</code> held while it plays.</figcaption></figure>
 
 | In the game | What happens |
 | --- | --- |

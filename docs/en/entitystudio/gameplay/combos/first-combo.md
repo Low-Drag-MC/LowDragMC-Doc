@@ -42,7 +42,7 @@ Do this on `swing`, then on `swing_back`.
 2. Right-click the track at 0.2 s → **Add Notify...** → **Combo Cancel Point**. **Time** 0.2. Leave its **Name** empty.
 3. **Save**.
 
-<!-- media: still, combo-montage-windows, the swing montage in its editor: on the Notifies row the purple Combo Window bar reading "next" from 0.05 s to 0.3 s, the Montage Notify Hit at 0.15 s and the purple Combo Cancel Point marker at 0.2 s; the Combo Window selected, Window Name next in the Inspector -->
+<figure><img src="/assets/entitystudio/gameplay/combo-montage-windows.webp" alt="The swing montage in its editor: on the Notifies row, track 1 holds the pink Montage Notify Hit at 0.15 s and the purple Combo Cancel Point at 0.2 s, and track 2 the purple Combo Window bar next from 0.05 s to the end of the 0.3 s montage, selected; the Inspector reads Combo Window: Tag None, Count 1, Window Name next, then Time 0.05 and Duration 0.25"><figcaption><code>swing</code> after step 2: <code>Hit</code> (pink) and the cancel point (purple) on the first track, the window <code>next</code> on the second, selected, with its <b>Window Name</b> in the <b>Inspector</b>.</figcaption></figure>
 
 What each part of `swing` now does with a click:
 
@@ -64,7 +64,14 @@ Every setting of both, and the other windows a combo move can carry: [Montages f
 
 ## 3. Make the Combo Graph
 
-<!-- media: video, combo-editor-build-my-light, about 30 s: Resources → Gameplay Abilities → Combo Graph, Add a New Resource, rename to my_light, double-click; drag swing, swing_back, swing onto the canvas (boxes swing, swing_back, swing 2); rename them Light1, Light2, Light3 in Details; drag from the Entry pill's frame to Light1, from Light1's frame to Light2, from Light2's frame to Light3 (grey arrows marked ?); click each marker and set Input input.attack, and Window next on the two light ways; the markers read attack, attack [next], attack [next]; Save -->
+<figure>
+<video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-editor-build-my-light.webp" style="width: 100%">
+<source src="/assets/entitystudio/gameplay/combo-editor-build-my-light.mp4" type="video/mp4">
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-editor-build-my-light.en.vtt" srclang="en" label="English" default>
+<track kind="captions" src="/assets/entitystudio/gameplay/combo-editor-build-my-light.zh.vtt" srclang="zh" label="中文">
+</video>
+<figcaption>Steps 1 to 7: <code>my_light</code> made and opened, <code>swing</code>, <code>swing_back</code> and <code>swing</code> dropped on (boxes <code>swing</code>, <code>swing_back</code>, <code>swing 2</code>), renamed, three ways drawn and given their <b>Input</b> and <b>Window</b>, saved. The second and third rename and the last way's rows are skipped ahead.</figcaption>
+</figure>
 
 1. Resources → **Gameplay Abilities** → **Combo Graph** (the last page of the group), your folder → right-click empty space → **Add a New Resource**. Rename it `my_light` and double-click it.
 2. It opens in a tab of its own: the **Graph** pane on the left, with an **Entry** pill on it, and the **Details** pane on the right.
@@ -93,7 +100,7 @@ Every row of a move and of a way on: [The Combo Graph Editor](./combo-editor.md)
 
 ## 4. Make the Ability
 
-<!-- media: still, combo-ability-graph, my_combo in its tab: Event Activate Ability on its own with nothing wired; Event On Combo Move Notify into Line Trace By Channel, fed by Get Host Entity, Entity Info, Vector Scale and Vector Add; the trace on into Set Effect Parameter (data.damage 6) on a Make Outgoing Gameplay Effect Spec of my_damage, then Apply Gameplay Effect Spec To Target and Apply Gameplay Effect To Target on my_poison, both fed by Ability Target Data From Hit Result from the trace's Blocking Hit; Details open at Triggers with Combo Graph my_light -->
+<figure><img src="/assets/entitystudio/gameplay/combo-ability-graph.webp" alt="my_combo in its tab: Event Activate Ability alone at the top left, wired to nothing; Event On Combo Move Notify into Line Trace By Channel, whose Start and End come from Get Host Entity, Entity Info with Eye Position and Look Direction, Vector Scale (scale 5) and Vector Add; the trace on into Set Effect Parameter (data.damage, Magnitude 6) on Make Outgoing Gameplay Effect Spec of my_damage, then Apply Gameplay Effect Spec To Target and Apply Gameplay Effect To Target on my_poison, both fed by Ability Target Data From Hit Result; the Details pane with Triggers open: an empty Ability Triggers list and Combo Graph my_light"><figcaption><code>my_combo</code> after this step: <b>Event Activate Ability</b> on its own, the hit hung on <b>Event On Combo Move Notify</b>, and <b>Combo Graph</b> <code>my_light</code> under <b>Triggers</b>.</figcaption></figure>
 
 1. Resources → **Gameplay Abilities** → **Gameplay Ability**, your folder → **Add a New Resource**. Rename it `my_combo` and double-click it.
 2. **Details** → **Tags** → **Asset Tags** → **+**, and pick `ability.attack`.

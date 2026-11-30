@@ -2,7 +2,7 @@
 
 A **combo** is a string of moves, one press after another: three swings on the left click, a heavy blow to finish, a charge you let go of. In ES a combo is a **Combo Graph** asset that one ability plays from the first press to the last move. This page explains the parts, how a graph hangs off an ability, how montages time it, who decides what in multiplayer, and which page covers each part.
 
-<!-- media: still, combo-editor-my-light, the Combo Graph tab with my_light open: the Entry pill and the boxes Light1, Light2, Light3 on the Graph pane, the arrows Entry → Light1 marked "attack" and Light1 → Light2, Light2 → Light3 marked "attack [next]"; Light2 selected, its Move rows in the Details pane on the right -->
+<figure><img src="/assets/entitystudio/gameplay/combo-editor-my-light.webp" alt="The Combo Graph tab with my_light open: on the Graph pane the green Entry pill and the boxes Light1, Light2 and Light3 in a row, the way from the Entry to Light1 marked attack and the ways Light1 to Light2 and Light2 to Light3 marked attack [next]; Light2 selected, with an orange border; the Details pane on the right with its Move rows: Name Light2, Montage swing_back, Play Rate 1, Cancel Point Earliest (0.20 s on the montage), After Its Windows Nothing, Finisher off, Root Motion Mix Mode Override All, Turn During Root Motion Character Movement's Setting, and the Cooldown and Effects and Tags groups folded below"><figcaption><code>my_light</code> from <a href="./first-combo.html">Your First Combo</a>: the <b>Entry</b> pill, three moves and the ways on between them, <code>Light2</code> selected with its rows in <b>Details</b>.</figcaption></figure>
 
 ## The Parts
 
