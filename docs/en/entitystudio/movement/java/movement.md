@@ -38,7 +38,7 @@ How a call reaches the other copies depends on what it changes. The same rule fo
 | --- | --- | --- | --- |
 | The replicated state | `queueLayeredMove`, `cancelLayeredMove(s)`, `clearLayeredMoves`, `cancelMovementEffects`, `queueModifier`, `cancelModifier(s)` | Holds. The steering player is corrected once: a small snap, a round trip late | Refused (false, 0, `NO_HANDLE`) and logged once, unless called from inside the simulation |
 | The replicated state | `cancelFeaturesWithTag` | Holds. The steering player is corrected once | Undone by the next correction |
-| One tick's event | `queueInstantEffect`, `scheduleInstantEffect`, `scheduleLayeredMove`, `queueNextMode`, `setGravityOverride`, `setUpDirectionOverride` | Holds. The steering player is corrected once | A prediction: kept only if the server's own code makes the same call for the same frame |
+| One tick's event | `queueInstantEffect`, `setVelocity`, `scheduleInstantEffect`, `scheduleLayeredMove`, `queueNextMode`, `setGravityOverride`, `setUpDirectionOverride` | Holds. The steering player is corrected once | A prediction: kept only if the server's own code makes the same call for the same frame |
 | Both, on the same frame | `scheduleInstantEffectAsAuthority`, `scheduleLayeredMoveAsAuthority` | Holds on the server and the steering client together, about 0.3 s later, with no correction | Refused (false) |
 | This copy only | `addGameplayTag(s)`, `removeGameplayTag(s)`, `settings()` numbers, the component's own setters, listeners, a mixer | This copy only: never sent, never rolled back | This copy only |
 
@@ -762,7 +762,7 @@ A kind registered here appears in its node's kind picker with no other code: its
 | `queueModifier` returns `NO_HANDLE` | 16 modifiers already run or wait, one of the same kind and tags is already there, or it was called on a client |
 | A second slow does nothing | Same kind with the same tags as one running: refused, `NO_HANDLE`. Tag them apart |
 | Setting `settings()` numbers on the server makes a player rubber-band | Settings are not sent: set them on the steering client too, or use a modifier |
-| A velocity written with `setVelocity` on the steering client is gone at the next correction | It writes this copy's state directly, which nothing replays. Use an `ApplyVelocityEffect` or a layered move, on the server |
+| A velocity set with `setVelocity` on the steering client is undone by a correction | It is queued as an `ApplyVelocityEffect` for the next tick the body simulates: there a prediction, replayed with the tick, kept only if the server's own code sets the same velocity for the same frame. One the server decides alone: `scheduleInstantEffectAsAuthority`, see [Which Copy, Which Thread](#which-copy-which-thread). For an additive push or a forced mode, queue the effect yourself |
 | A mode of your own never leaves, or is never entered | It has none of the shipped rules: add them for its id with `transition(modeId, rule)` |
 | The prefab loads back with plain Character Movement | Your mover's `type()` does not return its own id |
 | A client drops every move of your kind, or decodes the wrong one | The kind was not registered on that side before the packet: touch its `TYPE` in common setup |

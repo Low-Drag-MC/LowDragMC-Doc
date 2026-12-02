@@ -67,6 +67,6 @@ flowchart LR
 | | |
 | --- | --- |
 | 自由环绕的摄像机 | 没有：臂总是跟着玩家看的方向，或者它的对象指的方向 |
-| 越肩视角用的准星，从屏幕中间瞄准 | 没有：游戏仍然从身体的眼睛瞄准 |
+| 越肩视角用的准星，从屏幕中间瞄准 | 只有技能有：摄像机跟着视角转时，**Wait Target Data**（等待目标数据）放出的目标 Actor 瞄准准星下的东西，见 [Wait Target Data](../../../../en/entitystudio/gameplay/targeting.md#wait-target-data)<!-- check: point this at the zh chapter 7 page once it is translated -->。Minecraft 自己的点击仍然从身体的眼睛瞄准 |
 | 预制体没有第一人称摄像机时，**F5** 跳过第一人称 | 没有：**F5** 总是轮流经过全部三个视角 |
 | 在序列之外从一个摄像机混合到另一个 | 没有：切换摄像机就是硬切。混合是序列的 [Camera Cuts](./scripts-and-shakes.md#只有序列能做的)（镜头切换） |

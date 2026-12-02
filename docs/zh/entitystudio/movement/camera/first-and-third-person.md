@@ -189,9 +189,8 @@ my_character
 | | |
 | --- | --- |
 | **F5** 跳过第一人称 | 没有：没有第一人称摄像机的预制体，在第一人称下照样从眼睛处透过它看 |
-| 越肩视角用的准星 | 没有：游戏从身体的眼睛瞄准，而不是从越肩摄像机画面的中间 |
+| 越肩视角用的准星 | 只有技能有：摄像机跟着视角转时，**Wait Target Data**（等待目标数据）放出的目标 Actor 瞄准准星下的东西，见 [Wait Target Data](../../../../en/entitystudio/gameplay/targeting.md#wait-target-data)<!-- check: point this at the zh chapter 7 page once it is translated -->。Minecraft 自己的点击仍然从身体的眼睛瞄准，而不是从越肩摄像机画面的中间 |
 | 特效的第一人称层 | 没有：特效只有 **Hide** 或 **World** |
-| 编辑器的 Camera Preview（摄像机预览）里的正面视角 | 没有，见[在编辑器里](./in-the-editor.md#预览显示不了的) |
 
 ## 下一步
 

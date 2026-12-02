@@ -38,7 +38,7 @@ if (mover instanceof CharacterMovementComponent character && character.isOnGroun
 | --- | --- | --- | --- |
 | 复制的状态 | `queueLayeredMove`、`cancelLayeredMove(s)`、`clearLayeredMoves`、`cancelMovementEffects`、`queueModifier`、`cancelModifier(s)` | 生效。操控的玩家会被纠正一次：小小地跳动一下，晚一个来回 | 被拒绝（false、0、`NO_HANDLE`）并记一次日志，除非是在模拟内部调用的 |
 | 复制的状态 | `cancelFeaturesWithTag` | 生效。操控的玩家会被纠正一次 | 被下一次纠正撤销 |
-| 一个 tick 的事件 | `queueInstantEffect`、`scheduleInstantEffect`、`scheduleLayeredMove`、`queueNextMode`、`setGravityOverride`、`setUpDirectionOverride` | 生效。操控的玩家会被纠正一次 | 是一次预测：只有服务端自己的代码为同一帧做了同样的调用，才会保留 |
+| 一个 tick 的事件 | `queueInstantEffect`、`setVelocity`、`scheduleInstantEffect`、`scheduleLayeredMove`、`queueNextMode`、`setGravityOverride`、`setUpDirectionOverride` | 生效。操控的玩家会被纠正一次 | 是一次预测：只有服务端自己的代码为同一帧做了同样的调用，才会保留 |
 | 两端，在同一帧上 | `scheduleInstantEffectAsAuthority`、`scheduleLayeredMoveAsAuthority` | 在服务端和操控的客户端上一起生效，大约 0.3 秒后，没有纠正 | 被拒绝（false） |
 | 只有这份副本 | `addGameplayTag(s)`、`removeGameplayTag(s)`、`settings()` 的数值、组件自己的 setter、监听器、混合器 | 只有这份副本：从不发送，从不回退 | 只有这份副本 |
 
@@ -762,7 +762,7 @@ public final class IceModifier extends MovementModifier {
 | `queueModifier` 返回 `NO_HANDLE` | 已有 16 个修饰器在运行或等待，已经有一个同种类同标签的，或者是在客户端上调用的 |
 | 第二个减速不起作用 | 和正在运行的一个种类相同、标签也相同：被拒绝，`NO_HANDLE`。给它们不同的标签 |
 | 在服务端设置 `settings()` 的数值，让玩家被来回拉扯 | 设置不会发送：在操控的客户端上也设，或者改用修饰器 |
-| 在操控的客户端上用 `setVelocity` 写的速度，下一次纠正就没了 | 它直接写这份副本的状态，没有东西会重放它。在服务端用 `ApplyVelocityEffect` 或分层移动 |
+| 在操控的客户端上用 `setVelocity` 设的速度，被纠正抹掉了 | 它作为一个 `ApplyVelocityEffect` 排到身体模拟的下一个 tick：在那里是一次预测，会随那个 tick 一起重放，但只有服务端自己的代码为同一帧设了同样的速度，才会保留。由服务端单独决定的速度：用 `scheduleInstantEffectAsAuthority`，见[哪份副本，哪个线程](#哪份副本，哪个线程)。要叠加的推动或强制模式，自己排这个效果 |
 | 你自己的模式从不离开，或者从不进入 | 它没有任何自带的过渡：用 `transition(modeId, rule)` 为它的 id 加上 |
 | 预制体读回来时变成了普通的 Character Movement | 你的 Mover 的 `type()` 没有返回它自己的 id |
 | 客户端丢掉你这一种的每个移动，或者解码成了别的 | 数据包到达之前，那一端还没注册这个种类：在 common setup 里碰一下它的 `TYPE` |

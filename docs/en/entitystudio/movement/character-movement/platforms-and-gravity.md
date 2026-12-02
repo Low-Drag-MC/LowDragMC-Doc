@@ -56,15 +56,15 @@ Nothing to add to `my_character`. Put a boat on a stream of flowing water, stand
 | --- | --- |
 | **Get Movement Base** | What the body stands on and is carried by. None on plain ground and in the air: after a jump off a platform, none until it lands |
 | **Get Movement Base Part** | Which part of it: −1 for the whole, or with none |
-| **Get Movement Base Velocity** (on the movement) | How fast the platform moves where the body stands, its turn included: what a jump off takes with it |
+| **Get Movement Base Velocity At Body** | How fast the platform moves where the body stands, its turn included: what a jump off takes with it |
 | **Get World Velocity** | The body's own velocity plus the platform's: what a shot leading a target on a moving deck aims by. **Get Velocity** leaves the platform out |
 | **Is A Dynamic Base**, **Is Base Simulating Physics** | Whether a platform can move (every platform here can), and whether the physics moves it |
 | **Get Movement Base Transform** | Where a platform is and how it is turned |
-| **Get Movement Base Velocity** (of a base), **Get Movement Base Velocity At Point** | How fast a platform moves at its own origin, or at a world point on it |
+| **Get Movement Base Velocity**, **Get Movement Base Velocity At Point** | How fast a platform moves at its own origin, or at a world point on it |
 | **Get Movement Base Entity**, **Get Movement Base Kind** | The entity a platform is (none for a rigid body), and its kind: `es:entity` or `minebox3d:body` |
 | **Transform Based Location To World**, **Transform World Location To Based**, and the same for **Direction** and **Rotator** | Positions, directions and rotations taken onto a platform and back |
 
-Two nodes are called **Get Movement Base Velocity**: the movement's own (for the point the body stands on) and one that takes a base pin (for the platform's origin).
+**Get Movement Base Velocity At Body** is the movement's own, for the point the body stands on. **Get Movement Base Velocity** takes a base pin and gives the platform's speed at its origin.
 
 For keeping something in step with what the body rides, use the event **On Based Movement Applied**, see [Tags and Events](../moves/tags-and-events.md#on-based-movement-applied).
 
