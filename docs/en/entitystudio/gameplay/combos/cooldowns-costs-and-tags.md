@@ -1,29 +1,30 @@
 # Cooldowns, Costs and Tags
 
-A combo has two sets of rows: the ability's own, in its **Details**, which count once for the whole string, and each move's, in the combo editor's **Details**, which count every time that move starts. This page covers a move's cooldown, its **Start Effects**, the three tag rows a move has, the ability's own cost and cooldown, the order in which all of it happens as a move starts, and examples on `my_character`.
+A combo has two sets of rows: the ability's own, in its **Details**, which count once for the whole string, and each move's, in the combo editor's **Details**, which count every time that move starts. This page covers a move's cooldown, its **Cost**, its **Start Effects**, the three tag rows a move has, the ability's own cost and cooldown, the order in which all of it happens as a move starts, and examples on `my_character`.
 
 ## Which Row Counts When
 
 | Row | Where | Counts |
 | --- | --- | --- |
-| **Cost**, **Additional Costs** | The ability (**Costs and Cooldown**) | Checked at the first press, the one that starts the string. Paid only if the ability's graph calls **Commit Ability** |
-| **Cooldown Seconds**, **Cooldown Tags**, **Custom Cooldown Effect** | The ability | The same: checked at the first press, started only by **Commit Ability** |
+| **Cost**, **Additional Costs** | The ability (**Costs and Cooldown**) | Checked at the first press, the one that starts the string. Paid once, as the first move starts: the combo commits the ability itself |
+| **Cooldown Seconds**, **Cooldown Tags**, **Custom Cooldown Effect** | The ability | The same: checked at the first press, started as the first move starts |
 | **Activation Required Tags**, **Activation Blocked Tags** | The ability (**Activation**) | The first press only |
 | **Activation Owned Tags** | The ability (**Tags**) | Held from the first move to the end of the string |
 | **Cancel Abilities With Tag** | The ability (**Other Abilities**) | Once, as the string starts |
 | **Block Abilities With Tag** | The ability | For the whole string. A later press of the string is not a start, so a combo that blocks its own **Asset Tags** still goes on |
-| **Cooldown Seconds**, **Cooldown Tags**, **Custom Cooldown Effect** | A move (**Cooldown and Effects**) | Asked of every way that leads to the move, at every press. Put on the body each time the move starts |
+| **Cost** | A move (**Cost, Cooldown and Effects**) | Asked of every way that leads to the move, at every press. Paid each time the move starts, after its cooldown |
+| **Cooldown Seconds**, **Cooldown Tags**, **Custom Cooldown Effect** | A move | Asked of every way that leads to the move, at every press. Put on the body each time the move starts |
 | **Start Effects** | A move | Put on the body each time the move starts. Never checked |
 | **Cancel Abilities with Tag** | A move (**Tags**) | Each time the move starts |
 | **Owned Tags** | A move | While the move plays |
 | **Committed Tags** | A move | From the instant the move starts to its cancel point |
-| **Required Tags**, **Blocked Tags** | A way on | At every press that way could take |
+| **Required Tags**, **Blocked Tags** | A way on | At every press that way could take, against the tags the body doing the combo holds |
 
-Everything a later press is judged by sits on the graph: the way's window and tags, and the next move's cooldown. The ability's own gates have had their say at the first press. See [Combos](./index.md).
+Everything a later press is judged by sits on the graph: the way's window and tags, and the next move's cooldown and cost. The ability's own gates have had their say at the first press. See [Combos](./index.md).
 
 ## As a Move Starts
 
-In this order, each time a move starts, the first one included:
+In this order, each time a move starts, the first one included. Before the first move, the combo commits the ability: its own cost and cooldown go on, see [The Ability's Own Cost and Cooldown](#the-ability-s-own-cost-and-cooldown).
 
 ```mermaid
 flowchart LR
@@ -32,7 +33,8 @@ flowchart LR
     S --> M["Montage plays"]
     M --> T["Owned and Committed Tags"]
     T --> D["Cooldown effect"]
-    D --> F["Start Effects"]
+    D --> K["Cost"]
+    K --> F["Start Effects"]
     F --> G["On Combo Move Started"]
 ```
 
@@ -44,6 +46,7 @@ flowchart LR
 | The montage plays | With the move's **Play Rate**, **Root Motion Mix Mode** and **Turn During Root Motion** |
 | The tags | **Owned Tags**, then **Committed Tags** |
 | The cooldown | The move's cooldown effect goes on the body |
+| **Cost** | The move's cost effect goes on the body, with its numbers. It was checked as the way to the move was taken, and is not asked again here |
 | **Start Effects** | Each row in turn, on the body doing the move |
 | **Event On Combo Move Started** | The ability's graph: what differs by move, beside what the move itself says |
 
@@ -51,7 +54,7 @@ Any step may end the combo (a **Start Effects** row that sets off something that
 
 ## A Move's Cooldown
 
-In the move's **Details** → **Cooldown and Effects**, laid out as an ability's **Costs and Cooldown** is:
+In the move's **Details** → **Cost, Cooldown and Effects**, below the **Cost** row, laid out as an ability's **Costs and Cooldown** is:
 
 | Row | Default | What it does |
 | --- | --- | --- |
@@ -70,7 +73,21 @@ Leave **Custom Cooldown Effect** empty and fill in the other two: ES then puts t
 | A way to a cooling move | Is passed over: the press tries the next way for the same input, in **Order**. Two ways on one key, the first to `Heavy` and the second to `Light1`, give "the heavy when it is ready, a light swing otherwise" |
 | A shared tag | Is a shared cooldown: two moves with `cooldown.my.heavy` wait for each other, and so does an ability with the same tag |
 | On a player's game | Put on under the move's prediction, so a cooldown the server refuses is taken back with the move |
-| `/es ability ignorecooldowns true` | Move cooldowns are neither asked nor put on. (An ability's **Commit Ability** still puts its cooldown on under the switch: here none appears in the debugger) |
+| `/es ability ignorecooldowns true` | Move cooldowns are neither asked nor put on, as an ability's own are not: none appears in the debugger |
+
+## A Move's Cost
+
+The first row of **Cost, Cooldown and Effects**: an effect, its **This effect reads:** line and its **Parameters**, as an ability's **Cost** is laid out (see [Costs and Cooldowns](../abilities/costs-and-cooldowns.md#checking-and-paying)). Empty, the move is free.
+
+| Rule | |
+| --- | --- |
+| When it is checked | At every press, for every way that leads to the move, the **Entry**'s included: a body that could not pay it with those numbers is not taken there |
+| A way to a move the body cannot pay | Is passed over, as a way to a cooling move is: the press tries the next way for the same input, in **Order**. With no other way, the press does nothing and the move playing plays out |
+| When it is paid | As the move starts, every time it starts, after its cooldown |
+| **Try Activate Combo At** | Refuses to start at a move the body cannot pay |
+| `/es ability ignorecosts true` | Move costs are neither asked nor paid, as for an ability |
+
+The standard stamina charge is `es:stamina_cost` with `data.cost`, see [Using the Standard: Cost](../built-ins/recommended-usage.md#cost). Example 2 below takes four a swing.
 
 ## Start Effects
 
@@ -80,10 +97,9 @@ Leave **Custom Cooldown Effect** empty and fill in the other two: ES then puts t
 | --- | --- |
 | Something the move gives its own body | `es:super_armor` with `data.duration` 0.8: the heavy blow is not staggered through its wind-up, see [Built-in Effects and Formulas](../built-ins/effects.md) |
 | A buff a move leaves behind | A lasting effect of your own: the third swing leaves `es:attack_power` raised for a few seconds |
-| A stamina charge per swing | `es:stamina_cost` with `data.cost`: see the warning below |
 
 ::: warning A cost here is never checked
-**Start Effects** are put on whatever the body holds. `es:stamina_cost` in a move's **Start Effects** takes its `data.cost` even from a body that has less than that: with 2 left and a cost of 4, `es:stamina` goes to 0 (not below), and the string goes on at 0 stamina. Nothing on a move or a way can refuse a press for lack of stamina; a way tests tags only. To keep a body without stamina from starting a string at all, give the ability itself a **Cost**, see [The Ability's Own Cost and Cooldown](#the-ability-s-own-cost-and-cooldown).
+**Start Effects** are put on whatever the body holds. `es:stamina_cost` in a move's **Start Effects** takes its `data.cost` even from a body that has less than that: with 2 left and a cost of 4, `es:stamina` goes to 0 (not below), and the string goes on at 0 stamina. What a move spends goes in its **Cost**, which is checked.
 :::
 
 ## Tags on a Move
@@ -111,13 +127,14 @@ The ability's **Cost** and cooldown work as they do on any ability (see [Costs a
 | | On a combo ability |
 | --- | --- |
 | Checked | At the first press. A body that cannot pay, or is cooling down, does not start the string: the press does nothing, and the debugger says `cannot afford the cost` or `on cooldown` |
-| Paid | Only when the ability's graph calls **Commit Ability**. Nothing in the combo commits on its own: a **Cost** with no **Commit Ability** is checked at every first press and never paid |
-| Later presses | Not checked against the ability's cost or cooldown at all |
-| Where to commit | **Event Activate Ability**, which runs before the first move. **Commit Ability** → **Branch**, **False** → **End Ability**: the combo never starts. Leave **True** wired to nothing |
+| Paid | Once, as the first move starts: the combo commits the ability itself, its cooldown and its cost, before the first move's montage plays. The ability's graph needs no **Commit Ability** |
+| A graph that commits too | Nothing is paid twice. A **Commit Ability**, **Commit Ability Cost** or **Commit Ability Cooldown** in **Event Activate Ability** pays its part, and the combo pays only what is left; one later in the string goes through and pays nothing more |
+| A commit that fails | Something took what the first press could pay before the first move started: the ability ends, and no move plays |
+| Later presses | Not checked against the ability's cost or cooldown at all. Each move's own **Cost** and cooldown are |
 | An ability cooldown | Starts as the string starts and spaces out strings, not swings. A pause between swings is a move's cooldown |
 
 ::: warning Leave Event Activate Ability free of montages and ends
-The ability's own graph runs first, then the combo starts. **End Ability** on the commit's **True** path ends the ability before any move plays; a **Play Montage And Wait** there fights the first move for the body. Commit, branch, and stop.
+The ability's own graph runs first, then the combo starts. **End Ability** there ends the ability before any move plays; a **Play Montage And Wait** there fights the first move for the body.
 :::
 
 ## Example 1: Stamina for Each String
@@ -125,16 +142,7 @@ The ability's own graph runs first, then the combo starts. **End Ability** on th
 `my_combo` from [Your First Combo](./first-combo.md) costs 4 stamina when a string starts, and the three swings that follow are free. You need `my_stamina` and `es:stamina_regen` on `my_character`, as in [Example 1: A Swing That Costs Stamina](../abilities/costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina).
 
 1. Open `my_combo`. **Details** → **Costs and Cooldown** → **Cost**: `es:stamina_cost`, **Fill In** under **This effect reads:**, and set the new **Parameters** row's **Value** to 4.
-2. In its graph:
-
-| Node | Set / wired to |
-| --- | --- |
-| **Event Activate Ability** | → **Commit Ability** |
-| **Commit Ability** | → **Branch**, its **Condition** ← the result |
-| **Branch** **True** | Nothing |
-| **Branch** **False** | → **End Ability** |
-
-3. **Save**, and `/es reload` in your world.
+2. **Save**, and `/es reload` in your world. The graph needs nothing: the combo pays the cost as `Light1` starts.
 
 | You do | `es:stamina` |
 | --- | --- |
@@ -144,19 +152,19 @@ The ability's own graph runs first, then the combo starts. **End Ability** on th
 
 ## Example 2: Stamina for Each Swing, Gated at the Start
 
-Four stamina a swing, and no string started without four to spend. The ability's **Cost** gates the first swing and pays for it; the later swings pay through their **Start Effects**.
+Four stamina a swing, and no swing started without four to spend. The ability's **Cost** gates the first swing and pays for it; the later swings pay through their own **Cost**.
 
-1. Keep Example 1's **Cost** and **Commit Ability** on `my_combo`.
-2. Open `my_light`. Select `Light2`: **Cooldown and Effects** → **Start Effects** → **+**. **Effect** `es:stamina_cost`, **Fill In**, **Value** 4. Do the same on `Light3`. Leave `Light1` without: the ability's cost has paid for it.
+1. Keep Example 1's **Cost** on `my_combo`.
+2. Open `my_light`. Select `Light2`: **Cost, Cooldown and Effects** → **Cost**: `es:stamina_cost`, **Fill In** under **This effect reads:**, **Value** 4. Do the same on `Light3`. Leave `Light1` without: the ability's cost has paid for it.
 3. **Save**.
 
 | You do | `es:stamina` |
 | --- | --- |
 | A three-hit string from 30 | 26, 22, 18 |
-| A string started at 6 | 2 after `Light1`; `Light2` still plays and takes the rest, to 0; `Light3` plays at 0. The string is never refused once started |
+| A string started at 6 | 2 after `Light1`. The click for `Light2` does nothing, as 2 cannot pay its 4: `Light1` plays out and the string ends there |
 | A first click at 2, or at 0 | Nothing starts: `my_combo  — cannot afford the cost` |
 
-Each payment also pauses the regeneration for a second (`es:stamina_regen_pause`), the start effects' included.
+Each payment also pauses the regeneration for a second (`es:stamina_regen_pause`), the moves' costs included.
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/combo-stamina.webp" style="width: 100%">
@@ -164,7 +172,7 @@ Each payment also pauses the regeneration for a second (`es:stamina_regen_pause`
 <track kind="captions" src="/assets/entitystudio/gameplay/combo-stamina.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/combo-stamina.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Three strings back to back: 30 to 26, 22, 18; 14, 10, 6; then 2 and 0. A click at 0 starts nothing, and a second after the last payment the stamina climbs back.</figcaption>
+<figcaption>Three strings back to back: 30 to 26, 22, 18; then 14, 10, 6. Recorded before a move had a <b>Cost</b> of its own, with <code>Light2</code> and <code>Light3</code> paying through <b>Start Effects</b>: the third string goes on to 2 and 0 here, where with <b>Cost</b> it stops at 2 after <code>Light1</code>. A second after the last payment the stamina climbs back.</figcaption>
 </figure>
 
 ## Example 3: The Heavy's Cooldown and Super Armour
@@ -181,7 +189,7 @@ The heavy finisher `Heavy` from [Finishers, Holds and Charges](./finishers-and-c
 | --- | --- |
 | Heavy key, and again within 3 s once `Heavy` has ended | The second press does nothing: the **Entry**'s way to `Heavy` is passed over while the body holds `cooldown.my.heavy`. **F3 + E** shows `es:cooldown` under **Effects**, with `grants cooldown.my.heavy` under it |
 | Left click, then the heavy key inside the swing's `next` window, within 3 s of the last heavy | The swing plays out and nothing follows: its way to `Heavy` is passed over, and the heavy key, being one of the swing's own keys, does not fall through to the **Entry**. A second way from the swing on the heavy key, to another move, would be taken instead |
-| `es:stagger` or `es:knockback` lands during `Heavy` | Refused: the body holds `state.super_armor` while the move plays, and `Heavy` goes on. Once `Heavy` has ended, `es:stagger` lands again. A stun still lands, and cuts the combo |
+| `es:stagger`, `es:stun`, `es:knockback` or any other built-in control comes during `Heavy` | Refused: the body holds `state.super_armor` while the move plays, and `Heavy` goes on. A zombie's blow hurts but does not push. Once `Heavy` has ended, they land again. Super armour refuses a control as it comes and takes none off: a stun that landed before still holds |
 
 | Super armour through a move | Held | Seen by |
 | --- | --- | --- |
@@ -207,9 +215,9 @@ To have a press during the commit come out at the recovery instead of being lost
 
 | Symptom | Cause |
 | --- | --- |
-| The ability's **Cost** is never taken | Its graph has no **Commit Ability** |
-| No string starts at all after adding **Commit Ability** | **End Ability** on the **True** path, or a montage played from **Event Activate Ability** |
-| Stamina goes to 0 mid-string and the swings go on | A cost in **Start Effects**: never checked |
+| No string starts at all | **End Ability**, or a montage played, in **Event Activate Ability**; or the body cannot pay the ability's **Cost** or the first move's |
+| The string stops early when stamina runs low | A move's **Cost** the body cannot pay: the way to it is passed over |
+| Stamina goes to 0 mid-string and the swings go on | A cost in **Start Effects**: never checked. Move it to the move's **Cost** |
 | A move's cooldown never stops it | **Cooldown Seconds** without **Cooldown Tags**: the yellow **Cooldown Check** line says so |
 | The heavy does not come, and a light swing plays instead | `Heavy` is cooling down, and a later way on the same key was taken |
 | Two moves wait for each other | They share a cooldown tag |

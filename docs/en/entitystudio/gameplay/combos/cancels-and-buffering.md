@@ -25,7 +25,7 @@ Two settings, on two sides, make a dodge cut a swing:
 | --- | --- |
 | No **Interruptible Window** | Starts whenever it is pressed, and cuts the move |
 | Some | Starts only while the playhead is inside a window whose **Interruptible By** lists one of its **Asset Tags**. Outside, it is refused, or waits if it buffers |
-| A window with an empty **Interruptible By** | Is refused throughout that window, and outside the others: nothing may cut the move there |
+| A window with an empty **Interruptible By** | Is refused throughout that window, and outside the others: nothing may cut the move there. Its bar on the timeline reads `Nobody` |
 | Windows none of which list hit reactions | Every hit-reaction ability that would cancel it is refused: the move takes every blow without flinching |
 
 | Rule | |
@@ -149,7 +149,7 @@ The reverse is not guarded by the swing's windows: a left click during `dash` st
 
 | What | What happens to the combo |
 | --- | --- |
-| `es:stun`, `es:stagger`, `es:knockdown`, `es:knockup` | Cancel the running abilities tagged `ability.attack` (so `my_combo`) and block new ones while they last. Not held back by **Interruptible Window**s. See [Crowd Control](../built-ins/recommended-usage.md#crowd-control) |
+| `es:stun`, `es:stagger`, `es:knockdown`, `es:knockup` | Cancel the running abilities tagged `ability.attack` (so `my_combo`) and block new ones while they last. Not held back by **Interruptible Window**s. A body holding `state.super_armor` (a move's **Owned Tags**, say) refuses every one of them, and the move plays on. See [Crowd Control](../built-ins/recommended-usage.md#crowd-control) |
 | An ability whose **Cancel Abilities With Tag** matches `ability.attack` | Gated by the playing move's **Interruptible Window**s, as the dodge is |
 | **Input Lock Window** with **Move Ends It After** | The first request to move after the window ends `my_combo`: walking out of a recovery |
 | Another montage played on the body (by another ability, a script) | The combo is over at once, as the move's montage is cut |

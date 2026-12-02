@@ -9,7 +9,7 @@ A **combo** is a string of moves, one press after another: three swings on the l
 | Part | On the canvas | What it is |
 | --- | --- | --- |
 | **Combo Graph** | The whole tab | An asset: Resources → **Gameplay Abilities** → **Combo Graph**. Usually one per character's move set, so a way from one string into another is one more arrow |
-| Move | A box | One montage to play, with its own name, cooldown, tags and effects. The montage is played whole, from its start |
+| Move | A box | One montage to play, with its own name, cost, cooldown, tags and effects. The montage is played whole, from its start |
 | Way on | A round marker on an arrow between two boxes | "This input, in this window of the move it leaves, goes on to that move". A box may have many; they are tried in **Order** |
 | **Entry** | The pill | Where a string starts. Its ways say what a press starts while nothing is playing |
 | **Combo Window** | A purple window on the move's montage | A named span of the montage. A way on that names it is taken only by a press inside it |
@@ -43,7 +43,8 @@ flowchart LR
 | --- | --- |
 | The first press | Starts the ability, as any press of a grant's input does. The ability's own gates (cooldown, cost, **Activation Required Tags**, blocks) are checked here, once for the whole string |
 | The ability's own graph | Runs first, from **Event Activate Ability**; then the combo starts at the move the **Entry**'s way names. A combo ability usually leaves **Event Activate Ability** wired to nothing: a montage played there is cut by the first move, and an **End Ability** there ends it before any move plays |
-| Every later press | Goes to the running combo, not to a new start. Only the graph judges it: the way's window, its **Required Tags** / **Blocked Tags**, and the next move's cooldown |
+| The first move | Commits the ability as it starts: the ability's own cost is paid and its cooldown starts, once for the whole string. Its graph needs no **Commit Ability** |
+| Every later press | Goes to the running combo, not to a new start. Only the graph judges it: the way's window, its **Required Tags** / **Blocked Tags**, and the next move's cooldown and **Cost** |
 | Between moves | The ability does not end: the next montage simply takes over, under the same ability |
 | The end | The last move plays out with nothing queued, and the ability ends. Or something cuts it: another montage over it, a dodge that cancels it, a stun |
 | Per-move work | The ability's graph hears four entries: **Event On Combo Move Starting**, **Event On Combo Move Started**, **Event On Combo Move Notify** (a **Montage Notify** of the playing move, where damage goes), **Event On Combo Move Ended** |
@@ -51,7 +52,7 @@ flowchart LR
 The grant that starts the ability lists, in its **Input Tags**, every input tag the graph's ways use: `input.attack`, and `input.attack.heavy` once a heavy finisher joins. A combo hears presses only of the tags its grant lists. See [Granting and Activation](../abilities/granting-and-activation.md#input-tags).
 
 ::: warning `/es ability activate` does not start a combo
-The command starts the ability with no press, so the combo has no **Entry** way to take: it does nothing, and the log says `the combo ability '…' was started with no press and no move`. Press the key, or start it at a named move with **Try Activate Combo At** from a script.
+The command would start the ability with no press, so the combo would have no **Entry** way to take. It refuses a combo ability instead, saying it `is a combo ability and was not started`: `a combo ability starts from a press — use its key, or Try Activate Combo At`. Press the key, or start it at a named move with **Try Activate Combo At** from a script.
 :::
 
 Dodges, blocks and hit reactions stay abilities of their own. They cut a combo the way any ability cuts another: their **Cancel Abilities With Tag** names the combo ability's **Asset Tags**, and the montage's **Interruptible Window**s say when they may. See [Cancels and Buffering](./cancels-and-buffering.md).
@@ -99,7 +100,7 @@ flowchart TD
 
 | Case | What happens |
 | --- | --- |
-| Nothing playing | The **Entry**'s ways for that input, in **Order**: the first whose tags are met and whose move is not cooling down starts its move. None: nothing starts |
+| Nothing playing | The **Entry**'s ways for that input, in **Order**: the first whose tags are met and whose move is not cooling down, and whose **Cost** the body can pay, starts its move. None: nothing starts |
 | A way of the playing move takes the input, and its **Window** is open | Before the move's cancel point, it waits there and the next move starts at the cancel point. At or after it, at once. A way with **Immediate** on goes at once wherever the playhead is |
 | One of the move's own keys (a key its own ways take, or the key the **Entry** starts it with), but no way can take it now | Nothing, until every window of those ways has closed and the cancel point has passed. After that, the move's **After Its Windows**: **Nothing**, **Back to Entry**, or **Itself (Loop)** |
 | Another key | The **Entry**'s way for that key, starting at the playing move's cancel point: a heavy press during a light swing waits for the swing, then follows. Not out of a move marked **Finisher** |
@@ -140,8 +141,7 @@ Details, the log lines and the debugger: [Multiplayer and Debugging](./multiplay
 
 | It does not | Instead |
 | --- | --- |
-| Check a cost per move | A cost put in a move's **Start Effects** is paid as the move starts, whether the body can afford it or not. See [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) |
-| Test attributes on a way | A way tests tags only (**Required Tags**, **Blocked Tags**). Give a tag for what you need to test |
+| Test attributes on a way | A way tests tags only (**Required Tags**, **Blocked Tags**), beside the next move's cooldown and **Cost**. Give a tag for what you need to test |
 | Start a move at a montage section | A move is a whole montage, played from its start. Make one montage per move |
 | Show which move is playing on the canvas | Read the ability's task line in **F3 + E** or `/es debugger` |
 | Preview a string | The editor has no play button: try it in the game |
@@ -168,7 +168,7 @@ Details, the log lines and the debugger: [Multiplayer and Debugging](./multiplay
 | [How the Next Move Is Chosen](./choosing-the-next-move.md) | Press, **Release** and **Held**, windows, the cancel point, queuing, **Immediate**, **Order**, **After Its Windows**, **Finisher**, other keys; timelines |
 | [Finishers, Holds and Charges](./finishers-and-charges.md) | A heavy finisher on its own key, on a hold, and as a charge you let go of |
 | [Montages for Combos](./montages-for-combos.md) | What each move's montage needs, and the other windows inside a combo |
-| [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) | Per-move cooldowns, **Start Effects**, the tags a move holds and cancels; the ability's own cost and cooldown |
+| [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) | Per-move cooldowns and costs, **Start Effects**, the tags a move holds and cancels; the ability's own cost and cooldown |
 | [Cancels and Buffering](./cancels-and-buffering.md) | A dodge that cuts the string, a press held until the recovery, crowd control |
 | [Multiplayer and Debugging](./multiplayer-and-debugging.md) | Prediction and the server's judgement, combos run by the server, the debugger, the log, symptoms |
 | [Combos in Java](../java/combos.md) | Building and registering graphs in code, the ability hooks |

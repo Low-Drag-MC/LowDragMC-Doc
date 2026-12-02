@@ -18,7 +18,7 @@ The timelines use `my_light` from [Your First Combo](./first-combo.md), and `Hea
 | The move playing | None while the combo has not started, or has ended |
 | Where its montage is | In montage seconds, from the move's start. A **Play Rate** of 0.8 makes a 0.2 s cancel point come 0.25 s into the move; the rules still say 0.2 |
 | The montage's windows | Its own **Combo Window**s and **Combo Cancel Point**s, read off the montage's **Notifies** row. Not a clip's |
-| The body | The tags it holds now, for **Required Tags** and **Blocked Tags**, and the moves it is cooling down from |
+| The body | The tags it holds now, for **Required Tags** and **Blocked Tags**, the moves it is cooling down from, and whether it can pay each move's **Cost** |
 
 A player's press is judged on the player's own game, from its own playhead, and the next move plays at once; the server judges it again. See [Multiplayer and Debugging](./multiplayer-and-debugging.md).
 
@@ -54,16 +54,16 @@ flowchart TD
 | 3 | The key is one of the move's own keys, but rule 2 found nothing | Nothing, until the move's windows for that key are past. Then **After Its Windows** |
 | 4 | Any other key | The **Entry**'s way for it, at the playing move's cancel point. Not out of a **Finisher** |
 
-"May be taken" means the way's **Required Tags** and **Blocked Tags** hold, and the move it leads to is not cooling down.
+"May be taken" means the way's **Required Tags** and **Blocked Tags** hold against the body's own tags, the move it leads to is not cooling down, and the body can pay that move's **Cost**.
 
 ### 1. Nothing Playing: the Entry
 
-The first press starts the ability itself, so the ability's own checks come first: its cooldown, its cost, its **Activation Required Tags** and **Activation Blocked Tags**, other abilities blocking it. Then the **Entry**'s ways for the key are tried in **Order**.
+The first press starts the ability itself, so the ability's own checks come first: its cooldown, its cost, its **Activation Required Tags** and **Activation Blocked Tags**, other abilities blocking it. Then the **Entry**'s ways for the key are tried in **Order**. The ability's cost and cooldown are paid as the move a way leads to starts.
 
 | The **Entry** has | A press of `input.attack.heavy` |
 | --- | --- |
 | One way on it, to `Heavy`, which may be taken | `Heavy` starts |
-| One way on it, `Heavy` cooling down | Nothing starts: the ability does not even begin |
+| One way on it, `Heavy` cooling down, or its **Cost** more than the body has | Nothing starts: the ability does not even begin |
 | Two ways on it, Order 1 to `Heavy`, Order 2 to `Light1` | `Heavy` when it is ready, `Light1` while it cools down |
 | No way on it | Nothing |
 
@@ -90,14 +90,14 @@ A move's **own keys** are the keys its own **Press** ways take, and the key the 
 | Before that | The press does nothing. It is not kept for later |
 | Ways over **Whole Move** | Have no window to close: they do not hold "past" back |
 | A way whose **Required Tags** fail | Still counts as the move's own: inside its window, a press of its key does nothing, rather than starting the string over |
-| A way naming a window the montage lacks | Counts as a window that never closes: that key is never past, and **After Its Windows** never acts on it. The editor does not flag such a way |
+| A way naming a window the montage lacks | Counts as a window that never closes: that key is never past, and **After Its Windows** never acts on it. The way's **Window** row says so in red: `Not on the montage - never taken` |
 | Past | **After Its Windows** decides, and the next move starts at once (the cancel point has gone by) |
 
 | **After Its Windows** | A press of an own key, once past |
 | --- | --- |
 | **Nothing** (default) | Does nothing. The move plays out and the combo ends |
 | **Back to Entry** | The **Entry**'s way for the press: the string starts over. Not from a **Finisher** |
-| **Itself (Loop)** | The same move starts over, unless it is cooling down |
+| **Itself (Loop)** | The same move starts over, unless it is cooling down or the body cannot pay its **Cost** |
 
 In `my_light`, `next` runs to the end of each swing, so a click is never past `next` before the swing ends, and **After Its Windows** never acts. It matters for a window that closes early. Two windows of the same name on one montage: a press between them does nothing, and the move is past only after the second.
 
@@ -115,7 +115,7 @@ A key that is not one of the playing move's own keys starts another string: the 
 
 ### Only the First Press Counts
 
-Once a press is queued for the cancel point, nothing else reaches the combo until the next move starts: not a second click, not another key, not a release, not a hold. The first press of a queued combo wins.
+Once a press is queued for the cancel point, nothing else reaches the combo until the next move starts: not a second click, not another key, not a hold, not a release other than the queued key's own (kept for the queued move, see [Release](#release)). The first press of a queued combo wins.
 
 | | |
 | --- | --- |
@@ -164,7 +164,7 @@ A release goes to the playing move's own **Release** ways for that key, in **Ord
 | **Min Held** | Counted from the moment the key went down. Ways are tried in **Order**, so put the longest **Min Held** first: Order 1 at 0.5 s, Order 2 at 0 |
 | Nothing playing | The **Entry**'s **Release** ways for the key: the first that may be taken starts its move. A press of that key starts nothing, unless the **Entry** also has a **Press** way for it |
 | Nothing takes the release | Nothing happens; the move plays on. On a looping move this means it loops on: give a release a way with **Min Held** 0 as a catch-all |
-| While a press is queued | The release is not heard |
+| While a press is queued | A release of the key that queued it is kept, and told to the queued move as it starts, with how long the key was held, unless the key is down again by then: a charge queued behind a swing and let go early still goes to its short release. Any other release is not heard |
 
 ## Held
 
@@ -185,7 +185,7 @@ On the side that judges presses, every tick, while nothing is queued and the pla
 | An input tag, from an input action going down and up (or **Press Input Tag** / **Release Input Tag**) | Exactly: `input.attack.heavy` does not take a way on `input.attack` | **Press**, **Release**, **Held** | The tag in the grant's **Input Tags** |
 | A gameplay event sent to the body | By its tag or any tag above it: `event.my.slash.strong` takes a way on `event.my.slash`. The playing move's own ways are tried before the **Entry**'s | **Press** only | Nothing more: every **Press** way's input becomes an event trigger of the grant |
 
-The event triggers are set as the ability is granted. After adding a **Press** way on a new input, run `/es reload` so the grant picks it up. While the body holds `state.ability_input_blocked`, key presses and releases do not reach the combo. A key already down when the block began still counts for **Held** ways.
+The event triggers follow the graph as it was last saved: after adding a **Press** way on a new input and `/es reload`, an event of that tag starts the ability on a grant given before the change too. While the body holds `state.ability_input_blocked`, key presses and releases do not reach the combo, and **Held** ways wait: a key kept down through the block goes on only once the block has ended.
 
 ## Timelines
 
@@ -212,7 +212,7 @@ The event triggers are set as the ability is granted. After adding a **Press** w
 | 0.65 | `Light3` at 0.20 | | `Light1` starts. Without the click at 0.60, `Light3` would play out at 0.75 and the ability end |
 
 ::: tip Watching it slowly
-`/es ability globalscale` does not slow a combo's moves: it scales only montages played by **Play Montage And Wait**. To watch a string slowly, set each move's **Play Rate** low for a while; the rules still read montage seconds, so the timeline stays the same.
+`/es ability globalscale 0.25` plays every move of a combo at a quarter of its **Play Rate**, as it does the montages of **Play Montage And Wait**; `/es ability globalscale 1` puts it back. The rules still read montage seconds, so the timeline stays the same. Setting each move's **Play Rate** low for a while does the same for one graph.
 :::
 
 ### A Window That Closes Early

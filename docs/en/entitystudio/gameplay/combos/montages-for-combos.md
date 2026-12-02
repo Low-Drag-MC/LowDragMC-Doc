@@ -9,7 +9,7 @@ A combo graph says which move follows which; each move's montage says when. This
 | The montage needs | For | Without it |
 | --- | --- | --- |
 | A slot track on a slot the body's Animation Blueprint plays | Being seen | The move plays and its notifies fire, but nothing shows. See [When a Montage Does Not Show](../../animation/montages/slots-and-groups.md#when-a-montage-does-not-show) |
-| A [**Combo Window**](#combo-window) for every window its ways on name | When a press counts | A way that names a window the montage lacks is never taken, and the editor does not say so |
+| A [**Combo Window**](#combo-window) for every window its ways on name | When a press counts | A way that names a window the montage lacks is never taken: its **Window** row says so in red, `Not on the montage - never taken` |
 | A [**Combo Cancel Point**](#combo-cancel-point) | Where the next move starts | The next move waits until this one has played out |
 | A **Montage Notify** where the blow lands | Damage, through **Event On Combo Move Notify** | Nothing tells the ability when to hit. An attack window is the other way |
 | Short **Blend In** and **Blend Out** for a short clip | A fast swing that shows whole | A 0.3 s swing with the default 0.25 s blends barely shows |
@@ -22,7 +22,7 @@ Optional, as the move needs them: an **Interruptible Window** for dodges and blo
 | | |
 | --- | --- |
 | From where | Always from its start (0 s), whole. A move cannot start at a section |
-| Speed | The move's **Play Rate**. Every time on the montage (windows, the cancel point, notifies) is montage time: at **Play Rate** 0.8 a cancel point at 0.2 s comes 0.25 s after the move starts |
+| Speed | The move's **Play Rate**, times `/es ability globalscale` when that is set. Every time on the montage (windows, the cancel point, notifies) is montage time: at **Play Rate** 0.8 a cancel point at 0.2 s comes 0.25 s after the move starts |
 | What it stops | As **Play Montage And Wait** with **Stop All Montages** on: every montage of its group, the previous move's included, blends out over the new one's **Blend In**. See [Groups](../../animation/montages/slots-and-groups.md#groups) |
 | Root motion | As the move's **Root Motion Mix Mode** and **Turn During Root Motion** say, which are **Play Montage And Wait**'s pins of the same name. See [Root Motion](../../animation/montages/root-motion.md) |
 | Cut by another montage | A montage that stops this one (a dodge's montage in the same group, say) ends the combo at once, as the cut begins, not when the pose has faded |
@@ -55,11 +55,11 @@ A named span of the montage. A way on whose **Window** names it is taken only by
 
 | Rule | |
 | --- | --- |
-| On the montage's own row only | The combo reads windows from the montage's own **Notifies** row. A **Combo Window** is offered in a clip's notify menu too, but one inside a clip does nothing for a combo |
+| On the montage's own row only | The combo reads windows from the montage's own **Notifies** row. A clip's notify menu does not offer a **Combo Window**; one already inside a clip does nothing for a combo |
 | One name, several windows | A montage may open the same name twice; a press inside any of them counts |
 | Different names, different ways | `light` over the follow-through for the next light move, `heavy` later for a heavy one: each way names its own |
 | The way's list | A way's **Window** list shows **Whole Move** and every named window on the montage of the move the way leaves |
-| A window the montage lacks | A way keeps a name after the window is renamed or deleted, with no warning. It is never taken, and the move's own key never reaches **After Its Windows** (the window counts as never closing) |
+| A window the montage lacks | A way keeps a name after the window is renamed or deleted, and its **Window** row shows `Not on the montage - never taken` in red. It is never taken, and the move's own key never reaches **After Its Windows** (the window counts as never closing) |
 | A press before the window | Is lost, not saved for when it opens. Open the window early |
 | After every window has closed | Once the windows of a move's ways for a key have all closed and the cancel point has passed, a press of that key does what the move's **After Its Windows** says. See [How the Next Move Is Chosen](./choosing-the-next-move.md) |
 
@@ -143,7 +143,7 @@ Each of these works on a combo move as on any montage. What changes is what "the
 
 | Window | Settings (defaults) | Inside a combo |
 | --- | --- | --- |
-| **Interruptible Window** | **Interruptible By** (empty). Montage only, drawn in green | Says when other abilities may cut the move. Once the montage has one, an ability whose **Cancel Abilities With Tag** names the combo ability's asset tags is refused outside the windows that list it, or waits if it buffers. A montage with none is cut whenever something cancels it. Not asked: an ability that cancels nothing (its own montage still cuts the move if it plays one in the same group), and the built-in crowd control. See [Cancels and Buffering](./cancels-and-buffering.md) |
+| **Interruptible Window** | **Interruptible By** (empty: its bar reads `Nobody`). Montage only, drawn in green | Says when other abilities may cut the move. Once the montage has one, an ability whose **Cancel Abilities With Tag** names the combo ability's asset tags is refused outside the windows that list it, or waits if it buffers. A montage with none is cut whenever something cancels it. Not asked: an ability that cancels nothing (its own montage still cuts the move if it plays one in the same group), and the built-in crowd control. See [Cancels and Buffering](./cancels-and-buffering.md) |
 | **Input Lock Window** | **Locked** (**Move**, **Velocity**, **Jump**, **Crouch**), **Move Ends It After** (off), **Steered By** (**Anyone**) | Holds the body still during the blow. **Move Ends It After** ends the ability playing the montage: here, the whole string. See below, and every row in [Windows in a Montage](../../movement/input/input-in-scripts.md#windows-in-a-montage) |
 | **Turn Window** | **Turn** (**Locked**), **Rate** (360), **Warp Target**, **Steered By** (**Anyone**) | **Locked** keeps the facing through the blow; **Control Rotation** at the start of a move lets the mouse aim each swing. Under the montage's root motion an open Turn Window still turns the body; outside one, the move's own **Turn During Root Motion** decides. See [Turning](../../movement/character-movement/turning.md) |
 | Attack windows | (combat chapter) | Hit what the blade passes through, per move. The same in a combo as anywhere |
@@ -175,7 +175,7 @@ Each of these works on a combo move as on any montage. What changes is what "the
 
 | Symptom | Cause |
 | --- | --- |
-| A way is never taken | Its **Window** names a window the montage does not have: renamed, deleted, or put inside a clip instead of on the montage's own row |
+| A way is never taken | Its **Window** names a window the montage does not have: renamed, deleted (the row says so in red), or put inside a clip instead of on the montage's own row |
 | The next move waits for the end | No **Combo Cancel Point**, or the move's **Cancel Point** names a marker the montage lacks (red in the move's row) |
 | A press early in the swing does nothing | It came before the window opened. Presses are not kept for a window that has not opened yet |
 | The blow never lands on a move that is cut short | The **Montage Notify** is after the cancel point |

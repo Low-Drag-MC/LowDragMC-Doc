@@ -72,8 +72,8 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
    | Group | Row | Set to |
    | --- | --- | --- |
    | **Move** | **Finisher** | On |
-   | **Cooldown and Effects** | **Cooldown Seconds** | 3 |
-   | **Cooldown and Effects** | **Cooldown Tags** | `cooldown.my.heavy` |
+   | **Cost, Cooldown and Effects** | **Cooldown Seconds** | 3 |
+   | **Cost, Cooldown and Effects** | **Cooldown Tags** | `cooldown.my.heavy` |
 
 3. Draw four ways to `Heavy`, from the **Entry** pill and from each light move, and set them:
 
@@ -92,6 +92,7 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 | --- | --- |
 | **Finisher** | While `Heavy` plays, a left click starts nothing: the string is over until the throw ends. Without it, a click during the throw would start `Light1` at its cancel point |
 | **Cooldown Seconds** 3, **Cooldown Tags** | The built-in `es:cooldown` goes on the body as `Heavy` starts, holding `cooldown.my.heavy` for 3 s. While it is held, no way leads to `Heavy` |
+| **Cost** left empty | The group's first row: the heavy is free. Filled in, it is checked before a way to `Heavy` is taken and paid as `Heavy` starts, after its cooldown, see [Cooldowns, Costs and Tags](./cooldowns-costs-and-tags.md) |
 | Entry → Heavy | **R** with nothing playing starts the ability at `Heavy` |
 | A way from each light move, in `next` | **R** inside a swing's `next` goes on to `Heavy` at that swing's cancel point. **R** becomes one of each swing's own keys, so outside `next` it does nothing; see [Where the Heavy Key Works](#where-the-heavy-key-works) for the other choices |
 | Out of `Light3` too | `Light3` has no way on the left click, but it now has one on **R**: the string can end on the heavy after the third swing |
@@ -116,7 +117,7 @@ A combo hears only the keys its grant lists. Without this row **R** reaches noth
 
 | You do | What happens |
 | --- | --- |
-| **R**, nothing playing | `Heavy`: the arm comes over and at `Hit` the zombie takes the same blow as from a swing, 4. The ability ends as the throw plays out |
+| **R**, nothing playing | `Heavy`: the arm comes over and at `Hit` the zombie takes the same blow as from a swing, 5.904 through its 2 armour. The ability ends as the throw plays out |
 | **R** again within 3 s | Nothing. **F3 + E** lists `es:cooldown` under **Effects**, granting `cooldown.my.heavy` |
 | Click, then **R** inside the swing | `Light1`, then `Heavy` at `Light1`'s cancel point (at once if you pressed after it) |
 | Click, click, click, **R** | `Light1`, `Light2`, `Light3`, then `Heavy` |
@@ -223,8 +224,8 @@ The markers read `heavy released after 0.5s` and `heavy released`. The ways from
 | Hold **R** within 3 s of the last heavy, let go after a second | `Light1`: the way to `Heavy` is passed over while it cools down, and the next release way is taken |
 | Click, then **R** inside `next` | `Heavy` at the swing's cancel point, no charge: the light move's own way |
 
-::: warning Keep R off the Entry during a string
-Delete the light moves' ways to `Heavy`, and **R** during a swing starts another string: `Charge`, queued for the swing's cancel point. A quick **R** is let go of while the press is still queued, and a release is not heard while a press is queued. `Charge` then starts with **R** already up, and holds the arm until **R** is pressed and let go again.
+::: info R during a string, from the Entry
+Delete the light moves' ways to `Heavy`, and **R** during a swing starts another string: `Charge`, queued for the swing's cancel point. A quick **R** let go of while the press is still queued is kept for `Charge`: it starts at the cancel point and takes the release at once, held for as long as **R** was down. A tap gives `Light1`.
 :::
 
 To refuse the charge altogether while `Heavy` cools down, give the Entry → Charge way **Blocked Tags** `cooldown.my.heavy`: **R** then does nothing for those 3 s.
@@ -244,11 +245,11 @@ On a player's body the player's game decides the release, with the hold it measu
 | Symptom | Cause |
 | --- | --- |
 | **R** does nothing at all | `my_kit`'s grant does not list `input.attack.heavy`; the binding is not in `my_combat`, or you are in first person; the **Entry** has no way on **R** |
-| **R** during a swing does nothing | It came before `next`, or `Heavy` is cooling down, or another press was already queued |
+| **R** during a swing does nothing | It came before `next`, or `Heavy` is cooling down, or the body cannot pay `Heavy`'s **Cost**, or another press was already queued |
 | **R** works from nothing but never inside the string | The ways from the light moves name a window their montage does not have: such a way is never taken, and **R**, being the swing's own key, does not fall through to the **Entry** either |
 | Clicks during the heavy start the string again | **Finisher** is off on `Heavy` |
 | The heavy hurts as much as a swing | Expected: the same `Hit` chain runs for every move. **Branch** on **Move** for a stronger effect |
-| The held click never gives the heavy | `late` not saved on `swing`, or not named; the way's **Timing** is not **Held**; the binding has a **Pressed** trigger |
+| The held click never gives the heavy | `late` not saved on `swing`, or not named; the way's **Timing** is not **Held**; the binding has a **Pressed** trigger; the body held `state.ability_input_blocked` while `late` was open (blocked input holds back a hold as it does a press) |
 | The heavy comes on a normal click | The **Held** way's **Window** is **Whole Move**, or `late` opens too early |
-| The charge never ends | No release way with **Min Held** 0; or **R** was let go while the charge was still queued (see the warning) |
+| The charge never ends | No release way with **Min Held** 0 |
 | Every release gives `Light1` | The `Light1` way is first in **Order**, or `Heavy` is cooling down |
