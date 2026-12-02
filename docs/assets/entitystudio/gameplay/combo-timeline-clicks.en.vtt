@@ -3,20 +3,20 @@ WEBVTT
 00:00:00.100 --> 00:00:02.733
 Each move of my_light at Play Rate 0.25: the string at a quarter speed. F3 + E on.
 
-00:00:03.170 --> 00:00:06.170
+00:00:03.100 --> 00:00:06.100
 Light1 at 0.03 s, before next opens: the click is lost. Nothing waits on the task line.
 
-00:00:06.400 --> 00:00:09.900
-At 0.08 s, inside next: the click waits for the cancel point. The task line: Combo: Light1 @ 0.10 → Light2.
+00:00:06.450 --> 00:00:09.950
+At 0.08 s, inside next: the click waits for the cancel point. The task line: Combo: Light1 @ 0.13 → Light2.
 
-00:00:10.020 --> 00:00:12.520
+00:00:10.120 --> 00:00:12.620
 At 0.12 s, a second click while one waits: nothing changes.
 
-00:00:12.770 --> 00:00:15.270
+00:00:12.850 --> 00:00:15.350
 At 0.20 s, Light1's cancel point: Light2 starts.
 
-00:00:16.320 --> 00:00:19.320
+00:00:16.350 --> 00:00:19.350
 A click at 0.25 s of Light2, past its cancel point: Light3 starts at once.
 
-00:00:20.850 --> 00:00:23.850
+00:00:20.550 --> 00:00:23.550
 No more clicks: Light3 plays out, and my_combo is no longer running.

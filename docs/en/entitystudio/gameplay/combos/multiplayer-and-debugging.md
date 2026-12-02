@@ -101,7 +101,7 @@ A mob, a placed NPC, or a boss with a combo ability: nobody's game is in front o
 | `        Combo: Light3 @ 0.30 (played out)` | The move played out on the server; it keeps the combo up to 0.25 s for a late press from the player. In a single-player world the line shows for a tick or three |
 | `my_dodge  — what it would cancel is outside the windows that let it  [input.dodge]` | The dodge was refused by the swing's **Interruptible Window**s. With **Buffer When Outside a Window**, the line stays while the press waits |
 
-<figure><img src="/assets/entitystudio/gameplay/combo-debugger-task-line.webp" alt="The F3 + E card mid-string: under Effects, es:cooldown 0.65s left of 3s granting cooldown.my.heavy; under Abilities, my_combo running, run authority, and the task line Combo: Light2 @ 0.15 → Light3"><figcaption>Mid-string, a second after a heavy: the task line with a queued press, and the heavy's cooldown under Effects.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/combo-debugger-task-line.webp" alt="The F3 + E card mid-string: under Effects, es:cooldown 1.35s left of 3s granting cooldown.my.heavy; under Abilities, my_combo running with [input.attack] and [input.attack.heavy], the task line Combo: Light2 @ 0.15 → Light3 under it, and my_dodge [input.dodge]"><figcaption>Mid-string, soon after a heavy: the task line with a queued press, and the heavy's cooldown under Effects.</figcaption></figure>
 
 | Elsewhere | Shows |
 | --- | --- |

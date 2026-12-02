@@ -38,7 +38,7 @@ The dash on **V** stays as it is. [Costs and Cooldowns](./abilities/costs-and-co
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-component.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-component.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>The root selected, <b>Add Component</b>, <code>ability</code>, <b>Ability System</b>. Unfolded, <b>Attribute Sets</b> already holds <code>es:vitals</code>, <code>es:combat</code> and <code>es:vanilla</code>.</figcaption>
+<figcaption>The root selected, <b>Add Component</b>, <code>ability</code>, <b>Ability System</b>. Unfolded, nine rows: <b>Attribute Sets</b> already holds <b>Vitals</b>, <b>Combat</b> and <b>Vanilla Rules</b> (<code>es:vitals</code>, <code>es:combat</code> and <code>es:vanilla</code>).</figcaption>
 </figure>
 
 1. Open `my_character` and select the root object.

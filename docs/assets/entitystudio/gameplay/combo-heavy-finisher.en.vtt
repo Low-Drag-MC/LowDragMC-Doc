@@ -3,17 +3,17 @@ WEBVTT
 00:00:00.100 --> 00:00:02.833
 R alone: Heavy, the overhand throw.
 
-00:00:02.833 --> 00:00:06.367
-At Hit the zombie takes 4. Under Effects: es:cooldown, granting cooldown.my.heavy.
+00:00:02.833 --> 00:00:05.967
+At Hit the zombie takes 5.904, and 0.94 to the poison. Under Effects: es:cooldown, granting cooldown.my.heavy.
 
-00:00:06.367 --> 00:00:09.700
+00:00:05.967 --> 00:00:09.100
 R again at once: nothing. Heavy cools down for 3 s.
 
-00:00:10.133 --> 00:00:12.933
+00:00:09.533 --> 00:00:12.333
 Three seconds later: click, click, R.
 
-00:00:12.933 --> 00:00:16.400
+00:00:12.333 --> 00:00:15.800
 Right, left, the throw. Clicks during the throw do nothing: Heavy is a Finisher.
 
-00:00:16.400 --> 00:00:19.133
+00:00:15.800 --> 00:00:18.533
 Once it has ended, a click starts Light1.

@@ -34,7 +34,7 @@ The standard tags have no folder: browse them in the tag picker that opens from 
 
 Double-click a built-in effect or attribute set to open it read-only: its tab says **Read-only (built-in)**, and **Save** only tells you to use **Create Editable Copy**. A formula opens a box that describes it and lists the parameters it reads. Built-in effects and attribute sets show by name in their **registered** folder and in pickers (`es:stun` is **Stun**); an attribute picker lists each built-in attribute by name beside its id and says what it is for when you hover the row. These pages are the full reference.
 
-<figure><img src="/assets/entitystudio/gameplay/registered-folder.webp" alt="Above: the Gameplay Effect page of the Resources panel on its registered folder, the 29 built-in effects as tiles, the right-click menu on es:poison with Copy highlighted. Below: the Copy Resource To dialog, Copy to global, Name es_poison_copy, Confirm and Cancel"><figcaption>Above, the <b>registered</b> folder of <b>Gameplay Effect</b>, right-clicked on <code>es:poison</code>. Below, the dialog <b>Copy</b> opens, set to make <code>es_poison_copy</code> in <b>global</b>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/registered-folder.webp" alt="Above: the Gameplay Effect page of the Resources panel on its registered folder, the 29 built-in effects as tiles labelled with their names (Burning, Cleanse, Cooldown … Stun), the right-click menu on the Poison tile (es:poison) with Copy highlighted. Below: the Copy Resource To dialog, Copy to global, Name es_poison_copy, Confirm and Cancel"><figcaption>Above, the <b>registered</b> folder of <b>Gameplay Effect</b>, right-clicked on <code>es:poison</code>. Below, the dialog <b>Copy</b> opens, set to make <code>es_poison_copy</code> in <b>global</b>.</figcaption></figure>
 
 ## Starting From a Built-in
 
@@ -113,7 +113,7 @@ A built-in effect on yourself, straight from the chat. Wear `my_character`, with
 
    | Section | Reads |
    | --- | --- |
-   | **Effects** | `es:stun  0.30s left of 1s`, then `grants state.cc.stunned, state.movement_stopped` |
+   | **Effects** | `es:stun  0.25s left of 1s` (counting down), then `grants state.cc.stunned, state.movement_stopped` |
    | **Abilities** | `my_combo  — blocked by an effect  [input.attack]`, and the same for every other ability tagged with one of the five tags below (`my_dodge`) |
    | **Tags** | `state.cc.stunned` and `state.movement_stopped` |
    | **Blocked ability tags** | `ability.attack (except ability.behavior.usable_while_cc)  by an effect`, and the same for `ability.block`, `ability.dodge`, `ability.parry`, `ability.skill` |

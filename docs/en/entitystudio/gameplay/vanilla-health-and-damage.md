@@ -2,7 +2,7 @@
 
 What changes for a body once it has an **Ability System**: the one route every hit takes, whoever deals it, how health, healing and death work, and the eleven `es:vanilla_*` dials that say how much of Minecraft's own rules still apply to it. The standard names for all of this, and which to use for what, are in [The Standard for Health and Damage](#the-standard-for-health-and-damage). The example on this page takes the fall damage off `my_character`.
 
-<figure><img src="/assets/entitystudio/gameplay/ability-system-rows.webp" alt="The Inspector on my_character's root, the Ability System unfolded with eight rows numbered: Attribute Sets holding es:vitals, es:combat and es:vanilla, Attribute Level 1, Abilities with my_attack's Grant row on input.attack, Ability Sets, Incoming Damage Effect, Incoming Healing Effect, Clear On Death, Replication Mode Full"><figcaption>The <b>Ability System</b> on <code>my_character</code>'s root, as Your First Ability leaves it, rows numbered. The <b>Poise Break Effect</b> row, between <b>Incoming Healing Effect</b> and <b>Clear On Death</b>, is not in this picture.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/ability-system-rows.webp" alt="The Inspector on my_character's root, the Ability System unfolded with nine rows numbered: Attribute Sets holding Vitals, Combat and Vanilla Rules, Attribute Level 1, Abilities with my_attack's Grant row on input.attack, Ability Sets, Incoming Damage Effect, Incoming Healing Effect, Poise Break Effect Poise Broken, Clear On Death, Replication Mode Full"><figcaption>The <b>Ability System</b> on <code>my_character</code>'s root, as Your First Ability leaves it, rows numbered.</figcaption></figure>
 
 | # | Row | Read more |
 | --- | --- | --- |
@@ -10,9 +10,10 @@ What changes for a body once it has an **Ability System**: the one route every h
 | 2 | **Attribute Level** | [Giving Sets to a Body](./attributes.md#giving-sets-to-a-body) |
 | 3 | **Abilities** | [The Ability System's Rows](./abilities/granting-and-activation.md#the-ability-system-s-rows) |
 | 4 | **Ability Sets** | [Ability Sets](./abilities/granting-and-activation.md#ability-sets) |
-| 5, 6, 7 | **Incoming Damage Effect**, **Incoming Healing Effect**, **Clear On Death** | [The Three Rows](#the-three-rows), below |
-| | **Poise Break Effect** (default `es:poise_broken`) | [Poise](./built-ins/recommended-usage.md#poise) |
-| 8 | **Replication Mode** | [Replication Mode](./effects/applying.md#replication-mode) |
+| 5, 6 | **Incoming Damage Effect**, **Incoming Healing Effect** | [The Three Rows](#the-three-rows), below |
+| 7 | **Poise Break Effect** (default `es:poise_broken`, shown as **Poise Broken**) | [Poise](./built-ins/recommended-usage.md#poise) |
+| 8 | **Clear On Death** | [The Three Rows](#the-three-rows), below |
+| 9 | **Replication Mode** | [Replication Mode](./effects/applying.md#replication-mode) |
 
 ## Which Bodies Can Be Hurt
 

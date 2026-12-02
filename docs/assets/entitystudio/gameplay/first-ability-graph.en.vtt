@@ -1,31 +1,31 @@
 WEBVTT
 
-00:00:00.033 --> 00:00:20.700
+00:00:00.033 --> 00:00:20.733
 Resources, Gameplay Abilities, Gameplay Ability: in global, Add a New Resource, rename it my_attack, and double-click it.
 
-00:00:20.700 --> 00:00:26.200
+00:00:20.733 --> 00:00:26.233
 The graph on the left holds Event Activate Ability; Details is on the right. Tags, Asset Tags, +, then click new.tag.
 
-00:00:26.200 --> 00:00:32.233
+00:00:26.233 --> 00:00:32.267
 Search attack, and double-click ability.attack.
 
-00:00:32.233 --> 00:00:40.833
+00:00:32.267 --> 00:00:40.867
 Right-click the canvas, Add Node: Play Montage And Wait, in Ability Tasks. Wire Event Activate Ability into it.
 
-00:00:40.833 --> 00:00:49.200
+00:00:40.867 --> 00:00:49.233
 Montage To Play: swing.
 
-00:00:49.200 --> 00:00:54.033
+00:00:49.233 --> 00:00:54.067
 The trace: Get Host Entity into Entity Info (Eye Position, Look Direction), Vector Scale by 3, Vector Add, Line Trace By Channel, and Ability Target Data From Hit Result. Sped up.
 
-00:00:54.033 --> 00:01:05.667
-Add Node: apply gameplay effect to target. Two nodes have the name: take the one in the Ability folder, which takes Target Data.
+00:00:54.067 --> 00:01:05.700
+Add Node: apply gameplay effect to target, the one in the Ability folder: it takes Target Data.
 
-00:01:05.667 --> 00:01:18.800
-Gameplay Effect Class: my_damage. Wire the trace into it, and the target data.
+00:01:05.700 --> 00:01:18.767
+Effect: my_damage. Wire the trace into it, and the target data.
 
-00:01:18.800 --> 00:01:31.200
+00:01:18.767 --> 00:01:31.167
 Add Node: End Ability, and wire On Completed into it. On Interrupted and On Cancelled get one each.
 
-00:01:31.200 --> 00:01:36.033
+00:01:31.167 --> 00:01:36.000
 Save.

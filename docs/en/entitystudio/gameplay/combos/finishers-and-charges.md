@@ -86,7 +86,7 @@ Open `my_tags`, **Tags** → **+**: **Tag** `cooldown.my.heavy`, **Comment** `He
 
 4. **Save**.
 
-<figure><img src="/assets/entitystudio/gameplay/combo-heavy-graph.webp" alt="my_light with Heavy: Light1, Light2 and Light3 in a row joined by ways marked attack and attack [next]; Heavy below them, reached by a way marked heavy from the Entry and one marked heavy [next] from each light move; Heavy selected, its Details with Name Heavy, Montage heavy, Cancel Point Earliest (1.00 s on the montage), Finisher ticked, Cooldown Seconds 3 and Cooldown Tags cooldown.my.heavy"><figcaption><code>my_light</code> after step 4, <code>Heavy</code> selected: <b>Finisher</b> on, <b>Cooldown Seconds</b> 3, <b>Cooldown Tags</b> <code>cooldown.my.heavy</code>, and its cancel point read off <code>heavy</code> at 1.00 s.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/combo-heavy-graph.webp" alt="my_light with Heavy: Light1, Light2 and Light3 in a row joined by ways marked attack and attack [next]; Heavy below them, reached by a way marked heavy from the Entry and one marked heavy [next] from each light move; Heavy selected, its Details with Name Heavy, Montage heavy, Cancel Point Earliest (1.00 s on the montage), After Its Windows Nothing, Finisher ticked; under Cost, Cooldown and Effects an empty Cost, Cooldown Seconds 3 and Cooldown Tags cooldown.my.heavy"><figcaption><code>my_light</code> after step 4, <code>Heavy</code> selected: <b>Finisher</b> on, <b>Cooldown Seconds</b> 3, <b>Cooldown Tags</b> <code>cooldown.my.heavy</code>, and its cancel point read off <code>heavy</code> at 1.00 s.</figcaption></figure>
 
 | Why | |
 | --- | --- |

@@ -172,7 +172,7 @@ Each payment also pauses the regeneration for a second (`es:stamina_regen_pause`
 <track kind="captions" src="/assets/entitystudio/gameplay/combo-stamina.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/combo-stamina.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Three strings back to back: 30 to 26, 22, 18; then 14, 10, 6. Recorded before a move had a <b>Cost</b> of its own, with <code>Light2</code> and <code>Light3</code> paying through <b>Start Effects</b>: the third string goes on to 2 and 0 here, where with <b>Cost</b> it stops at 2 after <code>Light1</code>. A second after the last payment the stamina climbs back.</figcaption>
+<figcaption>Three strings back to back: 30 to 26, 22, 18; then 14, 10, 6; the third goes from 6 to 2 on <code>Light1</code>, and the click for <code>Light2</code> does nothing. At 2 the card reads <code>my_combo  — cannot afford the cost</code>. A second after the last payment the stamina climbs back.</figcaption>
 </figure>
 
 ## Example 3: The Heavy's Cooldown and Super Armour
@@ -183,7 +183,7 @@ The heavy finisher `Heavy` from [Finishers, Holds and Charges](./finishers-and-c
 2. **Tags** → **Owned Tags** → **+** → `state.super_armor`.
 3. **Save**.
 
-<figure><img src="/assets/entitystudio/gameplay/combo-move-heavy-rows.webp" alt="Heavy selected in my_light, its Details with the Move group folded: Cooldown and Effects with Cooldown Seconds 3, Cooldown Tags cooldown.my.heavy, no yellow Cooldown Check line, Custom Cooldown Effect folded and an empty Start Effects list; Tags with an empty Cancel Abilities with Tag list, Owned Tags state.super_armor and an empty Committed Tags list"><figcaption><code>Heavy</code> after this example: three seconds of cooldown holding <code>cooldown.my.heavy</code>, so no <b>Cooldown Check</b> warning, and <code>state.super_armor</code> held while it plays.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/combo-move-heavy-rows.webp" alt="Heavy selected in my_light, its Details with the Move group folded: Cost, Cooldown and Effects with an empty Cost, Cooldown Seconds 3, Cooldown Tags cooldown.my.heavy, no yellow Cooldown Check line, Custom Cooldown Effect folded and an empty Start Effects list; Tags with an empty Cancel Abilities with Tag list, Owned Tags state.super_armor and an empty Committed Tags list"><figcaption><code>Heavy</code> after this example: three seconds of cooldown holding <code>cooldown.my.heavy</code>, so no <b>Cooldown Check</b> warning, and <code>state.super_armor</code> held while it plays.</figcaption></figure>
 
 | In the game | What happens |
 | --- | --- |

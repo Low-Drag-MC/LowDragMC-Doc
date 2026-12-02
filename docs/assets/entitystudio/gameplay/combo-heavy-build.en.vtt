@@ -1,19 +1,19 @@
 WEBVTT
 
-00:00:00.033 --> 00:00:10.667
+00:00:00.033 --> 00:00:10.900
 my_light: drag heavy from Animation, Montage onto the canvas, and rename the move Heavy.
 
-00:00:10.667 --> 00:00:23.867
+00:00:10.900 --> 00:00:23.967
 Finisher on. Cooldown Seconds 3, and + on Cooldown Tags for cooldown.my.heavy.
 
-00:00:23.867 --> 00:00:32.500
+00:00:23.967 --> 00:00:32.633
 A way from the Entry pill to Heavy: Input input.attack.heavy.
 
-00:00:32.500 --> 00:00:44.600
+00:00:32.633 --> 00:00:44.667
 Then one from Light1: Input input.attack.heavy, Window next.
 
-00:00:44.600 --> 00:00:53.300
+00:00:44.667 --> 00:00:53.400
 The same from Light2 and Light3 (sped up).
 
-00:00:53.300 --> 00:00:58.000
+00:00:53.400 --> 00:00:58.000
 Save. The markers read heavy from the Entry, and heavy [next] from each swing.

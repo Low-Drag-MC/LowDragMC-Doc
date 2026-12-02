@@ -34,7 +34,7 @@ While a lasting effect is on, the body holds its cue tags. **Is Gameplay Cue Act
 
 ## The Gameplay Cue Asset
 
-<figure><img src="/assets/entitystudio/gameplay/cue-editor.webp" alt="my_hit_cue open in its tab, Saved: Gameplay Cue Tag cue.hit, Style Burst, Is Override on; Burst Effects open with one Particles row, FX photon:ares_wither_queen/hit, and one Sounds row, Sound minecraft:entity.player.attack.strong with its Preview Play button; Application Effects, Looping Effects, Recurring Effects and Removal Effects folded"><figcaption><code>my_hit_cue</code> from the example below: <b>Burst</b>, one FX and one sound in <b>Burst Effects</b>. The picture still shows the four <b>Looping</b> groups folded below; the editor now hides them for a <b>Burst</b> cue.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/cue-editor.webp" alt="my_hit_cue open in its tab, Saved: Gameplay Cue Tag cue.hit, Style Burst, Is Override on; Burst Effects open with one Particles row, FX photon:ares_wither_queen/hit, and one Sounds row, Sound minecraft:entity.player.attack.strong with its Preview Play button; no other group, as a Burst cue has none"><figcaption><code>my_hit_cue</code> from the example below: <b>Burst</b>, one FX and one sound in <b>Burst Effects</b>.</figcaption></figure>
 
 Make one in the **Resources** panel: **Gameplay Abilities** → **Gameplay Cues**, your folder, right-click empty space → **Add a New Resource**, and **Rename** it. It is saved as `<name>.es_gameplay_cue.nbt`. Double-click it to open it in a tab of its own, with **Save** and the **Saved** / **Unsaved changes** line, as an effect has. Edits are lost if the tab is closed without saving. A saved cue plays at once in a running game, without a restart.
 

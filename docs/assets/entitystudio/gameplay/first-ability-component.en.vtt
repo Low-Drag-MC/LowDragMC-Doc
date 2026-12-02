@@ -7,4 +7,4 @@ Open my_character and select the root object.
 Add Component: type ability, and double-click Ability System.
 
 00:00:13.933 --> 00:00:23.400
-Unfold it: eight rows. Attribute Sets starts with three sets: es:vitals, es:combat and es:vanilla.
+Unfold it: nine rows. Attribute Sets starts with three sets: Vitals, Combat and Vanilla Rules (es:vitals, es:combat, es:vanilla).

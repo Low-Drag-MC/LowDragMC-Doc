@@ -10,7 +10,7 @@ The left half of the ability editor is the ability's graph: what it does once it
 | Variables | Belong to the run. **Instanced Per Execution**: fresh for every start. **Instanced Per Actor**: kept from one start to the next. Never sent anywhere: the player's run and the server's run each have their own |
 | The body | **Get Host Entity** and an unwired **Object** or **Target** pin mean the body whose **Ability System** runs the ability |
 
-<figure><img src="/assets/entitystudio/gameplay/ability-node-menu.webp" alt="Add Node opened on my_attack's graph (right-click on empty canvas, Add Node), Nodes unfolded to its folders, nine folders highlighted: Ability, Effects, Tags, Gameplay Cues, Abilities, Target Data, Ability Async, Ability Tasks and Targeting"><figcaption><b>Add Node</b> on <code>my_attack</code>'s graph, <b>Nodes</b> unfolded: nine of the folders in the table below are highlighted among the rest. The <b>Attributes</b> folder came later and is not in the picture.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/ability-node-menu.webp" alt="Add Node opened on my_attack's graph (right-click on empty canvas, Add Node), Nodes unfolded to its folders, ten folders highlighted: Ability, Effects, Tags, Gameplay Cues, Attributes, Abilities, Target Data, Ability Async, Ability Tasks and Targeting"><figcaption><b>Add Node</b> on <code>my_attack</code>'s graph, <b>Nodes</b> unfolded: the ten folders in the table below are highlighted among the rest.</figcaption></figure>
 
 | Node menu folder | Holds | More in |
 | --- | --- | --- |

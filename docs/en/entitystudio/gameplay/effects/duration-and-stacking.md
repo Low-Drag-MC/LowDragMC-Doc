@@ -178,7 +178,7 @@ The zombie shows no poison cloud or other cue: a body without an Ability System 
 <track kind="captions" src="/assets/entitystudio/gameplay/poison.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/poison.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Two zombies with no AI and health bars. One slash on the left one: 6 and a bite of 1 together (13), then a bite a second down to 9. Three quick slashes on the 60-health one: 6 and 1, 6 and 2, 6 and 3, then 3 a second, down to 24. Recorded before armour reduced an effect's damage: today the zombies' 2 armour makes the slash 5.904 and the bites 0.94, 1.92 and 2.94, so the left one ends at 9.396 and the right one at 24.728.</figcaption>
+<figcaption>Two zombies with no AI and health bars. One slash on the left one: 5.904 and a bite of 0.94 together (13.2 on its bar), then a bite a second down to 9.4 (9.396). Three quick slashes on the 60-health one: 5.904 each, with bites of 0.94, 1.92 and 2.94, then 2.94 a second, down to 24.7 (24.728).</figcaption>
 </figure>
 
 ## Pitfalls

@@ -100,7 +100,7 @@ A **Calculation** asset is a formula drawn as a graph.
 3. Draw the formula from **Event Calculate**. **Save** in the graph's header saves both panes; the tab title shows `*` while there is something to save.
 4. In an effect's **Executions** row, pick it as the **Calculation**.
 
-<figure><img src="/assets/entitystudio/gameplay/calculation-editor.webp" alt="A new Calculation asset, my_pierce, open in its tab: the Calculation Graph pane with Event Calculate (Next, Level, Stacks) on the left; the Details pane on the right with the Attributes group (Relevant Attributes To Capture, Requires Passed In Tags) and the Scoped Modifiers group (Invalid Scoped Modifier Attributes, Valid Transient Aggregator Identifiers)"><figcaption>A new <b>Calculation</b>, named <code>my_pierce</code> for the example below: <b>Event Calculate</b> already in the graph, and the two groups of <b>Details</b>. The rows in this picture carry their older names; the table below gives the names the editor shows now.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/calculation-editor.webp" alt="A new Calculation asset, my_pierce, open in its tab: the Calculation Graph pane with Event Calculate (Next, Level, Stacks) on the left; the Details pane on the right with the Attributes group (Attributes It Reads, Receives Execution Tags) and the Scoped Modifiers group (Not Adjustable By Effects, Temporary Names)"><figcaption>A new <b>Calculation</b>, named <code>my_pierce</code> for the example below: <b>Event Calculate</b> already in the graph, and the two groups of <b>Details</b>.</figcaption></figure>
 
 ### Event Calculate
 
