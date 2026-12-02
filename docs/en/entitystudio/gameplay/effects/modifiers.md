@@ -53,7 +53,7 @@ Every magnitude in an effect, not only a modifier's, takes one of these forms: t
 | **Magnitude From** | The number is | Rows |
 | --- | --- | --- |
 | **Scalable Float** (default) | A number, scaled by the effect's level when its curve has keys | **Magnitude**, **Level Curve** |
-| **Attribute Based** | Read off an attribute of the applier or of the receiver | **Coefficient**, **Capture Attribute**, **Capture From**, **Capture Value**, **Snapshot**, **Pre Add**, **Post Add**, **Attribute Curve** |
+| **Attribute Based** | Read off an attribute of the applier or of the receiver | **Coefficient**, **Coefficient Level Curve**, **Capture Attribute**, **Capture From**, **Capture Value**, **Snapshot**, **Pre Add**, **Pre Add Level Curve**, **Post Add**, **Post Add Level Curve**, **Attribute Curve** |
 | **Custom Calculation** | Worked out by code a mod registered in Java | **Custom Calculation** |
 | **Parameter** | Passed in by whoever applies the effect, under a `data.*` tag | **Parameter**, **Coefficient**, **Default When Unset**, **Default** |
 
@@ -80,20 +80,16 @@ number = Coefficient × (Pre Add + attribute) + Post Add
 | Row | Default | What it does |
 | --- | --- | --- |
 | **Coefficient** | 1 | What the attribute (plus **Pre Add**) is multiplied by |
-| **Level Curve** (the first one) | No keys | The coefficient's curve by level |
+| **Coefficient Level Curve** (folded) | No keys | The coefficient's curve by level |
 | **Capture Attribute** | Empty | Which attribute to read. Empty reads 0 |
 | **Capture From** | **Source** | **Source**: whoever applied the effect. **Target**: whoever has it. "Scales with the attacker's power" and "reduced by the victim's armour" are the same row pointed two ways |
 | **Capture Value** | **Magnitude** | **Magnitude**: the current value. **Base Value**: ignoring every buff. **Bonus Magnitude**: current minus base, the buffs alone |
 | **Snapshot** | Off | Off: a lasting effect reads the attribute again every tick while it is on and follows it. On: read once, the applier as it stood when the effect was made. A thrown spear snapshots its thrower; a poison that weakens when its caster is cured does not |
 | **Pre Add** | 0 | Added to the attribute before the coefficient |
-| **Level Curve** (the second one) | No keys | **Pre Add**'s curve by level |
+| **Pre Add Level Curve** (folded) | No keys | **Pre Add**'s curve by level |
 | **Post Add** | 0 | Added after the coefficient |
-| **Level Curve** (the third one) | No keys | **Post Add**'s curve by level |
+| **Post Add Level Curve** (folded) | No keys | **Post Add**'s curve by level |
 | **Attribute Curve** (folded) | No keys | Optional: the attribute's value is looked up in this curve and the answer used instead, before **Pre Add** and the coefficient. **Keys** are **Attribute Value** → **Reads As**: armour into a reduction with diminishing returns |
-
-::: warning Three groups called Level Curve
-The three **Level Curve** groups look the same. They belong, in order, to the row above each: **Coefficient**, **Pre Add**, **Post Add**.
-:::
 
 Example: a blow worth twice the attacker's attack power: **Attribute** `es:damage`, **Add (Base)**, **Attribute Based**, **Coefficient** 2, **Capture Attribute** `es:attack_power`, **Capture From** **Source**.
 
@@ -123,18 +119,18 @@ The folded **Only When** group on each row decides whether the line counts at al
 
 | Row | The line counts only while |
 | --- | --- |
-| **Source Has** | Whoever applied the effect holds every one of these tags. Asked of the applier's tags as they were when the effect was made, together with the tags the application itself carries (an ability's own **Asset Tags**, for an effect its ability applied) |
-| **Target Has** | Whoever has the effect holds every one of these tags. "This armour only helps while blocking" is this |
+| **Source Has** | Whoever applied the effect held every one of these tags as it applied it. Asked of the applier's tags as they were when the effect was made, together with the tags the application itself carries (an ability's own **Asset Tags**, for an effect its ability applied), and not asked again |
+| **Target Has** | Whoever has the effect holds every one of these tags, followed as they change: on a lasting effect the line starts counting the moment the last of them arrives and stops as soon as one goes. A periodic effect asks at each tick. "This armour only helps while blocking" is this |
 
 Both empty: always. Tags match by parent: **Target Has** `state.cc` counts while the body holds `state.cc.stunned`.
 
-::: warning Checked as the line goes on
-A lasting effect checks **Only When** when its modifiers go on: as it lands, as a new stack lands, as it wakes from dormancy. A tag the body gains or loses later does not switch the line on or off until one of those happens again (or, for an **Attribute Based** line with **Snapshot** off, until its next re-read). For a rule that follows the tags as they change, use a separate effect with a **Require Tags to Apply/Continue This Effect** component: see [Effect Components](./components.md#require-tags-to-apply-continue-this-effect).
+::: tip Only When or a whole effect that sleeps
+**Target Has** switches one line. To switch everything an effect holds (its tags, blocks and granted abilities too) as the tags change, use a **Require Tags to Apply/Continue This Effect** component: see [Effect Components](./components.md#require-tags-to-apply-continue-this-effect).
 :::
 
 ## Parameters
 
-A parameter is a number an effect reads under a `data.*` tag and the applier fills in. The effect editor's first group, **Parameters It Reads**, lists every one the effect expects, gathered from its modifiers, its durations, its formulas and the effects it hands its numbers on to. `my_damage` with the Damage Formula ([Calculations](./calculations.md#example-armour-counts)) reads:
+A parameter is a number an effect reads under a `data.*` tag and the applier fills in. The effect editor's first group, **Parameters It Reads**, lists every one the effect expects, gathered from its modifiers, its durations, its formulas and the effects it hands its numbers on to. `my_damage` with the Damage Formula ([Calculations](./calculations.md#example-the-attack-decides-the-damage)) reads:
 
 | Line | Reads |
 | --- | --- |
@@ -180,7 +176,7 @@ The name belongs to the effect that reads it: whoever applies the effect fills i
 | An ability's or combo move's cooldown | **Cooldown Seconds**, handed to the cooldown effect as `data.duration` | [Costs and Cooldowns](../abilities/costs-and-cooldowns.md#cooldowns), [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
 | An ability set's always-on effects | **Effects** rows of an **Ability Set** | [Granting and Activation](../abilities/granting-and-activation.md#ability-sets) |
 | An attack window | Its **Effects** rows, under **On Hit** | The combat chapter <!-- check: link the combat chapter's attack windows page once it exists --> |
-| A combo move | Its **Start Effects** rows, put on the body doing the move as it starts | [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
+| A combo move | Its **Cost** and **Start Effects** rows, put on the body doing the move as it starts | [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
 | A script | **Set Effect Parameter** on a spec | [Applying Effects in Scripts](./applying.md#making-a-spec-first) |
 | `/es effect apply` | Nowhere: it passes none | [Debugging the Gameplay Framework](../debugging.md#granting-starting-applying) |
 
@@ -207,15 +203,15 @@ Every row that names an effect to apply (the cost, ability set, attack window an
 | Ten seconds of +10 armour | **Has Duration**, **Magnitude** 10 | `es:armor` **Add (Base)** 10. Minecraft's armour bar shows five more icons while it lasts |
 | Run 30% faster for five seconds | **Has Duration**, **Magnitude** 5 | `es:move_speed` **Multiply (Compound)** 1.3 |
 | A hit that scales with the attacker's attack power | **Instant** | `es:damage` **Add (Base)**, **Attribute Based**, **Coefficient** 2, **Capture Attribute** `es:attack_power`, **Capture From** **Source** |
-| A hit whose size the caller decides | **Instant** | `es:damage` **Add (Base)**, **Parameter** `data.damage`. Or use the built-in `es:damage`, which reads `data.damage` and subtracts armour |
+| A hit whose size the caller decides | **Instant** | `es:damage` **Add (Base)**, **Parameter** `data.damage`. Or use the built-in `es:damage`, which reads `data.damage` and falls back on the attacker's attack power when nothing is passed |
 | Heal 4 | **Instant** | `es:healing` **Add (Base)** 4. Or the built-in `es:healing` given `data.healing` 4 |
 | 30% slower for three seconds | **Has Duration**, **Magnitude** 3 | `es:move_speed` **Multiply (Compound)** 0.7, with the asset tag `effect.debuff` so a cleanse removes it. There is no built-in slow yet |
 | Switch off fall damage while it holds | **Infinite** | `es:vanilla_fall_damage` **Override** 0 (`my_no_fall`) |
 
-`es:damage` and `es:healing` are meta attributes: a number set for one hit and turned at once into a real hurt or heal on the body. See [Vanilla Health and Damage](../vanilla-health-and-damage.md).
+`es:damage` and `es:healing` are meta attributes: a number set for one hit and turned at once into a real hurt or heal on the body. The hurt then goes the way every hit goes: the body's armour, Resistance and Protection reduce it, and its `es:damage_taken` scales it. An `es:damage` of 6 on a zombie takes 5.904 off, through the zombie's 2 armour. See [Every Hit, One Route](../vanilla-health-and-damage.md#every-hit-one-route).
 
 ::: warning A meta attribute needs an instant effect or a period
-A lasting effect without a period holds its lines on the current value and never executes them, so an `es:damage` line there deals nothing. Put damage on an **Instant** effect, or give the lasting one a **Period**.
+A lasting effect without a period holds its lines on the current value and never executes them, so an `es:damage` line there deals nothing. The editor says so under the line, in red: `Changes nothing: a meta attribute`. Put damage on an **Instant** effect, or give the lasting one a **Period**.
 :::
 
 ## Pitfalls

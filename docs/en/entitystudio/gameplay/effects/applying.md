@@ -4,31 +4,31 @@ An effect asset does nothing until something applies it. Abilities, ability sets
 
 ## Which Node
 
-Two folders of **Add Node** hold apply nodes, and two of the nodes share a name. This is the table to keep:
+Two folders of **Add Node** hold apply nodes. This is the table to keep:
 
-<figure><img src="/assets/entitystudio/gameplay/apply-nodes.webp" alt="Add Node in my_attack's graph searched for apply gameplay effect to target, twice: two rows named Apply Gameplay Effect To Target marked 1 and 2. Above, row 1 selected, the panel beside it says Ability and lists Target Data among its pins; below, row 2 selected, the panel says Effects and lists Target Entity"><figcaption><b>Add Node</b> searched for <code>apply gameplay effect to target</code>. Selecting a row names its folder under the title in the panel beside the list. 1 (above) is the <b>Ability</b> folder's, which takes <b>Target Data</b>; 2 (below) is the <b>Effects</b> folder's, which takes a <b>Target Entity</b>.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/apply-nodes.webp" alt="Add Node in my_attack's graph searched for apply gameplay effect to target, twice: two rows named Apply Gameplay Effect To Target marked 1 and 2. Above, row 1 selected, the panel beside it says Ability and lists Target Data among its pins; below, row 2 selected, the panel says Effects and lists Target Entity"><figcaption><b>Add Node</b> searched for <code>apply gameplay effect to target</code>. Selecting a row names its folder under the title in the panel beside the list. 1 (above) is the <b>Ability</b> folder's, which takes <b>Target Data</b>; 2 (below) is the <b>Effects</b> folder's, which takes a <b>Target Entity</b>. The picture shows it under its old name: it is now <b>Apply Gameplay Effect To Entity</b>.</figcaption></figure>
 
 | Node | Folder | Where it works | Who receives | Reaches a vanilla zombie |
 | --- | --- | --- | --- | --- |
 | **Apply Gameplay Effect To Target** | **Ability** | Ability graphs only | Every body in a **Target Data** | Yes, on the server |
-| **Apply Gameplay Effect To Target** | **Effects** | Any script | One entity (**Target Entity**) | No: nothing happens, and the log says once that it carries no Ability System |
+| **Apply Gameplay Effect To Entity** | **Effects** | Any script | One entity (**Target Entity**) | No: nothing happens, and the log says once that it carries no Ability System |
 | **Apply Gameplay Effect To Targets** | **Effects** | Any script | Every entity in a list (**Targets**) | Yes, on the server |
 | **Apply Gameplay Effect To Owner** | **Ability** | Ability graphs only | The body the ability runs on | |
 | **Apply Gameplay Effect To Self** | **Effects** | Any script | The script's own body | |
 
 ::: warning In an ability, use the Ability folder's nodes
-They take target data from a trace or a targeting request, so a hit on anything lands; and every spec they make carries the ability's **Asset Tags** and goes through its **Edit Spec Values**. The **Effects** folder's **Apply Gameplay Effect To Target** takes a single entity and skips every body without an Ability System, which is most of Minecraft. See [Targeting](../targeting.md).
+They take target data from a trace or a targeting request, so a hit on anything lands; and every spec they make carries the ability's **Asset Tags** and goes through its **Edit Spec Values**. The **Effects** folder's **Apply Gameplay Effect To Entity** takes a single entity and skips every body without an Ability System, which is most of Minecraft. See [Targeting](../targeting.md).
 :::
 
 ### Their pins
 
 | Node | Pins (defaults) | Returns |
 | --- | --- | --- |
-| **Apply Gameplay Effect To Target** (**Ability**) | **Target Data**, **Gameplay Effect Class**, **Gameplay Effect Level** (1), **Stacks** (1) | The handles of the active effects, one per body with an Ability System that took it |
-| **Apply Gameplay Effect To Owner** (**Ability**) | **Gameplay Effect Class**, **Gameplay Effect Level** (1), **Stacks** (1) | A handle |
-| **Apply Gameplay Effect To Self** (**Effects**) | **Gameplay Effect Class**, **Level** (1), **Stacks** (1) | A handle |
-| **Apply Gameplay Effect To Target** (**Effects**) | **Gameplay Effect Class**, **Target Entity**, **Level** (1), **Stacks** (1) | A handle |
-| **Apply Gameplay Effect To Targets** (**Effects**) | **Gameplay Effect Class**, **Targets**, **Level** (1), **Stacks** (1) | How many bodies took it |
+| **Apply Gameplay Effect To Target** (**Ability**) | **Target Data**, **Effect**, **Gameplay Effect Level** (1), **Stacks** (1) | The handles of the active effects, one per body with an Ability System that took it |
+| **Apply Gameplay Effect To Owner** (**Ability**) | **Effect**, **Gameplay Effect Level** (1), **Stacks** (1) | A handle |
+| **Apply Gameplay Effect To Self** (**Effects**) | **Effect**, **Level** (1), **Stacks** (1) | A handle |
+| **Apply Gameplay Effect To Entity** (**Effects**) | **Effect**, **Target Entity**, **Level** (1), **Stacks** (1) | A handle |
+| **Apply Gameplay Effect To Targets** (**Effects**) | **Effect**, **Targets**, **Level** (1), **Stacks** (1) | How many bodies took it |
 
 | Returned handle | Means |
 | --- | --- |
@@ -41,7 +41,7 @@ They take target data from a trace or a targeting request, so a hit on anything 
 Neither folder's apply node leaves out the caster: a target list or target data that includes the caster applies to it too. Drop it with **Filter Target Data** (**No Self**) or the trace's own option to ignore itself.
 
 ::: info Unwired Target Entity
-Left unwired, the **Effects** folder's **Apply Gameplay Effect To Target** aims at the body the current hit struck: what an **On Hit** entry answers (the combat chapter). With no hit and no target, nothing is applied and the log says so. <!-- check: link the combat chapter's On Hit page once it exists -->
+Left unwired, the **Effects** folder's **Apply Gameplay Effect To Entity** aims at the body the current hit struck: what an **On Hit** entry answers (the combat chapter). With no hit and no target, nothing is applied and the log says so. <!-- check: link the combat chapter's On Hit page once it exists -->
 :::
 
 ## Making a Spec First
@@ -50,9 +50,9 @@ A spec is one application of an effect before it is applied: the effect, its lev
 
 | Node | Folder | What it does |
 | --- | --- | --- |
-| **Make Outgoing Gameplay Effect Spec** | **Ability** | A spec from this ability: its context names the ability and its level, it carries the ability's **Asset Tags**, and the ability's **Edit Spec Values** has been through it. Pins **Gameplay Effect Class**, **Level** (1) |
-| **Make Outgoing Spec** | **Effects** | A spec from the body it is called on. Pins **Gameplay Effect Class**, **Level** (1). Nothing when the effect is not in the library |
-| **Set Effect Parameter** | **Effects** | **Spec Handle**, **Data Tag**, **Magnitude**: a number the effect reads under that tag ([Parameters](./modifiers.md#parameters)). Returns the same spec |
+| **Make Outgoing Gameplay Effect Spec** | **Ability** | A spec from this ability: its context names the ability and its level, it carries the ability's **Asset Tags**, and the ability's **Edit Spec Values** has been through it. Pins **Effect**, **Level** (1) |
+| **Make Outgoing Spec** | **Effects** | A spec from the body it is called on. Pins **Effect**, **Level** (1). Nothing when the effect is not in the library |
+| **Set Effect Parameter** | **Effects** | **Spec**, **Data Tag**, **Magnitude**: a number the effect reads under that tag ([Parameters](./modifiers.md#parameters)). Returns the same spec |
 | **Set Effect Parameter By Name** | **Effects** | The same under a plain name, which only Java-written magnitudes read |
 | **Add Granted Tag**, **Add Granted Tags** | **Effects** | This application also grants these tags while it is on and awake |
 | **Add Asset Tag**, **Add Asset Tags** | **Effects** | This application also counts as these: `attack.heavy`, read by queries, **Only When** and formulas |
@@ -62,10 +62,10 @@ A spec is one application of an effect before it is applied: the effect, its lev
 | **Get Effect Context** | **Effects** | Where it came from. The **Effect Context …** nodes of the same folder read it: **Effect Context Get Instigator Actor**, **… Get Effect Causer**, **… Get Source Object**, **… Get Ability**, **… Get Ability Level**, **… Has Hit Result**, **… Get Hit Result**, **… Has Origin**, **… Get Origin**, **… Get Actors** |
 | **Apply Gameplay Effect Spec To Target** | **Ability** | **Effect Spec Handle**, **Target Data**: on every body the target data names, each with its own copy |
 | **Apply Gameplay Effect Spec To Owner** | **Ability** | **Effect Spec Handle**: on the ability's body |
-| **Apply Gameplay Effect Spec To Self** | **Effects** | **Spec Handle**: on the body it is called on |
-| **Apply Gameplay Effect Spec To Target** | **Effects** | **Spec Handle**, **Target Entity**: on one entity with an Ability System |
+| **Apply Gameplay Effect Spec To Self** | **Effects** | **Spec**: on the body it is called on |
+| **Apply Gameplay Effect Spec To Entity** | **Effects** | **Spec**, **Target Entity**: on one entity with an Ability System |
 
-The make nodes are pure: they have no execution pins. **Set Effect Parameter** and the apply nodes do. The worked example is `my_attack` passing `data.damage` 6 in [Calculations](./calculations.md#example-armour-counts).
+The make nodes are pure: they have no execution pins. **Set Effect Parameter** and the apply nodes do. The **Effects** folder's spec nodes (**Set Effect Parameter**, the add, get and set nodes above) name their spec pin **Spec**; the **Ability** folder's two spec apply nodes name it **Effect Spec Handle**. The worked example is `my_attack` passing `data.damage` 6 in [Calculations](./calculations.md#example-the-attack-decides-the-damage).
 
 ### The Built-ins from a Graph
 
@@ -114,7 +114,7 @@ Remove by the standard tags rather than by effect names, and the removal reaches
 | **Get Active Effects** | **Query** (unwired: all) | The handles of every active effect the query matches, in the order they went on |
 | **Get Active Effects With All Tags** | **Tags** | The handles of every effect whose asset tags hold all of these |
 | **Make Gameplay Effect Query** | **Owning Tag Query**, **Effect Tag Query**, **Source Spec Tag Query**, **Source Aggregate Tag Query**, **Modifying Attribute**, **Effect Source**, **Effect Definition** | A query; every part set must match, a part unset asks nothing ([An Effect Query](./components.md#an-effect-query)) |
-| **Get Gameplay Effect Count** | **Source Gameplay Effect** | How many stacks of that effect the body carries. Compare with 0 for "has it?" |
+| **Get Gameplay Effect Count** | **Effect** | How many stacks of that effect the body carries. Compare with 0 for "has it?" |
 | **Get Active Gameplay Effect Stack Count** | **Active Handle** | Its stacks; 0 for none |
 | **Get Active Gameplay Effect Stack Limit Count** | **Active Handle** | Its **Stack Limit** |
 | **Get Active Gameplay Effect Remaining Duration** | **Active Handle** | Seconds left; −1 for one that never runs out; 0 for no such effect |
@@ -123,7 +123,7 @@ Remove by the standard tags rather than by effect names, and the removal reaches
 | **Get Gameplay Effect Magnitude** | **Handle**, **Attribute** | What one stack of its first modifier on that attribute is worth; −1 for none |
 | **Get Gameplay Effect From Active Effect Handle** | **Active Handle** | Which effect asset it is |
 | **Get Active Gameplay Effect Debug String** | **Active Handle** | A line: effect, handle, stacks, level, time left |
-| **Get Gameplay Effect UI Data** | **Gameplay Effect Class** | Its **UI Data** component's name, description and icon; empty for none |
+| **Get Gameplay Effect UI Data** | **Effect** | Its **UI Data** component's name, description and icon; empty for none |
 | **Set Active Gameplay Effect Level** | **Active Handle**, **New Level** | Its modifiers worked out again at the new level; its clock untouched. Server only |
 | **Set Active Gameplay Effect Level Using Query** | **Query**, **New Level** | The same for every match. Server only |
 | **Update Active Effect Parameter** | **Active Handle**, **Parameter**, **New Value** | One parameter changed on an effect already on the body; its modifiers worked out again. Server only |
@@ -170,17 +170,20 @@ A vanilla zombie, a cow, another mod's boss: none has an Ability System, yet the
 | Lasting and periodic effects | Yes | Yes: ES keeps and ticks them for the body |
 | `es:damage`, `es:healing` | A real hurt or heal | A real hurt or heal, with you as the attacker: the mob flashes red and turns on you |
 | Attributes a formula reads | The body's own | Its health, max health, armour, toughness, attack damage and knockback resistance, read from Minecraft each tick |
-| Other modifiers (`es:move_speed`, `es:armor`…) | Change the body | Kept in ES's record only: Minecraft's own attributes do not change |
-| Tags it grants | On the body, for every rule and script | In ES's record only: only ES's effects on it see them |
+| Lasting modifiers on armour, toughness, attack power, knockback resistance, speed, jump, max health, attack speed | Change the body | Change it too: Minecraft's own numbers follow while the effect lasts, so a zombie an effect took armour from has less armour against a sword |
+| A lasting `es:damage_taken` | Scales every hit after armour | The same |
+| Other modifiers | Change the body | Kept in ES's record only |
+| Tags it grants | On the body, for every rule and script | In ES's record: ES's effects on it see them, `state.invulnerable` refuses its hits and `state.super_armor` stops pushes on it. Nothing else sees them |
 | **Knock Back Target**, **Knock Up Target**, **Apply Vanilla Mob Effect**, **Remove Other Effects** | Yes | Yes |
 | Blocking, cancelling or granting abilities | Yes | Nothing: it has none |
 | Cues | Played | None ([Gameplay Cues](../cues.md#from-an-effect)) |
 | Seen by clients | As **Replication Mode** says | No |
 | Predicted | Yes, inside an ability | Never: the server's run applies it |
 | Saved | No | No |
-| Minecraft's armour on an ES hit | Applies again | Not again: the formula already used it |
+| Armour, Resistance and Protection on an effect's damage | Reduce it, once | Reduce it, once |
+| An effect that takes the last of its health | A death | A death as from any hit: drops, experience, and the kill to whoever applied the effect |
 
-Crowd-control effects (a stun) land on a vanilla mob but show nothing: they stop ES's movement, which such a body does not use. See [Built-in Effects and Formulas](../built-ins/effects.md) and [Vanilla Health and Damage](../vanilla-health-and-damage.md).
+A player wearing no prefab is such a body too: its lasting effects stay with it through a portal. A mob that goes through one comes out with none. Crowd-control effects (a stun) land on a vanilla mob but show nothing: they stop ES's movement, which such a body does not use. See [Built-in Effects and Formulas](../built-ins/effects.md), [Every Hit, One Route](../vanilla-health-and-damage.md#every-hit-one-route) and [Vanilla Health and Damage](../vanilla-health-and-damage.md).
 
 ## Replication Mode
 
@@ -202,4 +205,4 @@ Both sides read the mode from the prefab; it is never sent. A client's **Get Act
 | `/es effect list <targets>` | Lists the active effects with their handles: `[3] my_poison: Active (Stack: 2)` |
 | `/es effect remove <targets> <effect or handle>` | A number removes that handle; text removes every effect whose id contains it, every stack |
 
-The effect is found by name: the exact name, else the shortest id containing what you typed. `/es effect apply @s my_poison` finds the asset you made in the editor, and the chat names it by its file: `applied 'file(./ldlib2/assets/ldlib2/resources/global/my_poison.es_effect.nbt)' to …`; `/es effect list` names it the same way. Type `poison`, not `es:poison`: a name with a colon has to be quoted, which Tab completion does for you. A target without an Ability System (a zombie) says `has no ability system`. The whole `/es` tree needs operator level 2. More on [Debugging the Gameplay Framework](../debugging.md#commands).
+The effect is found by name: the exact name, else the shortest id containing what you typed. `/es effect apply @s my_poison` finds the asset you made in the editor, and the chat names it by its file: `applied 'file(./ldlib2/assets/ldlib2/resources/global/my_poison.es_effect.nbt)' to …`; `/es effect list` and `/es effect remove` name it by its short name, `my_poison`. Type `poison`, not `es:poison`: a name with a colon has to be quoted, which Tab completion does for you. A target without an Ability System (a zombie) says `has no ability system`. The whole `/es` tree needs operator level 2. More on [Debugging the Gameplay Framework](../debugging.md#commands).

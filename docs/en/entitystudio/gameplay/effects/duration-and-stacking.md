@@ -37,9 +37,7 @@ Both clocks count down on the server, a game tick at a time; a client's copy cou
 | 1 s, 2 s, 3 s, 4 s | A bite each |
 | 4.5 s | The duration runs out; it comes off. Five bites in all |
 
-::: warning Do not make the duration a whole number of periods
-Five seconds with a one-second period puts the last bite and the end in the same tick, and whether that bite happens depends on rounding. Give the duration half a period extra: 4.5 s for five bites, a sure five. The built-in `es:burning` (4 s) and `es:poison` (6 s) are made the risky way.
-:::
+A bite that falls due on the very moment the duration runs out still lands, before the effect comes off. So a duration that is a whole number of periods gets one bite more than its seconds: 5 s with a one-second period and **Execute On Application** on bites six times (0 s to 5 s). The built-in `es:poison` (6 s) bites seven times and `es:burning` (4 s) five. `my_poison`'s 4.5 s stops short of the bite at 5 s: five.
 
 A long, slow tick does not swallow bites: every period that fell due in it executes.
 
@@ -123,7 +121,7 @@ The standard effects use a few shapes. Copy the one that matches when you make a
 | Shape | **Duration** | **Duration Magnitude** | Period | **Stack** | Built-ins |
 | --- | --- | --- | --- | --- | --- |
 | A state that restarts when given again | **Has Duration** | **Parameter** `data.duration`, with a **Default** | None | **Aggregate by Target**, **Stack Limit** 1, **On New Stack (Period)** **Never Reset**, the rest as they come | The crowd controls, `es:invulnerable`, `es:super_armor`, `es:cc_immune`, `es:guard_broken`, `es:poise_broken` |
-| A damage over time that restarts | **Has Duration** | **Parameter** `data.duration`, with a **Default** | 1 s, **Execute On Application** off | As above | `es:burning`, `es:poison` |
+| A damage over time that restarts | **Has Duration** | **Parameter** `data.duration`, with a **Default** | 1 s, **Execute On Application** on | As above, and a **Damage Type** component ([Effect Components](./components.md#damage-type)) | `es:burning`, `es:poison` |
 | One copy per use | **Has Duration** | **Parameter** `data.duration`, with a **Default** | None | **None** | `es:cooldown`, `es:timed_state` |
 | An always-on regeneration | **Infinite** | | 0.25 s, **Execute On Application** off | **Aggregate by Target**, **Stack Limit** 1 | `es:stamina_regen`, `es:mana_regen`, `es:poise_regen` |
 | A pause as long as an attribute says | **Has Duration** | **Attribute Based** on the target's delay attribute | None | As the states | `es:stamina_regen_pause`, `es:mana_regen_pause`, `es:poise_regen_pause` |
@@ -143,17 +141,18 @@ Every slash of `my_attack` also poisons what it hits: one damage a second for 4.
 4. **Stacking**: **Stack** **Aggregate by Target**, **Stack Limit** 3. Leave the rest.
 5. **Components** → **+**: the new row is a **Grant Tags to Target Actor**; set its **Tags** to `state.poisoned`. **+** again, **Kind** **Tags This Effect Has (Asset Tags)**, **Tags** `effect.debuff`, `effect.damage.poison` and `effect.remove_on_death`. See [Effect Components](./components.md).
 6. **Save**.
-7. Open `my_attack`. After the node that applies `my_damage` to the hit, add another **Apply Gameplay Effect To Target** from the **Ability** folder: **Target Data** from the same target data, **Gameplay Effect Class** `my_poison`. **Save**.
+7. Open `my_attack`. After the node that applies `my_damage` to the hit, add another **Apply Gameplay Effect To Target** from the **Ability** folder: **Target Data** from the same target data, **Effect** `my_poison`. **Save**.
 
 | Why | |
 | --- | --- |
-| 4.5 seconds, not 5 | Five sure bites; see [How the Clock Runs](#how-the-clock-runs) |
+| 4.5 seconds, not 5 | Five bites, at 0 s to 4 s. With 5 seconds the bite due as it runs out would land too: six. See [How the Clock Runs](#how-the-clock-runs) |
 | `es:damage`, not `es:health` | A real hurt: the body flashes red, makes its hurt sound, and knows who hurt it. A line on `es:health` would only set the health |
+| No **Damage Type** | Each bite is dealt as your own attack, so the target's armour reduces it as it reduces the slash: 1 through a zombie's 2 armour is 0.94. Add a **Damage Type** component with `es:poison` to bite through armour, as `es:poison` does ([Effect Components](./components.md#damage-type)) |
 | **Aggregate by Target**, **Stack Limit** 3 | Three slashes make one effect of three stacks, not three poisons; a fourth keeps it at three and starts its clock over |
 | **Execute On Application** with the default **Reset on Successful Application** | Each new stack bites on the next tick, at the new count |
 | `state.poisoned` | The standard tag for a poisoned body, the one `es:poison` gives: every rule that asks whether the body is poisoned (an ability's tag requirements, a modifier's **Only When**, a cure) catches yours and the built-in alike. On a vanilla mob the tag is kept in ES's own record of it and only ES's effects see it |
 | `effect.debuff`, `effect.damage.poison`, `effect.remove_on_death` | What the effect is, in the standard's words: the built-in `es:cleanse` removes every `effect.debuff`, a poison immunity turns away `effect.damage.poison`, and death takes off `effect.remove_on_death`. The same three `es:poison` carries |
-| The **Ability** folder's apply node | It takes the target data, and reaches a zombie. The **Effects** folder's node of the same name does not: see [Applying Effects in Scripts](./applying.md) |
+| The **Ability** folder's apply node | It takes the target data, and reaches a zombie. The **Effects** folder's **Apply Gameplay Effect To Entity** does not: see [Applying Effects in Scripts](./applying.md) |
 
 ### Try It
 
@@ -161,8 +160,8 @@ In survival, at night, with a zombie in front of you:
 
 | Do | See |
 | --- | --- |
-| One slash | The blade's hit and the first bite land together; four more bites follow, a second apart, each losing 1 and flashing red |
-| Three slashes in quick succession | Each slash bites at once, worth the stack count (1, then 2, then 3), and every bite after the third is worth 3 |
+| One slash | The blade's hit and the first bite land together; four more bites follow, a second apart, each losing 0.94 (1 through the zombie's 2 armour) and flashing red |
+| Three slashes in quick succession | Each slash bites at once, worth the stack count (1, then 2, then 3; through the zombie's armour 0.94, 1.92, 2.94), and every bite after the third is worth 3 (2.94) |
 | `/es effect apply @s my_poison` | It bites you, five times. **F3+E** shows it under **Effects**: `my_poison  2.50s left of 4.50s  tick in 0.50s`, with `grants state.poisoned` under it. Applied three times: `my_poison ×3` |
 
 A zombie has 20 health, so three slashes and the bites after them kill it before you can watch. To see the bites of 3 go on, give it more:
@@ -179,18 +178,19 @@ The zombie shows no poison cloud or other cue: a body without an Ability System 
 <track kind="captions" src="/assets/entitystudio/gameplay/poison.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/poison.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Two zombies with no AI and health bars. One slash on the left one: 6 and a bite of 1 together (13), then a bite a second down to 9. Three quick slashes on the 60-health one: 6 and 1, 6 and 2, 6 and 3, then 3 a second, down to 24.</figcaption>
+<figcaption>Two zombies with no AI and health bars. One slash on the left one: 6 and a bite of 1 together (13), then a bite a second down to 9. Three quick slashes on the 60-health one: 6 and 1, 6 and 2, 6 and 3, then 3 a second, down to 24. Recorded before armour reduced an effect's damage: today the zombies' 2 armour makes the slash 5.904 and the bites 0.94, 1.92 and 2.94, so the left one ends at 9.396 and the right one at 24.728.</figcaption>
 </figure>
 
 ## Pitfalls
 
 | Symptom | Cause |
 | --- | --- |
-| The last bite sometimes happens, sometimes not | The duration is a whole number of periods. Add half a period |
+| One bite more than the seconds it lasts | The duration is a whole number of periods: a bite due as it runs out still lands. Take half a period off for one fewer |
+| A bite worth less than its line | The target's armour reduced it: the effect has no **Damage Type**, or names one armour reduces |
 | A poison does nothing for its first second | **Execute On Application** is off |
 | A fast-reapplied effect never ticks | **On New Stack (Period)** **Reset on Successful Application** with **Execute On Application** off |
 | Two applications stack up to twice the effect when you wanted a restart | **Stack** is **None**: each application is its own effect. Use **Aggregate by Target** with **Stack Limit** 1 |
 | An effect never comes off | **On Expiry** is **Refresh Duration**, or **Duration** is **Infinite** |
 | An effect ends the moment it lands | Its **Duration Magnitude** reads a parameter nobody passed |
-| Damage on a lasting effect does nothing | It has no **Period**: a meta attribute needs one |
+| Damage on a lasting effect does nothing | It has no **Period**: a meta attribute needs one. The editor marks the line `Changes nothing: a meta attribute` |
 | A poisoned body's bite count looks wrong on a client | Periods run on the server; check **F3+E** or `/es debugger`, which read the server |

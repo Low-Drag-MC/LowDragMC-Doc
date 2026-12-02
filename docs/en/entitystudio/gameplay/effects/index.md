@@ -6,7 +6,7 @@ A **Gameplay Effect** is anything that happens to a body and can be described in
 | --- | --- |
 | [Modifiers and Magnitudes](./modifiers.md) | The **Modifiers** rows, the six operations, the four ways a number is worked out, and the parameters an applier passes in |
 | [Duration, Period and Stacking](./duration-and-stacking.md) | **Timing** and **Stacking**: how long, how often, and what a second application does. The poisoned blade |
-| [Effect Components](./components.md) | The fourteen kinds of rule an effect can carry besides numbers: tags, immunity, cures, chance, knockback… |
+| [Effect Components](./components.md) | The fifteen kinds of rule an effect can carry besides numbers: tags, immunity, cures, chance, knockback, the damage type… |
 | [Calculations](./calculations.md) | **Executions**: the built-in damage formula and formulas of your own |
 | [Applying Effects in Scripts](./applying.md) | Which node to use where, specs, removing and reading effects, the events, and what reaches a body with no Ability System |
 
@@ -33,7 +33,7 @@ flowchart LR
 
 | Part | Is | What an effect does to it | Example |
 | --- | --- | --- | --- |
-| [Attributes](../attributes.md) | The body's numbers | Changes them through its **Modifiers** and **Executions** | `es:damage` 6 takes 6 health; `es:armor` +10 for ten seconds |
+| [Attributes](../attributes.md) | The body's numbers | Changes them through its **Modifiers** and **Executions** | `es:damage` 6 is a hit of 6, which the body's armour then reduces; `es:armor` +10 for ten seconds |
 | [Tags](../tags.md) | Names that mark what is true of the body now | Gives them while it is on (**Grant Tags to Target Actor**); carries tags of its own that say what it is (asset tags) | `es:stun` gives `state.cc.stunned`, and is itself an `effect.debuff` |
 | [Abilities](../abilities/index.md) | What the body can do | Blocks or interrupts them by their tags, and can grant new ones | `es:stun` blocks every ability tagged `ability.attack` |
 
@@ -119,7 +119,7 @@ flowchart LR
 | --- | --- |
 | **Save** | Writes the asset. Until you press it the edits live only in this tab, and the status says **Unsaved changes** |
 | Status | **Saved**, **Unsaved changes**, or **Read-only (built-in)** |
-| **Create Editable Copy** | Only on a built-in effect: asks for a folder you can write to and a name, and puts the copy there. Double-click the copy to edit it |
+| **Create Editable Copy** | Only on a built-in effect: asks for a folder you can write to and a name, puts the copy there, and opens the copy in a tab of its own, ready to edit |
 
 The built-in effects (`es:damage`, `es:stun`, `es:poison`…) are in the **registered** folder of the same page and open read-only. A file of your own with the same name does not replace a built-in: copy it under a name of its own, and use the copy. See [Starting From a Built-in](../built-ins/index.md#starting-from-a-built-in) and [Built-in Effects and Formulas](../built-ins/effects.md).
 
