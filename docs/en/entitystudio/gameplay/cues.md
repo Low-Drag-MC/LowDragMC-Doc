@@ -158,7 +158,7 @@ On the player's own game, a cue played by a predicted ability plays at once. The
 | **Execute GameplayCue On Actor (Burst)** | Plays an Executed on **Target** (unwired: the script's own body), with the **Parameters** given |
 | **Add GameplayCue On Actor (Looping)** | Puts the cue on **Target** until it is taken off |
 | **Remove GameplayCue On Actor (Looping)** | Takes it off |
-| **Make Gameplay Cue Parameters From Hit Result** | Parameters that play the cue where a hit landed, facing along the surface. Feed it a trace's **Blocking Hit** |
+| **Make Gameplay Cue Parameters From Hit Result** | Parameters that play the cue where a hit landed, facing out of the surface. Feed it a trace's **Blocking Hit** |
 | **Is Gameplay Cue Active** | Whether the body holds the cue's tag, from an effect or from Add |
 
 **Target** is an ES object, so these nodes cannot reach a vanilla mob. On a body with an **Ability System** they play only when the script runs on the server, which sends the cue to every player. On a player's game they do nothing, and the log says so once for each node. On a body without one, they play on the game that ran the script and nowhere else.

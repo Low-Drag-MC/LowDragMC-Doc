@@ -17,7 +17,7 @@ Each tag is shown as the picker shows it: `state.cc.stunned` [Stunned]. The **ES
 | Reads | The framework behaves differently while a body holds it |
 | Built-in effects | Only the built-in effects give it or check it. Your own effects can do the same, and should if they mean the same thing |
 
-The tags ES gives or sends by itself are never yours to give by hand: `state.dead`, `event.death`, the `mover.*` tags. Every other one is yours to put on, by the means its **Given by** column lists.
+The tags ES gives or sends by itself are never yours to give by hand: `state.dead`, `event.death`, `event.kill`, `event.poise.broken`, `ability.activate_fail.*`, `effect.damage.vanilla`, `effect.healing.vanilla`, the `mover.*` tags. Every other one is yours to put on, by the means its **Given by** column lists.
 
 ## What ES Itself Reads, Writes or Sends
 

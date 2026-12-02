@@ -182,6 +182,7 @@ Hold the third click instead of pressing **R**: tap and the string goes round as
 </video>
 <figcaption>Quick clicks go round; with the third click held down, the throw follows as the third swing reaches 0.2 s.</figcaption>
 </figure>
+
 ## Variant: A Charged Heavy on R
 
 **R** from nothing raises the arm and holds it; let go after half a second for the heavy, sooner for a light swing.
@@ -240,6 +241,7 @@ On a player's body the player's game decides the release, with the hold it measu
 </video>
 <figcaption>R held a second, the throw; R tapped, a right swing; R held again while Heavy cools down, a right swing. Each release goes on at once on the player's game, and a tick later on the server.</figcaption>
 </figure>
+
 ## Pitfalls
 
 | Symptom | Cause |

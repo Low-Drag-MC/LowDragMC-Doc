@@ -162,7 +162,7 @@ In survival, at night, with a zombie in front of you:
 | --- | --- |
 | One slash | The blade's hit and the first bite land together; four more bites follow, a second apart, each losing 0.94 (1 through the zombie's 2 armour) and flashing red |
 | Three slashes in quick succession | Each slash bites at once, worth the stack count (1, then 2, then 3; through the zombie's armour 0.94, 1.92, 2.94), and every bite after the third is worth 3 (2.94) |
-| `/es effect apply @s my_poison` | It bites you, five times. **F3+E** shows it under **Effects**: `my_poison  2.50s left of 4.50s  tick in 0.50s`, with `grants state.poisoned` under it. Applied three times: `my_poison ×3` |
+| `/es effect apply @s my_poison` | It bites you, five times. **F3+E** shows it under **Effects**: `my_poison  2.65s left of 4.50s  tick in 0.15s`, with `grants state.poisoned` under it. Applied three times: `my_poison ×3` |
 
 A zombie has 20 health, so three slashes and the bites after them kill it before you can watch. To see the bites of 3 go on, give it more:
 

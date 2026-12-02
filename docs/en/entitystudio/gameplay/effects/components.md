@@ -335,7 +335,7 @@ Slash a zombie: it is pushed away from you, about two blocks, as a vanilla sword
 
 | Symptom | Cause |
 | --- | --- |
-| The effect never lands | **Require (Application)** not met; **Remove When** already matched; **Chance** 0 (the field cleared); an immunity on the body; **Knock Up Target** on a body it cannot throw |
+| The effect never lands | **Require (Application)** not met; **Remove When** already matched; **Chance** 0; an immunity on the body; **Knock Up Target** on a body it cannot throw |
 | A buff stops working but is still listed | It is dormant: **Require (Ongoing)** or **Block (Ongoing)**. **F3+E** marks it `[dormant]` |
 | A stun does not stop an ability | The ability has no matching **Asset Tags**, or carries the **Except** tag |
 | A cure removed nothing | Its query asks the wrong thing: asset tags are asked by **Effect Tag Query**, granted tags by **Owning Tag Query** |

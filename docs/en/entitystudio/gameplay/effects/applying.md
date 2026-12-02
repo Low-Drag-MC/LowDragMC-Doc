@@ -158,7 +158,7 @@ An **Input Action** entry runs on the player's own client, and a client applies 
 | Make it an ability (best) | An ability started by the key's **Input Tags** applies it with **Apply Gameplay Effect To Owner**, predicted at once on the player's client. See [Granting and Activation](../abilities/granting-and-activation.md) |
 | Send it to the server | **Input Action** → **Call Server RPC**, and in that **Server RPC** entry **Apply Gameplay Effect To Self**. The effect lands a round trip later |
 
-A script that may run on both sides (an **On Tick**, an **On Begin Play**) should branch on **Has Authority** before applying.
+A script that may run on both sides (a **Tick**, a **Begin Play**) should branch on **Has Authority** before applying.
 
 ## On a Body Without an Ability System
 

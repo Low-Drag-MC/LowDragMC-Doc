@@ -145,7 +145,7 @@ Attributes are the server's, so applying is the server's too.
 | --- | --- |
 | On the server | It applies |
 | In an ability, on the client of the player who started it | It applies at once as a prediction, to the player's own body or to a target that has an Ability System, and the server's run applies it for real. See [Abilities](../abilities/index.md) |
-| Anywhere else on a client (an **Input Action** entry, a client's **On Tick**) | Nothing happens. The log says so once (`… ran on a client outside a prediction window and did nothing`) |
+| Anywhere else on a client (an **Input Action** entry, a client's **Tick**) | Nothing happens. The log says so once (`… ran on a client outside a prediction window and did nothing`) |
 
 Even inside a predicted ability, three parts are the server's alone: a periodic effect's ticks, formulas (**Executions**), and anything applied to a body without an Ability System, such as a vanilla zombie. A prediction the server does not agree with is taken back.
 

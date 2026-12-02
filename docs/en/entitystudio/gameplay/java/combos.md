@@ -177,7 +177,7 @@ AbilitySets.register("mymod:fighter", new AbilitySetDef("mymod:fighter",
 
 <!-- check: compile LightCombo and its registration, grant mymod:fighter, and try the light string and the heavy key in game -->
 
-The trace that finds who is hit, and applying to a vanilla mob, are on [Abilities and Cues in Java](./abilities.md#the-run). A graph ability needs no Java at all: `AbilitySettings…withComboGraph(ref)` on a registered Java ability, or the **Combo Graph** row on an ability asset, does the same.
+The trace that finds who is hit, and applying to a vanilla mob, are on [Abilities and Cues in Java](./abilities.md#the-run). Without any Java, the **Combo Graph** row on an ability asset does what `AbilitySettings…withComboGraph(ref)` does here.
 
 | Rule | |
 | --- | --- |

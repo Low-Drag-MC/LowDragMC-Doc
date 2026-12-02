@@ -194,7 +194,7 @@ A body has one armour number. `es:armor` is all of it, and it is the number Mine
 | A monster whose armour your own formula takes off (a flat "damage − armour") | `es:vanilla_armor` 0 on it (an **Infinite** effect, **Override** 0, in its ability set's **Effects**), and the formula reads `es:armor`, the whole armour. Otherwise the armour counts twice. The **Vanilla Armour Formula** is Minecraft's own curve as a formula, for the same case: [Calculations](./effects/calculations.md#the-built-in-formulas) |
 | A player | Leave `es:vanilla_armor` at 1. At 0, nothing takes armour off a zombie's punch or an arrow, which run no formula, unless the **Incoming Damage Effect** subtracts `es:armor` |
 
-With `es:vanilla_armor` 0 and a formula worth `20 − es:armor`, the pig and the prop of [Worked Through](#worked-through) lose 5.
+With `es:vanilla_armor` 0 and a formula worth `20 − es:armor`, the pig and the prop of [Worked Through](#worked-through) lose 7.5: the formula's 5, times their `es:damage_taken` 1.5.
 
 ## Health
 

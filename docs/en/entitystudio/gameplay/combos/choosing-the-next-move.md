@@ -82,7 +82,7 @@ The playing move's ways are tried in **Order**. The first that takes the key, ma
 
 ### 3. Own Keys and After Its Windows
 
-A move's **own keys** are the keys its own **Press** ways take, and the key the **Entry** starts it with. A press of an own key that no way can take now is not passed on to the **Entry**: it waits for the move's windows to be past.
+A move's **own keys** are the keys its own **Press** ways take, and the key the **Entry** starts it with. A press of an own key that no way can take now is not passed on to the **Entry**: until the move's windows for that key are past it does nothing, and after that **After Its Windows** decides.
 
 | Rule | |
 | --- | --- |

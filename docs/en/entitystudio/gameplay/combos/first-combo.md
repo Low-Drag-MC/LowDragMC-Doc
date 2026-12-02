@@ -171,6 +171,7 @@ The notify runs on the player's game and on the server alike, as `my_attack`'s *
 | Click twice within the first 0.05 s of a swing | The second click is lost: `next` was not open yet |
 | Keep clicking | After `Light3`, `Light1` again, and round: see below |
 | **F3 + E** while clicking | **Abilities** lists `my_combo  ▶ running  [input.attack]`, and under it the server's run's task line, such as `Combo: Light2 @ 0.15 → Light3`: the move playing, where its montage is on the server, and the move a click is waiting to start. The server's playhead is a tick or so behind your game's |
+
 Three quick clicks are over in 0.7 s: three distinct swings, but fast. For weightier swings, lower each move's **Play Rate** in `my_light` (0.8 makes the string 0.9 s); its windows and cancel point stretch with it.
 
 ### What Happens After the Third

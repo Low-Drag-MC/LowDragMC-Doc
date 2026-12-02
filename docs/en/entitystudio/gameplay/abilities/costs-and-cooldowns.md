@@ -132,7 +132,7 @@ In the game, with **F3+E** on: each swing takes 4 off `es:stamina`. Clicking as 
 <track kind="captions" src="/assets/entitystudio/gameplay/attack-cost.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/attack-cost.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Swings at a zombie with <b>F3 + E</b> on, its attribute rows and its <b>Effects</b> and <b>Abilities</b> beside the picture: <code>es:stamina</code> goes 30, 26, 22 … 2 with the regeneration dormant between swings; the eighth click does nothing (<code>cannot afford the cost</code>); a second after the last swing, stamina climbs back to 30.</figcaption>
+<figcaption>Swings at a zombie with <b>F3 + E</b> on, your card's attribute rows, <b>Effects</b> and <b>Abilities</b> beside the picture: <code>es:stamina</code> goes 30, 26, 22 … 2 with the regeneration dormant between swings; the eighth click does nothing (<code>cannot afford the cost</code>); a second after the last swing, stamina climbs back to 30.</figcaption>
 </figure>
 
 ## Example 2: A Dodge with a Cooldown

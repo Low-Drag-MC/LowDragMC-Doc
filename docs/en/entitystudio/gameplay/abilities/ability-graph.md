@@ -1,12 +1,12 @@
 # The Ability Graph
 
-The left half of the ability editor is the ability's graph: what it does once it starts. It is a script graph with entries and functions of its own (commit, end, apply an effect to the targets) and the task nodes that wait. This page covers what the graph holds, its entries, the ability's own functions, the Ability System nodes any script can use, which side runs what, and everything that ends an ability. The tasks have [their own page](./tasks.md).
+The left of the ability editor is the ability's graph: what it does once it starts. It is a script graph with entries and functions of its own (commit, end, apply an effect to the targets) and the task nodes that wait. This page covers what the graph holds, its entries, the ability's own functions, the Ability System nodes any script can use, which side runs what, and everything that ends an ability. The tasks have [their own page](./tasks.md).
 
 ## What Is in the Graph
 
 | | |
 | --- | --- |
-| Nodes | Every script node, plus the ability's own. The entries only a **Script** component runs (**On Begin Play**, **On Tick**, **Input Action**, notifies…) are left out: in an ability they would never fire |
+| Nodes | Every script node, plus the ability's own. The entries only a **Script** component runs (**Begin Play**, **Tick**, **Input Action**, notifies…) are left out: in an ability they would never fire |
 | Variables | Belong to the run. **Instanced Per Execution**: fresh for every start. **Instanced Per Actor**: kept from one start to the next. Never sent anywhere: the player's run and the server's run each have their own |
 | The body | **Get Host Entity** and an unwired **Object** or **Target** pin mean the body whose **Ability System** runs the ability |
 

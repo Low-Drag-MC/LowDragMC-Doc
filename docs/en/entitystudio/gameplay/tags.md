@@ -316,7 +316,7 @@ Wherever a rule asks about a body's tags, it is made of the same three parts:
 | | Whoever it happened to | **Target Required Tags** | **Target Blocked Tags** | |
 | An effect's **Require Tags to Apply/Continue This Effect** component, as it lands | The body it lands on | **Require (Application)** | **Block (Application)** | **Application Query** |
 | The same, while it lasts | The body it is on | **Require (Ongoing)** | **Block (Ongoing)** | **Ongoing Query** |
-| A link of a combo graph ([Combos](./combos/index.md)) | The body doing the combo | **Required Tags** | **Blocked Tags** | None in the editor (Java can set one) |
+| A link of a combo graph ([Combos](./combos/index.md)) | The body doing the combo | **Required Tags** | **Blocked Tags** | **Tag Query** |
 
 A query is typed. The field stays red while the expression does not parse.
 

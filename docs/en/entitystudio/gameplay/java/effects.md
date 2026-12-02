@@ -128,7 +128,7 @@ A tag's short name and description in the picker are lang keys any mod or resour
 | `GameplayTag.tryOf(String)`, `isWellFormed(String)` | Null instead of throwing; whether a name would be accepted |
 | `tag.matches(other)` | Hierarchical: `state.cc.stunned` matches `state.cc`, not the other way round. `NONE` matches nothing |
 | `tag.matchesExact(other)`, `isChildOf(other)` | The same tag; a strict descendant |
-| `name()`, `leaf()`, `parent()`, `depth()`, `root()` | `state.cc.stunned`: `stunned`, `state.cc`, 3, `state` |
+| `name()`, `leaf()`, `parent()`, `depth()`, `root()` | `state.cc.stunned`: `state.cc.stunned`, `stunned`, `state.cc`, 3, `state` |
 | `GameplayTagContainer.of(GameplayTag...)`, `GameplayTagContainer.parse(String)` | A set of tags. `parse` takes names separated by commas, semicolons or spaces and skips one that is not well-formed |
 | `container.hasTag(t)`, `hasAny(c)`, `hasAll(c)` | Hierarchical, as `matches` |
 | `container.hasTagExact(t)`, `hasAnyExact(c)`, `hasAllExact(c)` | Exact |

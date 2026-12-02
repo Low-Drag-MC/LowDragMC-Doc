@@ -262,7 +262,7 @@ A registered set is offered by the **Ability Sets** row as a file would be.
 | `int handleGameplayEvent(GameplayEventData)` | Every ability triggered by the event's tag, then whatever waits on it; how many started |
 | `isAbilityActive(String ability)`, `abilities()`, `ability(int handle)`, `findAbilitySpecFromClass(AbilityDef)`, `findAbilitySpecFromInputID(int)` | What is granted and running |
 
-Each start is asked, in order: is the component on, may this copy run it, does its **Net Security Policy** allow it, is starting abilities switched off on the body, is the body dead (only `ability.death` abilities start then), the cooldown, the cost, the tags, a blocked input, the combo windows, and last the ability's own `canActivateAbility`. The full list is on [Granting and Activation](../abilities/granting-and-activation.md).
+Each start is asked, in order: is the component on, may this copy run it, does its **Net Security Policy** allow it, is starting abilities switched off on the body, is the body dead (only `ability.death` abilities start then), the cooldown, the cost, the tags, a blocked input, the interruptible windows, and last the ability's own `canActivateAbility`. The full list is on [Granting and Activation](../abilities/granting-and-activation.md).
 
 ## Events
 

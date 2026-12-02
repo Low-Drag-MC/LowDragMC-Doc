@@ -48,7 +48,7 @@ With base 10, one Add (Base) 5 and one Multiply (Additive) 1.5, the current valu
 
 ## The Four Forms
 
-Every magnitude in an effect, not only a modifier's, takes one of these forms: the **Duration Magnitude**, the **Max Duration Magnitude**, a knockback's **Strength**, a scoped modifier's number. The **Period**, a **Chance** and a granted ability's **Level** are always the first form.
+Every magnitude in an effect, not only a modifier's, takes one of these forms: the **Duration Magnitude**, the **Max Duration Magnitude**, a knockback's **Strength**, a knock-up's **Height**, a scoped modifier's number. The **Period**, a **Chance** and a granted ability's **Level** are always the first form.
 
 | **Magnitude From** | The number is | Rows |
 | --- | --- | --- |
