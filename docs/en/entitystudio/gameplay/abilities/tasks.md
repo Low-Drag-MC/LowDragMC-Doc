@@ -25,7 +25,7 @@ Tasks are under **Ability Tasks** in the node menu, and only an ability's graph 
 | Goes on | A wait that answers many times (every event, every change) lasts until the ability ends, unless its **Only Trigger Once** / **Trigger Once** pin is on |
 | The ability ends | Every task still waiting is cancelled, the last started first. A cancelled task says nothing more, except as its own row below says |
 | By name | **Confirm Task By Instance Name**, **End Task By Instance Name** and **Cancel Task By Instance Name** reach tasks given a **Task Instance Name**: **Play Montage And Wait**, **Play Anim And Wait**, **Wait Target Data**, **Visualize Targeting**; a **Start Ability State** is named by its **State Name**. See [Tasks and States](./ability-graph.md#tasks-and-states) |
-| Testing | `/es ability globalscale` scales the play rate of **Play Montage And Wait** and the time of **Wait Delay**. **Play Anim And Wait** and a combo's moves keep their own rate |
+| Testing | `/es ability globalscale` scales the play rate of **Play Montage And Wait** and of a combo's moves, and the time of **Wait Delay**. **Play Anim And Wait** keeps its own rate |
 
 | Tasks that make the server wait for the player | |
 | --- | --- |
@@ -50,10 +50,10 @@ The debugger lists each running task under its ability, with what it waits for, 
 
 | Task | Inputs | Results | Notes |
 | --- | --- | --- | --- |
-| **Wait Gameplay Tag Add** | **Tag**, **In Optional External Target**, **Only Trigger Once** (off) | **Added** | The tag or one under it. At once when the body already holds it; then each time it comes back |
+| **Wait Gameplay Tag Add** | **Tag**, **Optional External Target**, **Only Trigger Once** (off) | **Added** | The tag or one under it. At once when the body already holds it; then each time it comes back |
 | **Wait Gameplay Tag Remove** | The same | **Removed** | At once when the body does not hold it; then each time it leaves |
-| **Wait Gameplay Tag Count Change** | **Tag**, **In Optional External Target** | **Tag Count Changed** (**Tag Count**) | Every change up or down, the tags under it counted too. Nothing as it starts; never ends by itself |
-| **Wait Gameplay Tag Query** | **Tag Query**, **In Optional External Target**, **Trigger Condition** (when it comes to match / when it stops matching), **Only Trigger Once** | **Triggered** | Each time the answer crosses into the condition, and at once when it is already there. An empty query never triggers |
+| **Wait Gameplay Tag Count Change** | **Tag**, **Optional External Target** | **Tag Count Changed** (**Tag Count**) | Every change up or down, the tags under it counted too. Nothing as it starts; never ends by itself |
+| **Wait Gameplay Tag Query** | **Tag Query**, **Optional External Target**, **Trigger Condition** (when it comes to match / when it stops matching), **Only Trigger Once** | **Triggered** | Each time the answer crosses into the condition, and at once when it is already there. An empty query never triggers |
 
 The query language: [Gameplay Tags](../tags.md).
 
@@ -61,10 +61,10 @@ The query language: [Gameplay Tags](../tags.md).
 
 | Task | Inputs | Results | Notes |
 | --- | --- | --- | --- |
-| **Wait For Attribute Change** | **Attribute**, **With Src Tag**, **Without Src Tag**, **Trigger Once** (on), **Optional External Owner** | **On Change** | Any move of the current value. It hands nothing over: read the attribute behind it. With **With Src Tag** set, only a change an effect carrying that tag made |
-| **Wait For Attribute Change With Comparison** | **In Attribute**, **In With Tag**, **In Without Tag**, **In Comparison Type**, **In Comparison Value**, **Trigger Once** (on), **Optional External Owner** | **On Change** | The same, only when the new value passes the comparison |
-| **Wait For Attribute Change Threshold** | **Attribute**, **Comparison Type**, **Comparison Value**, **Trigger Once** (off), **Optional External Owner** | **On Change** (**Matches Comparison**, **Current Value**) | Says once as it starts, then each time the answer flips. **Trigger Once** stops at the first flip |
-| **Wait For Attribute Change Ratio Threshold** | **Attribute Numerator**, **Attribute Denominator**, **Comparison Type**, **Comparison Value**, **Trigger Once** (off), **Optional External Owner** | **On Change** (**Matches Comparison**, **Current Ratio**) | One attribute over another: `es:health` over `es:max_health` less than 0.25, for a low-health stance. Looked at a tick after a change, so a maximum moving before the value it caps is not taken for a crossing |
+| **Wait For Attribute Change** | **Attribute**, **With Tag**, **Without Tag**, **Trigger Once** (on), **Optional External Target** | **On Change** | Any move of the current value. It hands nothing over: read the attribute behind it. With **With Tag** set, only a change an effect carrying that tag made |
+| **Wait For Attribute Change With Comparison** | **Attribute**, **With Tag**, **Without Tag**, **Comparison Type**, **Comparison Value**, **Trigger Once** (on), **Optional External Target** | **On Change** | The same, only when the new value passes the comparison |
+| **Wait For Attribute Change Threshold** | **Attribute**, **Comparison Type**, **Comparison Value**, **Trigger Once** (off), **Optional External Target** | **On Change** (**Matches Comparison**, **Current Value**) | Says once as it starts, then each time the answer flips. **Trigger Once** stops at the first flip |
+| **Wait For Attribute Change Ratio Threshold** | **Attribute Numerator**, **Attribute Denominator**, **Comparison Type**, **Comparison Value**, **Trigger Once** (off), **Optional External Target** | **On Change** (**Matches Comparison**, **Current Ratio**) | One attribute over another: `es:health` over `es:max_health` less than 0.25, for a low-health stance. Looked at a tick after a change, so a maximum moving before the value it caps is not taken for a crossing |
 
 The comparisons: none (always passes), greater than, less than, greater than or equal to, less than or equal to, not equal to, exactly equal to. <!-- check: see in the editor how the Comparison Type dropdown and Wait Gameplay Tag Query's Trigger Condition dropdown label their choices (they may show raw ids such as greater_than and when_true) -->
 
@@ -72,12 +72,12 @@ The comparisons: none (always passes), greater than, less than, greater than or 
 
 | Task | Inputs | Results | Notes |
 | --- | --- | --- | --- |
-| **Wait Gameplay Effect Applied To Self** | **Source Filter**; **Source**, **Target**, **Asset** and **Granted Tag Requirements**; **Trigger Once** (off); **Optional External Owner**; **Listen For Periodic Effect** (off) | **On Applied** (**Source**, **Spec Handle**, **Active Handle**) | An effect put on this body that passes every filter. **Active Handle** is 0 for an instant effect. Heard where effects are applied: the server, and the player's game for its own guesses |
-| **Wait Gameplay Effect Applied To Target** | **Target Filter**, the same four requirements, **Trigger Once**, **Optional External Owner**, **Listen For Periodic Effect** | **On Applied** (**Target**, **Spec Handle**, **Active Handle**) | An effect this body put on another |
+| **Wait Gameplay Effect Applied To Self** | **Source Filter**; **Source**, **Target**, **Asset** and **Granted Tag Requirements**; **Trigger Once** (off); **Optional External Target**; **Listen For Periodic Effect** (off) | **On Applied** (**Source**, **Spec**, **Active Handle**) | An effect put on this body that passes every filter. **Active Handle** is 0 for an instant effect. Heard where effects are applied: the server, and the player's game for its own guesses |
+| **Wait Gameplay Effect Applied To Target** | **Target Filter**, the same four requirements, **Trigger Once**, **Optional External Target**, **Listen For Periodic Effect** | **On Applied** (**Target**, **Spec**, **Active Handle**) | An effect this body put on another |
 | … **Query** versions of both | Four **Tag Query** pins in place of the requirements | **On Applied** | An empty query asks nothing |
 | **Wait Gameplay Effect Blocked By Immunity** | **Source Tag Requirements**, **Target Tag Requirements**, **Optional External Target**, **Only Trigger Once** | **Blocked** (**Blocked Spec**, **Immunity Gameplay Effect Handle**) | An immunity on the body turned an effect away. On the server only: the player's run waits on nothing |
-| **Wait For Gameplay Effect Removed** | **Handle**, **Optional External Owner** | **On Removed** (**Premature Removal**, **Prediction Rejected**, **Stack Count**, **Effect Context**), **Invalid Handle** | Once. A handle naming nothing (an instant effect's 0, a refused one's -1) is **Invalid Handle** at once; one already gone is **On Removed** at once |
-| **Wait For Gameplay Effect Stack Change** | **Handle**, **Optional External Owner** | **On Change** (**Active Handle**, **New Stack Count**, **Previous Stack Count**), **Invalid Handle** | Every change while the ability runs; does not end when the effect comes off |
+| **Wait For Gameplay Effect Removed** | **Handle**, **Optional External Target** | **On Removed** (**Premature Removal**, **Prediction Rejected**, **Stack Count**, **Effect Context**), **Invalid Handle** | Once. A handle naming nothing (an instant effect's 0, a refused one's -1) is **Invalid Handle** at once; one already gone is **On Removed** at once |
+| **Wait For Gameplay Effect Stack Change** | **Handle**, **Optional External Target** | **On Change** (**Active Handle**, **New Stack Count**, **Previous Stack Count**), **Invalid Handle** | Every change while the ability runs; does not end when the effect comes off |
 
 **Handle** is what an apply node returned. Effects: [Effects](../effects/index.md).
 
@@ -107,7 +107,7 @@ What matters inside an ability:
 | The ability cancelled | The montage is stopped over its blend out, and **On Interrupted** fires |
 | The task cancelled by name | **On Cancelled**; the montage plays on |
 | The server refused the player's prediction | The montage is taken back over 0.25 s |
-| **Play Anim And Wait**'s **Slot Name** | Has no default and is typed by hand. Wrong or empty, nothing plays, **On Cancelled** fires, and the task waits on until the ability ends |
+| **Play Anim And Wait**'s **Slot Name** | `DefaultSlot` unless changed: the name a new **Slot** node starts with. Emptied, nothing plays, **On Cancelled** fires, and the task waits on until the ability ends. A name no **Slot** node in the Animation Blueprint has shows nothing |
 | The montage functions | **Montage Jump To Section**, **Montage Set Next Section Name**, **Montage Stop** act on the montage the ability's last montage task played, see [The Montage](./ability-graph.md#the-montage) |
 
 ## Movement
@@ -151,7 +151,7 @@ No task moves the body: a dash is a montage, see [A Player's Own Movement](./ind
 | Task | Inputs | Results | Notes |
 | --- | --- | --- | --- |
 | **Start Ability State** | **State Name**, **End Current State** (on) | **On State Ended**, **On State Interrupted** | A named stretch of the ability ("charging", "aiming") until **End Ability State** ends it (**On State Ended**) or the ability is cancelled (**On State Interrupted**). The ability ending says **On State Ended**. **End Current State** ends the states the ability is already in first |
-| **Spawn Actor** | **Target Data**, **Class** (a prefab, with its spawn pins below it) | **Success**, **Did Not Spawn** (**Spawned Actor**) | Spawns the prefab where the target data's first entry says. On the server only: the player's run says **Did Not Spawn** |
+| **Spawn Actor** | **Target Data**, **Class** (a prefab, with its spawn pins below it), **Body** (**Auto**) | **Success**, **Did Not Spawn** (**Spawned Actor**) | Spawns the prefab where the target data's first entry says. On the server only: the player's run says **Did Not Spawn**. **Body**: **Auto** spawns a living body when the prefab has an **Ability System** anywhere in it, a non-living one otherwise; **Living** and **Non-living** force it. Only a living body takes Minecraft's hits, see [Which Bodies Can Be Hurt](../vanilla-health-and-damage.md#which-bodies-can-be-hurt) |
 
 ## Targeting
 

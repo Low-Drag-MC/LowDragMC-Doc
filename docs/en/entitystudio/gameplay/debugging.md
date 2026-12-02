@@ -59,13 +59,19 @@ Up to six blocks, each only when it has something to say. A body with an **Abili
 | `      add_base 20  ← my_more_hearts` | Under it, each modifier and the effect it comes from. The operation is one of `add_base`, `multiply_additive`, `divide_additive`, `multiply_compound`, `add_final`, `override` |
 | `← (no active effect)` | A modifier whose effect is gone (red): something is wrong |
 | `es:damage  6  [meta]` | A meta attribute. Shown only when not 0, which between two hits it should be |
-| `es:vanilla_armor  1  [server only]` | An attribute not sent to players' games: the `es:vanilla_*` dials |
+| `es:vanilla_armor  1  [server only]` | An attribute not sent to players' games: the `es:vanilla_*` dials, all but `es:vanilla_hurt_sound` |
 
 Numbers are whole when they are, otherwise two decimals: `es:stamina  25.50`.
 
 ### 3. Effects
 
-Headed `Effects  [server only]`.
+Headed by who holds a copy of the list, which the **Ability System**'s **Replication Mode** decides:
+
+| Heading | Replication Mode |
+| --- | --- |
+| `Effects` | **Full**: every player's game has the list |
+| `Effects  [server and owner]` | **Mixed**: the server and the player whose body it is |
+| `Effects  [server only]` | **Minimal** |
 
 | Part | Means |
 | --- | --- |
@@ -91,8 +97,9 @@ Headed `Abilities  [server only]`. One line per granted ability:
 | `  — on cooldown` | It is not running, and this is the first reason it could not start now (grey). See the table below |
 | `  cooldown 1.40/2s` | Its cooldown: left / total. `cooldown forever` for one that never ends |
 | `  [input 3, held]` | Granted with **Input ID** 3, and that id is pressed |
+| `  [input.attack]` | Granted with **Input Tags**: each input tag it answers to |
 | `  ← my_buff` | Granted by that effect |
-| `      run  authority` | Under a running ability, each run. On the server every run reads `authority` |
+| `      run 1`, `      run 2` | Under an ability running more than once, each run. One run gets no line of its own: its tasks follow straight under the ability |
 | `        PlayMontageAndWait. MontageToPlay: …  (Currently Playing): …` | Under each run, every task it is waiting on, as the task describes itself: `WaitDelay. Time: 2.00. TimeLeft: 0.85`. A combo ability's run waits on its combo: `Combo: Light2 @ 0.14 → Light3`, see [Watching a Combo](./combos/multiplayer-and-debugging.md#watching-a-combo) |
 
 | Reason | Means |
@@ -112,7 +119,7 @@ Only the first reason found is shown. The checks and the order they run in are o
 
 ### 5. Tags
 
-Every tag the body holds, with ` ×3` when held more than once. A tag marked `[server only]` is held in a layer that is not sent: tags added by a script without **Should Replicate**, tags given by effects, and the movement's `mover.*` tags, which each side works out for itself.
+Every tag the body holds, with ` ×3` when held more than once. A tag marked `[server only]` is held in a layer that is not sent: tags added by a script without **Should Replicate**, tags given by effects, and the movement's `mover.*` tags, which each side works out for itself. Under **Replication Mode** **Full**, a tag an effect gives reads `(from effects)` instead: every player's game has the effects and works it out.
 
 ### 6. Blocked Ability Tags
 
@@ -122,8 +129,6 @@ Headed `Blocked ability tags  [server only]`. Tags no ability may start with rig
 
 ::: info Limits of the reading
 - It is the server's. Your own game's predicted run of an ability is not shown, nor what your game thinks the cooldown is.
-- An ability granted with **Input Tags**, the usual way, shows no key at all: only **Input ID** grants show `[input …]`.
-- `[server only]` on the **Effects** heading and on tags given by effects is not quite right under **Replication Mode** **Full**: there, every player's game gets the effect list and works those tags out for itself.
 - The lines are in English whatever the game's language.
 - There is no view for gameplay cues.
 :::
@@ -151,14 +156,14 @@ An ability's three states in `/es attr`:
 
 A body without an **Ability System** answers `#… …: no ability system`.
 
-The ids above are short for the reader. An asset of your own library is printed by its whole reference, the file it is in: `file(./ldlib2/assets/ldlib2/resources/global/my_attack.es_ability.nbt)[ready]` in `/es attr`, ` [2] file(./ldlib2/assets/ldlib2/resources/global/my_more_hearts.es_effect.nbt): Active (Stack: 1)` in `/es effect list`. The debugger and **F3 + E** shorten them to `my_attack`.
+An asset of your own library is printed by its short name, `my_attack`, as the debugger and **F3 + E** print it. The answers of `/es ability grant`, of `/es ability activate` given a name, and of `/es effect apply` still print its whole reference, the file it is in: `applied 'file(./ldlib2/assets/ldlib2/resources/global/my_poison.es_effect.nbt)' to Dev [3]`.
 
 ### Granting, Starting, Applying
 
 | Command | Does |
 | --- | --- |
 | `/es ability grant <targets> <ability>` | Grants it at level 1, with no input. Says so if already granted |
-| `/es ability activate <targets> <ability>` | Starts it as if by name, from the server. Not granted: grants it for one run. When the text is a tag something has already named, starts the granted abilities carrying it instead. A combo ability gives no press this way and does nothing (the log says `was started with no press and no move`) |
+| `/es ability activate <targets> <ability>` | Starts it as if by name, from the server. Not granted: grants it for one run. When the text is a tag something has already named, starts the granted abilities carrying it instead. A combo ability is refused, as it starts from a press: `'…' is a combo ability and was not started on Dev: a combo ability starts from a press — use its key, or Try Activate Combo At`. By tag, combo abilities are left out; when all it matches are combos, it is refused the same way |
 | `/es ability cancel <targets> <text>` | Cancels every running ability whose id holds the text |
 | `/es effect apply <targets> <effect> [level]` | Applies it from the body itself, at the level (1). Passes **no parameters**: each one the effect reads is its default, or 0, and the chat says so |
 | `/es effect remove <targets> <effect or handle>` | A number is a handle from `/es effect list`; text removes every effect whose id holds it, every stack |
@@ -174,8 +179,8 @@ Names are found the way you would hope: the name itself if one has it, else the 
 | Command | Does |
 | --- | --- |
 | `/es ability ignorecooldowns <true/false>` | Cooldowns no longer stop an ability starting. A full **Commit Ability** still puts the cooldown on; **Commit Ability Cooldown** alone puts none on. A combo move's cooldown is neither asked nor put on |
-| `/es ability ignorecosts <true/false>` | Costs no longer stop an ability starting. A full **Commit Ability** still pays them; **Commit Ability Cost** alone pays nothing |
-| `/es ability globalscale <0–100>` | Scales the play rate of the montages **Play Montage And Wait** plays, and the time **Wait Delay** waits: 0.5 plays them at half speed, to watch a swing closely. 1 is normal. **Play Anim And Wait** and a combo's moves are not scaled: lower a move's **Play Rate** instead |
+| `/es ability ignorecosts <true/false>` | Costs no longer stop an ability starting. A full **Commit Ability** still pays them; **Commit Ability Cost** alone pays nothing. A combo move's **Cost** is neither asked nor paid |
+| `/es ability globalscale <0–100>` | Scales the play rate of the montages **Play Montage And Wait** plays and of a combo's moves, and the time **Wait Delay** waits: 0.5 plays them at half speed, to watch a swing closely. 1 is normal. **Play Anim And Wait** is not scaled: lower its **Play Rate** instead |
 | `/es ability ignorecooldowns` (no value) | Says what the three are set to |
 
 They are for testing. They apply to every body in the world, every player's game is told, and while one is on, the red line tops every **Ability System** section. Set them back when you are done: they are not saved, and leaving a world does not reset them. In single player they stay set until the game is closed, so the next world you open starts with them on; a dedicated server keeps them until it stops.
@@ -191,7 +196,7 @@ Lines from the gameplay framework start with `[es]`. Each is written once per ga
 | `no ability set asset called '…' — this body was not given it` | **Ability Sets** names a set that does not exist |
 | `ability set '…' names an ability '…' the library does not have — that row was not granted` | A row of an ability set |
 | `… names '…', which is not an effect in the library` | An apply node names an effect that does not exist |
-| `… was aimed at a …, which carries no Ability System component; it has no attributes to change` | The **Effects** folder's **Apply Gameplay Effect To Target** was given a body without an **Ability System**: it applies nothing. In an ability, use the **Ability** folder's, which takes Target Data |
+| `… was aimed at a …, which carries no Ability System component; it has no attributes to change` | The **Effects** folder's **Apply Gameplay Effect To Entity** was given a body without an **Ability System**: it applies nothing. In an ability, use the **Ability** folder's **Apply Gameplay Effect To Target**, which takes Target Data |
 | `… ran on a client outside a prediction window and did nothing: attributes are the server's. Gate the graph on Has Authority.` | An effect applied in a script on a player's game, outside an ability: apply it on the server |
 | `the cost '…' spends '…', which this body has no attribute set for — it can never pay it` | A stamina cost on a body without the `es:stamina` set |
 | `nothing set the magnitude '…' this effect asked for; using 0` | An effect reads a parameter nobody passed, and has no default: `es:stamina_cost` without `data.cost` |
@@ -211,10 +216,11 @@ A cue that nothing answers, a tag nobody declared and a modifier on an attribute
 | `my_attack` is listed twice | **Abilities**; `/es ability list @s` | Granted twice, by the **Abilities** row and by an ability set: one click starts both grants. Keep one |
 | An ability starts again while running | `▶ running ×2` | **Instanced Per Execution**, started again by a trigger, a script or a command (a key press on a running grant starts nothing): give it **Block Abilities With Tag** with its own asset tag, see [Two Kinds of Instance](./abilities/ability-editor.md#two-kinds-of-instance) |
 | An ability never ends | `/es attr`: `[active]` that stays | The graph reaches no **End Ability** on some path: wire **On Completed**, **On Interrupted** and **On Cancelled** |
-| The zombie takes no damage | The log | The **Effects** folder's apply node was used; the trace missed (too short, wrong channel); the effect is not in the library; the damage came out as 0 (`es:damage` without `data.damage` hits with an attack power of 1, which a zombie's armour of 2 cancels) |
+| The zombie takes no damage | The log | The **Effects** folder's **Apply Gameplay Effect To Entity** was used; the trace missed (too short, wrong channel); the effect is not in the library |
+| The zombie barely takes damage | The ability's graph | `es:damage` was given no `data.damage`, and hits with an attack power of 1: 0.94 through a zombie's armour of 2. See [Example: The Attack Decides the Damage](./effects/calculations.md#example-the-attack-decides-the-damage) |
 | The cooldown does not stop a second press | **Abilities**: no `cooldown` | **Cooldown Seconds** set without **Cooldown Tags** |
 | Stamina never comes back | **Effects**: no `es:stamina_regen` | The regeneration is not on the body (put it in an ability set's **Effects**), or the body has no `es:stamina` set |
-| More max health in the set changes nothing | **Attributes**: `es:max_health` | The set's health is used only the first time a player wears the **Ability System**: raise it with an effect, see [Example: Ten More Hearts](./attributes.md#example-ten-more-hearts) |
+| More max health in the set changes nothing | **Attributes**: `es:max_health` | A body already in the world takes the set's change the next time its **Ability System** loads: leave and rejoin, or put the prefab on again. To raise it during play, use an effect, see [Example: Ten More Hearts](./attributes.md#example-ten-more-hearts) |
 | No spark on a zombie | | The cue is named on the effect, and the zombie has no **Ability System**: play it from the ability, see [Example: a Spark Where the Blade Lands](./cues.md#example-a-spark-where-the-blade-lands) |
 | The dash plays twice, or the player is pulled back | `my_controls` | Chapter 6's `my_dash` entry and its Server RPC `dash` are still there beside the ability. Delete them; keep the **On Root Motion** entry |
 | A stunned body still attacks | **Blocked ability tags**; the ability's **Asset Tags** | The ability has none of `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry` |

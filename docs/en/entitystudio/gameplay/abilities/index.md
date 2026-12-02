@@ -27,7 +27,7 @@ flowchart LR
 | **Event On End Ability** | Runs once, however it ended, with **Was Cancelled** | [The Ability Graph](./ability-graph.md#entries-and-answers) |
 
 ::: warning Two things the graph does not do for you
-Reaching **Event Activate Ability** does not commit: an ability that never calls **Commit Ability** never pays and never cools down. And the graph reaching its last node does not end it: until something calls **End Ability**, the ability stays running, keeps its **Activation Owned Tags**, and keeps blocking what its **Block Abilities With Tag** names. Wire every way a montage can finish (**On Completed**, **On Interrupted**, **On Cancelled**) into **End Ability**.
+Reaching **Event Activate Ability** does not commit: an ability that never calls **Commit Ability** never pays and never cools down (an ability with a **Combo Graph** is the exception: it commits itself as its first move starts). And the graph reaching its last node does not end it: until something calls **End Ability**, the ability stays running, keeps its **Activation Owned Tags**, and keeps blocking what its **Block Abilities With Tag** names. Wire every way a montage can finish (**On Completed**, **On Interrupted**, **On Cancelled**) into **End Ability**.
 :::
 
 ## The Asset

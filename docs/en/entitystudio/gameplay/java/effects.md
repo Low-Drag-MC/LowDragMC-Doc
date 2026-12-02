@@ -43,7 +43,7 @@ public final class MyGameplay {
 modEventBus.addListener(FMLCommonSetupEvent.class, event -> event.enqueueWork(MyGameplay::register));
 ```
 
-That is a bleed: 1 damage a second (or what the applier passes as `data.damage`), the tag `state.mymod.bleeding` while it lasts, up to three stacks that each add a point, and `effect.debuff` so the built-in `es:cleanse` takes it off. How it is put on a struck body is in [Example: a Bleeding Sword](#example-a-bleeding-sword).
+That is a bleed: 1 damage a second before armour (or what the applier passes as `data.damage`), the tag `state.mymod.bleeding` while it lasts, up to three stacks that each add a point, and `effect.debuff` so the built-in `es:cleanse` takes it off. How it is put on a struck body is in [Example: a Bleeding Sword](#example-a-bleeding-sword).
 <!-- check: verify in game: 4.5 s with a 1 s period and a tick on application gives five ticks of damage; three stacks take 3 a tick -->
 <!-- check: compile the snippets of this page against master (MyItems.SERRATED_SWORD stands for a mod's own item) -->
 
@@ -215,7 +215,7 @@ AttributeSets.register(AttributeSetDef.of(FURY,
 | `.withOwnerOnly(boolean)` | Sent to the owning player's client alone; every other client works it out from the effects it knows of |
 | `AttributeSetDef.of(String id, AttributeDef...)` | The set; a duplicate attribute in it keeps the first |
 
-Ids are lower-cased. An attribute id is global: two sets declaring `mymod:rage` are one attribute on a body given both, and the first set given decides its bounds. `AttributeSets` holds ES's ids as constants (`AttributeSets.HEALTH`, `ARMOR`, `DAMAGE`, `VITALS`, `COMBAT`, `VANILLA`...); what they hold is on [Attributes and Attribute Sets](../attributes.md).
+Ids are lower-cased. An attribute id is global: two sets declaring `mymod:rage` are one attribute on a body given both, and the first set given decides its bounds. `AttributeSets` holds ES's ids as constants (`AttributeSets.HEALTH`, `ARMOR`, `DAMAGE`, `DAMAGE_TAKEN`, `VITALS`, `COMBAT`, `VANILLA`...); what they hold is on [Attributes and Attribute Sets](../attributes.md).
 
 ### Giving It to a Body
 
@@ -254,7 +254,7 @@ system.attributes().addListener(lowHealth);
 ```
 
 ::: warning Change attributes with effects
-The way to move an attribute is an effect: an **Instant** one moves the base, a lasting one holds a modifier. That path clamps, tells the listeners, and marks the body to be sent. `AttributeContainer.setBase` and `addToBase` exist, but a change made that way is not announced: the clients see it late, ES's sync check reports it as a missing announcement, and `es:health` is copied back from Minecraft's own health every tick. There is no other setter, in Java or in scripts.
+The way to move an attribute is an effect: an **Instant** one moves the base, a lasting one holds a modifier. That path clamps, tells the listeners, marks the body to be sent, and writes `es:health` through to Minecraft's health bar. `AttributeContainer.setBase` and `addToBase` exist: they clamp, and a replicated attribute moved that way is sent to clients. But `es:health` set that way is copied back from Minecraft's own health on the next tick. There is no other setter, in Java or in scripts.
 :::
 
 ### A Minecraft Behaviour of Your Own
@@ -282,8 +282,8 @@ NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, event -> {
 | Call | Does |
 | --- | --- |
 | `VanillaRule.fraction(String id, String attribute)` | A rule whose attribute defaults to 1, never below 0 |
-| `new VanillaRule(id, attribute, defaultValue, min, max)` | Any default: ES's hurt cooldown is 20, in ticks |
-| `rule.def()` | The attribute's declaration: not sent to clients |
+| `new VanillaRule(id, attribute, defaultValue, min, max[, boolean replicated])` | Any default: ES's hurt cooldown is 20, in ticks. `replicated` sends the number to clients, for a behaviour a client reads: ES's `es:vanilla_hurt_sound` is the one that is |
+| `rule.def()` | The attribute's declaration: not sent to clients unless the rule is `replicated` |
 | `system.vanillaFactor(VanillaRule)` | The body's number; the rule's default when the body has not got the attribute, so a body without the set behaves as Minecraft does |
 
 ES builds `es:vanilla` from its own eleven rules as it starts. A rule of a mod's is not added to it: put `rule.def()` in a set of your own, as above. ES never reads your rule; your handler does.
@@ -352,7 +352,7 @@ EffectModifier.of(AttributeSets.DAMAGE, ModOp.ADD_BASE, EffectMagnitude.fromAttr
 
 ### Components
 
-The fourteen kinds an author picks from are records in `EffectComponents`:
+The fifteen kinds an author picks from are records in `EffectComponents`:
 
 | Class | Component |
 | --- | --- |
@@ -365,15 +365,16 @@ The fourteen kinds an author picks from are records in `EffectComponents`:
 | `RemoveOtherEffects(List<EffectQuery>)` | **Remove Other Effects** |
 | `ChanceToApply(EffectMagnitude)` | **Chance To Apply This Effect** |
 | `AdditionalEffects(copyData, onApplication, onCompleteAlways, onCompleteNormal, onCompletePrematurely)` | **Apply Additional Effects** |
-| `GrantAbilities(List<AbilityGrant>)` | **Grant Gameplay Abilities**; `GrantAbilities.AbilityGrant.of(String ability)` |
+| `GrantAbilities(List<AbilityGrant>)` | **Grant Gameplay Abilities**; `GrantAbilities.AbilityGrant.of(String ability)`, or `new AbilityGrant(ability, level, inputId, GameplayTagContainer inputTags, removalPolicy)` for one a key starts: `inputTags` is its **Input Tags** |
 | `Knockback(EffectMagnitude)` | **Knock Back Target**; null strength is 0.4 |
 | `Knockup(EffectMagnitude)` | **Knock Up Target**; null height is 1.5 blocks |
 | `UIData(nameKey, descriptionKey, icon)` | **UI Data** |
 | `ApplyVanillaMobEffect(String effectId, int amplifier)` | **Apply Vanilla Mob Effect** |
+| `DamageType(String damageType)` | **Damage Type**: the damage type its damage is dealt as, `"minecraft:magic"` or `"es:burning"` |
 
 What each does is on [Effect Components](../effects/components.md). `EffectComponents.of(def, Class)` and `first(def, Class)` find an effect's components of a kind; `def.assetTags()` is its asset tags.
 
-A class of your own that implements `EffectComponent` can go in an effect you register: its hooks (`canApply`, `onApplied`, `onAdded`, `onExecuted`, `onInhibitionChanged`, `onRemoved`) are called with the built-in ones. It cannot be saved in an effect asset or picked in the editor, which knows only the fourteen. A component keeps no state of its own: one object serves every application on every body.
+A class of your own that implements `EffectComponent` can go in an effect you register: its hooks (`canApply`, `onApplied`, `onAdded`, `onExecuted`, `onInhibitionChanged`, `onRemoved`) are called with the built-in ones. It cannot be saved in an effect asset or picked in the editor, which knows only the fifteen. A component keeps no state of its own: one object serves every application on every body.
 <!-- check: verify in game: a custom EffectComponent in a registered effect has its hooks called -->
 
 ## Formulas
@@ -381,18 +382,17 @@ A class of your own that implements `EffectComponent` can go in an effect you re
 A formula is what **Executions** → **Calculation** runs: it reads both bodies and asks for changes. ES ships four (`DamageExecution.ID` is `es:damage_execution`, the **Damage Formula**); a mod registers more:
 
 ```java
-/** Ignores half the target's armour, and two more against a bleeding target. */
-public final class PiercingFormula implements Executions.Execution {
-    public static final String ID = "mymod:piercing";
+/** The attack's damage, two more against a bleeding target, times the "multiplier" an effect's row may set. */
+public final class CruelFormula implements Executions.Execution {
+    public static final String ID = "mymod:cruel";
 
     @Override
     public void run(ExecutionContext context, ExecutionOutput output) {
         float raw = context.setByCaller(EsGameplayTags.DATA_DAMAGE, context.captureSource(AttributeSets.ATTACK_POWER));
-        float armour = context.captureTarget(AttributeSets.ARMOR);
         float bonus = context.targetTags().hasTag(MyGameplay.BLEEDING) ? 2f : 0f;
-        float dealt = Math.max(0f, raw - armour * 0.5f) + bonus;
-        output.add(AttributeSets.DAMAGE, dealt);
-        output.setTriggerConditionalEffects(dealt > 0f); // fully blocked: no conditional effects
+        float dealt = Math.max(0f, (raw + bonus) * context.transientValue("multiplier", 1f));
+        output.add(AttributeSets.DAMAGE, dealt); // armour reduces it afterwards, as it reduces every hit
+        output.setTriggerConditionalEffects(dealt > 0f); // nothing dealt: no conditional effects
     }
 
     @Override
@@ -400,22 +400,30 @@ public final class PiercingFormula implements Executions.Execution {
         // what Parameters It Reads and Fill In list for an effect that runs it
         return List.of(new EffectParameter(EsGameplayTags.DATA_DAMAGE, null, "es.parameter.missing.attack_power"));
     }
+
+    @Override
+    public List<String> transientNames() {
+        // what the Name list of a scoped modifier offers on a row that runs it
+        return List.of("multiplier");
+    }
 }
 
 // common setup, both sides
-Executions.register(PiercingFormula.ID, new PiercingFormula());
-GameplayEffects.register(EffectDef.builder("mymod:piercing_hit")
-        .execution(new ExecutionDef(PiercingFormula.ID, GameplayTagContainer.EMPTY, List.of(),
-                List.of(ConditionalEffect.of(MyGameplay.BLEED)))) // bleeds only when something got through
+Executions.register(CruelFormula.ID, new CruelFormula());
+GameplayEffects.register(EffectDef.builder("mymod:cruel_hit")
+        .execution(new ExecutionDef(CruelFormula.ID, GameplayTagContainer.EMPTY, List.of(),
+                List.of(ConditionalEffect.of(MyGameplay.BLEED)))) // bleeds only when the formula dealt something
         .build());
 ```
+
+A formula works out what the hit is worth before the target's defences. Armour, Resistance and Protection reduce every hit afterwards, an effect's included, and `es:damage_taken` scales it: see [Every Hit, One Route](../vanilla-health-and-damage.md#every-hit-one-route). A formula that took the target's armour off as well would count it twice. To make a hit ignore armour, give the effect a `DamageType` component naming a damage type armour does not reduce, such as `minecraft:magic`.
 
 | `ExecutionContext` | Answers |
 | --- | --- |
 | `captureSource(String)`, `captureTarget(String)` | The applier's value as the spec was made; the target's as it is now. 0 for an attribute the body has not got |
 | `capture(AttributeCapture)` | Any capture, with the row's **Scoped Modifiers** folded in |
 | `setByCaller(GameplayTag, float defaultIfNotFound)`, `setByCallerName(String, float)` | A parameter, or the default. No warning when it is unset |
-| `transientValue(String name, float fallback)`, `hasTransient(String)` | A scoped value the row set for this run (the Damage Formula reads `multiplier`) |
+| `transientValue(String name, float fallback)`, `hasTransient(String)` | A scoped value the row set for this run (the Damage Formula reads `multiplier`). Return the names from `transientNames()`, and the editor offers them in a scoped modifier's **Name** list |
 | `sourceTags()`, `targetTags()`, `passedInTags()` | The applier's tags, the target's, the row's **Passed-In Tags** |
 | `level()`, `stacks()`, `spec()`, `getEffectContext()` | The spec's level; how many stacks execute; the spec; where it came from |
 | `source()`, `target()` | The two attribute containers, to ask whether a body has an attribute. Never write to them |
@@ -428,7 +436,7 @@ GameplayEffects.register(EffectDef.builder("mymod:piercing_hit")
 | `markStackCountHandledManually()` | The formula counted the stacks itself: the output is not multiplied by them |
 | `markGameplayCuesHandledManually()` | The formula played the cues itself |
 
-Formulas run on the server only, after the effect's modifiers, and are never predicted. A Java formula reads any attribute it asks for: the **Relevant Attributes To Capture** list of a drawn calculation does not apply to it. `ExecutionDef.of(String id)` is a row with nothing but the formula. Its name in the **registered** folder is the lang key `es.calculation.<namespace>.<path>` (`es.calculation.mymod.piercing`), with `.desc` for the description that opens on a double-click; without it, the id shows.
+Formulas run on the server only, after the effect's modifiers, and are never predicted. A Java formula reads any attribute it asks for: the **Attributes It Reads** list of a drawn calculation does not apply to it. `ExecutionDef.of(String id)` is a row with nothing but the formula. Its name in the **registered** folder is the lang key `es.calculation.<namespace>.<path>` (`es.calculation.mymod.piercing`), with `.desc` for the description that opens on a double-click; without it, the id shows.
 
 ## Custom Magnitudes
 
@@ -484,7 +492,7 @@ The body the call starts from is the source: its attributes, its tags and its li
 | `int applyEffectToTargets(TargetDataHandle, EffectDef, int level[, int stacks])` | Every body the target data names, from this one | How many it landed on |
 | `int applySpecToTargets(TargetDataHandle, EffectSpec, List<Integer> handles)` | The same with a spec you filled in; each handle added to the list | How many it landed on |
 
-`applyEffectToTargets` is the one that reaches a body with no Ability System, a vanilla zombie, on the server: ES keeps lasting and periodic effects for it and ticks them, but plays no cues for it, sends nothing about them and saves nothing. It does not leave the source out: a target list that names the caster hits the caster. `TargetDataHandle.fromActor(Entity)`, `fromActors(List, boolean onePerEntry)` and `fromHitResult(HitResult)` (ES's `runtime.collision.HitResult`, what its traces give) make the list; the ability side of target data is on [Abilities and Cues in Java](./abilities.md).
+`applyEffectToTargets` is the one that reaches a body with no Ability System, a vanilla zombie, on the server: ES keeps lasting and periodic effects for it and ticks them, but plays no cues for it, sends nothing about them and saves nothing. Their modifiers really apply: armour, toughness, attack, knockback resistance, speed, jump, max health and attack speed are put on Minecraft's own attributes while they last, and `es:damage_taken`, `state.invulnerable` and `state.super_armor` count. An effect that takes its health to 0 kills it as a hit would, and its killer, when it has an Ability System, is sent `event.kill`. It does not leave the source out: a target list that names the caster hits the caster. `TargetDataHandle.fromActor(Entity)`, `fromActors(List, boolean onePerEntry)` and `fromHitResult(HitResult)` (ES's `runtime.collision.HitResult`, what its traces give) make the list; the ability side of target data is on [Abilities and Cues in Java](./abilities.md).
 
 `sourceId` is the source entity's id (`getId()`), 0 for none: what aggregating by source counts. `EffectContext.from(Entity instigator, Entity causer)` says who did it and with what; it is what kill credit and the death message read.
 
@@ -579,7 +587,7 @@ hits.close();
 | `onImmunityBlockGameplayEffect()` | An immunity on this body turned one away: `ImmunityBlocked(blockedSpec, immunity)` | Where it was refused |
 | `activeEffectEvents(int handle)` | One effect's `onEffectRemoved`, `onStackChanged`, `onTimeChanged`, `onInhibitionChanged`; null when no effect has the handle | The copy holding it |
 
-Each `add` returns a `Subscription`; `close()` stops it, and closing twice is harmless. Minecraft's own hits and heals on a body with an Ability System are applications too: their asset tag is `effect.damage.vanilla` or `effect.healing.vanilla`.
+Each `add` returns a `Subscription`; `close()` stops it, and closing twice is harmless. Every hit on a body with an Ability System is also an application of its **Incoming Damage Effect**, and every heal Minecraft gives an application of its **Incoming Healing Effect**. One ES did not make (Minecraft's, another mod's) carries `effect.damage.vanilla` or `effect.healing.vanilla` among its asset tags, on that application only.
 
 ## Example: a Bleeding Sword
 
@@ -600,7 +608,7 @@ NeoForge.EVENT_BUS.addListener(AttackEntityEvent.class, event -> {
 });
 ```
 
-Three swings in a row bleed 3 a second: the stacks scale the modifier. On a player wearing the prefab, F3+E shows the effect with its stacks and its clock, and `/es effect apply @s bleed` puts it on yourself to look at (a name with a colon needs quotes: `"mymod:bleed"`).
+Three swings in a row bleed 3 a second: the stacks scale the modifier. Armour reduces each bite, as every hit: a zombie's own 2 armour leaves 2.94. On a player wearing the prefab, F3+E shows the effect with its stacks and its clock, and `/es effect apply @s bleed` puts it on yourself to look at (a name with a colon needs quotes: `"mymod:bleed"`).
 <!-- check: verify in game: /es effect apply @s bleed finds mymod:bleed -->
 
 A blow that comes from an ES ability is better given through the ability: [Applying Effects in Scripts](../effects/applying.md) and [Abilities and Cues in Java](./abilities.md). This listener hears Minecraft's own melee only.
@@ -612,7 +620,7 @@ A blow that comes from an ES ability is better given through the ability: [Apply
 | `CustomMagnitudes.register` | A magnitude worked out by code |
 | `EffectSpec.setByCallerName`, `EffectMagnitude.setByCallerName` | Parameters by a plain name |
 | `updateActiveGameplayEffectSetByCallerMagnitudes` | Several parameters of an active effect at once |
-| A class implementing `EffectComponent` | A rule beyond the fourteen, in an effect registered from Java |
+| A class implementing `EffectComponent` | A rule beyond the fifteen, in an effect registered from Java |
 | `VanillaRule` | A Minecraft behaviour as a number |
 | `GameplayTags.redirect` from code | A redirect without a tag table |
 
@@ -623,7 +631,7 @@ A blow that comes from an ES ability is better given through the ability: [Apply
 | `applyEffectToSelf` returns false, nothing happens | Called on a client, outside an ability's prediction. Call it on the server |
 | An effect on a vanilla mob does nothing | Applied with `applyEffect` or `applyEffectToSelf`, which need an Ability System. Use `applyEffectToTargets` |
 | A parameter reads 0, and the log says so once | The applier passed nothing under that tag and the magnitude has no `withWhenUnset` |
-| An attribute changed with `setBase` shows late on clients, or the log reports a missing state change | Moved outside the effect path. Use an effect |
+| `es:health` changed with `setBase` goes back the next tick | Moved outside the effect path: Minecraft's health is copied onto it. Use an effect |
 | A rule registered with `VanillaRule.register` reads its default on every body | Its attribute is in no set the body has: register a set with `rule.def()` and add it |
 | A set of yours with `es:health` in it changes nothing | `es:vitals` is given first and declares `es:health`; the first set to declare an id wins |
 | A tag listener keeps firing after the body is gone, `tagListenerCount()` grows | It was never removed: `removeTagListener` |

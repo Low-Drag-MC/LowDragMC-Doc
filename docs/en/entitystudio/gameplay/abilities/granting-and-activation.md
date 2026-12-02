@@ -19,7 +19,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | The **Ability System**'s **Abilities** rows | The component, on the prefab | As the body loads, at level 1 | With the body |
 | An **Ability Set** in the **Ability System**'s **Ability Sets** | An asset shared by many prefabs, with effects that come with it | As the body loads, at level 1 | With the body |
-| An effect with a **Grant Gameplay Abilities** component | The effect, see [Effect Components](../effects/components.md) | While the effect is on | As its removal policy says |
+| An effect with a **Grant Gameplay Abilities** component | The effect, see [Effect Components](../effects/components.md). Each row has its own **Input ID** and **Input Tags**, as a grant row has: a key starts the ability only through them | While the effect is on | As its removal policy says |
 | **Give Ability** in a script | Any script, on the server | When the node runs | **Clear Ability** |
 | `/es ability grant <targets> <ability>` | The chat | At once, for testing | Not by command |
 
@@ -83,7 +83,7 @@ These are in the node menu's **Abilities** folder. They do something only on the
 | `my_no_fall` in **Effects** | It is on from the moment the body loads, without `/es effect apply` |
 | Remove the old row | Both left in place are two grants of `my_attack`: one left click starts both runs at once, and `/es ability list @s` lists it twice |
 
-In the world, a left click in third person swings as before, and **F3 + E** lists `my_no_fall` under **Effects** from the moment you load (a fall costs nothing with it; to see it at work, wear `my_character` as **Skin**, see [Example: No Fall Damage](../vanilla-health-and-damage.md#example-no-fall-damage)). `/es ability list @s` lists `my_attack` once, by its file: `file(./ldlib2/assets/ldlib2/resources/global/my_attack.es_ability.nbt) (LOCAL_PREDICTED - CLIENT_OR_SERVER)`. <!-- check: verify in game what two grants of my_attack on one key look like (the second run's Play Montage And Wait, Stop All Montages on, should cut the first run's swing short before its Hit, so one swing and one hit show) -->
+In the world, a left click in third person swings as before, and **F3 + E** lists `my_no_fall` under **Effects** from the moment you load (a fall costs nothing with it; to see it at work, wear `my_character` as **Skin**, see [Example: No Fall Damage](../vanilla-health-and-damage.md#example-no-fall-damage)). `/es ability list @s` lists `my_attack` once, by its short name: `my_attack (LOCAL_PREDICTED - CLIENT_OR_SERVER)`. <!-- check: verify in game what two grants of my_attack on one key look like (the second run's Play Montage And Wait, Stop All Montages on, should cut the first run's swing short before its Hit, so one swing and one hit show) -->
 
 [Costs and Cooldowns](./costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina) adds `es:stamina_regen` and a dodge to `my_kit`.
 
@@ -96,7 +96,7 @@ In the world, a left click in third person swings as before, and **F3 + E** list
 | [Triggers](#triggers) | A gameplay event, or the body gaining a tag | Reactions: a death, a hit reaction, "while stunned" |
 | [By name or tag](#by-name-or-tag-from-a-script) | **Try Activate Ability By Class**, **Try Activate Abilities By Tag**, **Try Activate Ability** | An AI, a script that decides when |
 | A combo graph | The presses its moves take | A string of moves on one ability, see [Combos](../combos/index.md) |
-| `/es ability activate <targets> <ability>` | The chat | Testing. Not for a combo ability, which needs a press: see [Combos](../combos/index.md#how-it-hangs-off-an-ability) |
+| `/es ability activate <targets> <ability>` | The chat | Testing. A combo ability is refused, with a line saying it starts from a press: see [Combos](../combos/index.md#how-it-hangs-off-an-ability) |
 
 However it is started, an ability runs where its **Net Execution Policy** says, see [Where It Runs: Net Execution Policy](./index.md#where-it-runs-net-execution-policy). Started on the server, a **Local Predicted** ability of a player's body is handed to that player's game to run.
 
@@ -212,7 +212,7 @@ Build one with **Make Gameplay Event Data**, read one with **Break Gameplay Even
 
 | Sending | |
 | --- | --- |
-| **Send Gameplay Event To Actor** (node menu → **Effects**) | **Actor** (unwired: this script's body), **Event Tag**, **Payload**. From any script. A body without an Ability System hears nothing, and the log says so once |
+| **Send Gameplay Event To Actor** (node menu → **Abilities**) | **Actor** (unwired: this script's body), **Event Tag**, **Payload**. From any script. A body without an Ability System hears nothing, and the log says so once |
 | **Send Gameplay Event** | The ability's own: to the body the ability runs on. How one ability starts another of its body's |
 | An empty **Instigator** or **Target** | Filled in: the instigator with the sender's body, the target with the body told |
 | The order | The abilities the event triggers start first, then the waiting tasks are told |
@@ -220,10 +220,10 @@ Build one with **Make Gameplay Event Data**, read one with **Break Gameplay Even
 | Events ES sends by itself | To | When |
 | --- | --- | --- |
 | `event.death` | The body that died, when it has an Ability System | It dies. **Instigator** is the killer, **Event Magnitude** the killing blow |
-| `event.kill` | The killer, when it has an Ability System | It killed a body that has an Ability System (not itself) |
+| `event.kill` | The killer, when it has an Ability System | It killed another body, with an Ability System or without: a vanilla zombie counts. **Target** is the body that died, **Event Magnitude** the killing blow |
 | `event.poise.broken` | The body | Its poise breaks |
 
-These are sent on the server. A body without an Ability System that dies, such as a vanilla zombie, sends neither `event.death` nor `event.kill`. `event.hit.taken` and the other `event.hit.*` tags are sent only by attack windows that name them, covered in the combat chapter.
+These are sent on the server. A body without an Ability System that dies, such as a vanilla zombie, has no `event.death` of its own, but its killer still gets `event.kill`, whether a blow or an effect's damage killed it. `event.hit.taken` and the other `event.hit.*` tags are sent only by attack windows that name them, covered in the combat chapter.
 
 ## Pitfalls
 

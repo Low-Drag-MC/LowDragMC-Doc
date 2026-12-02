@@ -34,7 +34,7 @@ While a lasting effect is on, the body holds its cue tags. **Is Gameplay Cue Act
 
 ## The Gameplay Cue Asset
 
-<figure><img src="/assets/entitystudio/gameplay/cue-editor.webp" alt="my_hit_cue open in its tab, Saved: Gameplay Cue Tag cue.hit, Style Burst, Is Override on; Burst Effects open with one Particles row, FX photon:ares_wither_queen/hit, and one Sounds row, Sound minecraft:entity.player.attack.strong with its Preview Play button; Application Effects, Looping Effects, Recurring Effects and Removal Effects folded"><figcaption><code>my_hit_cue</code> from the example below: <b>Burst</b>, one FX and one sound in <b>Burst Effects</b>, the other four groups folded.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/cue-editor.webp" alt="my_hit_cue open in its tab, Saved: Gameplay Cue Tag cue.hit, Style Burst, Is Override on; Burst Effects open with one Particles row, FX photon:ares_wither_queen/hit, and one Sounds row, Sound minecraft:entity.player.attack.strong with its Preview Play button; Application Effects, Looping Effects, Recurring Effects and Removal Effects folded"><figcaption><code>my_hit_cue</code> from the example below: <b>Burst</b>, one FX and one sound in <b>Burst Effects</b>. The picture still shows the four <b>Looping</b> groups folded below; the editor now hides them for a <b>Burst</b> cue.</figcaption></figure>
 
 Make one in the **Resources** panel: **Gameplay Abilities** → **Gameplay Cues**, your folder, right-click empty space → **Add a New Resource**, and **Rename** it. It is saved as `<name>.es_gameplay_cue.nbt`. Double-click it to open it in a tab of its own, with **Save** and the **Saved** / **Unsaved changes** line, as an effect has. Edits are lost if the tab is closed without saving. A saved cue plays at once in a running game, without a restart.
 
@@ -50,7 +50,7 @@ A cue asset is found by its tag, never by its file name: nothing names the file.
 
 ### What Each Style Plays
 
-The editor shows all five groups whatever the **Style** is. Only the groups of the chosen style ever play.
+The editor shows only the groups of the chosen **Style**: **Burst Effects** for **Burst**, the other four for **Looping**. Rows in the hidden groups are kept, and are there again when you switch back. Only the groups of the chosen style ever play.
 
 | Group | Style | Plays |
 | --- | --- | --- |
@@ -61,7 +61,7 @@ The editor shows all five groups whatever the **Style** is. Only the groups of t
 | **Removal Effects** | Looping | Once as the cue comes off (Removed) |
 
 ::: warning A Burst cue on a lasting effect plays nothing
-A **Has Duration** or **Infinite** effect with no **Period** never sends Executed. A **Burst** cue named on it stays silent. Give the effect a period, or make the cue **Looping** and fill its **Application Effects** or **Looping Effects**.
+A **Has Duration** or **Infinite** effect with no **Period** never sends Executed. A **Burst** cue named on it stays silent, and the effect editor says so in yellow under that cue row: *Plays nothing: a Burst cue on a lasting effect*. Give the effect a period, or make the cue **Looping** and fill its **Application Effects** or **Looping Effects**.
 :::
 
 Two effects playing the same Looping cue keep it on until the last of them comes off: Removal plays once, at the end.
@@ -115,7 +115,7 @@ Each FX and sound picks its place in this order:
 | An asset for the exact tag | That one |
 | None for the tag, one for its parent | The parent's: a `cue.hit` asset plays for `cue.hit.spark` |
 | An asset for the tag and one for its parent | The tag's. With its **Is Override** off, the parent's plays after it |
-| Two assets with the same tag | Whichever is found first. Nothing warns you: keep one asset per tag |
+| Two assets with the same tag | Whichever the library lists first. Saving one whose tag another asset already answers shows a **Cue Tag Already Answered** notice naming the other, and the game's log says which plays. Keep one asset per tag |
 | A cue registered from Java for the same tag | The Java one. See [Abilities and Cues in Java](./java/abilities.md#registering-one) |
 | No asset for the tag or any parent | Nothing, and nothing is logged |
 
@@ -146,7 +146,7 @@ In an ability graph's **Gameplay Cues** folder. They play on the ability's own b
 | **Execute GameplayCue On Owner** | **Gameplay Cue Tag**, **Effect Context** (unwired: this ability on its body) | Executed |
 | **Execute GameplayCueWithParams On Owner** | **Gameplay Cue Tag**, **Gameplay Cue Parameters** | Executed, with the ability's level |
 | **Add GameplayCue To Owner** | **Gameplay Cue Tag**, **Effect Context**, **Remove On Ability End** (on) | On Active and While Active, until removed |
-| **Add GameplayCueWithParams To Owner** | **Gameplay Cue Tag**, **Gameplay Cue Parameters**, **Remove On Ability End** (on) | The same, with the parameters given. It does not fill in the ability's level |
+| **Add GameplayCueWithParams To Owner** | **Gameplay Cue Tag**, **Gameplay Cue Parameters**, **Remove On Ability End** (on) | The same, with the parameters given and the ability's level |
 | **Remove GameplayCue From Owner** | **Gameplay Cue Tag** | Removed |
 
 On the player's own game, a cue played by a predicted ability plays at once. The server sends it to everyone else, and the player's game does not play the server's copy a second time. See [Abilities](./abilities/index.md#two-sides-predicted-and-decided) for how a predicted ability runs.
@@ -161,7 +161,7 @@ On the player's own game, a cue played by a predicted ability plays at once. The
 | **Make Gameplay Cue Parameters From Hit Result** | Parameters that play the cue where a hit landed, facing along the surface. Feed it a trace's **Blocking Hit** |
 | **Is Gameplay Cue Active** | Whether the body holds the cue's tag, from an effect or from Add |
 
-**Target** is an ES object, so these nodes cannot reach a vanilla mob. On a body with an **Ability System** they play only when the script runs on the server, which sends the cue to every player. On a player's game they do nothing and log nothing. On a body without one, they play on the game that ran the script and nowhere else.
+**Target** is an ES object, so these nodes cannot reach a vanilla mob. On a body with an **Ability System** they play only when the script runs on the server, which sends the cue to every player. On a player's game they do nothing, and the log says so once for each node. On a body without one, they play on the game that ran the script and nowhere else.
 
 ### From a Montage
 
@@ -238,7 +238,7 @@ The poison is periodic, so each bite sends Executed, which a **Burst** cue answe
 | Nothing plays from a lasting effect | A **Burst** cue on an effect without a **Period**: see [What Each Style Plays](#what-each-style-plays) |
 | Nothing plays at all | No asset answers the tag, the asset's **Gameplay Cue Tag** is empty, or the asset is not in the prefab's library. Nothing is logged for a cue nobody answers |
 | A different asset plays than expected | Two assets have the same tag, or the tag's own asset is missing and a parent's answers |
-| A **Execute GameplayCue On Actor** node does nothing | It ran on a player's game for a body with an **Ability System**: run it on the server |
+| A **Execute GameplayCue On Actor** node does nothing | It ran on a player's game for a body with an **Ability System** (the log says so): run it on the server |
 | The cue plays at the attacker's feet | It was played with no hit and no location: a missed trace, or **Execute GameplayCue On Owner** without parameters |
 | Two sparks on one hit | The ability plays the cue and the effect names it too, on a target that has an **Ability System**. Keep one |
 | **Magnitude Attribute** changes nothing | A **Gameplay Cue** asset does not read it |

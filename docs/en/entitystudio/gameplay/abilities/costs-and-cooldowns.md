@@ -1,6 +1,6 @@
 # Costs and Cooldowns
 
-A **cost** is what an ability spends each time: stamina, mana, anything an attribute holds. A **cooldown** is how long until it may start again. Both are set in the ability's **Details**, both are checked before the ability starts, and both are paid only when the graph calls **Commit Ability**. This page covers the check and the payment, cost effects, cooldowns, the testing switches, and two examples on `my_character`: a swing that costs stamina, and a dodge on **V** with a two-second cooldown.
+A **cost** is what an ability spends each time: stamina, mana, anything an attribute holds. A **cooldown** is how long until it may start again. Both are set in the ability's **Details**, both are checked before the ability starts, and both are paid only when the graph calls **Commit Ability** (an ability with a **Combo Graph** commits by itself, [below](#a-combo-ability)). This page covers the check and the payment, cost effects, cooldowns, the testing switches, and two examples on `my_character`: a swing that costs stamina, and a dodge on **V** with a two-second cooldown.
 
 ## Checking and Paying
 
@@ -19,6 +19,10 @@ flowchart LR
     E --> M["Commit Ability"]
     M --> P["Cost paid, cooldown started"]
 ```
+
+### A Combo Ability
+
+An ability with a **Combo Graph** commits itself as its first move starts, on the player's game and on the server alike: the **Cost** and the cooldown are checked on the first press and paid once for the whole combo. Its graph need not call **Commit Ability**; one that still does (in **Event Activate Ability** or as a move starts) is not charged twice, and its commit returns true. Refused at that point (cooling down, or the body can no longer pay), the ability is cancelled before any move plays. What each move costs or cools down goes in the move's own **Cost** and cooldown rows, see [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md#the-ability-s-own-cost-and-cooldown).
 
 ### The Nodes
 
@@ -57,8 +61,8 @@ An effect rather than a number, so a cost can take any attribute, scale with lev
 
 | Effect | Reads | Does | Needs |
 | --- | --- | --- | --- |
-| `es:stamina_cost` | `data.cost` (no default: left out, it takes nothing and the log says so once) | Takes `data.cost` off `es:stamina` at once, and pauses its regeneration for `es:stamina_regen_delay` seconds (refreshed by every payment) | The `es:stamina` attribute set, or a copy of it, in the body's **Attribute Sets** |
-| `es:mana_cost` | `data.cost` | The same for `es:mana` and `es:mana_regen_delay` | The `es:mana` set |
+| `es:stamina_cost` | `data.cost` (no default: left out, it takes nothing and the log says so once) | Takes `data.cost` off `es:stamina` at once, and pauses its regeneration for `es:stamina_regen_delay` seconds (refreshed by every payment). Carries the asset tag `effect.cost` | The `es:stamina` attribute set, or a copy of it, in the body's **Attribute Sets** |
+| `es:mana_cost` | `data.cost` | The same for `es:mana` and `es:mana_regen_delay`, and the same `effect.cost` | The `es:mana` set |
 
 Stamina comes back through `es:stamina_regen`, an effect that is always on: every quarter second it adds a quarter of `es:stamina_regen` to `es:stamina`, and it sleeps while a cost has paused it. Put it in an ability set's **Effects** so the body always carries it. The attribute sets: [Attributes and Attribute Sets](../attributes.md#the-built-in-sets); every built-in effect: [Built-in Effects and Formulas](../built-ins/effects.md#stamina-and-mana).
 
@@ -86,8 +90,8 @@ For testing only, from the chat (operators). They apply to every body, and every
 | Command | Does |
 | --- | --- |
 | `/es ability ignorecooldowns true` | Cooldowns stop nothing. A full commit still starts one, so the debugger still shows it counting; **Commit Ability Cooldown** alone starts none. A combo move's cooldown is neither asked nor put on |
-| `/es ability ignorecosts true` | Costs stop nothing. A full commit still pays, so stamina still drops, down to its minimum; **Commit Ability Cost** alone pays nothing |
-| `/es ability globalscale 0.5` | Montages played by **Play Montage And Wait** run at half speed and **Wait Delay** waits twice as long (0 to 100, 1 normal). For watching a fast ability slowly. **Play Anim And Wait** and a combo's moves are not scaled |
+| `/es ability ignorecosts true` | Costs stop nothing. A full commit still pays, so stamina still drops, down to its minimum; **Commit Ability Cost** alone pays nothing. A combo move's **Cost** is neither checked nor taken |
+| `/es ability globalscale 0.5` | Montages played by **Play Montage And Wait** and a combo's moves run at half speed, and **Wait Delay** waits twice as long (0 to 100, 1 normal). For watching a fast ability slowly. **Play Anim And Wait** is not scaled |
 | `/es ability ignorecooldowns` (no value) | Says what the switches are now |
 
 Turn them back with `false` and `1`: they stay on until you do, from one world to the next. How the debugger shows them and how long they last: [Cheats](../debugging.md#cheats).
@@ -120,7 +124,7 @@ Turn them back with `false` and `1`: they stay on until you do, from one world t
 | 0.5 s cooldown | A click during the 0.3 s swing starts nothing anyway (the running swing is told of the press); the cooldown also refuses a click in the 0.2 s after it, so swings come at most two a second |
 | `es:stamina_regen` in `my_kit` | Stamina comes back by itself, always, with no command |
 
-In the game, with **F3+E** on: each swing takes 4 off `es:stamina`. Clicking as fast as the cooldown lets you, every swing pauses the regeneration again (the card's **Effects** show `es:stamina_regen … [dormant]` and `es:stamina_regen_pause`), so stamina only falls: seven swings take it from 30 to 2, and the eighth click does nothing (**Abilities** reads `my_attack  — cannot afford the cost`). Stop for a second and it comes back at 6 a second.
+In the game, with **F3+E** on: each swing takes 4 off `es:stamina`. Clicking as fast as the cooldown lets you, every swing pauses the regeneration again (the card's **Effects** show `es:stamina_regen … [dormant]` and `es:stamina_regen_pause`), so stamina only falls: seven swings take it from 30 to 2, and the eighth click does nothing (**Abilities** reads `my_attack  — cannot afford the cost  [input.attack]`). Stop for a second and it comes back at 6 a second.
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/attack-cost.webp" style="width: 100%">
@@ -163,7 +167,7 @@ Chapter 6's dash on **V** becomes an ability, `my_dodge`, with a two-second cool
 | Its own cooldown tag | `cooldown.my.dash` is the dodge's alone: swinging does not delay it, and dodging does not delay the swing |
 | `input.dodge` on `my_dash`, not the built-in **Dodge** | `my_dash` is already on **V**. The built-in **Dodge** (`es_dodge`) carries `input.dodge` too: bind it instead if you prefer |
 
-In the game: **V** dashes two and a half to three blocks at once, your game and the server going the same half block a tick, with nothing pulled back. Pressed again within two seconds, nothing happens; with **F3 + E** on, the card's **Abilities** list shows `my_dodge  — on cooldown  cooldown 1.40/2s` counting down, with `es:cooldown` and its `grants cooldown.my.dash` under **Effects** (the **Ability System** tab of `/es debugger` shows the same). After that, **V** dashes again.
+In the game: **V** dashes two and a half to three blocks at once, your game and the server going the same half block a tick, with nothing pulled back. Pressed again within two seconds, nothing happens; with **F3 + E** on, the card's **Abilities** list shows `my_dodge  — on cooldown  cooldown 1.40/2s  [input.dodge]` counting down, with `es:cooldown` and its `grants cooldown.my.dash` under **Effects** (the **Ability System** tab of `/es debugger` shows the same). After that, **V** dashes again.
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/dash-cooldown.webp" style="width: 100%">
@@ -178,7 +182,7 @@ In the game: **V** dashes two and a half to three blocks at once, your game and 
 
 | Symptom | Cause |
 | --- | --- |
-| The cost is never taken | The graph never reaches **Commit Ability** |
+| The cost is never taken | The graph never reaches **Commit Ability** (an ability with a **Combo Graph** commits by itself) |
 | The ability never starts, and the log says the body has no attribute set for it | The cost spends `es:stamina` and the body has no stamina set in **Attribute Sets** |
 | It costs nothing | `data.cost` not given: **Fill In** under **Cost**, then set the **Value** |
 | Stamina never comes back | No `es:stamina_regen` on the body: put it in an ability set's **Effects** |

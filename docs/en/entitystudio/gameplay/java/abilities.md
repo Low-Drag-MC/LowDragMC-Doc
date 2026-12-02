@@ -287,7 +287,7 @@ float force = run.event() == null ? 0f : run.event().magnitude();
 
 From Java, the event goes as you made it. The **Send Gameplay Event** nodes fill an empty instigator with the sender and an empty target with the receiver; `handleGameplayEvent` does not.
 
-ES sends `event.death` to a body with an Ability System as it dies, and `event.kill` to its killer when the killer has one too: a vanilla zombie that dies sends neither. Both on the server only.
+ES sends `event.death` to a body with an Ability System as it dies, and `event.kill` to its killer when the killer has one too, whatever it killed: a vanilla zombie that dies is sent nothing, its killer still `event.kill`. Both on the server only.
 
 ## Ending and Cancelling
 
@@ -364,7 +364,7 @@ public void onActivate(AbilityActivation run) {
 }
 ```
 
-The arguments are the **Play Montage And Wait** pins in order: **Task Instance Name**, **Montage To Play**, **Rate**, **Start Section**, **Stop When Ability Ends**, **Start Time Seconds**, **Allow Interrupt After Blend Out**, **Object** (the body: its own **Animation Blueprint**, else the first below it), **Stop All Montages**, **Prediction Key** (0 is the run's own), **Root Motion Mix Mode**, **Turn During Root Motion** (`MOVER_SETTING` is the movement's own setting). What each does is on [Playing a Montage](../../animation/montages/playing.md#play-montage-and-wait) and [Ability Tasks](../abilities/tasks.md#montages). Both copies play it under the run's key, so the player sees it at once and the server plays the same.
+The arguments are the **Play Montage And Wait** pins in order: **Task Instance Name**, **Montage To Play**, **Play Rate**, **Start Section**, **Stop When Ability Ends**, **Start Time Seconds**, **Allow Interrupt After Blend Out**, **Object** (the body: its own **Animation Blueprint**, else the first below it), **Stop All Montages**, **Prediction Key** (0 is the run's own), **Root Motion Mix Mode**, **Turn During Root Motion** (`MOVER_SETTING` is the movement's own setting). What each does is on [Playing a Montage](../../animation/montages/playing.md#play-montage-and-wait) and [Ability Tasks](../abilities/tasks.md#montages). Both copies play it under the run's key, so the player sees it at once and the server plays the same.
 <!-- check: compile and try the montage task snippet in game -->
 
 The other task nodes are classes in `runtime.ability.tasks` with a static factory of the node's name and pins and a public delegate per exit. For a plain wait, `run.timers()` is shorter, as in Mend.

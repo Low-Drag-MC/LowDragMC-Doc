@@ -72,9 +72,10 @@ The montages are named by their reference, as a move's **Montage** row holds it:
 | `setFinisher(boolean)` | **Finisher** | Off |
 | `setMixMode(MoveMixMode)` | **Root Motion Mix Mode**: `ADDITIVE_VELOCITY`, `OVERRIDE_VELOCITY`, `OVERRIDE_ALL`, `OVERRIDE_EXCEPT_VERTICAL_VELOCITY` | `OVERRIDE_ALL` |
 | `setTurn(RootMotionTurn)` | **Turn During Root Motion**: `MOVER_SETTING`, `LOCKED`, `ALLOWED` | `MOVER_SETTING` |
+| `setCost(EffectEntry)` | **Cost**, with its parameters: `EffectEntry.of(StandardEffects.STAMINA_COST).with(EsGameplayTags.DATA_COST, 4f)`. No way leads to the move while the body could not pay it; paid as the move starts, after its cooldown | None: free |
 | `setCooldownSeconds(float)`, `setCooldownTags(GameplayTagContainer)` | **Cooldown Seconds**, **Cooldown Tags** | 0, none |
 | `setCooldownEffect(String)` | **Custom Cooldown Effect** | None: the built-in `es:cooldown` when seconds or tags are set |
-| `setStartEffects(List<EffectEntry>)` | **Start Effects**, each with its parameters: `EffectEntry.of(StandardEffects.STAMINA_COST).with(EsGameplayTags.DATA_COST, 4f)` | None |
+| `setStartEffects(List<EffectEntry>)` | **Start Effects**, each with its parameters | None |
 | `setCancelAbilitiesWithTag(...)`, `setOwnedTags(...)`, `setCommittedTags(...)` | **Cancel Abilities with Tag**, **Owned Tags**, **Committed Tags** | None |
 | `setPosition(x, y)` | Its box on the canvas | 0, 0 |
 
@@ -93,7 +94,7 @@ What each row does is on [Cooldowns, Costs and Tags](../combos/cooldowns-costs-a
 | `setImmediate(boolean)` | **Immediate** | Off |
 | `setRequirements(GameplayTagRequirements)` | **Required Tags**, **Blocked Tags**: `new GameplayTagRequirements(require, ignore, query)` | None |
 
-The third argument of `GameplayTagRequirements` is a tag query. The graph honours it and the file keeps it, but the editor has no row for it: a way built with one shows only its two tag rows.
+The third argument of `GameplayTagRequirements` is a tag query: the way's **Tag Query** row. The tags all three read are the attacker's own.
 
 ### The Registry
 
@@ -143,11 +144,9 @@ public final class LightCombo implements GameplayAbility {
 
     @Override
     public void onActivate(AbilityActivation run) {
-        // runs before the first move; the combo starts once this returns.
+        // runs before the first move; the combo starts once this returns, and pays the settings'
+        // cost and cooldown, once per string, as its first move starts.
         // Play no montage here, and do not end the run, or no move plays
-        if (!run.commitAbility()) {  // the settings' cost, once per string
-            run.end(true);           // the combo never starts
-        }
     }
 
     @Override
@@ -182,9 +181,11 @@ The trace that finds who is hit, and applying to a vanilla mob, are on [Abilitie
 
 | Rule | |
 | --- | --- |
-| `onActivate` | Runs first, on each side that runs the ability. Ending the run in it, or failing to commit and ending, means no move plays |
+| `onActivate` | Runs first, on each side that runs the ability. Ending the run in it means no move plays |
 | The grant's input tags | Must list every input the graph's ways take: a combo hears presses only of the tags its grant answers to |
-| The settings' gates | Cost, cooldown, **Activation Required Tags** and the rest are asked at the first press only. Nothing in the combo commits: call `commitAbility()` in `onActivate` if the settings name a cost |
+| The settings' gates | Cost, cooldown, **Activation Required Tags** and the rest are asked at the first press only |
+| The settings' cost and cooldown | Paid once for the whole string: the combo commits the ability itself as its first move starts. A commit that cannot go through ends it before any move plays. An `onActivate` that calls `commitAbility()` itself is not charged twice |
+| Each move's **Cost** and cooldown | Asked before a way to the move is taken, by a press or by `tryActivateComboAt`; paid as the move starts |
 | `withBufferSeconds(float)` | **Buffer When Outside a Window**, for the abilities that cut a combo, see [Cancels and Buffering](../combos/cancels-and-buffering.md) |
 
 ### The Hooks
@@ -194,7 +195,7 @@ The trace that finds who is hit, and applying to a vanilla mob, are on [Abilitie
 | Method | Called |
 | --- | --- |
 | `onComboMoveStarting(AbilityActivation run, String move, String from)` | A move is about to start: the last one has ended, its montage is not playing yet. `from` is the move before, empty for the first. The only place `run.setComboMoveTurn(RootMotionTurn)` is heard. Runs outside the move's prediction key |
-| `onComboMoveStarted(run, move, from)` | The move has started: montage, tags, cooldown and start effects are on |
+| `onComboMoveStarted(run, move, from)` | The move has started: montage, tags, cooldown, cost and start effects are on |
 | `onComboMoveNotify(run, move, notify)` | A **Montage Notify** of the playing move fired, on each side that plays it |
 | `onComboMoveEnded(run, move, boolean interrupted)` | It ended: the next move took over or it played out (`false`), or the ability ended or was cancelled under it (`true`) |
 
@@ -209,7 +210,7 @@ An exception from a hook is logged once and passed over.
 
 | Call on `AbilitySystemComponent` | Does | Side |
 | --- | --- | --- |
-| `boolean tryActivateComboAt(GameplayTagContainer abilityTags, String move)` | **Try Activate Combo At**: starts the combo of the first grant carrying all of `abilityTags` whose graph has `move`, at that move; or makes its running combo go to it now. Refused for a move cooling down. Null or empty tags: any combo of the body | Where the ability may be started by a trigger: the server for a mob, the player's game for a player's predicted combo. Never jumps a player's predicted combo |
+| `boolean tryActivateComboAt(GameplayTagContainer abilityTags, String move)` | **Try Activate Combo At**: starts the combo of the first grant carrying all of `abilityTags` whose graph has `move`, at that move; or makes its running combo go to it now. Refused for a move cooling down or one the body cannot pay for. Null or empty tags: any combo of the body | Where the ability may be started by a trigger: the server for a mob, the player's game for a player's predicted combo. Never jumps a player's predicted combo |
 | `String getComboMove(GameplayTagContainer abilityTags)` | **Get Combo Move**: the playing move's name, or empty | Either |
 | `ComboRun goingCombo(AbilitySpec spec)` | The running combo of a grant, or null | Either |
 | `pressInputTag(GameplayTag)`, `releaseInputTag(GameplayTag)` | What a key does: starts a combo from the **Entry**, or goes to the running one; a release carries how long it was held | The side that judges presses |
@@ -236,7 +237,7 @@ The running combo is an ability task (named `Combo`), as `run.combo()` or `going
 | `position()` | The playing move's montage playhead, seconds |
 | `play()`, `graph()` | The playing `MontageInstance`; the graph |
 | `boolean press(ComboPress)` | Judges an input as a press would: true when it went on, or is queued. Only on the side that judges presses: false on the server for a player's combo |
-| `boolean goTo(String move)` | Goes to the named move now. False for a move cooling down, or a player's predicted combo |
+| `boolean goTo(String move)` | Goes to the named move now. False for a move cooling down or one the body cannot pay for, or a player's predicted combo |
 | `clientPressesHeld()` | On the server: how many of the player's presses it holds, not yet judged |
 
 | Constant | Value |
@@ -251,7 +252,7 @@ The rules are a pure function, usable by tools and tests:
 
 | Call | Is |
 | --- | --- |
-| `ComboRules.decide(graph, currentMoveOrNull, position, windows, input, takeable, slack)` | A `Decision(kind, link)`: `NONE`, `NOW`, `AT_CANCEL`, along which way. `takeable` is a `Predicate<ComboLink>` (tags and cooldown); `slack` 0 |
+| `ComboRules.decide(graph, currentMoveOrNull, position, windows, input, takeable, slack)` | A `Decision(kind, link)`: `NONE`, `NOW`, `AT_CANCEL`, along which way. `takeable` is a `Predicate<ComboLink>` (tags, cooldown and cost); `slack` 0 |
 | `ComboWindows.of(Montage)` | What a montage says: `windows()` (name, start, end), `cancelPoint(name)` (its end when it marks none), `cancelPointNames()`, `isOpen(name, position, slack)` |
 | `ComboPress.inputPressed(tag)`, `release(tag, heldSeconds)`, `held(tag)` | A key's input: matched exactly |
 | `ComboPress.press(tag)` | A gameplay event's press: matched by the tag or one above it |

@@ -10,15 +10,16 @@ The left half of the ability editor is the ability's graph: what it does once it
 | Variables | Belong to the run. **Instanced Per Execution**: fresh for every start. **Instanced Per Actor**: kept from one start to the next. Never sent anywhere: the player's run and the server's run each have their own |
 | The body | **Get Host Entity** and an unwired **Object** or **Target** pin mean the body whose **Ability System** runs the ability |
 
-<figure><img src="/assets/entitystudio/gameplay/ability-node-menu.webp" alt="Add Node opened on my_attack's graph (right-click on empty canvas, Add Node), Nodes unfolded to its folders, the nine in the table below highlighted: Ability, Effects, Tags, Gameplay Cues, Abilities, Target Data, Ability Async, Ability Tasks and Targeting"><figcaption><b>Add Node</b> on <code>my_attack</code>'s graph, <b>Nodes</b> unfolded: the nine folders in the table below are highlighted among the rest.</figcaption></figure>
+<figure><img src="/assets/entitystudio/gameplay/ability-node-menu.webp" alt="Add Node opened on my_attack's graph (right-click on empty canvas, Add Node), Nodes unfolded to its folders, nine folders highlighted: Ability, Effects, Tags, Gameplay Cues, Abilities, Target Data, Ability Async, Ability Tasks and Targeting"><figcaption><b>Add Node</b> on <code>my_attack</code>'s graph, <b>Nodes</b> unfolded: nine of the folders in the table below are highlighted among the rest. The <b>Attributes</b> folder came later and is not in the picture.</figcaption></figure>
 
 | Node menu folder | Holds | More in |
 | --- | --- | --- |
 | **Ability** | The entries below, and the ability's own functions | This page |
 | **Ability Tasks** | Nodes that wait: montages, delays, events, input | [Ability Tasks](./tasks.md) |
 | **Ability Async** | Waits on a body's Ability System that any script can use | [Ability Tasks](./tasks.md#ability-async) |
-| **Abilities** | The Ability System's nodes for abilities: start, grant, input | [Below](#ability-system-nodes-any-script-can-use) |
-| **Effects** | Applying, removing and reading effects; attributes; **Send Gameplay Event To Actor** | [Applying Effects in Scripts](../effects/applying.md) |
+| **Abilities** | The Ability System's nodes for abilities: start, grant, input; **Send Gameplay Event To Actor** | [Below](#ability-system-nodes-any-script-can-use) |
+| **Effects** | Applying, removing and reading effects | [Applying Effects in Scripts](../effects/applying.md) |
+| **Attributes** | **Get Float Attribute**, **Get Float Attribute Base**, **Init Attribute Set Defaults** | [Attributes](../attributes.md) |
 | **Gameplay Cues** | Firing cues | [Gameplay Cues](../cues.md) |
 | **Target Data** | Making and reading target data | [Targeting](../targeting.md) |
 | **Targeting** | Targeting presets run from a script | [Targeting](../targeting.md) |
@@ -32,7 +33,7 @@ The left half of the ability editor is the ability's graph: what it does once it
 | **Event Activate Ability From Event** | **Event Data** | Instead of the one above, when an event or a tag trigger started it | An ability with only this entry, started by name or by a key, is cancelled at once with a warning in the log |
 | **Event On End Ability** | **Was Cancelled** | Once, however the run ended | **Was Cancelled** is true for a cancel (interrupted, cancelled by another ability, an effect or its own **Cancel Ability**), false for an end. A grant taken away while it runs is an end. Undo here what the ability set up: almost everything must be undone both ways |
 | **Event Commit Execute** | | After a whole **Commit Ability** went through | Not after **Commit Ability Cost** or **Commit Ability Cooldown** alone |
-| **Edit Spec Values** | **Spec Handle** | On every effect spec the ability makes, before it is used: its cost, its cooldown, **Make Outgoing Gameplay Effect Spec**, **Apply Gameplay Effect To Owner** and **To Target** | Change the spec here (a parameter, a tag). Its stack count is set after it. Do nothing else: no commit, no wait, no end |
+| **Edit Spec Values** | **Spec** | On every effect spec the ability makes, before it is used: its cost, its cooldown, **Make Outgoing Gameplay Effect Spec**, **Apply Gameplay Effect To Owner** and **To Target** | Change the spec here (a parameter, a tag). Its stack count is set after it. Do nothing else: no commit, no wait, no end |
 | **Should Ability Respond To Event** | **Payload** | Before an event starts the ability, first of all the checks | Answer with a **Return Node**: true starts it, false refuses. Without this entry it answers every event its triggers name |
 | **Can Activate Ability** | **Handle** | Last of all the checks, once everything built in passed | Answer with a **Return Node**: true lets it start; false refuses, and **Relevant Tags** say why. The debugger asks it too |
 | **Return Node** | in: **Return Value**, **Relevant Tags** | Where the two questions above are answered | The first one reached answers. It does not stop the flow: put nothing with an effect after it. Reached anywhere else it answers nobody, and the log says so |
@@ -53,17 +54,17 @@ In the **Ability** folder, except the cue nodes, which are in **Gameplay Cues**.
 
 | Node | Pins | Does | Returns |
 | --- | --- | --- | --- |
-| **Apply Gameplay Effect To Target** | **Target Data**, **Gameplay Effect Class**, **Gameplay Effect Level** (1), **Stacks** (1) | Puts the effect on every body the target data names, from this ability. Each body's context carries its own hit. On the server it reaches bodies without an Ability System too (a vanilla zombie) | The handles, one per body with an Ability System that took it |
-| **Apply Gameplay Effect To Owner** | **Gameplay Effect Class**, **Gameplay Effect Level** (1), **Stacks** (1) | Puts the effect on the ability's own body | The handle; 0 for an instant effect, -1 when it did not apply |
-| **Make Outgoing Gameplay Effect Spec** | **Gameplay Effect Class**, **Level** (1) | A spec to fill in before applying it: **Set Effect Parameter**, tags, duration | The spec |
+| **Apply Gameplay Effect To Target** | **Target Data**, **Effect**, **Gameplay Effect Level** (1), **Stacks** (1) | Puts the effect on every body the target data names, from this ability. Each body's context carries its own hit. On the server it reaches bodies without an Ability System too (a vanilla zombie) | The handles, one per body with an Ability System that took it |
+| **Apply Gameplay Effect To Owner** | **Effect**, **Gameplay Effect Level** (1), **Stacks** (1) | Puts the effect on the ability's own body | The handle; 0 for an instant effect, -1 when it did not apply |
+| **Make Outgoing Gameplay Effect Spec** | **Effect**, **Level** (1) | A spec to fill in before applying it: **Set Effect Parameter**, tags, duration | The spec |
 | **Apply Gameplay Effect Spec To Owner** | **Effect Spec Handle** | Applies a spec to the body | The handle |
 | **Apply Gameplay Effect Spec To Target** | **Effect Spec Handle**, **Target Data** | Applies a spec to every body the target data names | The handles |
 | **Remove Granted By Effect** | | Takes away the effect that granted this ability, on the server | |
 
 **Apply Gameplay Effect To Target** leaves nobody out, not even the caster: a sphere around the body includes it. Drop it with **Filter Target Data**, fed a **Make Filter Handle** whose **Self Filter** is **No Self**, or with the targeting preset's own setting, see [Targeting](../targeting.md).
 
-::: warning Two nodes are called Apply Gameplay Effect To Target
-The one in the **Ability** folder takes **Target Data** and reaches a vanilla zombie. The one in the **Effects** folder takes one entity and does nothing to a body without an Ability System. In an ability, use the **Ability** one. **Apply Gameplay Effect Spec To Target** has the same pair. See [Applying Effects in Scripts](../effects/applying.md).
+::: warning To Target, not To Entity
+**Apply Gameplay Effect To Target** in the **Ability** folder takes **Target Data** and reaches a vanilla zombie. **Apply Gameplay Effect To Entity** in the **Effects** folder takes one entity and does nothing to a body without an Ability System. In an ability, use the **Ability** one. **Apply Gameplay Effect Spec To Target** and **Apply Gameplay Effect Spec To Entity** are the same pair. See [Applying Effects in Scripts](../effects/applying.md).
 :::
 
 ### Commit and Cooldown
@@ -187,7 +188,7 @@ A cancel passes by an ability whose **Set Can Be Canceled** is off. As a run end
 
 | Symptom | Cause |
 | --- | --- |
-| The zombie takes no damage | The **Effects** folder's **Apply Gameplay Effect To Target** was used: use the **Ability** folder's |
+| The zombie takes no damage | The **Effects** folder's **Apply Gameplay Effect To Entity** was used: use the **Ability** folder's **Apply Gameplay Effect To Target** |
 | The caster hurts itself | **Apply Gameplay Effect To Target** with target data that includes the caster: **Filter Target Data** with a **No Self** filter |
 | The ability stays running | A path through the graph never reaches **End Ability**: a montage output left unwired, a **Branch** **False** left open |
 | Something happens twice in multiplayer | It ran on both runs and is not matched by a key (a spawn, a message): put it behind **Has Authority** |

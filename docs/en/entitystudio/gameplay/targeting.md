@@ -26,11 +26,7 @@ Target Data goes into the **Target Data** pin of the ability's own **Apply Gamep
 
 A targeting preset is a list of steps: select bodies, filter them, sort them.
 
-Make one in the **Resources** panel: **AI** → **Targeting Presets**, your folder, right-click empty space → **Add a New Resource**, and **Rename** it. It is saved as `<name>.es_targeting_preset.nbt`. Double-click it to open it in a tab of its own, with **Save**.
-
-::: info In the AI group
-**Targeting Presets** are listed under **AI**, not **Gameplay Abilities**: AI uses them to pick targets too.
-:::
+Make one in the **Resources** panel: **Gameplay Abilities** → **Targeting Presets**, your folder, right-click empty space → **Add a New Resource**, and **Rename** it. It is saved as `<name>.es_targeting_preset.nbt`. Double-click it to open it in a tab of its own, with **Save**. AI uses the same presets to pick targets.
 
 <figure><img src="/assets/entitystudio/gameplay/targeting-preset.webp" alt="my_sweep open in its tab: Tasks with Select: AOE open (Shape Sphere, Channel es:attack, Source Offset 0 1 1.5, Relative Offset on, Ignore Source Actor on, Radius 1.5) and Filter: Alive below it; under the list the menu the + opens, with the ten kinds of step from Select: AOE to Sort: By Angle"><figcaption><code>my_sweep</code> from the example below, and the menu <b>+</b> opens: every kind of step.</figcaption></figure>
 
@@ -56,22 +52,22 @@ Everything in an area at the body.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Shape** | **Box** | **Box**, **Cylinder**, **Sphere** or **Capsule** at the body; or **Source Component**, one of the body's own volumes where it is now |
+| **Shape** | **Sphere** | **Box**, **Cylinder**, **Sphere** or **Capsule** at the body; or **Source Component**, one of the body's own volumes where it is now |
 | **Channel** | `es:attack` | Whoever answers this channel is found: by default, whatever an attack can hit. Used when **Object Types** and **Profile** are empty |
 | **Profile** | Empty | Ask as this collision profile instead of a channel |
 | **Object Types** | None | Find whoever is one of these object types, whatever they answer. When any are listed they win over **Profile** and **Channel** |
 | **Source Offset** | 0, 0, 0 | Moves the area from the body: in the world, or in the body's own frame with **Relative Offset** |
 | **Rotation Offset** | 0, 0, 0 | Turns the area further, in degrees, after it is turned the way the body faces |
 | **Relative Offset** | Off | **Source Offset** in the body's own frame: +Z forward, +Y up. Two blocks in front stays in front however it faces |
-| **Ignore Source Actor** | Off | Leave the body out, its box and every volume on it |
+| **Ignore Source Actor** | On | Leave the body out, its box and every volume on it |
 | **Ignore Instigator** | Off | Leave the instigator out. In an ability, the body is the instigator too |
 | **Half Extent** | 0, 0, 0 | **Box**: half its size on each axis. **Cylinder**: X is the radius, Y half the height |
-| **Radius** | 0 | **Sphere** and **Capsule**, blocks |
+| **Radius** | 3 | **Sphere** and **Capsule**, blocks |
 | **Half Height** | 0 | **Capsule**: half its whole height, caps included |
 | **Source Volume** | Empty | **Source Component**: the name of the object the volume is on. Its first volume is used |
 
-::: warning A fresh AOE finds nothing, then finds you
-Its size starts at 0, so it finds nothing until you set **Half Extent** or **Radius**. Once it has a size, it finds the body that searches too, unless **Ignore Source Actor** is on.
+::: warning A fresh AOE finds what is around the body, not the body
+A new step is a sphere of radius 3 blocks, centred on the feet, leaving the body itself out. Switched to **Box** or **Cylinder**, it finds nothing until you set **Half Extent**; turn **Ignore Source Actor** off and it finds the body that searches too. A preset saved before these defaults keeps what it saved.
 :::
 
 A body found by an area has no point of impact: its hit is where it stands, its feet. A cue played from such a hit plays there.
@@ -83,21 +79,21 @@ Everything along a line or a sweep, aimed where the body looks.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | **Trace Type** | **Line** | **Line**, or a **Sphere**, **Capsule** or **Box** swept along the aim. Capsule and box turn to the aim, then by **Swept Rotation** |
-| **Channel** | `es:visibility` | Whoever answers this channel is met. Used when **Profile** is empty |
+| **Channel** | `es:vanilla_aim` | Whoever answers this channel is met. Used when **Profile** is empty. `es:vanilla_aim` is stopped by blocks and creatures; `es:visibility` passes through creatures |
 | **Profile** | Empty | Ask as this collision profile instead |
 | **Swept Radius** | 0.1 | **Sphere** and **Capsule**, blocks |
 | **Capsule Half Height** | 0.1 | Half the capsule's whole height, caps included |
 | **Box Half Extent** | 0.1, 0.1, 0.1 | **Box**: half its size on each axis |
 | **Swept Rotation** | 0, 0, 0 | Turns a capsule or box further, in degrees |
-| **Trace Length** | 0.1 | How far, in blocks |
+| **Trace Length** | 5 | How far, in blocks |
 | **Source Offset** | 0, 0, 0 | Moves the start from the body, in the world's axes |
 | **Explicit Direction** | 0, 0, 0 | Trace this way instead. Zero: a living body's look, otherwise its facing |
 | **Multi Trace** | On | Every body on the way, nearest first. Off: only the one that stopped it |
-| **Ignore Source Actor** | Off | Leave the body out |
+| **Ignore Source Actor** | On | Leave the body out |
 | **Ignore Instigator** | Off | Leave the instigator out |
 
-::: warning A fresh Trace hits nothing
-It is 0.1 blocks long, starts at the feet, and asks `es:visibility`, which every creature lets through. Set **Trace Length** (3 for a melee reach), **Source Offset** (0, 1.6, 0 for a player's eye height), **Channel** `es:vanilla_aim` (stopped by blocks and creatures, as the line trace node is) and **Ignore Source Actor** on.
+::: warning A fresh Trace starts at the feet
+A new step reaches 5 blocks, asks `es:vanilla_aim` (stopped by blocks and creatures, as the line trace node is) and leaves the body out, but it starts where the body stands. To aim from a player's eyes, set **Source Offset** 0, 1.6, 0; for a melee reach, **Trace Length** 3. A preset saved before these defaults keeps what it saved.
 :::
 
 ### Select: Source Actor
@@ -127,8 +123,8 @@ Adds the body itself: the self-cast, the heal that lands on its caster. It has n
 
 | Node | Where | Pins | Hands back |
 | --- | --- | --- | --- |
-| **Perform Targeting Request** | Ability graphs (a task) | **In Targeting Preset**, **Allow Async** | **On Target Ready**, with **Targets**, **Hit Results** and **Target Data** |
-| **Perform Filtering Request** | Ability graphs (a task) | **In Targeting Preset**, **In Targets**, **Allow Async** | The same, for the preset's steps run over the bodies in **In Targets** |
+| **Perform Targeting Request** | Ability graphs (a task) | **Targeting Preset**, **Use Async Targeting** | **On Target Ready**, with **Targets**, **Hit Results** and **Target Data** |
+| **Perform Filtering Request** | Ability graphs (a task) | **Targeting Preset**, **In Targets**, **Use Async Targeting** | The same, for the preset's steps run over the bodies in **In Targets** |
 | **Perform Targeting Async Action** | Any script | **Source Actor** (unwired: the script's body), **Targeting Preset**, **Use Async Targeting**, **Instigator** | **Targeted**, with the same three |
 | **Perform Filtering Async Action** | Any script | The above, and **In Targets** | The same |
 | **Execute Targeting Request** | Any script | **Source Actor**, **Targeting Preset**, **In Targets**, **Instigator** | The three, at once |
@@ -139,13 +135,13 @@ Adds the body itself: the self-cast, the heal that lands on its caster. It has n
 | **Hit Results** | Where each was found |
 | **Target Data** | The same as Target Data, one entry each: wire it into the effect |
 
-With **Allow Async** / **Use Async Targeting** off, the answer comes before the node goes on. On, the search is spread over the next ticks and the answer comes later; an ability that ends first drops it. In an ability, the body is both the source and the instigator, so **Ignore Instigator** leaves it out as well. A preset the library does not have starts nothing and says so in the log once: `[es] Perform Targeting names a targeting preset the library cannot resolve: '…'`. Tasks in general are on [Ability Tasks](./abilities/tasks.md).
+With **Use Async Targeting** off, the answer comes before the node goes on. On, the search is spread over the next ticks and the answer comes later; an ability that ends first drops it. In an ability, the body is both the source and the instigator, so **Ignore Instigator** leaves it out as well. A preset the library does not have starts nothing and says so in the log once: `[es] Perform Targeting names a targeting preset the library cannot resolve: '…'`. Tasks in general are on [Ability Tasks](./abilities/tasks.md).
 
 ## Example: One Swing Hits Everything in Front
 
 The left click's line hits only the zombie under the crosshair. A preset hits every one in front of the blade. The steps below change `my_combo` ([Your First Combo](./combos/first-combo.md#_4-make-the-ability)), the ability on the left click; in `my_attack`, which the recording below shows, they are the same but for the entry the trace hangs on.
 
-1. **Resources** → **AI** → **Targeting Presets**: in your folder, **Add a New Resource**, rename it `my_sweep`, double-click it.
+1. **Resources** → **Gameplay Abilities** → **Targeting Presets**: in your folder, **Add a New Resource**, rename it `my_sweep`, double-click it.
 2. **Tasks** → **+** → **Select: AOE**:
 
    | Setting | Value |
@@ -164,7 +160,7 @@ The left click's line hits only the zombie under the crosshair. A preset hits ev
    | Node | Settings / wired to |
    | --- | --- |
    | **Event On Combo Move Notify** (in `my_attack`: **On Notify Begin** of **Play Montage And Wait**) | → Perform Targeting Request, in place of Line Trace By Channel |
-   | **Perform Targeting Request** | **In Targeting Preset** `my_sweep`; **Allow Async** off |
+   | **Perform Targeting Request** | **Targeting Preset** `my_sweep`; **Use Async Targeting** off |
    | Its **On Target Ready** | → the nodes the trace led into: the `my_damage` spec's **Set Effect Parameter** and apply node, and the one that applies `my_poison`, as before |
    | Its **Target Data** | → their **Target Data**, in place of Ability Target Data From Hit Result |
 
@@ -238,8 +234,8 @@ The **World Reticle** component makes a prefab a reticle. It goes on the prefab'
 The line and the ground target actors run on the aiming player's game, which sends its pick to the server. The server takes it as it is: a modified game could aim anywhere. Checking it needs Java ([Abilities and Cues in Java](./java/abilities.md)).
 :::
 
-::: warning The aim starts at the eyes
-The aim is a line from the player's eyes along their look. A shoulder camera set off to one side sees the crosshair slightly off that line, more so up close.
+::: warning Where the aim comes from
+With a camera that turns with the player's view, such as a shoulder camera on a **Spring Arm** with **Follow View Rotation**, **Inherit Yaw** and **Inherit Pitch** on, the line and the ground target actors aim at what is under the crosshair: a line from the camera through the crosshair finds the point, and the aim goes from **Start Location** toward it, no further than **Max Range**. In first person, with no camera of your own, or with one that does not turn with the view (top-down, side-on, a fixed angle), the aim is a line from the player's eyes along their look. With **Should Produce Target Data On Server** on, the server aims from the camera the player's game last told it about, and so finds the same point.
 :::
 
 Target actors and reticles are on the aiming player's game only: other players do not see them.
@@ -261,17 +257,16 @@ An entry past the end reads as nothing.
 | Tool | Shows |
 | --- | --- |
 | `/es collision targetinglog` | Every finished search in the game's log, step by step: what each step left. Again to stop |
+| `/es collision tracetag es:targeting` | Draws only the targeting queries. Again to stop |
 | `/es collision tracetagall` | Draws every collision query in the world, the targeting ones among them. Again to stop |
 | A target actor's **Debug** | Its traces and where they ended |
-
-`/es collision tracetag es:targeting`, which would draw only the targeting queries, is not accepted: the command cannot read a name with a colon in it. Use `tracetagall` instead.
 
 ## Pitfalls
 
 | Symptom | Cause |
 | --- | --- |
-| The preset finds nobody | **Half Extent** / **Radius** still 0; a **Trace** left at its defaults; a **Filter: Tags** with a required tag on vanilla mobs |
-| The caster hurts itself | **Ignore Source Actor** off on the selection: the Apply nodes do not leave the caster out |
+| The preset finds nobody | A **Box** or **Cylinder** with **Half Extent** still 0; a **Trace** from the feet that meets the ground first; a **Filter: Tags** with a required tag on vanilla mobs |
+| The caster hurts itself | **Ignore Source Actor** turned off on the selection, or a preset saved before it was on by default: the Apply nodes do not leave the caster out |
 | The sweep hits behind the player | The area turns with the body, not the camera, and the body faces where it last moved |
 | Only the server's run seems to hit | Expected for vanilla mobs: effects on bodies without an **Ability System** land only on the server |
 | **Wait Target Data** aims from the middle of the world | **Start Location** was never set |

@@ -59,7 +59,7 @@ Both are checked only as the ability starts. Losing a required tag halfway throu
 | Row | Default | What it does |
 | --- | --- | --- |
 | **Ability Triggers** | Empty | What starts the ability without anybody naming it: one row per way in, each a **Trigger Tag** and a **Trigger Source** (**Gameplay Event**, **Owned Tag Added** or **Owned Tag Present**). An event that matches several rows starts it once. See [Triggers](./granting-and-activation.md#triggers) |
-| **Combo Graph** | None | The moves the ability plays one after another as presses come in, see [Combos](../combos/index.md) |
+| **Combo Graph** | None | The moves the ability plays one after another as presses come in, see [Combos](../combos/index.md). Such an ability commits itself as its first move starts: its **Cost** and cooldown are checked on the first press and paid once for the whole combo |
 | **Source Required Tags** | Empty | When an event starts the ability, whoever caused it must have held all of these: read from the event's **Instigator Tags** |
 | **Source Blocked Tags** | Empty | The same, none of these |
 | **Target Required Tags** | Empty | When an event starts it, whoever the event happened to must have held all of these: read from the event's **Target Tags** |
@@ -85,7 +85,7 @@ Cancel is about what is already running, block about what would start next: an a
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Cost** | None | An effect applied to the body by **Commit Ability**, such as `es:stamina_cost`. Under it, the line **This effect reads:** lists the numbers the effect reads, with a **Fill In** button for each one not given yet, and **Parameters** holds the numbers: one row per number, a **Tag** and a **Value** |
+| **Cost** | None | An effect applied to the body by **Commit Ability** (or, with a **Combo Graph**, as the first move starts), such as `es:stamina_cost`. Under it, the line **This effect reads:** lists the numbers the effect reads, with a **Fill In** button for each one not given yet, and **Parameters** holds the numbers: one row per number, a **Tag** and a **Value** |
 | **Additional Costs** | Empty | More cost effects, each with its own **Effect**, **This effect reads:** line and **Parameters**. Every cost is checked before the ability starts and every one is paid together on commit |
 | **Cooldown Seconds** | 0 | How long the cooldown lasts, handed to the cooldown effect as `data.duration`. 0 leaves the cooldown effect's own length |
 | **Cooldown Tags** | Empty | Held by the body for as long as the cooldown lasts. The ability may not start while the body holds any of them; two abilities with the same tag share one cooldown |
