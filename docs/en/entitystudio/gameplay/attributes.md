@@ -10,7 +10,7 @@ Why a named attribute rather than a variable in a script:
 
 | Because | So |
 | --- | --- |
-| Everything reads the same number | The damage formula reads the target's `es:armor`, a cost checks `es:stamina`, a boss bar shows `es:health`, Minecraft's armour bar shows what effects add to `es:armor`. None of them knows your scripts |
+| Everything reads the same number | Every hit is reduced by the target's `es:armor`, a cost checks `es:stamina`, a boss bar shows `es:health`, Minecraft's armour bar shows `es:armor`. None of them knows your scripts |
 | Only effects change it | Every change has a source you can see in the debugger, is taken back exactly when it ends, stacks with the others by fixed rules, and can be predicted on the player's own game |
 | Ids are shared | An effect written for `es:move_speed` slows any body that has it, yours or another mod's |
 
@@ -88,9 +88,9 @@ An effect that hurts writes how much this hit is worth into `es:damage`. The mom
 
 | Example | How |
 | --- | --- |
-| True damage 5, no armour | An instant effect, modifier `es:damage` **Add (Base)** 5 |
+| A 5-point hit | An instant effect, modifier `es:damage` **Add (Base)** 5. The body's armour still takes its share; give the effect a **Damage Type** component naming a type armour does not reduce (`minecraft:magic`) and it does not |
 | A heal of 6 | The built-in effect `es:healing` with the parameter `data.healing` 6 |
-| Damage worked out from both bodies | A formula that writes `es:damage`, such as the built-in **Damage Formula**: [Calculations](./effects/calculations.md) |
+| Damage worked out by a formula | A formula that writes `es:damage`, such as the built-in **Damage Formula**, which takes the number the attack passes or the attacker's attack power: [Calculations](./effects/calculations.md) |
 
 How the hit then goes through Minecraft is on [Vanilla Health and Damage](./vanilla-health-and-damage.md#an-es-hit).
 
@@ -101,7 +101,7 @@ Attributes come in sets. A set is a list of attribute declarations: an id, a sta
 | Rule | |
 | --- | --- |
 | No set, no attribute | A modifier on an attribute the body has not got is skipped without a word; reading it gives 0 |
-| Ids are global | Two sets that both declare `es:health` declare the same attribute. A body given both has one `es:health`, from the set given first |
+| Ids are global | Two sets that both declare `es:health` declare the same attribute. A body given both has one `es:health`, as the set higher in its list declares it |
 | The set gives the start | Each attribute starts at its set's **Base** (times its level curve). From then on, effects move it |
 | Two ways to declare one | An **Attribute Set** asset ([The Attribute Set Editor](#the-attribute-set-editor)), or Java ([Declaring a Set](./java/effects.md#declaring-a-set)). ES's own sets are Java |
 
@@ -114,7 +114,7 @@ ES ships a standard: six sets whose attributes have fixed ids and fixed meanings
 | Set | Given by default | Holds | Give it to |
 | --- | --- | --- | --- |
 | `es:vitals` | Yes | Health and max health | Every body |
-| `es:combat` | Yes | Attack power, armour, knockback resistance, attack speed, move speed, jump height; the meta `es:damage` and `es:healing` | Every body that fights or moves. Without it, ES's effects cannot hurt or heal the body |
+| `es:combat` | Yes | Attack power, armour, armour toughness, knockback resistance, attack speed, move speed, jump height, damage taken; the meta `es:damage` and `es:healing` | Every body that fights or moves. Without it, ES's effects cannot hurt or heal the body |
 | `es:vanilla` | Yes | 11 dials for how much of Minecraft's own rules apply | Every body. All at "as Minecraft does it" until an effect moves them |
 | `es:stamina` | No | Stamina, its ceiling, regeneration rate and delay | Bodies that spend stamina: dodges, blocks, sprints |
 | `es:mana` | No | Mana, the same four | Bodies that cast |
@@ -136,13 +136,14 @@ In the tables below, **Default / Min / Max** is the starting value, the floor an
 | Attribute | Default / Min / Max | What it is, and what uses it | Example |
 | --- | --- | --- | --- |
 | `es:attack_power` | 1 / 0 / none | Attack power. The **Damage Formula** uses the attacker's (as it was when the effect was made) when no `data.damage` is passed. What effects add also goes onto Minecraft's Attack Damage. A held weapon's damage is not in it | An attack buff: a lasting effect, **Add (Base)** 5; every hit that passes no `data.damage` is 5 harder |
-| `es:armor` | 0 / 0 / none | Armour. The **Damage Formula** takes the target's off its result; the **Vanilla Armour Formula** reads it too. What effects add also goes onto Minecraft's Armor, and shows on the armour bar. On a body with an Ability System, armour it wears is not in `es:armor`: worn armour stays Minecraft's. On a body without one (a zombie), ES reads Minecraft's armour as its `es:armor` | A monster with 8 armour: a copy of `es:combat` with **Base** 8, in place of `es:combat`; a hit passing `data.damage` 10 does 2. Armour can count twice: read [Armour and `es:armor`](./vanilla-health-and-damage.md#armour-and-es-armor) |
-| `es:armor_toughness` | 0 / 0 / none | Minecraft's second armour number, how well armour holds against a big hit. Read by the **Vanilla Armour Formula**. What effects add also goes onto Minecraft's Armor Toughness | |
-| `es:knockback_resistance` | 0 / 0 / 1 | 0 is pushed as normal, 1 not at all. It reaches the body only through Minecraft's Knockback Resistance, which every push uses, the built-in `es:knockback` included: what effects add counts, a set's **Base** does not | A boss nothing pushes: an **Infinite** effect, **Override** 1. Or turn `es:vanilla_knockback` to 0 |
+| `es:armor` | 0 / 0 / none | The body's whole armour, the same number Minecraft's armour bar shows: what it wears, its kind's own (a zombie's 2), other mods', the set's **Base** on top, and what effects add or take. Every hit on the body is reduced by it once, by Minecraft's armour curve; the **Damage Formula** does not subtract it, the **Vanilla Armour Formula** reads it. An effect taking armour away takes it from what the body wears too, down to 0 | A monster with 8 more armour: a copy of `es:combat` with **Base** 8, above or in place of `es:combat`. How a hit comes through armour: [Worked Through](./vanilla-health-and-damage.md#worked-through). Your own formula subtracting it counts it twice: read [Armour and `es:armor`](./vanilla-health-and-damage.md#armour-and-es-armor) |
+| `es:armor_toughness` | 0 / 0 / none | Minecraft's second armour number, how well armour holds against a big hit. The whole of it, as `es:armor` is: what the body wears included, the same number Minecraft uses. Read by the armour curve and the **Vanilla Armour Formula** | |
+| `es:knockback_resistance` | 0 / 0 / 1 | 0 is pushed as normal, 1 not at all. It reaches the body only through Minecraft's Knockback Resistance, which every push uses, the built-in `es:knockback` included: what effects add counts, a set's **Base** does not. While the body holds `state.super_armor`, ES holds Minecraft's Knockback Resistance at 1 on its own | A boss nothing pushes: an **Infinite** effect, **Override** 1. Or turn `es:vanilla_knockback` to 0 |
 | `es:attack_speed` | 4 / 0 / none | Attacks a second, Minecraft's unit. What effects add goes onto Minecraft's Attack Speed (a player's attack cooldown). Nothing in ES reads it | |
 | `es:move_speed` | 1 / 0 / none | A multiplier on how fast the body moves: 1 its own speed, 0.7 30 % slower, 1.2 20 % faster. A body **Character Movement** moves: the top speeds walking, swimming, flying and across a ladder, and how quickly they are reached, but not the jump; pathfinding plans with the scaled speed. A body Minecraft moves: Minecraft's Movement Speed, multiplied. The whole value counts, a set's **Base** too | "Slowed 30 %": a lasting effect, **Multiply (Compound)** 0.7 |
 | `es:jump_height_scale` | 1 / 0 / none | A multiplier on how high the body jumps: 2 twice as high, 0 not at all. **Character Movement**: the jump's take-off speed, and pathfinding looks for ledges it can now reach. A body Minecraft moves: Minecraft's Jump Strength (Minecraft's own pathfinding ignores it). Worked out from the height reached, not by multiplying the speed | "Light-footed": a lasting effect, **Multiply (Compound)** 1.5 |
-| `es:damage` | meta | How much the hit being applied is worth, see [Meta Values](#meta-values). Written by the built-in effects `es:damage`, `es:burning` and `es:poison` | True damage 5: an instant effect, **Add (Base)** 5 on `es:damage` |
+| `es:damage_taken` | 1 / 0 / none | A multiplier on every hit the body takes, an effect's, a script's or Minecraft's: 1.5 takes 50 % more, 0.5 half, 0 nothing. Applied after armour, Resistance and enchantments, before absorption hearts and the **Incoming Damage Effect**. Not the void or `/kill`. See [Every Hit, One Route](./vanilla-health-and-damage.md#every-hit-one-route) | "Vulnerable": a lasting effect, **Multiply (Compound)** 1.3. A damage reduction: **Multiply (Compound)** 0.7 |
+| `es:damage` | meta | How much the hit being applied is worth, see [Meta Values](#meta-values). Written by the built-in effects `es:damage`, `es:burning` and `es:poison` | A 5-point hit: an instant effect, **Add (Base)** 5 on `es:damage` |
 | `es:healing` | meta | How much the heal being applied is worth. Written by the built-in effect `es:healing` | Life steal: an instant effect on the attacker, **Add (Base)** on `es:healing` |
 
 ### Stamina: `es:stamina`
@@ -168,7 +169,7 @@ In the tables below, **Default / Min / Max** is the starting value, the floor an
 | Attribute | Default / Min / Max | What it is, and what uses it | Example |
 | --- | --- | --- | --- |
 | `es:max_poise` | 100 / 0 / none | The most poise; a break ends with poise back at this | An elite that takes more blows to break: a copy of `es:poise` with **Base** 200 in both rows, in place of `es:poise` |
-| `es:poise` | 100 / 0 / ≤ `es:max_poise` | Poise left. The built-in `es:poise_damage` wears it (`data.poise_damage`, 10 when not passed); a blow's damage does not. However it reaches 0 from above, the body's poise is broken: ES puts `es:poise_broken` on it (`state.poise_broken` for 3 s: ES passes no `data.duration` when it breaks a body) and sends it `event.poise.broken`. The break itself stops nothing; poise is full again as it ends | A heavy blow: in the attack window, `es:poise_damage` with `data.poise_damage` 30 beside the `es:damage` effect |
+| `es:poise` | 100 / 0 / ≤ `es:max_poise` | Poise left. The built-in `es:poise_damage` wears it (`data.poise_damage`, 10 when not passed); a blow's damage does not. However it reaches 0 from above, the body's poise is broken: ES puts the **Ability System**'s **Poise Break Effect** on it (`es:poise_broken` unless another is named: `state.poise_broken` for 3 s) and sends it `event.poise.broken`. The break itself stops nothing; poise is full again as it ends. If the break effect does not land (an immunity refuses it), there is no break: poise is full again at once | A heavy blow: in the attack window, `es:poise_damage` with `data.poise_damage` 30 beside the `es:damage` effect |
 | `es:poise_regen` | 20 / 0 / none | Poise back each second, while the effect `es:poise_regen` is on the body. Not while broken | |
 | `es:poise_regen_delay` | 3 / 0 / none | Seconds poise waits after the last time it was worn: how long `es:poise_regen_pause` holds | |
 
@@ -176,11 +177,11 @@ What a break should do (a stagger, an opening for a finisher) is yours: an abili
 
 ### Minecraft's Rules: `es:vanilla`
 
-Each is "how much of this rule of Minecraft's applies to this body": 1 as Minecraft does it, 0 not at all. None is sent to players' games. What each does at 0, and examples: [The `es:vanilla` Dials](./vanilla-health-and-damage.md#the-es-vanilla-dials).
+Each is "how much of this rule of Minecraft's applies to this body": 1 as Minecraft does it, 0 not at all. Only `es:vanilla_hurt_sound` is sent to players' games. What each does at 0, and examples: [The `es:vanilla` Dials](./vanilla-health-and-damage.md#the-es-vanilla-dials).
 
 | Attribute | Default / Min / Max | Scales |
 | --- | --- | --- |
-| `es:vanilla_armor` | 1 / 0 / none | What worn armour and armour toughness take off a hit |
+| `es:vanilla_armor` | 1 / 0 / none | What armour and armour toughness take off a hit: the body's whole armour, `es:armor` |
 | `es:vanilla_protection` | 1 / 0 / none | What protection enchantments take off |
 | `es:vanilla_resistance` | 1 / 0 / none | What the Resistance effect takes off |
 | `es:vanilla_absorption` | 1 / 0 / none | How much absorption hearts soak |
@@ -188,23 +189,24 @@ Each is "how much of this rule of Minecraft's applies to this body": 1 as Minecr
 | `es:vanilla_knockback` | 1 / 0 / none | How far a push moves the body, Minecraft's and the effects' |
 | `es:vanilla_fall_damage` | 1 / 0 / none | Fall damage |
 | `es:vanilla_healing` | 1 / 0 / none | Every heal Minecraft gives |
-| `es:vanilla_damage_taken` | 1 / 0 / none | Every hit Minecraft makes, before armour. Not ES's own hits |
-| `es:vanilla_hurt_cooldown_ticks` | 20 / 0 / none | Ticks after a hit during which Minecraft's next hit is shrugged off |
+| `es:vanilla_damage_taken` | 1 / 0 / none | Every hit no effect or script dealt (Minecraft's, another mod's), before armour. Not ES's own hits; not the void or `/kill` |
+| `es:vanilla_hurt_cooldown_ticks` | 20 / 0 / none | Ticks after a hit during which the next Minecraft hit or **Apply Damage** counts only by how much it is bigger. An effect's hit neither waits for it nor starts it |
 | `es:vanilla_hurt_sound` | 1 / 0 / none | How loud the hurt sound is |
 
 ### Which One to Use
 
 | You want | Use | Rather than |
 | --- | --- | --- |
-| More hearts | A lasting effect on `es:max_health` | A higher **Base** in a set: a player keeps the max health of the first time, see [Health](./vanilla-health-and-damage.md#health) |
-| To hurt | The built-in effect `es:damage`, or a modifier on `es:damage` | A modifier on `es:health`: no red flash, no attacker, no kill credit |
+| More hearts | A lasting effect on `es:max_health` for a while; a higher **Base** in your copy of `es:vitals` for good, which a body that has started takes at its next load, see [Health](./vanilla-health-and-damage.md#health) | |
+| To hurt | The built-in effect `es:damage`, or a modifier on `es:damage` | A modifier on `es:health`: no red flash, no hurt sound, and it skips armour and the rest of [the route](./vanilla-health-and-damage.md#every-hit-one-route) |
 | To heal | The built-in effect `es:healing` with `data.healing` | A modifier on `es:health` |
 | A slow or a haste | A lasting effect, **Multiply (Compound)** on `es:move_speed` | A speed number of your own: **Character Movement**, pathfinding and Minecraft do not read it |
 | Higher jumps, or none | `es:jump_height_scale` | |
 | Stamina or mana | The `es:stamina` or `es:mana` set, with the built-in costs and regeneration | `my:stamina`: the built-ins do not know it |
 | A stagger meter | The `es:poise` set, `es:poise_damage`, `event.poise.broken` | A counter in a script |
-| Armour on a monster you build | `es:armor`, and `es:vanilla_armor` at 0 on it | |
+| Armour on a monster you build | `es:armor`: a set's **Base** or a lasting effect. Every hit is reduced by it once | Subtracting it in your own formula as well, with `es:vanilla_armor` left at 1: it counts twice |
 | A body nothing can push | `es:vanilla_knockback` 0, or `es:knockback_resistance` 1, by an effect | |
+| Every hit to hurt more or less | `es:damage_taken` | `es:vanilla_damage_taken`, which leaves ES's own hits alone |
 | Minecraft's hits to hurt more or less | `es:vanilla_damage_taken` | It does not scale ES's own hits |
 | Rage, ammunition, focus, anything the standard has not got | An attribute of your own, see [Your Own Attributes](#your-own-attributes) | |
 
@@ -241,7 +243,7 @@ For a number the standard has not got. An id is global and nothing checks how it
 | Regeneration as the standard does it: a rate a second and a delay in seconds | `my:focus_regen`, `my:focus_regen_delay` |
 | A multiplier says so in its name, and 1 means unchanged | `my:cast_speed_scale` |
 | Use the standard's id when the meaning is the same | Stamina is `es:stamina`, not `my:stamina` |
-| Declare an `es:` id in your own set only to give it other starting numbers, and then take ES's set off the list | A copy of `es:poise` with **Base** 200 |
+| Declare an `es:` id in your own set only to give it other starting numbers, and then put your set above ES's in the list, or take ES's set off | A copy of `es:poise` with **Base** 200 |
 
 To make one: an **Attribute Set** asset with your rows ([The Attribute Set Editor](#the-attribute-set-editor)), added to the body's **Attribute Sets**. Every attribute field offers it from then on.
 
@@ -290,13 +292,13 @@ Two rows of the **Ability System**:
 
 | Row | Default | What it does |
 | --- | --- | --- |
-| **Attribute Sets** | `es:vitals`, `es:combat`, `es:vanilla` | The sets the body is given as it loads, in this order. **+** adds one |
+| **Attribute Sets** | `es:vitals`, `es:combat`, `es:vanilla` | The sets the body is given as it loads, in this order. **+** adds one; drag a row to reorder |
 | **Attribute Level** | 1 (1 to 10000) | The level the attributes start at: every **Level Curve** is read here. The node **Init Attribute Set Defaults** sets them again at another level, a level gained |
 
 A set the body cannot find is skipped, and the log says so once.
 
-::: warning The list cannot be reordered, and the first set wins
-Two sets declaring the same id: the body takes the one given first, without a word. Copy `es:vitals` to `my_vitals`, change its numbers and add it after `es:vitals`, and nothing changes. Remove `es:vitals` from the list first. A set whose ids no other set declares, such as a copy of `es:stamina`, can go anywhere.
+::: warning The set higher in the list wins
+Two sets declaring the same id: the body takes the one higher in the list, its base and its bounds; when the two declare it differently, the log says which set decided. Copy `es:vitals` to `my_vitals`, change its numbers and add it below `es:vitals`, and nothing changes: drag it above `es:vitals`, or remove `es:vitals`. A set whose ids no other set declares, such as a copy of `es:stamina`, can go anywhere.
 :::
 
 ## Linked to Minecraft
@@ -309,15 +311,15 @@ Some attributes drive Minecraft's own, on a living body:
 | `es:health` | Health | The same number, read back every tick |
 | `es:move_speed` | Movement Speed | The current value, as a multiplier on Minecraft's. It also scales **Character Movement**'s speeds |
 | `es:jump_height_scale` | Jump Strength | Jumps this many times as high. It also scales **Character Movement**'s jump |
-| `es:attack_power` | Attack Damage | What effects add to it: current minus base |
-| `es:armor` | Armor | The same |
+| `es:armor` | Armor | The whole number, both ways: what the body wears and its kind's own come into `es:armor`, and the set's **Base** and what effects add or take go out to Minecraft |
 | `es:armor_toughness` | Armor Toughness | The same |
+| `es:attack_power` | Attack Damage | What effects add to it: current minus base |
 | `es:knockback_resistance` | Knockback Resistance | The same |
 | `es:attack_speed` | Attack Speed | The same |
 
-Only what effects add is pushed for the last five, as a modifier of its own on Minecraft's attribute: worn armour, potions and other mods go on counting on top, and a set's own **Base** stays ES's alone. A set's `es:armor` base of 10 is read by the **Damage Formula** but not shown on the armour bar; a set's `es:knockback_resistance` base of 1 does not stop a push. Minecraft caps its own side as usual: armour at 30, toughness at 20, knockback resistance at 1, max health at 1024.
+Armour and toughness are one number on each side: the armour bar shows `es:armor`, a set's `es:armor` base of 10 included, and an effect taking 4 armour off a player in iron takes it off what they wear. For the last three only what effects add is pushed, as a modifier of its own on Minecraft's attribute: a sword, potions and other mods go on counting on top, and a set's own **Base** stays ES's alone. A set's `es:knockback_resistance` base of 1 does not stop a push. Minecraft caps its own side as usual: armour at 30, toughness at 20, knockback resistance at 1, max health at 1024.
 
-The other way round, on a body with an Ability System, Minecraft's numbers do not come back into those five: a sword's damage is not in `es:attack_power`, worn armour not in `es:armor`. On a body without one (a zombie your effect hits), ES reads its armour, toughness, attack damage, knockback resistance and health from Minecraft.
+The other way round, on a body with an Ability System, Minecraft's numbers do not come back into those three: a sword's damage is not in `es:attack_power`. On a body without one (a zombie your effect hits), ES reads its armour, toughness, attack damage, knockback resistance and health from Minecraft, and the lasting effects you put on it change Minecraft's own attributes (armour, toughness, attack damage, knockback resistance, speed, jump, max health, attack speed) while they last, see [Which Bodies Can Be Hurt](./vanilla-health-and-damage.md#which-bodies-can-be-hurt).
 
 ## Two Sides
 
@@ -325,7 +327,7 @@ The other way round, on a body with an Ability System, Minecraft's numbers do no
 | --- | --- |
 | The server | Holds the real values |
 | A replicated attribute | Every game that sees the body is sent its base and current value. A game that is also sent the effect list (all of them under **Replication Mode** **Full**, the owner's under **Mixed**) works the current value out from its effects; the others show what they were sent |
-| Not replicated (**Replicate** off, the `es:vanilla_*` dials) | Each game works it out from the starting value and the effects it knows of |
+| Not replicated (**Replicate** off, the `es:vanilla_*` dials but `es:vanilla_hurt_sound`) | Each game works it out from the starting value and the effects it knows of |
 | Meta | Never sent |
 | In a predicted ability | The player's game may put an effect on its own body early; the attributes it changes move at once, and move back if the server refuses |
 | Saved | Never: a reload starts the body from its sets' numbers. See [Not Saved](./vanilla-health-and-damage.md#not-saved) |
@@ -334,9 +336,9 @@ The other way round, on a body with an Ability System, Minecraft's numbers do no
 
 | Node | Folder | Pins | What it does |
 | --- | --- | --- | --- |
-| **Get Float Attribute** | **Effects** | **Attribute** | The current value. 0 for an attribute the body has not got. A player's game reads what it was sent |
-| **Get Float Attribute Base** | **Effects** | **Attribute** | The base |
-| **Init Attribute Set Defaults** | **Effects** | **Level**, **Initial Init** | Sets every base that has a level curve to its value at **Level**: a level gained. **Initial Init** also sets the **Initial Only** ones, as a body starting over. Server only |
+| **Get Float Attribute** | **Attributes** | **Attribute** | The current value. 0 for an attribute the body has not got. A player's game reads what it was sent |
+| **Get Float Attribute Base** | **Attributes** | **Attribute** | The base |
+| **Init Attribute Set Defaults** | **Attributes** | **Level**, **Initial Init** | Sets every base that has a level curve to its value at **Level**: a level gained. **Initial Init** also sets the **Initial Only** ones, as a body starting over. Server only |
 | **Wait For Attribute Changed** | **Ability Async**, any script | **Target Actor** (self), **Attribute**, **Only Trigger Once** | Fires each time the current value changes, with **Attribute**, **New Value** and **Old Value**. A HUD bar listens with this |
 
 There is no node that sets an attribute: an effect changes it, so the change can be predicted, stacked, removed and shown. To set a value outright, apply an effect with an **Override** modifier. Inside an ability, the tasks **Wait For Attribute Change** and its variants wait on a value, see [Ability Tasks](./abilities/tasks.md#attributes). Showing attributes on a HUD is in the UI chapter. From the chat, `/es attr @s` lists every attribute of a body, with its base where it differs.
@@ -372,7 +374,7 @@ Back to one row; health above 20 is cut to 20.
 
 | Why | |
 | --- | --- |
-| An effect, not a set with a higher `es:max_health` | A player's max health is taken from the sets only the first time they wear an Ability System; Minecraft keeps it after that, see [Health](./vanilla-health-and-damage.md#health). An effect works on every body, every time |
+| An effect, not a set with a higher `es:max_health` | The hearts come and go with the effect. A new **Base** in a set is for good, and reaches a body that has already started only when its Ability System loads again, see [Health](./vanilla-health-and-damage.md#health) |
 | **Infinite** | Held until removed, then taken back exactly. An **Instant** one would raise the base for good |
 | **Add (Base)** 20 | Adds 20 on the current value while it lasts; the base stays 20 |
 | `es:max_health`, the standard id | Minecraft's hearts, the boss bar and the health bar all follow it |
@@ -408,15 +410,16 @@ Back to one row; health above 20 is cut to 20.
 
 | Symptom | Cause |
 | --- | --- |
-| A copy of a built-in set with new numbers changes nothing | The built-in is still in **Attribute Sets**, given first: remove it |
+| A copy of a built-in set with new numbers changes nothing | The built-in is above it in **Attribute Sets**: drag the copy above it, or remove the built-in. The log says which set decided |
 | An effect on `es:stamina` does nothing | The body has no set declaring `es:stamina`: add `es:stamina` or your copy. A modifier on an attribute the body has not got is skipped without a word |
 | An ability whose **Cost** is `es:stamina_cost` never starts | The body has no `es:stamina` set, so it can never pay: the log says so once, and the failure is `ability.activate_fail.cost` |
 | Stamina never comes back | Nothing put `es:stamina_regen` on the body: add it to an ability set's **Effects** |
 | The built-in cost or regeneration ignores your stamina | Your attribute is `my:stamina`, not `es:stamina`: use the standard id, or copy the three effects as [Your Own Attributes](#your-own-attributes) shows |
 | **Min** or **Max** seems ignored | A typo in the field reads as no bound |
 | A value goes over its ceiling | **Max Attribute** is set on the ceiling instead of on the value it bounds |
-| An armour base of 10 does not show on the armour bar | Only what effects add is pushed to Minecraft: [Linked to Minecraft](#linked-to-minecraft) |
-| A set's `es:knockback_resistance` of 1, and the body is still pushed | The same: give it by an effect, or turn `es:vanilla_knockback` to 0 |
+| Armour counts twice | Your own formula subtracts `es:armor` while the body's `es:vanilla_armor` is still 1: [Armour and `es:armor`](./vanilla-health-and-damage.md#armour-and-es-armor) |
+| A set's `es:knockback_resistance` of 1, and the body is still pushed | Only what effects add is pushed to Minecraft ([Linked to Minecraft](#linked-to-minecraft)): give it by an effect, or turn `es:vanilla_knockback` to 0 |
+| A new `es:max_health` **Base** does not show on a player yet | It reaches a body that has started when its Ability System loads again |
 | A buff to `es:damage` with a duration does nothing | `es:damage` is meta: change it from an instant effect or a periodic tick |
 | Another player's game shows a different number | **Replicate** is off for it, or **Owner Only** is on |
 | Attributes back to their starting numbers after a reload | They are not saved |

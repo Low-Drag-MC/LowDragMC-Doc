@@ -54,7 +54,7 @@ The built-in `es:stun`, applied by a blow, shows every part at work.
 
 | # | What happens | Through |
 | --- | --- | --- |
-| 1 | The stun is turned away if the body holds `state.cc_immune`, or has `es:cc_immune` on | The stun's own condition: **Require Tags to Apply/Continue This Effect**, **Block (Application)** `state.cc_immune`. `es:cc_immune`'s **Immunity to Other Effects** refuses anything that grants a tag under `state.cc` |
+| 1 | The stun is turned away if the body holds `state.super_armor` or `state.cc_immune`, or has `es:cc_immune` on | The stun's own condition: **Require Tags to Apply/Continue This Effect**, **Block (Application)** `state.super_armor`, `state.cc_immune`. `es:cc_immune`'s **Immunity to Other Effects** refuses anything that grants a tag under `state.cc` |
 | 2 | For one second (or the `data.duration` it was given), the body holds `state.cc.stunned` and `state.movement_stopped` | **Grant Tags to Target Actor** |
 | 3 | **Character Movement** holds the body's own movement input back: it stands, though pushes and gravity still move it | ES reads `state.movement_stopped` |
 | 4 | Abilities whose **Asset Tags** are under `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block` or `ability.parry` cannot start; the running ones are cancelled as it lands. An ability that also carries `ability.behavior.usable_while_cc` is spared | **Block Abilities with Tags**, **Cancel Abilities with Tags**, each with **Except** `ability.behavior.usable_while_cc` |
@@ -129,7 +129,7 @@ Declare your tags in a [tag table](#tag-tables), each with a comment, so they sh
 | Hit events | `event.hit.taken` and `event.hit.landed` are sent only when an attack window's **Event To Target** or **Event To Attacker** names them |
 | Looks | No cue asset ships for `cue.hit` or its children: nothing plays until you make one ([Gameplay Cues](./cues.md)) |
 | Why an ability failed, in a graph | The `ability.activate_fail.*` reasons reach Java code only |
-| Cost and damage kinds | `effect.cost`, `effect.damage.physical`, `.frost`, `.lightning`, `.magic` and `.unblockable` are on no built-in effect: they are for yours |
+| Cost and damage kinds | `effect.damage.physical`, `.frost`, `.lightning`, `.magic` and `.unblockable` are on no built-in effect: they are for yours. `effect.cost` is on the built-in costs `es:stamina_cost` and `es:mana_cost` only |
 | Sides | Nobody is put on `team.friendly`, `team.monsters` or `team.neutral` by default |
 
 ## The Standard at Work
@@ -140,7 +140,7 @@ The common jobs, done with the standard names. Each links to the page with the f
 
 | You want | Do | Why it works |
 | --- | --- | --- |
-| A cooldown | On the ability (or a combo move, see [Combos](./combos/index.md)): **Cooldown Seconds** 0.5 and **Cooldown Tags** `cooldown.my.attack` | When the ability commits, ES applies `es:cooldown`, which holds your tag for that many seconds (passed to it as `data.duration`). The ability cannot start while the body holds one of its cooldown tags |
+| A cooldown | On the ability (or a combo move, see [Combos](./combos/index.md)): **Cooldown Seconds** 0.5 and **Cooldown Tags** `cooldown.my.attack` | When the ability commits (a combo move: as the move starts), ES applies `es:cooldown`, which holds your tag for that many seconds (passed to it as `data.duration`). The ability cannot start while the body holds one of its cooldown tags |
 | Two abilities on one cooldown | Give both the same cooldown tag | The tag is the cooldown, whichever ability put it on |
 | Every cooldown reset at once | **Remove Active Effects With Tags** `effect.cooldown` | `es:cooldown` carries `effect.cooldown`. A **Custom Cooldown Effect** of yours does only if you tag it so |
 | The time left | **Get Cooldown Time Remaining** in the ability. The debugger lists each cooldown with the tags it holds | |
@@ -163,13 +163,13 @@ See [Costs and Cooldowns](./abilities/costs-and-cooldowns.md#costs).
 | Effect | Holds | Body stops moving | Blocks and cancels abilities under |
 | --- | --- | --- | --- |
 | `es:stun` | `state.cc.stunned` | Yes | `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry` |
-| `es:stagger` | `state.cc.staggered` | Yes | The same. Does not land on a body holding `state.super_armor` |
+| `es:stagger` | `state.cc.staggered` | Yes | The same |
 | `es:knockdown` | `state.cc.knocked_down` | Yes | The same |
 | `es:knockup` | `state.cc.airborne`, for as long as the throw lasts | Yes | The same. Does not land on a body holding `state.invulnerable` |
 | `es:root` | `state.cc.rooted` | Yes | Nothing: a rooted body still acts |
 | `es:silence` | `state.cc.silenced` | No | `ability.skill` only: it walks and attacks |
 
-All six are refused by a body holding `state.cc_immune`, are removed by `es:cleanse` and at death, and spare abilities tagged `ability.behavior.usable_while_cc`. An ability tagged only as a reaction (`ability.reaction.*`) or a death (`ability.death`) is never blocked by them. How long each lasts and what else it does: [Built-in Effects and Formulas](./built-ins/effects.md).
+All six are refused by a body holding `state.cc_immune` or `state.super_armor`, are removed by `es:cleanse` and at death, and spare abilities tagged `ability.behavior.usable_while_cc`. An ability tagged only as a reaction (`ability.reaction.*`) or a death (`ability.death`) is never blocked by them. How long each lasts and what else it does: [Built-in Effects and Formulas](./built-ins/effects.md).
 
 | You want | Do |
 | --- | --- |
@@ -179,13 +179,13 @@ All six are refused by a body holding `state.cc_immune`, are removed by `es:clea
 | A moment of immunity after getting up | Apply `es:cc_immune` with `data.duration` 1 |
 | No flinch during a heavy swing | The swing's **Block Abilities With Tag** `ability.reaction` |
 
-**A crowd control of your own** (a sleep, say) should behave like the built-in ones. The quickest way is to copy `es:stun` ([Starting From a Built-in](./built-ins/index.md#starting-from-a-built-in)) and change what it grants (`state.cc.mymod.asleep`): the copy keeps every rule above. Built from scratch, it needs the components listed on [A Control of Your Own](./built-ins/recommended-usage.md#a-control-of-your-own): a tag under `state.cc`, the asset tags `effect.debuff` and `effect.remove_on_death`, **Block (Application)** `state.cc_immune`, and the five ability tags blocked and cancelled with the `ability.behavior.usable_while_cc` exception.
+**A crowd control of your own** (a sleep, say) should behave like the built-in ones. The quickest way is to copy `es:stun` ([Starting From a Built-in](./built-ins/index.md#starting-from-a-built-in)) and change what it grants (`state.cc.mymod.asleep`): the copy keeps every rule above. Built from scratch, it needs the components listed on [A Control of Your Own](./built-ins/recommended-usage.md#a-control-of-your-own): a tag under `state.cc`, the asset tags `effect.debuff` and `effect.remove_on_death`, **Block (Application)** `state.super_armor` and `state.cc_immune`, and the five ability tags blocked and cancelled with the `ability.behavior.usable_while_cc` exception.
 
 ### Defence and Cleansing
 
 | You want | Do | What it does |
 | --- | --- | --- |
-| Super armour through a heavy swing | A **Tag Window** `state.super_armor` over the swing, or apply `es:super_armor` | Damage is still taken; `es:stagger` and `es:knockback` do not land. `es:stun`, `es:knockdown` and `es:knockup` still do |
+| Super armour through a heavy swing | A **Tag Window** `state.super_armor` over the swing, or apply `es:super_armor` | Damage is still taken and poise still worn. No built-in control lands (`es:stun`, `es:stagger`, `es:knockdown`, `es:knockup`, `es:root`, `es:silence`), nor `es:knockback`; **Knock Back Target** and **Knock Up Target** on any effect leave the body where it is, the rest of the effect landing. Pushes that count knockback resistance (a mob's blow, an arrow, a script's **Apply Damage** or **Knock Back**) move it no more; an explosion still does. Checked as each effect lands: a stun already on stays. Controls and pushes of your own check the tag themselves |
 | Invulnerable frames on a dodge | A **Tag Window** `state.invulnerable` on the dodge montage, or apply `es:invulnerable` | Every hit is refused (the void and `/kill` aside); effects' knockback and knock-up are refused; poise is not worn. Crowd control still lands: add `state.cc_immune` for that |
 | Immune to control | Hold `state.cc_immune` from anything, or apply `es:cc_immune` | Every built-in control is refused. `es:cc_immune` also refuses any other effect that grants a tag under `state.cc` |
 | A heavy blow that breaks a guard | Attack window effect `es:guard_broken`, `data.duration` 2 | The target holds `state.guard.broken`; abilities under `ability.block` and `ability.parry` are blocked and cancelled |
@@ -200,7 +200,7 @@ A **Tag Window** is the window on an animation's timeline that holds a tag while
 | --- | --- |
 | To say what a blow is | Tag every damage effect of yours `effect.damage`, or a kind under it: `effect.damage.fire`, `.frost`, `.lightning`, `.poison`, `.magic`, `.physical`. `es:damage` carries `effect.damage`; `es:burning` carries `effect.damage.fire`, `es:poison` `effect.damage.poison` |
 | Immunity to fire | A lasting effect with **Immunity to Other Effects**, **Effect Tag Query** `any(effect.damage.fire)`. It refuses `es:burning` as well |
-| Immunity to Minecraft's own hits | The same with `any(effect.damage.vanilla)`, while the body's **Incoming Damage Effect** row is empty (see [Effect Tags](./built-ins/tags.md#effect-tags)) |
+| Immunity to Minecraft's own hits | The same with `any(effect.damage.vanilla)`: every hit no effect or script dealt runs the body's **Incoming Damage Effect** with that tag added, whatever the row names (see [Effect Tags](./built-ins/tags.md#effect-tags)) |
 | Immunity to all damage | `any(effect.damage)`: `es:damage`, Minecraft's hits, burning, poison and every damage effect of yours tagged under it |
 | More damage against burning targets | A second line on the damage effect whose **Only When** → **Target Has** is `state.burning` ([Modifiers and Magnitudes](./effects/modifiers.md#only-when)), or **Has Captured Tag** in a calculation |
 
@@ -214,7 +214,7 @@ Events start abilities: an ability whose **Ability Triggers** row names the even
 | A reward for landing a hit | **Event To Attacker** `event.hit.landed`; a passive ability triggered by it |
 | A death animation | A death ability: **Asset Tags** `ability.death`, **Ability Triggers** `event.death`, **Activation Owned Tags** `state.dying`, **Net Execution Policy** **Server Initiated** or **Server Only**. A dead body starts nothing else, and stays in the world until `state.dying` goes (30 s at most) |
 | A heal on each kill | An ability triggered by `event.kill` that applies `es:healing` with `data.healing` |
-| A stagger when poise breaks | An ability triggered by `event.poise.broken` that applies `es:stagger` to its own body. ES only puts `state.poise_broken` on: it stops nothing by itself |
+| A stagger when poise breaks | An ability triggered by `event.poise.broken` that applies `es:stagger` to its own body. ES only puts the **Ability System**'s **Poise Break Effect** on (`es:poise_broken` unless another is named, holding `state.poise_broken`): it stops nothing by itself |
 | A guard of your own | The block ability owns `state.guard.blocking`; a **Tag Window** `state.guard.parry_window` opens its first moment. When a blow is stopped, send `event.guard.blocked` to the defender and `event.attack.blocked` to the attacker with **Send Gameplay Event To Actor**; `event.guard.parried` and `event.attack.parried` for a parry |
 
 Death in full: [Vanilla Health and Damage](./vanilla-health-and-damage.md#death).

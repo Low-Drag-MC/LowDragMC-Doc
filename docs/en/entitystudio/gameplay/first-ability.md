@@ -38,7 +38,7 @@ The dash on **V** stays as it is. [Costs and Cooldowns](./abilities/costs-and-co
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-component.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-component.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>The root selected, <b>Add Component</b>, <code>ability</code>, <b>Ability System</b>. Unfolded, it has eight rows; <b>Attribute Sets</b> already holds <code>es:vitals</code>, <code>es:combat</code> and <code>es:vanilla</code>.</figcaption>
+<figcaption>The root selected, <b>Add Component</b>, <code>ability</code>, <b>Ability System</b>. Unfolded, <b>Attribute Sets</b> already holds <code>es:vitals</code>, <code>es:combat</code> and <code>es:vanilla</code>.</figcaption>
 </figure>
 
 1. Open `my_character` and select the root object.
@@ -57,7 +57,7 @@ The component starts with three attribute sets in **Attribute Sets**, and that i
 
 1. **File → Exit**. You are still wearing the old `my_character`: run `/es reload`, which rebuilds every worn prefab from its saved file. (Not wearing it? `/es mount @s body es:my_character replace`.)
 2. `/gamemode survival`, and `/summon minecraft:zombie ~ ~ ~4`: at night, or under a roof, as a zombie burns in daylight. The difficulty must not be Peaceful.
-3. Hold **F3** and press **E**. Your card gains an **Ability System** section listing your attributes: `es:health  20`, `es:max_health  20`, and the `es:vanilla_*` dials marked `[server only]`.
+3. Hold **F3** and press **E**. Your card gains an **Ability System** section listing your attributes: `es:health  20`, `es:max_health  20`, and the `es:vanilla_*` dials, all but `es:vanilla_hurt_sound` marked `[server only]`.
 4. Let the zombie hit you. Your hearts drop (3 health on Normal), and `es:health` in the card drops with them.
 
 `es:health` is Minecraft's own health, read back every tick: a zombie's punch goes through Minecraft's damage as always, and ES's number follows. `/es attr @s` prints the same numbers in the chat. Turn **F3 + E** off again with **F3 + E**.
@@ -88,7 +88,7 @@ The component starts with three attribute sets in **Attribute Sets**, and that i
 
 6. **Save**.
 
-`es:damage` is not a number the body keeps: it is the "how much this blow is worth" slot. Whatever an effect writes into it becomes one real hit on the body (red flash, hurt sound, health lost), then goes back to 0. Writing `es:health` instead would set health with no hit at all. Every row of the effect editor is on [Effects](./effects/index.md).
+`es:damage` is not a number the body keeps: it is the "how much this blow is worth" slot. Whatever an effect writes into it becomes one real hit on the body (red flash, hurt sound, health lost), then goes back to 0. The hit goes through the body's armour like any other, see [Every Hit, One Route](./vanilla-health-and-damage.md#every-hit-one-route). Writing `es:health` instead would set health with no hit at all. Every row of the effect editor is on [Effects](./effects/index.md).
 
 ## 5. Mark the Blow on `swing`
 
@@ -110,7 +110,7 @@ A **Montage Notify** calls back whatever played the montage, by name: the abilit
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-graph.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-graph.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption><code>my_attack</code>: <b>Asset Tags</b> <code>ability.attack</code>; <b>Play Montage And Wait</b> on <code>swing</code>; the trace nodes, added at speed; the <b>Ability</b> folder's <b>Apply Gameplay Effect To Target</b> picked beside the <b>Effects</b> one, on <code>my_damage</code>; an <b>End Ability</b> on each of the three exits; <b>Save</b>.</figcaption>
+<figcaption><code>my_attack</code>: <b>Asset Tags</b> <code>ability.attack</code>; <b>Play Montage And Wait</b> on <code>swing</code>; the trace nodes, added at speed; the <b>Ability</b> folder's <b>Apply Gameplay Effect To Target</b> on <code>my_damage</code>; an <b>End Ability</b> on each of the three exits; <b>Save</b>.</figcaption>
 </figure>
 
 1. **Resources** → **Gameplay Abilities** → **Gameplay Ability**. In your folder, **Add a New Resource**, rename it `my_attack`, double-click it.
@@ -128,7 +128,7 @@ A **Montage Notify** calls back whatever played the montage, by name: the abilit
 | **Vector Add** | **Eye Position** + the scaled direction: a point 3 blocks along the look | |
 | **Line Trace By Channel** | **Start** ← **Eye Position**, **End** ← **Vector Add**. **Trace Channel** left on **Vanilla Aim** | On into **Apply Gameplay Effect To Target** |
 | **Ability Target Data From Hit Result** (in **Target Data**) | Its input ← the trace's **Blocking Hit** | Into **Target Data** below |
-| **Apply Gameplay Effect To Target** (in **Ability**) | **Gameplay Effect Class** `my_damage` | |
+| **Apply Gameplay Effect To Target** (in **Ability**) | **Effect** `my_damage` | |
 | **End Ability** (in **Ability**), three of them, or one with three wires in | | |
 
 5. **Save**.
@@ -146,8 +146,8 @@ A **Montage Notify** calls back whatever played the montage, by name: the abilit
 | **Apply Gameplay Effect To Target** under **Ability** | It takes target data and reaches a body with no Ability System, such as a zombie |
 | **End Ability** on all three exits | Reaching the end of the graph does not end an ability. Without **End Ability** it stays running, and the debugger shows it so |
 
-::: warning Two nodes are called Apply Gameplay Effect To Target
-Take the one in the **Ability** folder, which takes **Target Data**. The one in **Effects** takes an entity, and does nothing at all to a body without an Ability System: the zombie would take nothing, and the log would say so once. See [Applying Effects in Scripts](./effects/applying.md).
+::: warning Take the Ability folder's node
+**Apply Gameplay Effect To Target** in the **Ability** folder takes **Target Data**. Its neighbour in **Effects**, **Apply Gameplay Effect To Entity**, takes an entity, and does nothing at all to a body without an Ability System: the zombie would take nothing, and the log would say so once. See [Applying Effects in Scripts](./effects/applying.md).
 :::
 
 Hitting along the blade's path, rather than a line from the eyes, is what the combat chapter's attack windows do. <!-- check: link the combat chapter's attack window page once it exists --> Every node used here, and the others, is on [The Ability Graph](./abilities/ability-graph.md).
@@ -175,7 +175,7 @@ The left click in third person presses **Attack**, which carries the input tag `
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-play.en.vtt" srclang="en" label="English" default>
 <track kind="captions" src="/assets/entitystudio/gameplay/first-ability-play.zh.vtt" srclang="zh" label="中文">
 </video>
-<figcaption>Survival at night, third person behind <code>my_character</code>'s shoulder camera, the <b>Ability System</b> rows of <b>F3 + E</b> beside the picture. The zombie's punch takes <code>es:health</code> from 20 to 17; four swings, 6 each, and its bar runs out (it keeps punching meanwhile); a swing at the air and one at a planks block hurt nothing.</figcaption>
+<figcaption>Survival at night, third person behind <code>my_character</code>'s shoulder camera, the <b>Ability System</b> rows of <b>F3 + E</b> beside the picture. The zombie's punch takes <code>es:health</code> from 20 to 17; four swings and its bar runs out (it keeps punching meanwhile); a swing at the air and one at a planks block hurt nothing.</figcaption>
 </figure>
 
 1. **File → Exit**, `/es reload`.
@@ -189,19 +189,19 @@ The left click in third person presses **Attack**, which carries the input tag `
 
 | You do | What happens |
 | --- | --- |
-| Left-click the zombie | The arm swings; as it comes down the zombie flashes red, loses 6 health and turns on you. It is not pushed back: an effect's damage never shoves |
-| Four swings | It dies: 20 health, 6 a swing |
+| Left-click the zombie | The arm swings; as it comes down the zombie flashes red, loses 5.904 health and turns on you. It is not pushed back: an effect's damage never shoves |
+| Four swings | It dies: 20 health, 5.904 a swing |
 | Swing at the air, or at a block | The swing plays; nothing is hurt, no block breaks |
 | **F5** back to first person, left-click | Minecraft's own click: `my_combat` is live in third person only |
 
-The zombie's armour (2) does not lower the blow: `my_damage` names a number, and ES's own hits on a body without an Ability System skip Minecraft's armour. Taking armour into account is the [Calculations](./effects/calculations.md) page's built-in damage formula.
+Why 5.904 and not 6: the zombie's own 2 armour takes a little off. Every hit on a living body goes through its armour, ES's own included, and at 2 armour a 6-point blow loses 1.6%. A zombie that spawned wearing armour pieces takes less. See [Every Hit, One Route](./vanilla-health-and-damage.md#every-hit-one-route). Letting the attack decide how much the blow is worth is the [Calculations](./effects/calculations.md#example-the-attack-decides-the-damage) page's built-in damage formula.
 
 | Something is off | Look at |
 | --- | --- |
 | A click does nothing at all | The **Abilities** row: **Ability** empty, or **Input Tags** not exactly `input.attack` (a tag under it, such as `input.attack.heavy`, does not count). Or you are in first person |
 | A click lunges as well | Chapter 6's **Attack** entry is still in `my_controls`: step 1 |
 | The swing does not show, but the zombie is hurt | `my_anim` has no **Slot** node for `swing`'s slot |
-| The swing shows, the zombie takes nothing | The **Effects** folder's **Apply Gameplay Effect To Target**; the zombie is further than 3 blocks; the notify is not on `swing`, or `swing` was not saved after it; the modifier's **Attribute** is not `es:damage` |
+| The swing shows, the zombie takes nothing | The **Effects** folder's **Apply Gameplay Effect To Entity** instead of the **Ability** folder's node; the zombie is further than 3 blocks; the notify is not on `swing`, or `swing` was not saved after it; the modifier's **Attribute** is not `es:damage` |
 | The zombie takes damage but the swing is a twitch | `swing`'s blends: see the tip in step 5 |
 | Your hearts do not drop when the zombie hits | Creative mode, or Peaceful |
 

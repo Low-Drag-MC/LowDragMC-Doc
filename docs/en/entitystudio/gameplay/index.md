@@ -1,6 +1,6 @@
 # Gameplay Framework
 
-How a body's numbers and actions are kept: its health and stamina, the states it is in, the skills it has, and what happens when one of them hits something. Give a prefab an **Ability System** component, and the body has ES's attributes, effects and abilities; a body without one (a vanilla zombie) can still be hit by ES's effects, but only be hit.
+How a body's numbers and actions are kept: its health and stamina, the states it is in, the skills it has, and what happens when one of them hits something. Give a prefab an **Ability System** component, and the body has ES's attributes, effects and abilities; a body without one (a vanilla zombie) can still take ES's effects, but has no abilities of its own.
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/gameplay/overview.webp" style="width: 100%">
@@ -48,7 +48,7 @@ flowchart LR
 
 One component per prefab (**Add Component** → **Gameplay** → **Ability System**), usually on the root. When the body loads, it is given what the component lists: attribute sets, abilities, ability sets. Everything a rule asks of a body ("is it stunned?", "can it pay?", "how much armour?") is asked of this component, and every other gameplay part works through it: an attack window applies its effects through the attacker's Ability System, a **Boss Bar** reads the health it holds, `es:move_speed` scales **Character Movement**.
 
-Its eight rows, and where each is explained:
+Its nine rows, and where each is explained:
 
 | Row | Default | What it is | Read |
 | --- | --- | --- | --- |
@@ -56,8 +56,9 @@ Its eight rows, and where each is explained:
 | **Attribute Level** | 1 | The level those numbers start at | [Attributes and Attribute Sets](./attributes.md#giving-sets-to-a-body) |
 | **Abilities** | Empty | Abilities given to the body, each with the input that starts it | [Granting and Activation](./abilities/granting-and-activation.md#the-ability-system-s-rows) |
 | **Ability Sets** | Empty | Ready-made groups of abilities and standing effects | [Granting and Activation](./abilities/granting-and-activation.md#ability-sets) |
-| **Incoming Damage Effect** | Empty | An effect every Minecraft hit on the body is run through (not ES's own hits) | [Vanilla Health and Damage](./vanilla-health-and-damage.md#the-three-rows) |
-| **Incoming Healing Effect** | Empty | The same for every heal | [Vanilla Health and Damage](./vanilla-health-and-damage.md#the-three-rows) |
+| **Incoming Damage Effect** | Empty | An effect every hit on the body is run through, ES's own and Minecraft's, after armour | [Vanilla Health and Damage](./vanilla-health-and-damage.md#the-three-rows) |
+| **Incoming Healing Effect** | Empty | The same for every heal Minecraft gives | [Vanilla Health and Damage](./vanilla-health-and-damage.md#the-three-rows) |
+| **Poise Break Effect** | `es:poise_broken` | The effect put on the body when its poise is worn to 0: how long a break lasts | [Using the Standard](./built-ins/recommended-usage.md#poise) |
 | **Clear On Death** | Off | Whether dying cancels every ability and removes every effect | [Vanilla Health and Damage](./vanilla-health-and-damage.md#death) |
 | **Replication Mode** | **Full** | How much of the body's effect list players' games are sent | [Applying Effects in Scripts](./effects/applying.md#replication-mode) |
 
@@ -83,7 +84,7 @@ A lasting effect with a **Period** instead changes the base once every period, a
 
 ### Abilities
 
-An ability is a graph with a start and an end: play a montage, wait for the moment the blade lands, find who is in front, put a damage effect on them. Before it starts, its cooldown, cost and tags are checked; the **Commit Ability** node inside it is what pays the cost and starts the cooldown. Reaching the end of the graph does not end it: **End Ability** does. See [Abilities](./abilities/index.md).
+An ability is a graph with a start and an end: play a montage, wait for the moment the blade lands, find who is in front, put a damage effect on them. Before it starts, its cooldown, cost and tags are checked; the **Commit Ability** node inside it is what pays the cost and starts the cooldown (a combo ability commits itself as its first move starts). Reaching the end of the graph does not end it: **End Ability** does. See [Abilities](./abilities/index.md).
 
 ### Cues
 
@@ -99,13 +100,13 @@ A vanilla zombie, cow or another mod's boss has no Ability System, and is still 
 
 | On a body without an Ability System | |
 | --- | --- |
-| Instant effects | Land. Its armour, health and attack damage are read from Minecraft for the effect's arithmetic |
-| Lasting and periodic effects | Land too: ES keeps and ticks them for the body on the server |
+| Instant effects | Land. Its armour, health and attack damage are read from Minecraft for the effect's arithmetic, and the hit goes through its armour |
+| Lasting and periodic effects | Land too: ES keeps and ticks them for the body on the server, and what they change in armour, speed, attack, max health and the other linked attributes reaches Minecraft's own while they last |
 | Cues | None play on it |
 | Sent to players, saved | Neither |
 | Control effects (a stun) | Hold their tags but stop nothing: the mob moves by Minecraft's AI |
 
-How such a hit is reduced, and the other differences, are on [Vanilla Health and Damage](./vanilla-health-and-damage.md#an-es-hit).
+How such a hit is reduced, and the other differences, are on [Vanilla Health and Damage](./vanilla-health-and-damage.md#each-kind-of-body).
 
 ## Two Sides
 
@@ -153,7 +154,7 @@ A left click in third person, swinging at a zombie. The table follows `my_attack
 | 8 | `cue.hit` throws sparks where the blow landed | Your game at once; the others when the server says | [Gameplay Cues](./cues.md#example-a-spark-where-the-blade-lands) |
 | 9 | The montage ends; **End Ability** ends the run | Both | [The Ability Graph](./abilities/ability-graph.md#ending) |
 
-From [Your First Combo](./combos/first-combo.md) on, the left click starts `my_combo` instead: one ability plays a whole string of swings and a combo graph picks each next move. Steps 2 and 3 happen once per string, steps 5 to 8 at every move's `Hit`. See [Combos](./combos/index.md).
+From [Your First Combo](./combos/first-combo.md) on, the left click starts `my_combo` instead: one ability plays a whole string of swings and a combo graph picks each next move. Steps 2 and 3 happen once per string: the combo pays the ability's cost and cooldown itself as its first move starts. Each move can also have a cost and a cooldown of its own, paid as that move starts. Steps 5 to 8 happen at every move's `Hit`. See [Combos](./combos/index.md).
 
 ## Where to Go
 

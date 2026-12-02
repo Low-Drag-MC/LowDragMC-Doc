@@ -47,8 +47,8 @@ Every place that names an effect to apply has the same shape: pick the effect, a
 | Where | Applied to | When |
 | --- | --- | --- |
 | An attack window's **Effects** (in a montage) | The body it hits | On each hit. See the combat chapter <!-- check: link the combat chapter's attack window page once it exists --> |
-| A combo move's **Start Effects** | The body doing the move | As the move starts. See [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
-| An ability's **Cost** and **Additional Costs** | The body using the ability | When the ability commits. See [Costs and Cooldowns](../abilities/costs-and-cooldowns.md) |
+| A combo move's **Cost** and **Start Effects** | The body doing the move | As the move starts. See [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md) |
+| An ability's **Cost** and **Additional Costs** | The body using the ability | When the ability commits; a combo ability commits as its first move starts. See [Costs and Cooldowns](../abilities/costs-and-cooldowns.md) |
 | An ability set's **Effects** | The body given the set | When the set is given; taken off when the set is taken away. See [Ability Sets](../abilities/granting-and-activation.md#ability-sets) |
 | A script | Whoever the apply node names | **Make Outgoing Gameplay Effect Spec**, then **Set Effect Parameter**, then an **Apply Gameplay Effect Spec To …** node. See [Making a Spec First](../effects/applying.md#making-a-spec-first) |
 
@@ -91,7 +91,7 @@ An ability is on cooldown while the body holds its cooldown tag. A cooldown effe
 
 ### The Usual Way
 
-In the ability's **Details** → **Costs and Cooldown** (a combo move: **Cooldown and Effects**, see [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md)), fill in only:
+In the ability's **Details** → **Costs and Cooldown** (a combo move: **Cost, Cooldown and Effects**, see [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md)), fill in only:
 
 | Row | Set to |
 | --- | --- |
@@ -110,7 +110,7 @@ Seconds with no tag never cool anything down: nothing marks the body as cooling.
 | Each ability its own tag | They cool down separately. Abilities that share a tag share one cooldown: drink one potion, and every potion waits |
 | Each use its own copy | `es:cooldown` does not stack: every use puts on a separate copy with its own seconds and tags |
 | Time left | Look for the copy that holds the ability's cooldown tag. In the graph, **Get Cooldown Time Remaining**. The debugger lists each copy on a line of its own, with the tags it holds under it |
-| When it starts | When the ability **commits**, as its cost is paid. Starting the graph is not committing: an ability interrupted before **Commit Ability** neither cools down nor pays. **Commit Ability Cooldown** starts the cooldown alone. A combo move cools down as the move starts |
+| When it starts | When the ability **commits**, as its cost is paid. Starting the graph is not committing: an ability interrupted before **Commit Ability** neither cools down nor pays. **Commit Ability Cooldown** starts the cooldown alone. A combo ability commits itself as its first move starts, once for the whole combo; a combo move cools down as the move starts |
 | Clearing every cooldown | `es:cooldown` carries the asset tag `effect.cooldown`. Remove effects with that tag and every cooldown ends at once |
 
 ### A Cooldown Effect of Your Own
@@ -146,7 +146,8 @@ Pick the same effect on every ability and give each its own amount: 10 here, 20 
 
 | Rule | |
 | --- | --- |
-| Can it pay | Checked before the ability starts, with the same numbers. Each cost effect is checked on its own against the current value; several costs are not added together. A body that cannot pay does not start the ability, and the reason is `ability.activate_fail.cost` |
+| Can it pay | Checked before the ability starts, with the same numbers. Each cost effect is checked on its own against the current value; several costs are not added together. A body that cannot pay does not start the ability, and the reason is `ability.activate_fail.cost` (only Java hears it, through `onAbilityFailed`) |
+| A combo | The combo ability's own **Cost** is checked on the first press and paid once, as the first move starts. A move's own **Cost** is checked before a way leads to it and paid as the move starts |
 | **Additional Costs** | More cost effects, each with its own **Parameters**: stamina and a charge at once |
 | No `data.cost` | Nothing is taken, and the log says so once. The readout marks it *Not filled in - reads as 0* |
 | No such attribute | A cost on an attribute the body was never given (`es:stamina_cost` on a body without the stamina set) can never be paid: the ability never starts, and the log says so once |
@@ -164,7 +165,7 @@ For charges, ammunition, rage: make a cost effect of your own.
 
 ### On `my_character`
 
-`my_attack`'s **Cost** is `es:stamina_cost` with `data.cost` 4, on the 30 stamina of `my_stamina`: seven swings, then the eighth is refused until stamina comes back. The walk-through is [Example 1: A Swing That Costs Stamina](../abilities/costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina). `my_combo`, on the left click since [Your First Combo](../combos/first-combo.md), pays the same cost once per string, or once per swing with its moves' **Start Effects**: see [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md#example-1-stamina-for-each-string).
+`my_attack`'s **Cost** is `es:stamina_cost` with `data.cost` 4, on the 30 stamina of `my_stamina`: seven swings, then the eighth is refused until stamina comes back. The walk-through is [Example 1: A Swing That Costs Stamina](../abilities/costs-and-cooldowns.md#example-1-a-swing-that-costs-stamina). `my_combo`, on the left click since [Your First Combo](../combos/first-combo.md), pays the same cost once per string with its own **Cost** (paid as the first move starts), or once per swing with each move's **Cost**: see [Cooldowns, Costs and Tags](../combos/cooldowns-costs-and-tags.md#example-1-stamina-for-each-string).
 
 ## Crowd Control
 
@@ -173,7 +174,7 @@ For charges, ammunition, rage: make a cost effect of your own.
 | Effect | Gives | Lasts (default) | Holds the body still | Blocks and interrupts |
 | --- | --- | --- | --- | --- |
 | `es:stun` | `state.cc.stunned` | `data.duration` (1 s) | Yes | Attacks, skills, dodges, blocks, parries |
-| `es:stagger` | `state.cc.staggered` | `data.duration` (0.5 s) | Yes | The same. Refused by super armour |
+| `es:stagger` | `state.cc.staggered` | `data.duration` (0.5 s) | Yes | The same |
 | `es:knockdown` | `state.cc.knocked_down` | `data.duration` (1.5 s) | Yes | The same |
 | `es:knockup` | `state.cc.airborne` | The flight of a `data.knockup`-block throw (1.5) | Yes | The same |
 | `es:root` | `state.cc.rooted` | `data.duration` (2 s) | Yes | Nothing: abilities still work |
@@ -194,7 +195,7 @@ For charges, ammunition, rage: make a cost effect of your own.
 | The body holds | From | Effect |
 | --- | --- | --- |
 | `state.cc_immune` | `es:cc_immune`, your own effect, or a tag added directly | No built-in control lands. `es:cc_immune` itself also turns away every effect that gives a `state.cc` tag, other mods' controls included |
-| `state.super_armor` | `es:super_armor`, or a tag window in a montage | Still takes damage, but `es:stagger` and `es:knockback` do not land |
+| `state.super_armor` | `es:super_armor`, or a tag window in a montage | Still takes damage, and its poise is still worn, but no built-in control lands, nor `es:knockback`. The **Knock Back Target** and **Knock Up Target** of any effect leave it where it is, and its knockback resistance is held at full: blows, arrows and a script's push do not move it. Explosions still do. Your own controls and forces check the tag themselves |
 | `state.invulnerable` | `es:invulnerable`, or a tag window | Every hit is refused (except the void and `/kill`); effects cannot push or throw it, and its poise is not worn |
 
 | Also standard | Does |
@@ -210,12 +211,12 @@ A control the standard does not have yet (a freeze, a sleep) fits in with every 
 | --- | --- |
 | **Grant Tags to Target Actor** | A tag under `state.cc`: `state.cc.<your mod>.<name>`. Add `state.movement_stopped` if it holds the body still |
 | **Tags This Effect Has (Asset Tags)** | `effect.debuff` and `effect.remove_on_death` |
-| **Require Tags to Apply/Continue This Effect** | **Block (Application)** `state.cc_immune` |
+| **Require Tags to Apply/Continue This Effect** | **Block (Application)** `state.cc_immune`, `state.super_armor` |
 | **Block Abilities with Tags** and **Cancel Abilities with Tags** | **Tags** `ability.attack`, `ability.skill`, `ability.dodge`, `ability.block`, `ability.parry`; **Except** `ability.behavior.usable_while_cc` |
 | **Timing** | **Has Duration**, **Duration Magnitude** from **Parameter** `data.duration` with a default |
 | **Stacking** | **Aggregate by Target**, **Stack Limit** 1 |
 
-With these, `es:cc_immune` refuses it, `es:cleanse` removes it, death takes it off, and anything asking "is the body under `state.cc`?" sees it. The components are on [Effect Components](../effects/components.md).
+With these, `es:cc_immune` and super armour refuse it, `es:cleanse` removes it, death takes it off, and anything asking "is the body under `state.cc`?" sees it. The components are on [Effect Components](../effects/components.md).
 
 ### On `my_character`
 
@@ -237,20 +238,24 @@ A longer stun is the applier's `data.duration`: in an ability, **Make Outgoing G
 `es:damage` with `data.damage`:
 
 ```
-damage = (data.damage, or the attacker's es:attack_power when unset) × multiplier − the target's es:armor, at least 0
+damage = (data.damage, or the attacker's es:attack_power when unset) × multiplier, at least 0
 ```
+
+The hit then goes the way every hit goes, whoever deals it ([Every Hit, One Route](../vanilla-health-and-damage.md#every-hit-one-route)): the target's armour reduces it once on Minecraft's curve, then Resistance and Protection, then `es:damage_taken` multiplies it, then the target's **Incoming Damage Effect** has it, and what is left comes off absorption hearts and health.
 
 | Rule | |
 | --- | --- |
-| 0 is a miss | When the result is 0, the effect's conditional effects do not follow |
-| Through Minecraft | The number is written into the meta attribute `es:damage`, not straight into health. As soon as the effect finishes, it becomes a real Minecraft hurt (the red flash, the hurt events, the kill credit) and goes back to 0. `es:healing` works the same for heals |
+| 0 is a miss | When the formula's result is 0, the effect's conditional effects do not follow. A hit armour stops does not count as a miss |
+| Through Minecraft | The number is written into the meta attribute `es:damage`, not straight into health. As soon as the effect finishes, it becomes a real Minecraft hurt (the red flash, the hurt events, the kill credit) and goes back to 0. It neither waits for Minecraft's hurt cooldown nor starts it. `es:healing` works the same for heals |
+| Damage type | With no **Damage Type** component on the effect, it is dealt as the applier's own attack (a player's, a mob's); put on a body by itself, or with no living applier, as `es:generic`. Armour counts on all three. A **Damage Type** of `minecraft:magic` is a hit armour does not reduce |
 | No push | An effect's damage never pushes, unlike Minecraft's own hit. Add `es:knockback` for that, see [Knockback and Knock-up](#knockback-and-knock-up) |
 | Healing | `es:healing` with `data.healing`. Unset heals 0 and is logged once |
-| Armour, twice | On a body with an **Ability System**, `es:armor` is not the armour it wears: it is the set's **Base** plus what effects add (and only what effects add shows on Minecraft's armour bar). The formula takes `es:armor` off, then Minecraft's own armour (what the body wears, plus what effects added) reduces the hit again as it lands. For a monster you build whose armour is `es:armor` and that wears nothing, set its `es:vanilla_armor` to 0 so its armour counts once. Leave a player, or anything that wears armour, at 1: at 0 its worn armour stops protecting it at all. See [Armour and `es:armor`](../vanilla-health-and-damage.md#armour-and-es-armor) |
+| One armour | `es:armor` is the body's whole armour: what it wears, its kind's own, what other mods and the set's **Base** give, and what effects add. Minecraft shows the same number. An effect taking armour off takes it from what is worn too, down to 0. See [Armour and `es:armor`](../vanilla-health-and-damage.md#armour-and-es-armor) |
+| More or less damage taken | `es:damage_taken` on the target (default 1) multiplies every hit after armour: 1.5 for a vulnerability, 0.5 to take half. `es:vanilla_damage_taken` counts only Minecraft's and other mods' hits, before armour |
 
 ### Damage of Your Own
 
-Skip the formula by writing to `es:damage` directly from a modifier: **Attribute** `es:damage`, **Add (Base)**, any magnitude. `es:burning` and `es:poison` do this for each bite.
+Skip the formula by writing to `es:damage` directly from a modifier: **Attribute** `es:damage`, **Add (Base)**, any magnitude. `es:burning` and `es:poison` do this for each bite. The hit still goes the whole way: armour, `es:damage_taken`, the **Incoming Damage Effect**. A modifier on `es:health` itself is not a hit: it skips all of that, and invulnerability too.
 
 ::: warning Only an instant effect, or a periodic tick
 A meta attribute does something only when it is written by an instant effect or by a tick of a periodic one. A lasting effect without a **Period** holding `es:damage` deals nothing.
@@ -258,35 +263,45 @@ A meta attribute does something only when it is written by an instant effect or 
 
 ### Damage Types
 
-Say what a damage effect is made of with an asset tag, so immunities and reductions can ask for it:
+A hit has two kinds of "type". The effect's asset tags say what it is made of, so immunities and reductions among effects can ask for it:
 
 | Asset tag | For |
 | --- | --- |
 | `effect.damage` | Every damage effect (`es:damage` carries it; give it to yours too) |
 | `effect.damage.physical`, `.fire`, `.frost`, `.lightning`, `.poison`, `.magic` | What it is made of. `es:burning` carries `.fire`, `es:poison` carries `.poison` |
 | `effect.damage.unblockable` | Damage your blocking logic should let through |
-| `effect.damage.vanilla`, `effect.healing.vanilla` | Given by ES to Minecraft's own hurts (falls, lava, arrows…) and heals on a body with an **Ability System** |
+| `effect.damage.vanilla`, `effect.healing.vanilla` | Carried by the **Incoming Damage Effect** or **Incoming Healing Effect** for that one application when the hurt or heal did not come from ES (a fall, lava, a zombie's punch, another mod), whichever effect the row names. Never on an ES effect's or a script's hit |
 
 A ten-second fire immunity, for example, is a **Has Duration** effect with **Immunity to Other Effects**, **Effect Tag Query** `any(effect.damage.fire)`.
 
+The Minecraft damage type is what the hurt itself is: it decides armour, Fire Resistance, knockback and the death message. Name one on an effect with the **Damage Type** component. ES adds three:
+
+| Damage type | Used by | Armour reduces it | Pushes | Notes |
+| --- | --- | --- | --- | --- |
+| `es:generic` | An effect with no **Damage Type**, put on a body by itself or with no living applier (a trap) | Yes | No | Minecraft's plain death message |
+| `es:poison` | Every bite of `es:poison` | No | No | |
+| `es:burning` | Every bite of `es:burning` | No | No | A fire: Fire Resistance, and a body that never burns, take nothing |
+
+With no **Damage Type**, an effect applied by a player is dealt as a player's attack, and one applied by a mob as a mob's attack.
+
 ### On `my_character`
 
-The left click's blow goes through `my_damage`, which [Calculations](../effects/calculations.md#example-armour-counts) sets up to run the Damage Formula with `data.damage` 6: in `my_combo` at every move's `Hit` ([Your First Combo](../combos/first-combo.md#_4-make-the-ability)), as in `my_attack` before it. The built-in `es:damage` is the same formula, so the standard way needs no effect of your own. In that graph, where the hit is applied:
+The left click's blow goes through `my_damage`, which [Calculations](../effects/calculations.md#example-the-attack-decides-the-damage) sets up to run the Damage Formula with `data.damage` 6: in `my_combo` at every move's `Hit` ([Your First Combo](../combos/first-combo.md#_4-make-the-ability)), as in `my_attack` before it. The built-in `es:damage` is the same formula, so the standard way needs no effect of your own. In that graph, where the hit is applied:
 
 | Node | Settings / wired to |
 | --- | --- |
-| **Make Outgoing Gameplay Effect Spec** (**Ability** folder) | **Gameplay Effect Class** `es:damage` |
-| **Set Effect Parameter** | **Spec Handle** ← the spec; **Data Tag** `data.damage`; **Magnitude** 6 |
+| **Make Outgoing Gameplay Effect Spec** (**Ability** folder) | **Effect** `es:damage` |
+| **Set Effect Parameter** | **Spec** ← the spec; **Data Tag** `data.damage`; **Magnitude** 6 |
 | **Apply Gameplay Effect Spec To Target** (**Ability** folder) | **Effect Spec Handle** ← **Set Effect Parameter**; **Target Data** ← the hit's target data |
 
-A zombie with 2 armour loses 4 a blow, as with `my_damage`. The push `my_damage` carries is then `es:knockback`, applied beside it the same way.
+A zombie loses 5.904 a blow (6 through its own 2 armour), as with `my_damage`. The push `my_damage` carries is then `es:knockback`, applied beside it the same way.
 
 ## Knockback and Knock-up
 
 | Effect | Does | Reads | Refused by |
 | --- | --- | --- | --- |
 | `es:knockback` | Pushes the target away from whoever applied it. Instant | `data.knockback` (0.4, Minecraft's melee hit) | `state.super_armor`, `state.invulnerable` |
-| `es:knockup` | Throws the target straight up; it lands where it rose. While in the air it holds `state.cc.airborne`, for as long as the flight lasts (worked out from the height) | `data.knockup` (1.5 blocks) | `state.cc_immune`, `state.invulnerable`, and a body Minecraft keeps from harm (a creative player) |
+| `es:knockup` | Throws the target straight up; it lands where it rose. While in the air it holds `state.cc.airborne`, for as long as the flight lasts (worked out from the height) | `data.knockup` (1.5 blocks) | `state.cc_immune`, `state.super_armor`, `state.invulnerable`, and a body Minecraft keeps from harm (a creative player) |
 
 | Rule | |
 | --- | --- |
@@ -294,14 +309,14 @@ A zombie with 2 armour loses 4 a blow, as with `my_damage`. The push `my_damage`
 | No stagger | `es:knockback` only pushes. For a push and a stagger, add `es:stagger` too |
 | Resistance | The target's knockback resistance and its `es:vanilla_knockback` scale the push, as they do Minecraft's |
 | Chasing a throw | A follow-up move that should only hit a body in the air requires `state.cc.airborne` on the target |
-| Minecraft's own hits | Melee, arrows and explosions keep their usual push |
+| Minecraft's own hits | Melee, arrows and explosions keep their usual push. On a body in super armour, everything that counts knockback resistance (melee, arrows, a Punch bow, a script's **Apply Damage** or **Knock Back**) pushes nothing; explosions still push |
 
 ### In an Effect of Your Own
 
 Pushing and throwing are the components **Knock Back Target** (**Strength**) and **Knock Up Target** (**Height**): any effect can carry them, with a fixed number, a parameter (`data.knockback`, `data.knockup`) or an attribute. Each pushes or throws once as the effect lands: on a lasting effect, only at that moment, not for as long as it lasts.
 
-::: warning Your own push is not stopped by super armour
-**Knock Back Target** refuses only an invulnerable body. `es:knockback` is refused by super armour because it also has **Require Tags to Apply/Continue This Effect** with **Block (Application)** `state.super_armor`, `state.invulnerable`. Add the same row to your own pushing effect to match.
+::: info Super armour and your own pushes
+On a body in super armour, **Knock Back Target** does not push and **Knock Up Target** does not throw, while the rest of the effect, its damage included, lands. `es:knockback` is refused whole, because it also has **Require Tags to Apply/Continue This Effect** with **Block (Application)** `state.super_armor`, `state.invulnerable`: add the same row to your own effect when nothing of it should land. A force or a move of your own (a launch from a script, a queued move) does not ask: check `state.super_armor` yourself.
 :::
 
 ### On `my_character`
@@ -318,7 +333,7 @@ Poise is optional: a second bar that decides only when a body breaks.
 | --- | --- |
 | Give the body poise | Add `es:poise` to the **Attribute Sets** of its **Ability System**. Without it, poise damage does nothing |
 | Wear it | List `es:poise_damage` beside the damage, with `data.poise_damage` (10 when unset). Damage alone wears no poise |
-| It reaches 0 | ES puts `es:poise_broken` on the body (`state.poise_broken` for 3 seconds: ES passes it no parameters, so a break always lasts 3) and sends the body `event.poise.broken`, with whoever broke it as the instigator |
+| It reaches 0 | ES puts the **Ability System**'s **Poise Break Effect** on the body, `es:poise_broken` unless you name another (`state.poise_broken` for 3 seconds: ES passes it no parameters, so its break lasts 3), and sends the body `event.poise.broken`, with whoever broke it as the instigator |
 | While broken | It is not worn further and does not regenerate. The break itself stops nothing and interrupts nothing |
 | The break ends | Poise is refilled to `es:max_poise`, however the break ended |
 | Coming back over time | Only with `es:poise_regen` on the body: after `es:poise_regen_delay` seconds (3) since the last wear, `es:poise_regen` a second (20), up to the maximum |
@@ -327,8 +342,9 @@ Poise is optional: a second bar that decides only when a body breaks.
 | --- | --- |
 | What the break does | Your choice: make an ability triggered by `event.poise.broken` that plays a stagger or opens a finisher window ([Triggers](../abilities/granting-and-activation.md#triggers)) |
 | Invulnerable | Not worn at all |
-| Super armour | Still worn: it stops the reel, not the wear |
-| A break that cannot land | If `es:poise_broken` is refused (an immunity to debuffs, or `state.poise_broken` already held from elsewhere), it is no break: poise refills at once and no event is sent |
+| Super armour | Still worn: it stops the controls, not the wear |
+| A longer break | Copy `es:poise_broken`, give the copy a longer **Duration Magnitude**, and pick it as the **Poise Break Effect** on the body's **Ability System**. The copy must still give `state.poise_broken` and put on `es:poise_refill` as it ends, or poise stays at 0 and never breaks again |
+| A break that cannot land | If the break effect is refused (an immunity to debuffs, or `state.poise_broken` already held from elsewhere), it is no break: poise refills at once and no event is sent |
 
 ### On `my_character`
 
@@ -388,7 +404,7 @@ flowchart LR
 | --- | --- |
 | Which key is which action | An **Input Context** (your game binds it) |
 | Which tags the action presses | The action's **Input Tags** |
-| Which ability answers | A grant whose **Input Tags** hold that tag: a row of an ability set's **Abilities** or of the **Ability System**'s **Abilities** (each row is an ability, an **Input ID** and **Input Tags**) |
+| Which ability answers | A grant whose **Input Tags** hold that tag: a row of an ability set's **Abilities** or of the **Ability System**'s **Abilities** (each row is an ability, an **Input ID** and **Input Tags**), or an ability an effect grants (**Grant Gameplay Abilities**, whose rows have **Input Tags** too) |
 
 ### The Eight Built-in Actions
 
@@ -436,4 +452,3 @@ None is bound to a key: bind them in your own input context. Or give an action o
 | Limit | |
 | --- | --- |
 | Bodies Minecraft moves keep walking | `state.movement_stopped` holds only ES's **Character Movement**: a mob without it, or a vanilla player, walks on while stunned or rooted; only its abilities are blocked |
-| Armour counts twice | On a body with an **Ability System**, an ES hit through the Damage Formula is reduced by `es:armor` and then again by Minecraft's armour as it lands; what effects add to `es:armor` is in both. Worn armour is never in `es:armor`. `es:vanilla_armor` 0 fixes it only for a body that wears nothing: [Armour and `es:armor`](../vanilla-health-and-damage.md#armour-and-es-armor) |

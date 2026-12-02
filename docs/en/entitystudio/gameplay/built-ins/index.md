@@ -10,7 +10,7 @@ How to use them together (the recommended way to do cooldowns, costs, crowd cont
 | --- | --- | --- |
 | Attribute sets | 6: `es:vitals`, `es:combat` and `es:vanilla`, given to every **Ability System** by default; `es:stamina`, `es:mana`, `es:poise` to add | [Below](#attribute-sets) |
 | Effects | 29: damage, healing, a cooldown, crowd controls, burning and poison, defensive states, poise, stamina and mana | [Built-in Effects and Formulas](./effects.md) |
-| Formulas | 4: the damage formula, Minecraft's armour curve, and two that pass Minecraft's numbers through | [Built-in Effects and Formulas](./effects.md#formulas) |
+| Formulas | 4: the damage formula, Minecraft's armour curve, and two that pass a hit's or a heal's number through | [Built-in Effects and Formulas](./effects.md#formulas) |
 | Tags | 131 standard tags | [Built-in Tags](./tags.md) |
 | Input actions | 8 fighting actions, each carrying an `input.*` tag | [Below](#fighting-input-actions) |
 | UI and prefab | A health bar, `es:health_bar` | [Below](#the-health-bar) |
@@ -32,7 +32,7 @@ Each resource page that has built-ins shows them in a read-only **registered** f
 
 The standard tags have no folder: browse them in the tag picker that opens from any tag field, where each shows as `name [Short name]` with its description. See [Gameplay Tags](../tags.md#the-tag-picker).
 
-Double-click a built-in effect or attribute set to open it read-only: its tab says **Read-only (built-in)**, and **Save** only tells you to use **Create Editable Copy**. A formula opens a box that describes it and lists the parameters it reads. The editor shows no display name or description for built-in effects and attributes: these pages are the reference.
+Double-click a built-in effect or attribute set to open it read-only: its tab says **Read-only (built-in)**, and **Save** only tells you to use **Create Editable Copy**. A formula opens a box that describes it and lists the parameters it reads. Built-in effects and attribute sets show by name in their **registered** folder and in pickers (`es:stun` is **Stun**); an attribute picker lists each built-in attribute by name beside its id and says what it is for when you hover the row. These pages are the full reference.
 
 <figure><img src="/assets/entitystudio/gameplay/registered-folder.webp" alt="Above: the Gameplay Effect page of the Resources panel on its registered folder, the 29 built-in effects as tiles, the right-click menu on es:poison with Copy highlighted. Below: the Copy Resource To dialog, Copy to global, Name es_poison_copy, Confirm and Cancel"><figcaption>Above, the <b>registered</b> folder of <b>Gameplay Effect</b>, right-clicked on <code>es:poison</code>. Below, the dialog <b>Copy</b> opens, set to make <code>es_poison_copy</code> in <b>global</b>.</figcaption></figure>
 
@@ -43,7 +43,7 @@ A built-in cannot be edited. Copy it, change the copy, and point at the copy.
 | Way | Steps |
 | --- | --- |
 | From the panel | Right-click the built-in → **Copy**. The **Copy Resource To** dialog asks **Copy to** (a library you can write to) and **Name** (`es_poison_copy` for `es:poison`: the colon becomes `_`). Confirm |
-| From its tab | Open it, then **Create Editable Copy**: the same **Copy Resource To** dialog. The copy goes where you picked; double-click it there to edit it |
+| From its tab | Open it, then **Create Editable Copy**: the same **Copy Resource To** dialog. The copy goes where you picked and opens in a tab of its own, ready to edit |
 
 The copy's id is its file name. Everything that should use it has to name the copy: the ability's **Cost**, the ability set's **Effects**, the **Attribute Sets** list.
 
@@ -60,7 +60,7 @@ The six sets are the standard's attributes: the ids every built-in effect, formu
 | Set | Given by default | Attributes: base (bounds) | Use it for | Built-ins that work on it |
 | --- | --- | --- | --- | --- |
 | `es:vitals` | Yes | `es:max_health` 20 (at least 1); `es:health` 20 (0 to `es:max_health`) | Every body's health. Both are Minecraft's own health and max health | `es:damage` and `es:healing` (through the meta values), the **Boss Bar**; `es:health_bar` reads Minecraft's health, which `es:health` is |
-| `es:combat` | Yes | `es:attack_power` 1; `es:armor` 0; `es:armor_toughness` 0; `es:knockback_resistance` 0 (0 to 1); `es:attack_speed` 4; `es:move_speed` 1, a multiplier; `es:jump_height_scale` 1, a multiplier; `es:damage` and `es:healing`, meta | Fighting and moving. Without it, ES's effects cannot hurt or heal the body | The **Damage Formula** and **Vanilla Armour Formula**, `es:damage`, `es:healing`, `es:burning`, `es:poison`; **Character Movement** reads the two multipliers |
+| `es:combat` | Yes | `es:attack_power` 1; `es:armor` 0; `es:armor_toughness` 0; `es:knockback_resistance` 0 (0 to 1); `es:attack_speed` 4; `es:move_speed` 1, a multiplier; `es:jump_height_scale` 1, a multiplier; `es:damage_taken` 1, a multiplier on every hit taken; `es:damage` and `es:healing`, meta | Fighting and moving. Without it, ES's effects cannot hurt or heal the body | The **Damage Formula** and **Vanilla Armour Formula**, `es:damage`, `es:healing`, `es:burning`, `es:poison`; every hit's armour step reads `es:armor` and `es:armor_toughness`; **Character Movement** reads the two multipliers |
 | `es:vanilla` | Yes | 11 dials for Minecraft's own rules, each 1 by default (`es:vanilla_hurt_cooldown_ticks` 20), none below 0. See [The `es:vanilla` Dials](../vanilla-health-and-damage.md#the-es-vanilla-dials) | How much of Minecraft's armour, shields, knockback, fall damage, healing… applies to the body | Minecraft's own damage, healing, knockback and fall |
 | `es:stamina` | No | `es:max_stamina` 20 (at least 1); `es:stamina` 20 (0 to `es:max_stamina`); `es:stamina_regen` 4 a second; `es:stamina_regen_delay` 1 second | Stamina spent by dodges, blocks, sprints | `es:stamina_cost`, `es:stamina_regen`, `es:stamina_regen_pause` |
 | `es:mana` | No | `es:max_mana` 100 (at least 1); `es:mana` 100 (0 to `es:max_mana`); `es:mana_regen` 5 a second; `es:mana_regen_delay` 1 second | Mana spent by spells | `es:mana_cost`, `es:mana_regen`, `es:mana_regen_pause` |
@@ -114,7 +114,7 @@ A built-in effect on yourself, straight from the chat. Wear `my_character`, with
    | Section | Reads |
    | --- | --- |
    | **Effects** | `es:stun  0.30s left of 1s`, then `grants state.cc.stunned, state.movement_stopped` |
-   | **Abilities** | `my_combo  — blocked by an effect`, and the same for every other ability tagged with one of the five tags below (`my_dodge`) |
+   | **Abilities** | `my_combo  — blocked by an effect  [input.attack]`, and the same for every other ability tagged with one of the five tags below (`my_dodge`) |
    | **Tags** | `state.cc.stunned` and `state.movement_stopped` |
    | **Blocked ability tags** | `ability.attack (except ability.behavior.usable_while_cc)  by an effect`, and the same for `ability.block`, `ability.dodge`, `ability.parry`, `ability.skill` |
 

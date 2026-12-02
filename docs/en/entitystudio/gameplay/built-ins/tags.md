@@ -27,19 +27,20 @@ The framework's own rules, in one place. Everything else on this page means some
 | --- | --- |
 | `state.dead` | Added by the **Ability System** when the body dies. A body holding it starts no ability but one tagged `ability.death` |
 | `state.dying` | Read at death: a dead body holding it stays in the world, up to 30 seconds, until the tag goes |
-| `event.death`, `event.kill` | Sent at the death of a body with an **Ability System**: to the body, and to its killer if the killer has one |
+| `event.death`, `event.kill` | `event.death` to a dying body with an **Ability System**; `event.kill` to its killer, if the killer has one, whatever it killed |
 | `state.invulnerable` | Read on every hit: refused, except the void and `/kill`. Effects' knockback and knock-up are refused too |
+| `state.super_armor` | Read by the built-in controls, by **Knock Back Target** and **Knock Up Target**, and by the body's knockback resistance, held at full while the tag is on |
 | `state.movement_stopped` | Read by **Character Movement**: the body's own move input is held back |
 | `state.ability_input_blocked` | Read by the **Ability System**: key presses start no ability |
-| `state.poise_broken`, `event.poise.broken` | When `es:poise` reaches 0, the **Ability System** puts `es:poise_broken` on (which gives the tag) and sends the event |
+| `state.poise_broken`, `event.poise.broken` | When `es:poise` reaches 0, the **Ability System** puts its **Poise Break Effect** on (`es:poise_broken` unless another is named; it gives the tag) and sends the event |
 | `ability.death` | The one kind of ability a dead body still starts |
 | `ability.behavior.survives_death` | Not cancelled when **Clear On Death** clears the body at death |
 | `ability.activate_fail.*` | Handed, with the reason, to Java code listening for refused activations |
-| `effect.damage.vanilla`, `effect.healing.vanilla` | Asset tags of the effects Minecraft's own hits and heals arrive as |
+| `effect.damage.vanilla`, `effect.healing.vanilla` | Added to the **Incoming Damage Effect** or **Incoming Healing Effect**, for that one application, when the hurt or heal did not come from ES, whichever effect the row names |
 | `effect.remove_on_death` | Effects holding it come off at death, whatever else the death keeps |
 | `input.confirm`, `input.cancel` | While a target actor waits, the press confirms or cancels it ([Targeting](../targeting.md)) |
 | `data.duration` | What an ability's **Cooldown Seconds** is passed under |
-| `data.damage`, `data.healing` | What a Minecraft hit or heal is passed into the **Incoming Damage Effect** or **Incoming Healing Effect** under |
+| `data.damage`, `data.healing` | What every hit (an effect's, a script's, Minecraft's) or a Minecraft heal is passed into the **Incoming Damage Effect** or **Incoming Healing Effect** under |
 | `team.friendly`, `team.monsters`, `team.neutral` | How the three sides take each other, in Java's team table |
 | `mover.*` | The movement's own tags, mirrored into the **Ability System** so ability and effect conditions can read them |
 
@@ -73,7 +74,7 @@ What a body is right now. Held while something holds it, counted, and gone when 
 | `state.dead` [Dead] | Health reached zero, held from the moment it died | Adds it at death, on the server, told to everyone. Reads it: the body starts no ability but one tagged `ability.death`; others are refused with `ability.activate_fail.is_dead` | The **Ability System** | Activation checks, your AI's conditions | An AI whose target holds `state.dead` picks another target |
 | `state.dying` [Dying] | Dead and still dying: the body stays until this goes | Reads it: a dead body holding it stays in the world, up to 30 s past Minecraft's one-second fall | You: usually a death ability's **Activation Owned Tags** | The removal of dead bodies | A death ability owns `state.dying` while its 3-second fall plays; it ends, and the body goes |
 | `event.death` [Death] | This body died. Instigator: the killer. Magnitude: the killing blow | Sends it, on the server, to a dying body with an **Ability System**, after **Clear On Death** and `state.dead` | The **Ability System** | A death ability's **Ability Triggers** | A death ability: **Asset Tags** `ability.death`, triggered by `event.death` |
-| `event.kill` [Kill] | This body killed. Target: the body that died. Magnitude: the killing blow | Sends it to the killer's **Ability System**, when both bodies have one. Killing a vanilla zombie sends neither event | The **Ability System** | A passive's **Ability Triggers** | Heal on kill: an ability triggered by `event.kill` applies `es:healing` with `data.healing` 4 |
+| `event.kill` [Kill] | This body killed. Target: the body that died. Magnitude: the killing blow | Sends it to the killer's **Ability System**, when the killer has one, on the server. Killing a vanilla zombie sends the killer `event.kill`; the zombie, with no **Ability System**, gets no `event.death` | The **Ability System** | A passive's **Ability Triggers** | Heal on kill: an ability triggered by `event.kill` applies `es:healing` with `data.healing` 4 |
 
 A death ability triggered by one of these must run on the server: **Server Initiated** or **Server Only** ([Triggers](../abilities/granting-and-activation.md#triggers)).
 
@@ -104,9 +105,9 @@ ES ships no block or parry of its own: these are the names yours should hold.
 | --- | --- | --- | --- | --- | --- |
 | `state.cc` [Crowd control] | Any crowd control: a parent. Ask it to cover every kind, a mod's own included | Built-in effects: `es:cc_immune` refuses any effect that grants a tag under it | The built-in controls give tags under it; so should yours | **Activation Blocked Tags**, immunity | A break-free skill's **Activation Required Tags**: `state.cc` |
 | `state.cc.stunned` [Stunned] | Cannot move or act | Built-in effects: `es:stun` gives it with `state.movement_stopped`, and blocks and cancels attacks, skills, dodges, blocks and parries (1 s unless given `data.duration`) | `es:stun` | Conditions, AI | Attack window effect `es:stun`, `data.duration` 1.5 |
-| `state.cc.staggered` [Staggered] | Reeling from a blow | Built-in effects: `es:stagger`, as the stun but 0.5 s, and refused by `state.super_armor` | `es:stagger`; a hit-reaction ability's **Activation Owned Tags** | Conditions | A hit reaction owns `state.cc.staggered` while its flinch plays |
+| `state.cc.staggered` [Staggered] | Reeling from a blow | Built-in effects: `es:stagger`, as the stun but 0.5 s | `es:stagger`; a hit-reaction ability's **Activation Owned Tags** | Conditions | A hit reaction owns `state.cc.staggered` while its flinch plays |
 | `state.cc.knocked_down` [Knocked down] | Knocked to the ground | Built-in effects: `es:knockdown`, as the stun but 1.5 s | `es:knockdown` | Conditions, AI | An AI waits out `state.cc.knocked_down` before closing in |
-| `state.cc.airborne` [Airborne] | Knocked into the air, open to blows that follow it up | Built-in effects: `es:knockup` throws the body `data.knockup` blocks up and holds this for exactly the flight; refused by `state.invulnerable` | `es:knockup` | Follow-up attacks | A juggle ability asks its target **Has Matching Gameplay Tag** `state.cc.airborne` |
+| `state.cc.airborne` [Airborne] | Knocked into the air, open to blows that follow it up | Built-in effects: `es:knockup` throws the body `data.knockup` blocks up and holds this for exactly the flight; refused by `state.invulnerable` | `es:knockup` | Follow-up attacks, the thrown body's own conditions | A juggle ability asks its target **Has Matching Gameplay Tag** `state.cc.airborne`. A combo link's **Required Tags** are the attacker's own, not the target's: they cannot ask this of the target |
 | `state.cc.rooted` [Rooted] | Cannot move, can act | Built-in effects: `es:root` gives it with `state.movement_stopped` and blocks nothing (2 s unless given `data.duration`) | `es:root` | Movement, conditions | |
 | `state.cc.silenced` [Silenced] | Cannot use skills, can move and attack | Built-in effects: `es:silence` blocks and cancels abilities under `ability.skill` only (3 s unless given `data.duration`) | `es:silence` | Conditions | |
 | `state.movement_stopped` [Movement stopped] | Cannot move itself; pushes, launches and gravity still move it | Reads it: the body's own move input (walking, jumping, crouching, path following) is held back while it is held. Only on a body with ES movement: a vanilla mob or a prefab worn as **Skin** keeps moving | The stun, stagger, knock-down, knock-up and root; yours too | **Character Movement** | An ultimate's **Activation Owned Tags**: the caster stands still while it plays |
@@ -116,19 +117,19 @@ ES ships no block or parry of its own: these are the names yours should hold.
 
 | Tag | Means | ES | Given by | Read by | Example |
 | --- | --- | --- | --- | --- | --- |
-| `state.super_armor` [Super armour] | Takes damage without reeling | Built-in effects: `es:stagger` and `es:knockback` do not land on a body holding it. `es:stun`, `es:knockdown` and `es:knockup` still do | `es:super_armor`, a **Tag Window** | The stagger and the knockback, as they land | A **Tag Window** `state.super_armor` over a heavy swing's commit: it is not knocked out of it |
+| `state.super_armor` [Super armour] | Takes damage, but no built-in crowd control lands and blows do not push it | Built-in effects: the six controls and `es:knockback` do not land on a body holding it; **Knock Back Target** and **Knock Up Target** leave it where it is, the rest of their effect landing. Reads it: its knockback resistance is held at full, so a mob's or player's blow, an arrow, a Punch bow, a script's **Apply Damage** or **Knock Back** do not push it; an explosion still does. Poise is still worn | `es:super_armor`, a **Tag Window** | The controls and `es:knockback` as they land, the knock components, the knockback resistance | A **Tag Window** `state.super_armor` over a heavy swing's commit: it is not knocked out of it |
 | `state.cc_immune` [Immune to control] | No built-in crowd control lands | Built-in effects: every built-in control refuses a body holding it, whatever put it there. `es:cc_immune` also refuses any other effect granting a tag under `state.cc` | `es:cc_immune`, your own effect, a loose tag | The controls, as they land | One second of immunity after getting up: apply `es:cc_immune` with `data.duration` 1 |
 | `state.invulnerable` [Invulnerable] | Takes no damage, is not knocked back or up | Reads it: every hit is refused, except the void and `/kill`; effects' knockback and knock-up are refused. Crowd control still lands | `es:invulnerable`, a **Tag Window**, your own effect | The hit, the shove, the throw; `es:poise_damage` | A dodge's invulnerable frames: a **Tag Window** `state.invulnerable` on the dodge montage |
 
-::: warning The short description says more than super armour does
-The picker describes `state.super_armor` as "neither interrupted nor staggered". Only `es:stagger` and `es:knockback` respect it: a stun, a knock-down or a knock-up still interrupts a body in super armour. To shrug off those too, add `state.cc_immune`.
+::: info Super armour answers for the built-ins only
+A crowd control, force or move of your own (a freeze effect, a launch from a script, a queued move) does not ask for `state.super_armor` by itself: give it the check. A control already on the body when super armour comes stays.
 :::
 
 ### Poise and Regeneration
 
 | Tag | Means | ES | Given by | Read by | Example |
 | --- | --- | --- | --- | --- | --- |
-| `state.poise_broken` [Poise broken] | Its poise was worn to 0. The state alone: it stops no movement and cancels no ability | Adds it: when `es:poise` reaches 0, ES puts `es:poise_broken` on (3 s), which gives the tag; as it ends, poise is full again. A break that cannot go on (refused, or already broken by something else) refills poise at once and sends nothing | ES, through `es:poise_broken` | `es:poise_damage` (not worn while broken), `es:poise_regen` (sleeps), your break abilities, AI, damage bonuses | A finisher may only start on a target holding `state.poise_broken` |
+| `state.poise_broken` [Poise broken] | Its poise was worn to 0. The state alone: it stops no movement and cancels no ability | Adds it: when `es:poise` reaches 0, ES puts the **Ability System**'s **Poise Break Effect** on (`es:poise_broken`, 3 s, unless another is named), which gives the tag; as it ends, poise is full again. A break that cannot go on (refused, or already broken by something else) refills poise at once and sends nothing | ES, through the **Poise Break Effect** | `es:poise_damage` (not worn while broken), `es:poise_regen` (sleeps), your break abilities, AI, damage bonuses | A finisher may only start on a target holding `state.poise_broken` |
 | `state.regen_paused` [Regeneration paused] | A number waits a moment before coming back: a parent | Name only | Its children | The built-in regenerations, through the children | |
 | `state.regen_paused.poise` [Poise regeneration paused] | Poise waits before coming back | Built-in effects: held by `es:poise_regen_pause` for `es:poise_regen_delay` seconds; `es:poise_regen` adds nothing meanwhile | `es:poise_damage` puts the pause on | `es:poise_regen` | |
 | `state.regen_paused.stamina` [Stamina regeneration paused] | Stamina waits before coming back | Built-in effects: held by `es:stamina_regen_pause` for `es:stamina_regen_delay` seconds; `es:stamina_regen` adds nothing meanwhile | `es:stamina_cost`; your own stamina-spending effect, with `es:stamina_regen_pause` in its **Apply Additional Effects** | `es:stamina_regen` | A sprint that drains stamina puts `es:stamina_regen_pause` on as a follow-up |
@@ -231,11 +232,11 @@ None of the actions is bound to a key ([Fighting Input Actions](./index.md#fight
 
 ## Parameter Tags
 
-The names numbers are passed into an effect under. Each built-in effect that reads one has a default for when nobody passes it. Where parameters are given: the **Parameters** rows of an attack window's effects, a combo move's **Start Effects**, an ability's **Cost** and **Additional Costs**, an ability set's **Effects**; **Set Effect Parameter** in a script.
+The names numbers are passed into an effect under. Each built-in effect that reads one has a default for when nobody passes it. Where parameters are given: the **Parameters** rows of an attack window's effects, a combo move's **Cost** and **Start Effects**, an ability's **Cost** and **Additional Costs**, an ability set's **Effects**; **Set Effect Parameter** in a script.
 
 | Tag | Means | Read by (when not given) | Example |
 | --- | --- | --- | --- |
-| `data.damage` [Damage] | How much damage | `es:damage`'s formula (the attacker's `es:attack_power`); `es:burning` and `es:poison`, each second (1); the **Vanilla Armour Formula** and **Vanilla Damage Pass-Through**. A Minecraft hit arrives under it into the **Incoming Damage Effect** | Attack window: `es:damage`, `data.damage` 8 |
+| `data.damage` [Damage] | How much damage | `es:damage`'s formula (the attacker's `es:attack_power`); `es:burning` and `es:poison`, as they land and each second (1); the **Vanilla Armour Formula** and **Vanilla Damage Pass-Through**. Every hit on a body with an **Ability System** (an effect's, a script's, Minecraft's) arrives under it into the **Incoming Damage Effect** | Attack window: `es:damage`, `data.damage` 8 |
 | `data.healing` [Healing] | How much healing | `es:healing` (nothing healed); **Vanilla Healing Pass-Through**. A Minecraft heal arrives under it into the **Incoming Healing Effect** | A heal: `es:healing`, `data.healing` 6 |
 | `data.knockup` [Knock-up height] | How high a blow knocks its victim, in blocks | `es:knockup` (1.5), which also works out the airborne time from it | A launcher: `es:knockup`, `data.knockup` 3 |
 | `data.knockback` [Knockback] | How far a blow shoves, in Minecraft's units: its own melee is 0.4 | `es:knockback` (0.4) | A heavy blow: `es:knockback`, `data.knockback` 1.2 |
@@ -252,7 +253,7 @@ What an effect is, for its asset tags (**Tags This Effect Has (Asset Tags)**): w
 | Tag | Means | ES | On | Read by | Example |
 | --- | --- | --- | --- | --- | --- |
 | `effect.damage` [Damage] | Deals damage | Name only | `es:damage` | Immunities, removals | Immune to all damage: **Effect Tag Query** `any(effect.damage)` |
-| `effect.damage.vanilla` [Vanilla damage] | Minecraft's own hit (a fall, lava, an arrow) as an effect | Adds it: the built-in effect every Minecraft hit on a body with an **Ability System** goes through carries it | That built-in effect | Filters that leave Minecraft's hits out | Immune to Minecraft's damage: an immunity on `any(effect.damage.vanilla)` |
+| `effect.damage.vanilla` [Vanilla damage] | A hit no effect or script dealt (a fall, lava, an arrow, another mod's) | Adds it: every hit on a body with an **Ability System** goes through its **Incoming Damage Effect**; on a hit like this, that one application carries the tag, whichever effect the row names. An ES effect's or script's hit never does | The **Incoming Damage Effect**, for that application | Filters that leave Minecraft's hits out | Immune to Minecraft's damage: an immunity on `any(effect.damage.vanilla)` |
 | `effect.damage.unblockable` [Unblockable] | Damage a guard does not stop | Name only | Yours, or an attack window's **Attack Tags** | Your guard | |
 | `effect.damage.physical` [Physical] | Physical damage | Name only | Yours | Immunities, resistances | |
 | `effect.damage.fire` [Fire] | Fire damage | Name only | `es:burning` | Immunities, resistances | Immune to fire: an immunity on `any(effect.damage.fire)`, which refuses `es:burning` too |
@@ -261,15 +262,15 @@ What an effect is, for its asset tags (**Tags This Effect Has (Asset Tags)**): w
 | `effect.damage.poison` [Poison] | Poison damage | Name only | `es:poison` | Immunities, resistances | |
 | `effect.damage.magic` [Magic] | Magic damage | Name only | Yours | Immunities, resistances | |
 | `effect.healing` [Healing] | Heals | Name only | `es:healing` | Immunities, removals | |
-| `effect.healing.vanilla` [Vanilla healing] | Minecraft's own healing (regeneration, a potion) as an effect | Adds it, as `effect.damage.vanilla` for heals | That built-in effect | Filters | |
+| `effect.healing.vanilla` [Vanilla healing] | Minecraft's own healing (regeneration, a potion) as an effect | Adds it, as `effect.damage.vanilla` for heals: every Minecraft heal goes through the **Incoming Healing Effect** with the tag | The **Incoming Healing Effect**, for that application | Filters | |
 | `effect.buff` [Buff] | Good for whoever has it: what a dispel removes | Name only | `es:invulnerable`, `es:super_armor`, `es:cc_immune` | Your dispel | A dispel: **Remove Other Effects**, **Effect Tag Query** `any(effect.buff)` |
 | `effect.debuff` [Debuff] | Bad for whoever has it: what a cleanse removes | Built-in effects: `es:cleanse` removes every effect holding it | The six controls, `es:knockback`, `es:burning`, `es:poison`, `es:guard_broken`, `es:poise_broken` | `es:cleanse` | `my_poison` carries `effect.debuff`, so `es:cleanse` removes it |
-| `effect.cost` [Cost] | An ability's cost | Name only | Yours (the built-in cost effects carry no asset tags) | | |
+| `effect.cost` [Cost] | An ability's cost | Name only | `es:stamina_cost`, `es:mana_cost`, and yours | Queries for costs | |
 | `effect.cooldown` [Cooldown] | An ability's cooldown | Name only | `es:cooldown` | **Remove Active Effects With Tags** | Reset every cooldown: remove effects with `effect.cooldown` |
 | `effect.remove_on_death` [Removed on death] | Taken off at death | Reads it: effects holding it come off as the body dies, whatever else the death keeps | The six controls, `es:burning`, `es:poison`, `es:poise_broken` | Death | |
 
-::: tip The vanilla tags come from the built-in incoming effects
-A Minecraft hit or heal carries `effect.damage.vanilla` or `effect.healing.vanilla` while the body's **Incoming Damage Effect** or **Incoming Healing Effect** row is empty: the built-in effect it then goes through carries the tag. An effect you name in that row carries its own asset tags instead: give it `effect.damage.vanilla` (or `effect.healing.vanilla`) yourself, or filters on those tags stop seeing Minecraft's hits.
+::: tip The vanilla tags are added to the incoming effects
+A hit or heal that did not come from ES carries `effect.damage.vanilla` or `effect.healing.vanilla` on that one application of the body's **Incoming Damage Effect** or **Incoming Healing Effect**, whether the row is empty or names an effect of yours: filters on those tags see Minecraft's hits either way. Every ES hit goes through the same **Incoming Damage Effect** without the tag, so the tag is how to tell the two apart.
 :::
 
 ## Cue and Team Tags
