@@ -189,9 +189,8 @@ Pressing **F5** changes which contexts are live: an action held down at that mom
 | | |
 | --- | --- |
 | **F5** skipping first person | No: a prefab with no first-person camera is still looked through in first person, at the eyes |
-| A crosshair for the shoulder view | No: the game aims from the body's eyes, not from the middle of a shoulder camera's picture |
+| A crosshair for the shoulder view | Only for abilities: with a camera that turns with the view, the target actors **Wait Target Data** puts up aim at what is under the crosshair, see [Wait Target Data](../../gameplay/targeting.md#wait-target-data). Minecraft's own clicks still aim from the body's eyes, not from the middle of a shoulder camera's picture |
 | A first-person layer for effects | No: effects are **Hide** or **World** |
-| A front view in the editor's Camera Preview | No, see [In the Editor](./in-the-editor.md#what-the-preview-cannot-show) |
 
 ## Next
 

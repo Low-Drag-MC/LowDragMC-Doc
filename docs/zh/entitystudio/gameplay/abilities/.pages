@@ -1,0 +1,8 @@
+title: 技能
+nav:
+  - index.md
+  - ability-editor.md
+  - granting-and-activation.md
+  - costs-and-cooldowns.md
+  - ability-graph.md
+  - tasks.md

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:20.767
+资源面板 → Gameplay Abilities → Gameplay Ability：在 global 里 Add a New Resource，改名为 my_attack，双击打开。
+
+00:00:20.767 --> 00:00:26.267
+左边的图里已经有 Event Activate Ability，右边是 Details。Tags → Asset Tags → +，再点 new.tag。
+
+00:00:26.267 --> 00:00:32.300
+搜索 attack，双击 ability.attack。
+
+00:00:32.300 --> 00:00:40.900
+在画布上右键 → Add Node：Play Montage And Wait（在 Ability Tasks 里）。把 Event Activate Ability 连进去。
+
+00:00:40.900 --> 00:00:49.267
+Montage To Play：swing。
+
+00:00:49.267 --> 00:00:54.100
+射线部分：Get Host Entity 接 Entity Info（Eye Position、Look Direction），Vector Scale 乘 3，Vector Add，Line Trace By Channel，再接 Ability Target Data From Hit Result。快进。
+
+00:00:54.100 --> 00:01:05.733
+Add Node：apply gameplay effect to target，选 Ability 文件夹里那个：它接 Target Data。
+
+00:01:05.733 --> 00:01:18.800
+Effect：my_damage。把射线和目标数据连进去。
+
+00:01:18.800 --> 00:01:31.200
+Add Node：End Ability，把 On Completed 连进去。On Interrupted 和 On Cancelled 各接一个。
+
+00:01:31.200 --> 00:01:36.033
+保存。

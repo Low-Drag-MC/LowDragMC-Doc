@@ -16,7 +16,7 @@ Character Movement 移动时用的数值放在**设置包**里：几个模式共
 | **Character Movement Settings** | 每个模式。Walking（行走）和 Falling（下落）的速度从这里取，Climbing（攀爬）取它的 **Acceleration**（加速度）和 **Braking**（制动）。每个模式都读 **Turn Rate**（转向速率）、**Remain Vertical**（保持竖直）和那三个模式名；除了 Gliding（滑翔），每个模式都读 **Accelerate To Velocity Input**（加速到速度输入） |
 | **Stance Settings**（姿态设置） | Walking，以及 Falling 用来算它趋向的速度 |
 | **Falling Settings**（下落设置） | Falling |
-| **Swimming Settings**（游泳设置） | Swimming（游泳），以及 **Enter Fluid**（进入液体）过渡（**Swim Depth**（游泳深度）） |
+| **Swimming Settings**（游泳设置） | Swimming（游泳）、**Enter Fluid**（进入液体）过渡（**Swim Depth**（游泳深度）），以及 **Leave Fluid**（离开液体）过渡（**Stop Swimming Depth**（停止游泳深度）） |
 | **Flight Settings**（飞行设置） | Flying（飞行） |
 | **Climbing Settings**（攀爬设置） | Climbing |
 | **Planar Constraint**（平面约束） | 组件本身，不管运行的是哪个模式 |
@@ -75,6 +75,7 @@ Gliding 的数值在模式上，不在设置包里：见 [Gliding](./modes.md#gl
 | **Water Drag**（水中阻力） | 4 | 0–40 | 流体把速度拉向请求的速度有多猛，按每秒算：4 时每 tick 缩小五分之一的差距，就是 Minecraft 的水。速度会正好停在请求的值上，所以上面那些速度说多少就是多少 |
 | **Lava Factor**（岩浆系数） | 0.35 | 0–1 | 流体是岩浆时，上面每个游泳数值都乘以它 |
 | **Swim Depth** | 0.6 | 0–3 | 流体要和身体重叠多深它才游泳，从碰撞箱底部往上算，单位是格。按它自己的碰撞箱量：高个子到脚踝和矮个子到腰，是同一个数 |
+| **Stop Swimming Depth** | −0.5 | −1–3 | 游泳的身体在流体里要保持多深才继续游泳，单位是格，和 **Swim Depth** 一样量。小于 0 时，表示脚可以离开流体多高仍算在游泳：在水面按住 **Jump** 时身体一下出水一下入水，一直保持游泳，期间像在空中一样下落。要小于 **Swim Depth**：比它大时用 **Swim Depth**。站到了流体外的东西上，游泳立刻结束 |
 | **Out of Water Speed**（出水速度） | 6 | 0–20 | 游泳的身体顶着某个东西、它上方 0.6 格高处有空间并且出了水面时，只要还顶着，每 tick 给它的向上速度：够爬上和水面齐平的岸，爬不上高出一格的。0 就永远爬不出来 |
 
 ## Flight Settings

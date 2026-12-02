@@ -161,10 +161,10 @@ So split the work: the Event Graph reads the movement, scripts set what movement
 
 | Command | Sets |
 | --- | --- |
-| `/es param <name> <value>` | A `float` variable |
-| `/es flag <name> true`, `/es flag <name> false` | A `bool` variable |
+| `/es param <name> <value> [targets]` | A `float` variable |
+| `/es flag <name> true [targets]`, `/es flag <name> false [targets]` | A `bool` variable |
 
-Both act on the nearest entity made with `/es spawn` within 256 blocks, on the server, so the variable must be ticked **Replicate** to show. They do not reach an entity made with `/es spawn alive`, nor a player. Handy to try a state machine in the world: `/es flag Armed true`.
+Both act on every entity in `[targets]` that plays an Animation Blueprint: one made with `/es spawn` or `/es spawn alive`, or a player wearing a prefab. Without `[targets]`, the nearest such entity within 256 blocks other than you (`@s` sets your own). They set it on the server, so the variable must be ticked **Replicate** to show; the reply says `(not replicated: …)` when it is not. Handy to try a state machine in the world: `/es flag Armed true`.
 
 ## Blueprint Overrides
 

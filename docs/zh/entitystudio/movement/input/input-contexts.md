@@ -193,7 +193,7 @@ flowchart LR
 
 <!-- check: seen in game for a block: in third person no break, no swing, es_attack triggered; in first person broken. Attack Entity and Swing At Nothing were not tried on their own -->
 
-点击接下来做什么由你决定：一个用 `input.attack` 授予的技能（见技能一章），或者一个为 **Attack** 播放蒙太奇的 **Input Action** 入口，见[播放蒙太奇](../../animation/montages/playing.md)。<!-- check: link the GAS chapter's input tag page once it exists -->
+点击接下来做什么由你决定：一个用 `input.attack` 授予的技能（见[授予与激活](../../gameplay/abilities/granting-and-activation.md#输入标签)，完整的一刀见[第一个技能](../../gameplay/first-ability.md)），或者一个为 **Attack** 播放蒙太奇的 **Input Action** 入口，见[播放蒙太奇](../../animation/montages/playing.md)。
 
 ## Live In
 

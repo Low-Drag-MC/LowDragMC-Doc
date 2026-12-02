@@ -92,7 +92,7 @@ Played backwards, a montage ends at the start of a section nothing leads to, and
 | What ends it | Interrupted | Blends out over |
 | --- | --- | --- |
 | It reaches the end of a section leading nowhere | No | Its own **Blend Out**, timed as in the table above |
-| **Montage Stop** | Yes | Its own **Blend Out** shape and profile, for **In Blend Out Time** seconds (-1: its own time) |
+| **Montage Stop** | Yes | Its own **Blend Out** shape and profile, for **Blend Out Time** seconds (-1: its own time) |
 | Another montage of its group starts | Yes | The newcomer's **Blend In**: its time, shape and profile. The two crossfade |
 | Another montage with root motion starts | Yes | The newcomer's **Blend In** |
 | The ability playing it ends or is cancelled, or the ability calls **Montage Stop** | Yes | Its own **Blend Out** (or the time the ability's Montage Stop asks for) |
@@ -121,7 +121,7 @@ Stopping a montage that is already blending out only ever shortens its blend: a 
 | **Montage Stop** (ability) | The montage the ability is playing, only while it is still the body's current one |
 | `MontagePlayer.stop` / `stopInstance` (Java) | One montage, every montage, or one play by its id. See [Java API](./playing.md#java-api) |
 
-| **In Blend Out Time** | |
+| **Blend Out Time** | |
 | --- | --- |
 | -1 (default) | The montage's own **Blend Out** time |
 | 0 | Cut: gone on the next update |

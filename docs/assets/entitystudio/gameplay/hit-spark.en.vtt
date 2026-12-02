@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.833 --> 00:00:20.933
+Resources, Gameplay Abilities, Gameplay Cues: in global, Add a New Resource, rename it my_hit_cue, and double-click it.
+
+00:00:20.933 --> 00:00:27.900
+Gameplay Cue Tag: click it, search hit, and double-click cue.hit. Style stays Burst.
+
+00:00:27.900 --> 00:00:37.900
+Burst Effects, Particles, +. FX: type hit, and pick photon:ares_wither_queen/hit.
+
+00:00:37.900 --> 00:00:51.667
+Sounds, +. Sound: entity.player.attack.strong. Play plays it.
+
+00:00:51.667 --> 00:00:56.167
+Save.
+
+00:00:56.600 --> 00:01:00.667
+In the game, my_attack plays my_hit_cue where its line meets the zombie: the burst there, and the sound.
+
+00:01:00.667 --> 00:01:04.133
+At a wall, it sparks on the wall: the trace stops on blocks.
+
+00:01:04.133 --> 00:01:07.767
+At the air, the swing plays and nothing sparks.

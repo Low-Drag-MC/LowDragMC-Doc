@@ -44,9 +44,9 @@
 | 一条槽位轨道里混着叠加区段和普通区段 | 按播放头下的那个区段逐个决定：蒙太奇在播放中会在替换和叠加之间切换 |
 | 同一个槽位上，叠加蒙太奇和普通蒙太奇并存 | 都播放。它们的权重加起来超过 1 时，每个都除以总和，叠加的那个也一样，所以退缩会被冲淡 |
 | 叠加蒙太奇上的混合配置 | 按骨骼应用到加上去的差值上；这时不除以总和 |
-| 它的根运动 | 没有：差值不带位移 |
+| 它的根运动 | 和普通区段一样：在第一条槽位轨道上、开了 **Enable Root Motion**（启用根运动）时，按差值的位移移动身体（以某个基础动画为基准的，只按比基础多走的那部分）。否则位移留在差值里 |
 | 它的通知 | 和任何蒙太奇的一样 |
-| 它的曲线 | 按蒙太奇的权重加进去，取片段上打关键帧的值 <!-- check: SlotNode.contributeCurves samples an additive segment's curves as plain values, while clips/additive.md says an additive clip's curves become differences (that is the Apply Additive path); confirm which a montage should do --> |
+| 它的曲线 | 按蒙太奇的权重加进去，和叠加片段一样，是相对基础的差值 |
 | 找不到它的 **Base Animation**（基础动画）片段 | 改为相对骨架的绑定姿势计算差值，日志里说一次 |
 | 在服务端上，**Server Pose Evaluation**（服务端姿势求值）设为 **While a Montage Plays**（播放蒙太奇时） | 差值加在骨架的绑定姿势上，因为那里没有图表的姿势 |
 
@@ -84,14 +84,14 @@
 | 输入 | 默认 | 作用 |
 | --- | --- | --- |
 | **Task Instance Name**（任务实例名） | 空 | 用来结束或取消这个任务的名字 |
-| **Anim Sequence**（动画序列） | | 片段 |
-| **Slot Name**（槽位名称） | 空 | 它在哪个槽位上播放。**必填**：留空的话什么都不播，日志说 `no slot named — name the Slot node it is to play on`，任务报 **On Cancelled**（被取消时） |
+| **Clip To Play**（要播放的片段） | | 片段 |
+| **Slot Name**（槽位名称） | `DefaultSlot`（以前放的节点可能是空的） | 它在哪个槽位上播放。**必填**：留空的话什么都不播，日志说 `no slot named — name the Slot node it is to play on`，任务报 **On Cancelled**（被取消时） |
 | **Blend In Time**（混入时间） | 0.25 | 秒 |
 | **Blend Out Time**（混出时间） | 0.25 | 秒 |
-| **In Play Rate**（播放速率） | 1 | 多快 |
+| **Play Rate**（播放速率） | 1 | 多快 |
 | **Start Time Seconds**（开始时间，秒） | 0 | 从哪开始 |
 | **Stop When Ability Ends**（技能结束时停止） | 开 | 如果技能先结束，而蒙太奇仍是技能的，就停止它 |
-| **In Play Count**（播放次数） | 1 | 片段播放几次；2.5 就播两次半；要大于 0 |
+| **Play Count**（播放次数） | 1 | 片段播放几次；2.5 就播两次半；要大于 0 |
 
 | 输出 | 触发于 |
 | --- | --- |
@@ -110,7 +110,7 @@
 | 哪个蒙太奇算“它自己的” | 用同一个片段做的任何一个：同一个技能里较早的任务，可能停掉这个片段较新的一次播放 |
 | 组、预测键、根运动混合 | 不能选：`DefaultGroup`、技能自己的键、**Override All**（全部覆盖） |
 
-技能在玩法章里讲。<!-- check: link the gameplay chapter's ability task page once it exists -->
+这个任务在技能里怎么用，见[技能任务](../../gameplay/abilities/tasks.md#蒙太奇)；技能本身见[技能](../../gameplay/abilities/index.md)。
 
 ### 其他把片段当蒙太奇播放的地方
 

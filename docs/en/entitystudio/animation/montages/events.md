@@ -15,7 +15,7 @@ Add an **Event** node and pick the event in its **Event** row, in a Script or in
 | --- | --- | --- |
 | **On Montage Started** | A montage begins, whoever played it | |
 | **On Montage Blended In** | It reaches full weight (with no blend in, on the update after it started) | |
-| **On Montage Section Changed** | It enters another section: a link, a jump, or a loop back into the same one. Not for the section it starts in | **Section**, **Looped** |
+| **On Montage Section Changed** | It enters another section: a link, a jump, a **Montage Set Position** into another section, or a loop back into the same one. Not for the section it starts in | **Section**, **Looped** |
 | **On Montage Blending Out** | It begins blending out, at its end or because something stopped it. The place to hand control back | **Interrupted** |
 | **On Montage Ended** | It has finished blending out and is gone. Later than Blending Out: use it to clean up | **Interrupted** |
 | **On Montage Notify Begin** | A **Montage Notify** fires, or a **Montage Notify Window** (or an **Attack Window**) opens | **Name** |
@@ -45,7 +45,7 @@ Every one also hands over:
 | **Any montage** | Empty | Everything on the body |
 | **This montage** | A montage picked from Resources | That asset only, by its reference. The safest: a rename of its Name or a copy elsewhere does not change it |
 | **By tag** | A tag, shown as `#ability.attack` | Every montage tagged `ability.attack`, `ability.attack.light`… See [Tags](./slots-and-groups.md#tags) |
-| **By name** | Text | Every montage whose **Name** is that. Every montage left at the default Name `Montage` matches `Montage` |
+| **By name** | Text | Every montage whose **Name** is that: two montages sharing a Name both match. A new montage's Name is the file name it was made with, see [Basic Settings](./editor.md#basic-settings) |
 
 On the notify events the two filters both apply: **Notify** `Hit` with **Which montage** **By tag** `ability.attack` hears `Hit` on attacks only, not a `Hit` on a dodge.
 
@@ -124,7 +124,7 @@ A listener may play, stop or steer montages from inside these calls. Remove it (
 
 | Symptom | Cause |
 | --- | --- |
-| An entry never runs | The filter names the montage by **Name** and the montage's Name is still `Montage`, or the tag is not on the montage. Try **This montage** |
+| An entry never runs | The filter names the montage by **Name** and the montage's Name is not that text (renaming the file does not change the Name), or the tag is not on the montage. Try **This montage** |
 | An entry runs for the wrong montage | **By name** with two montages sharing a Name; or no **Which montage** on a notify event, and another montage has a notify of the same name |
 | Damage applied twice in multiplayer | The entry runs on the server and on the players' games. Put **Switch Has Authority** in front |
 | Nothing heard in the Event Graph on a server-only test | The Event Graph never runs on the server |

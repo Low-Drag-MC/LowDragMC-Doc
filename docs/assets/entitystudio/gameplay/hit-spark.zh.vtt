@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.867 --> 00:00:20.967
+资源面板 → Gameplay Abilities → Gameplay Cues：在 global 里 Add a New Resource，改名为 my_hit_cue，双击打开。
+
+00:00:20.967 --> 00:00:27.933
+Gameplay Cue Tag：点它，搜索 hit，双击 cue.hit。Style 保持 Burst。
+
+00:00:27.933 --> 00:00:37.933
+Burst Effects → Particles → +。FX：输入 hit，选 photon:ares_wither_queen/hit。
+
+00:00:37.933 --> 00:00:51.700
+Sounds → +。Sound：entity.player.attack.strong。点 Play 试听。
+
+00:00:51.700 --> 00:00:56.200
+保存。
+
+00:00:56.633 --> 00:01:00.700
+进游戏：my_attack 在射线碰到僵尸的地方播放 my_hit_cue：那里炸开火花，并响起音效。
+
+00:01:00.700 --> 00:01:04.167
+对着墙挥：火花出在墙上，射线会被方块挡住。
+
+00:01:04.167 --> 00:01:07.800
+对着空气挥：照样挥手，没有火花。

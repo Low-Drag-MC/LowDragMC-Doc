@@ -67,6 +67,6 @@ A camera is never sent over the network. Each player's game places its own view 
 | | |
 | --- | --- |
 | A free orbit camera | No: the arm always follows where the player looks, or where its object points |
-| A crosshair for the shoulder view, aiming from the middle of the screen | No: the game still aims from the body's eyes |
+| A crosshair for the shoulder view, aiming from the middle of the screen | Only for abilities: with a camera that turns with the view, the target actors **Wait Target Data** puts up aim at what is under the crosshair, see [Wait Target Data](../../gameplay/targeting.md#wait-target-data). Minecraft's own clicks still aim from the body's eyes |
 | **F5** skipping first person for a prefab with no first-person camera | No: **F5** always goes through all three views |
 | Blending from one camera to another outside a sequence | No: switching cameras is a cut. Blends are a sequence's [Camera Cuts](./scripts-and-shakes.md#what-only-a-sequence-does) |

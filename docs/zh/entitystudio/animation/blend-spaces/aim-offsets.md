@@ -48,7 +48,7 @@ flowchart LR
 
 ## 把样本设成叠加
 
-导入的片段是只读的。对 `bow_aim_up_right`、`bow_aim_right` 和 `bow_aim_down_right` 中的每一个，在资源面板里右键它 → **Create Editable Copy**（创建可编辑副本）；或者打开它，按 **Make Copy**（创建副本），见[只读片段和副本](../clips/index.md#只读片段和副本)。给副本起能和原片段区分开的名字，比如 `bow_aim_up_add`、`bow_aim_level_add` 和 `bow_aim_down_add`。
+导入的片段是只读的。对 `bow_aim_up_right`、`bow_aim_right` 和 `bow_aim_down_right` 中的每一个，在资源面板里右键它 → **Create Editable Copy**（创建可编辑副本）；或者打开它，按工具栏上的 **Create Editable Copy**，见[只读片段和副本](../clips/index.md#只读片段和副本)。给副本起能和原片段区分开的名字，比如 `bow_aim_up_add`、`bow_aim_level_add` 和 `bow_aim_down_add`。
 
 在每个副本的 **Basic Settings**（基本设置）里：
 

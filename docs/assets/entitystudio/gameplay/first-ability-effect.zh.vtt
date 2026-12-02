@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:18.067
+资源面板 → Gameplay Abilities → Gameplay Effect：在 global 里右键 Add a New Resource，改名为 my_damage。
+
+00:00:18.067 --> 00:00:21.433
+双击它：它在自己的标签页里打开。
+
+00:00:21.433 --> 00:00:24.733
+Timing → Duration：保持 Instant。
+
+00:00:24.733 --> 00:00:34.600
+Modifiers → +。Attribute：输入 damage，选 es:damage（标着 meta）。
+
+00:00:34.600 --> 00:00:39.633
+Operation 保持 Add (Base)，Magnitude From 保持 Scalable Float。Magnitude 填 6。
+
+00:00:39.633 --> 00:00:44.033
+保存。

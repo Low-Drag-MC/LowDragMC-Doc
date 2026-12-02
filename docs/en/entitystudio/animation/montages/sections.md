@@ -197,7 +197,7 @@ A press outside the windows does nothing; no press, and the hit plays out and th
 A key is heard on the player's own game. To have the server and the other players see the chain, the server has to play and relink the montage too. See [Multiplayer](./multiplayer.md#steering-ahead-of-the-server).
 :::
 
-A combo is sections plus links or jumps. Input buffering, cancel windows and combo graphs are covered in the gameplay chapter. <!-- check: link the gameplay chapter's combo page once it exists -->
+A combo is sections plus links or jumps. For more than a short chain, a **Combo Graph** plays one montage per move, with windows, cancel points and a press that waits: see [Combos](../../gameplay/combos/index.md), and for buffering and cancels [Cancels and Buffering](../../gameplay/combos/cancels-and-buffering.md).
 
 <figure>
 <video controls muted playsinline preload="metadata" poster="/assets/entitystudio/animation/montage-combo-sections.webp" style="width: 100%">

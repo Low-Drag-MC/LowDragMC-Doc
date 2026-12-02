@@ -241,7 +241,7 @@ What runs where, what keeps the Event Graph on the main thread (any blueprint wi
 | **FABRIK**, **CCDIK** | Passes over the chain until it reaches the goal | **Max Iterations** (10), a larger **Precision** |
 | **Leg IK** | One step for a two-bone leg; passes for a longer one | **Max Iterations** (12) |
 | **Foot Placement** | Probes the ground under each foot, five block columns each, every frame | **Trace Settings** › **Enabled** off: no probe, the ground is the plane the character stands on. See [Foot Placement](./anim-graph/feet-and-warping.md#foot-placement) |
-| **Anim Dynamics** | A small simulation, stepped **Substep Rate** times a second | **Num Solver Iterations Pre Update**; **Do Update** off. It has no **LOD Threshold**: fade it with its **Alpha**. See [Advanced](./anim-graph/physics-nodes.md#advanced) |
+| **Anim Dynamics** | A small simulation, stepped **Substep Rate** times a second | **Num Solver Iterations Pre Update**; **Do Update** off; **Alpha** 0 and **LOD Threshold** stop it, as on every skeletal control. See [Advanced](./anim-graph/physics-nodes.md#advanced) |
 | **Rigid Body** | One simulation per node per entity: its bodies, and the world gathered round them | **Simulation Timing** **Deferred** (a frame behind); **Enable World Geometry** off; **Allow CCD** off. See [Rigid Body](./anim-graph/physics-nodes.md#rigid-body) |
 | **Control Rig** | Runs the rig's graph every frame | **Alpha** 0 and **LOD Threshold** stop it entirely; keep **Construction** out of its **Event Queue**, where it rebuilds the rig every frame. See [Event Queue](./anim-graph/control-rig-node.md#event-queue) |
 

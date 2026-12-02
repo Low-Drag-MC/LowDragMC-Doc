@@ -79,7 +79,7 @@ flowchart LR
 | --- | --- | --- |
 | **Task Instance Name**（任务实例名） | 空 | 用来结束或取消这个任务的名字 |
 | **Montage To Play** | | 蒙太奇 |
-| **Rate**（速率） | 1 | 多快 |
+| **Play Rate**（播放速率） | 1 | 多快 |
 | **Start Section**（开始分段） | 空 | 从哪个分段开始 |
 | **Stop When Ability Ends**（技能结束时停止） | 开 | 如果技能先结束，而蒙太奇仍是技能的，就停止它 |
 | **Start Time Seconds**（开始时间，秒） | 0 | 没有指定分段时，从哪开始 |
@@ -109,7 +109,7 @@ flowchart LR
 | **Montage Set Next Section Name**（设置下一分段名） | 重新链接一个分段；从玩家的游戏调用时，也会请求服务端。如果下一分段名是蒙太奇里没有的，就取消链接 |
 | **Montage Stop**（停止蒙太奇） | 停止它（**Override Blend Out Time**（覆盖混出时间），-1：它自己的）。不会请求另一端 |
 
-技能在玩法章里讲。<!-- check: link the gameplay chapter's ability task page once it exists -->
+这个任务在技能里怎么用，见[技能任务](../../gameplay/abilities/tasks.md#蒙太奇)；技能本身见[技能](../../gameplay/abilities/index.md)。
 
 ## 组件函数
 
@@ -119,8 +119,8 @@ flowchart LR
 
 | 函数 | 输入 | 返回 | 作用 |
 | --- | --- | --- | --- |
-| **Montage Play** | **Montage To Play**；**In Play Rate**（播放速率，1）；**Return Value Type**（返回值类型：**Montage Length**（蒙太奇长度）或 **Duration**（时长））；**In Time To Start Montage At**（开始时间，0）；**Stop All Montages**（开） | 数值 | 播放蒙太奇，没有回调：通知的脚本用的就是它，那里没法持有一个任务。返回它的长度，选 **Duration** 时返回长度除以速率。什么都没播时为 0 |
-| **Montage Stop** | **In Blend Out Time**（混出时间，-1：蒙太奇自己的）；**Montage** | | 让这个蒙太奇混出，为空时让每个正在播放的都混出。算作被打断 |
+| **Montage Play** | **Montage To Play**；**Play Rate**（1）；**Return Value Type**（返回值类型：**Montage Length**（蒙太奇长度）或 **Duration**（时长））；**Start Time**（起始时间，0）；**Stop All Montages**（开） | 数值 | 播放蒙太奇，没有回调：通知的脚本用的就是它，那里没法持有一个任务。返回它的长度，选 **Duration** 时返回长度除以速率。什么都没播时为 0 |
+| **Montage Stop** | **Blend Out Time**（混出时间，-1：蒙太奇自己的）；**Montage** | | 让这个蒙太奇混出，为空时让每个正在播放的都混出。算作被打断 |
 | **Montage Jump To Section** | **Section Name**（分段名）；**Montage** | | 跳到这个分段的开头，倒着播时跳到它的结尾 |
 | **Montage Set Next Section**（设置下一分段） | **Section Name To Change**（要改的分段名）；**Next Section**（下一分段）；**Montage** | | 改一个分段之后播放哪个分段，只对这次播放有效。Next Section 为空就取消链接；不是分段的名字会被拒绝，保留原链接 |
 | **Montage Is Playing**（蒙太奇是否在播放） | **Montage** | 是 / 否 | 正在播放且没在混出。为空：是否有任何一个在播放 |
@@ -252,6 +252,6 @@ Java API 章会完整讲怎样基于 ES 写模组。<!-- link: Java API chapter,
 | --- | --- |
 | 立刻报 **On Interrupted**，什么都没播 | 见 [Play Montage](#play-montage) 下面的警告；日志会说是哪种 |
 | 在播放（事件会触发）但什么都不显示 | 图表里没有那个名字的 Slot 节点，见[蒙太奇不显示时](./slots-and-groups.md#蒙太奇不显示时) |
-| 对一个蒙太奇的 **Montage Stop** 停掉了另一个 | 两个都还是默认的 **Name** `Montage`，见[给每个蒙太奇起自己的 Name](./editor.md#基本设置) |
+| 对一个蒙太奇的 **Montage Stop** 停掉了另一个 | 其中一个是从 Java 不带引用播放的，而两个的 **Name** 一样：这时只能靠 Name 区分它们，见[基本设置](./editor.md#基本设置) |
 | 第二次按键让攻击重新开始，而不是接下去 | 每运行一次 Play Montage 就是一次新的播放。先检查 **Montage Is Playing**，再用分段操控正在播放的那个 |
 | 从 Java 播放，没有根运动，其他玩家也看不到 | 播放时没带引用 |

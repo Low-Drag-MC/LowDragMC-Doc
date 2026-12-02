@@ -23,7 +23,7 @@
 
 ## 添加通知
 
-1. 打开一个可编辑的片段或蒙太奇。随模型导入的片段是只读的：先 **Make Copy**（创建副本），见[只读片段和副本](./index.md#只读片段和副本)。
+1. 打开一个可编辑的片段或蒙太奇。随模型导入的片段是只读的：先 **Create Editable Copy**（创建可编辑副本），见[只读片段和副本](./index.md#只读片段和副本)。
 2. 在时间轴上，**Notifies**（通知）组总是至少有一条轨道，名为 `1`。
 3. 在要触发的位置右键轨道 → **Add Notify...** 加一个点，或 **Add Notify State...** 加一个窗口。
 4. 从子菜单里选：
@@ -105,7 +105,7 @@
 新轨道按编号命名：`1`、`2`、`3`。
 
 ::: tip
-**Track** 行从最上面的 0 开始数，而第一条轨道叫 `1`：**Track** 0 就是叫 `1` 的那条轨道。
+**Track** 行从最上面的 1 开始数，和新轨道的命名一样：**Track** 1 就是第一条轨道，不管它被改成了什么名字。
 :::
 
 <figure>
@@ -264,11 +264,11 @@
 
 **Montage Notify**、**Montage Notify Window**、**GameplayCue (Burst)** 和 **GameplayCue (Looping)** 只在蒙太奇编辑器的通知菜单里提供：它们针对的是正在播放的蒙太奇，单独的片段不是蒙太奇。它们的设置、谁能听到它们，以及每个蒙太奇通知都有的 **Branching Point**（分支点）设置，见[蒙太奇的通知和曲线](../montages/notifies-and-curves.md)。听它们的蒙太奇事件见[蒙太奇事件](../montages/events.md)。
 
-**Combo Cancel Point**（接招点）和 **Interruptible Window**（可被打断窗口）也只用于蒙太奇；连招的招式和技能会用到它们，见玩法一章。<!-- check: link the gameplay chapter's combo and ability pages once they exist -->
+**Combo Cancel Point**（接招点）和 **Interruptible Window**（可被打断窗口）也只用于蒙太奇：连招招式在蒙太奇的接招点上接下一招，见[连招用的蒙太奇](../../gameplay/combos/montages-for-combos.md)；要打断这一招的技能得等可被打断窗口，见[取消与缓冲](../../gameplay/combos/cancels-and-buffering.md)。
 
 ## 战斗与玩法窗口
 
-这些驱动的是战斗和移动，而不是声音或画面。每种都有很多自己的设置，在战斗一章里完整讲。简单说：
+这些驱动的是战斗和移动，而不是声音或画面。每种都有很多自己的设置，在战斗一章里完整讲，其中三个连招用的见[连招](../../gameplay/combos/index.md)。简单说：
 
 | 类型 | 种类 | 放在 | 一句话 |
 | --- | --- | --- | --- |
@@ -277,9 +277,9 @@
 | **Collision Window**（碰撞窗口） | 窗口 | 片段、蒙太奇 | 在窗口期间打开预制体的某些体积：举起的盾、抓取体积 |
 | **Input Lock Window**（锁输入窗口） | 窗口 | 片段、蒙太奇 | 在里面时身体不能走、跳或潜行；身体在它之后移动时可以结束这个招式 |
 | **Turn Window**（转向窗口） | 窗口 | 片段、蒙太奇 | 身体在里面怎么转向：不转、转向移动方向、转向控制器看的方向，或转向一个扭曲目标 |
-| **Combo Window**（连招窗口） | 窗口 | 片段、蒙太奇 | 在里面按键就接到连招的下一个招式 |
-| **Combo Cancel Point** | 点 | 蒙太奇 | 连招的招式用它，见玩法一章 |
-| **Interruptible Window** | 窗口 | 蒙太奇 | 技能用它，见玩法一章 |
+| **Combo Window**（连招窗口） | 窗口 | 蒙太奇 | 在里面按键就接到连招的下一个招式。连招只读蒙太奇自己 **Notifies** 行上的，所以片段的通知菜单里没有它（以前放在片段上的照样能读进来，对连招不起作用）。见[连招用的蒙太奇](../../gameplay/combos/montages-for-combos.md) |
+| **Combo Cancel Point** | 点 | 蒙太奇 | 连招招式在这里接下一招，见[连招用的蒙太奇](../../gameplay/combos/montages-for-combos.md) |
+| **Interruptible Window** | 窗口 | 蒙太奇 | 技能什么时候可以打断这一招，见[取消与缓冲](../../gameplay/combos/cancels-and-buffering.md) |
 | **Input Context Window**（输入上下文窗口） | 窗口 | 片段、蒙太奇 | 在窗口期间给玩家的按键加一个输入上下文 |
 | **Motion Warping**（运动扭曲） | 窗口 | 片段、蒙太奇 | 弯曲动画的位移，让它结束在一个命名的扭曲目标上 |
 | **Root Motion Scale**（根运动缩放） | 窗口 | 片段、蒙太奇 | 按轴乘动画的位移：走两倍远的突刺 |
@@ -304,7 +304,7 @@
 | **Notify Color** | 类型的颜色 | 条在时间轴上的颜色 | 给繁忙的蒙太奇按颜色分类 |
 | **Time** | 你放的位置 | 从开头算起的秒数：片段的开头，或蒙太奇的开头 | |
 | **Duration** | | 只有窗口有。秒，至少 1/30 | |
-| **Track** | | 它在哪条通知轨道上，最上面是 0 | |
+| **Track** | | 它在哪条通知轨道上，最上面是 1 | |
 | **Trigger Weight Threshold**（触发权重阈值） | 0.0001 | 动画在最终姿势里所占的份额低于这个值时不触发 | 见[通知与混合](#通知与混合) |
 | **Trigger Chance**（触发几率） | 1 | 0 从不，1 总是：每次经过时掷一次。只有点有；窗口没有这一行 | 0.3：只在部分挥砍上发出哼声 |
 | **Trigger On Dedicated Server** | 开 | 关掉时在专用服务端上跳过，那里什么都不画、什么都不播 | 只让东西显示出来的 **Script** 就关掉。声音和特效本来就从不在服务端运行 |

@@ -65,7 +65,7 @@ Each mode is a group in the Inspector, titled by its name. Every group has **Gam
 | Drag | **Water Drag** pulls the velocity toward what was asked, harder the faster the body goes: entering fast is not entering slowly |
 | The bank | Pushed against something with room 0.6 higher and out of the water, it is lifted at **Out of Water Speed**: out onto a bank level with the water |
 | A shallow pool | Standing on the bottom it is still swimming; **Is Grounded** is true |
-| Leaves | Only once no fluid overlaps it at all (**Leave Fluid**): **Air Mode**. Two depths, so a body at the surface does not flip in and out every tick |
+| Leaves | Once it is less deep in the fluid than **Stop Swimming Depth** (**Leave Fluid**): **Air Mode**. The default, −0.5, keeps it swimming with its feet up to half a block out of the fluid, falling meanwhile as in the air, so a body bobbing at the surface does not flip in and out. Standing on something out of the fluid, it leaves at once |
 
 ### Climbing
 
@@ -133,7 +133,7 @@ Where a rule is placed is its priority: on every mode it is on, **Enter Flight**
 | **Enter Glide** | Gliding | The elytra is open |
 | **Levitation** | **Air Mode** | The body has the Levitation effect, standing on a floor or not |
 | **Enter Climbable** | Climbing | Its feet are inside a climbable block, and it is not levitating |
-| **Leave Fluid** | **Air Mode** | No fluid overlaps the body at all |
+| **Leave Fluid** | **Air Mode** | The body is less deep in the fluid than **Stop Swimming Depth**, or stands on something out of it |
 | **Leave Climbable** | **Air Mode** | Its feet are not in a climbable block |
 | **Leave Glide** | **Ground Mode** or **Air Mode** | The elytra is closed. The ground mode when it stands on something |
 | **Leave Flight** | **Ground Mode** or **Air Mode** | Flight is no longer allowed, or switched off. Not for a body the game put in Flying |
@@ -175,7 +175,7 @@ Not every change is a rule. A mode that finds out for itself hands over:
 | Walking | It walks off an edge | **Air Mode** |
 | Walking | It jumps | **Air Mode** |
 | Falling | It lands | **Ground Mode** |
-| Swimming | The fluid ends during the move | **Air Mode** |
+| Swimming | After the move, the **Leave Fluid** test holds | **Air Mode** |
 | Climbing | It leaves the climbable during the move | **Air Mode** |
 | Flying | It touches down, or flight was switched off | **Ground Mode**, or **Air Mode** off the floor |
 | Gliding | The elytra closed | **Ground Mode**, or **Air Mode** off the floor |

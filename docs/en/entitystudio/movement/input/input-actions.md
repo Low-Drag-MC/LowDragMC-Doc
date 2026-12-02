@@ -27,7 +27,7 @@ An **Input Action** is one thing a player can do, named apart from any key: Move
 | --- | --- |
 | **Save** | Writes the asset. Until you press it the edits live only in this tab; the title shows `*` and the status **Unsaved changes**. Closing the tab with unsaved edits asks first |
 | Status | **Saved**, **Unsaved changes**, or **Read-only (built-in)** |
-| **Create Editable Copy** | Only on a built-in: asks for a folder and a name, and opens the copy |
+| **Create Editable Copy** | Only on a built-in: asks for a folder and a name, and puts the copy there |
 
 The built-in actions are in the **registered** folder of the same page. They open read-only: the rows unfold but take no edit, and **Save** stays off. To change one, **Create Editable Copy** and use the copy everywhere instead: a context and an entry that name the built-in keep using the built-in.
 
@@ -67,7 +67,7 @@ A Digital action still carries how far a key or axis moved, so a trigger's **Act
 
 Pick tags such as `input.attack`. As the action starts triggering, the ability system of the body the player steers is told each tag went down: abilities granted with that input tag start, or hear the press if they are already running. As the action stops triggering (**Completed**, or back to **Ongoing**), it is told the tag came up. Two actions with the same tag press it once, and it comes up when the last one stops.
 
-The eight fighting actions below come with their tag. How an ability answers to an input tag is in the abilities chapter. <!-- check: link the GAS chapter's input tags page once it exists -->
+The eight fighting actions below come with their tag. How an ability answers to an input tag is on [Granting and Activation](../../gameplay/abilities/granting-and-activation.md#input-tags).
 
 ## The Built-in Actions
 

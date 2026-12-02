@@ -36,14 +36,14 @@
 | **Montage Notify Window**（蒙太奇通知窗口） | 窗口 | **Name** | 同上，但有结束：打开时 **On Notify Begin**，关闭时 **On Notify End**（通知结束时） |
 | **GameplayCue (Burst)**（一次性 Gameplay 提示） | 点 | **Gameplay Cue**（Gameplay 提示） | 在那一刻在身体上播放这个提示 |
 | **GameplayCue (Looping)**（持续 Gameplay 提示） | 窗口 | **Gameplay Cue** | 窗口打开时加上提示，关闭时去掉，不管它是怎样关闭的 |
-| **Combo Cancel Point**（接招点） | 点 | **Name** | 给连招招式用，见玩法章 |
-| **Interruptible Window**（可被打断窗口） | 窗口 | **Interruptible By**（可被谁打断） | 给技能用，见玩法章 |
+| **Combo Cancel Point**（接招点） | 点 | **Name** | 连招招式在这里接下一招，见[连招用的蒙太奇](../../gameplay/combos/montages-for-combos.md) |
+| **Interruptible Window**（可被打断窗口） | 窗口 | **Interruptible By**（可被谁打断） | 技能什么时候可以打断这一招，见[取消与缓冲](../../gameplay/combos/cancels-and-buffering.md) |
 
 ### Montage Notify 和 Montage Notify Window
 
 | | |
 | --- | --- |
-| **Name** | 添加时为空。**On Notify Begin** / **On Notify End** 报告的 **Notify Name**（通知名称）就是它，蒙太奇事件的 **Notify**（通知）过滤器按它匹配，条上显示的也是它。给它起个名字：空名字永远不算打开的窗口 |
+| **Name** | 添加时叫 `Notify`。**On Notify Begin** / **On Notify End** 报告的 **Notify Name**（通知名称）就是它，蒙太奇事件的 **Notify**（通知）过滤器按它匹配，条上显示的也是它。给它起个名字：空名字永远不算打开的窗口 |
 | 谁能收到 | 启动这次播放的那个 **Play Montage** 或 **Play Montage And Wait**（播放蒙太奇并等待），而且只有那一个：同时进行的两次挥砍各自收到自己的。还有身体上每一个 **On Montage Notify Begin / End** 事件入口，见[蒙太奇事件](./events.md) |
 | 什么时候 | 总是[分支点](#分支点)：在它们准确的帧上，在蒙太奇的步进之内。它们没有 **Branching Point** 这一行 |
 | **Is Montage Window Open**（蒙太奇窗口是否打开） | 身体上任何一个蒙太奇里有这个名字的 **Montage Notify Window** 打开着时为真。两次播放各开着一个同名窗口时分开计算：先关的那个不会关掉另一个。**Montage Notify**（一个点）从来不算打开 |
@@ -60,13 +60,18 @@
 | 在谁身上播放 | 蒙太奇驱动动画的那个身体，以这个身体为发起者。蒙太奇是某个技能正在播放的那个时，提示会拿到那个技能的等级 |
 | 在哪 | 在每个播放这个蒙太奇的游戏里，只在那一端：不会为它通过网络发送任何东西。在什么都不画的服务端上，提示什么都不播 |
 
-Gameplay 提示在玩法章里讲。<!-- check: link the gameplay chapter's gameplay cue page once it exists -->
+Gameplay 提示，以及说明一个提示标签是什么样子、什么声音的资产，见[Gameplay 提示](../../gameplay/cues.md#从蒙太奇)。
 
 ### Combo Cancel Point 和 Interruptible Window
 
-两者都是给连招招式和技能用的，而不是给蒙太奇自己用：见玩法章。<!-- check: link the gameplay chapter's combo and ability pages once they exist. Facts to carry there: Combo Cancel Point's Name picks it for a combo move when the montage has several, a move naming none goes on at the earliest; Interruptible Window's Interruptible By lists ability tags (ability.dodge lets every ability under it); once a montage has one, an ability that would cancel it is refused outside the windows that list it, and a montage with none can be cut short whenever something cancels it -->
+两者都是给连招招式和技能用的，而不是给蒙太奇自己用：
 
-其他战斗窗口（**Attack Window**、**Tag Window**（标签窗口）、**Input Lock Window**（锁输入窗口）、**Turn Window**（转向窗口）、**Combo Window**（连招窗口）、**Motion Warping**（运动扭曲）、**Root Motion Scale**（根运动缩放）……）也可以放在蒙太奇上；见[战斗和玩法窗口](../clips/notifies.md#战斗与玩法窗口)。<!-- check: link the gameplay chapter's combo and ability pages once they exist -->
+| 通知 | 简单说 | 详见 |
+| --- | --- | --- |
+| **Combo Cancel Point** | 播放这个蒙太奇的连招招式在这里接下一招。蒙太奇上有好几个时，招式按 **Name** 选；不指定名字的招式在最早的那个接 | [连招用的蒙太奇](../../gameplay/combos/montages-for-combos.md) |
+| **Interruptible Window** | **Interruptible By** 列的是技能标签（`ability.dodge` 放行它下面的所有技能）。蒙太奇上一旦有了它，要打断这一招的技能在列出它的窗口之外都会被拒绝；一个都没有的蒙太奇，什么来打断都会被打断 | [取消与缓冲](../../gameplay/combos/cancels-and-buffering.md) |
+
+其他战斗窗口（**Attack Window**、**Tag Window**（标签窗口）、**Input Lock Window**（锁输入窗口）、**Turn Window**（转向窗口）、**Combo Window**（连招窗口）、**Motion Warping**（运动扭曲）、**Root Motion Scale**（根运动缩放）……）也可以放在蒙太奇上；见[战斗和玩法窗口](../clips/notifies.md#战斗与玩法窗口)。**Combo Window**、**Input Lock Window** 和 **Turn Window** 怎么给连招定时，见[连招用的蒙太奇](../../gameplay/combos/montages-for-combos.md)。
 
 ## 分支点
 
@@ -83,9 +88,8 @@ Gameplay 提示在玩法章里讲。<!-- check: link the gameplay chapter's game
 **Branching Point** 在通知的 **Trigger Settings** 里，只在蒙太奇编辑器里有：“在蒙太奇步进内部于其精确帧上触发，而不是排队到更新末尾——这样它就能在同一帧停止蒙太奇或改变其走向。”
 
 ::: warning
-分支点不经过 **Trigger Weight Threshold**（触发权重阈值）、**Trigger Chance**（触发几率）、**Trigger On Dedicated Server**（在专用服务端上触发）或 **Trigger On Follower** 的过滤：只要蒙太奇的播放头到了它，它就触发。**Fire In Editor**（在编辑器中触发）仍然有效。
+分支点不经过 **Trigger Weight Threshold**（触发权重阈值）、**Trigger Chance**（触发几率）、**Trigger On Dedicated Server**（在专用服务端上触发）或 **Trigger On Follower** 的过滤：只要蒙太奇的播放头到了它，它就触发。通知是分支点时，检视面板里这四行会变灰。**Fire In Editor**（在编辑器中触发）仍然有效。
 :::
-<!-- check: branching points skip all four Trigger Settings filters (MontageInstance sends them straight to NotifyDispatcher.point/begin, never through NotifyQueue.add), yet the Inspector still shows the rows for them. Confirm this is intended before publishing the warning. -->
 
 | 为什么重要 | |
 | --- | --- |
@@ -112,7 +116,8 @@ Gameplay 提示在玩法章里讲。<!-- check: link the gameplay chapter's game
 | 在结尾混出（没被打断） | 随播放头前进继续触发；打开的窗口保持打开，直到播放头离开它们或蒙太奇结束 |
 | 被打断（被停止、被另一个蒙太奇挤掉、它的技能结束） | 从切断那一刻起都不触发，即使姿势还在淡出。**Montage Notify Window** 和其他分支窗口立刻关闭，**Reached End** 为假；排队的窗口（**Notify State**（通知状态）、**Timed Photon FX**（定时 Photon 特效））在下一次更新时关闭 |
 | 被它的组件冻结（**Speed**（速度）为 0） | 窗口保持打开并继续 tick；不触发新的 |
-| 播放速率为 0（**Montage Set Play Rate**（设置播放速率）为 0），或者被 Java 暂停 | **Montage Notify Window** 和其他分支窗口保持打开。其他窗口（**Notify State**、**Timed Photon FX**）在下一次更新时关闭，蒙太奇再往前走时重新打开 <!-- check: MontageInstance.advance keeps queued windows alive only on a zero-length step (deltaSeconds == 0); at rate 0 or paused nothing is collected, so NotifyDispatcher ends them. Confirm, this reads like a bug (a hit-stop at rate 0 restarts a sword trail) --> |
+| 播放速率为 0（**Montage Set Play Rate**（设置播放速率）为 0） | 播放头下的每个窗口都保持打开，包括 **Notify State** 和 **Timed Photon FX**：这样做的卡肉不会让刀光断掉。不触发新的 |
+| 被 Java 暂停 | **Montage Notify Window** 和其他分支窗口保持打开。其他窗口（**Notify State**、**Timed Photon FX**）在下一次更新时关闭，蒙太奇再往前走时重新打开。想让卡肉时它们不断，用播放速率 0，或者在窗口上勾 **Branching Point** |
 | 倒着播 | 点在播放头经过时触发；窗口在它的结尾打开、在它的开头关闭 |
 | 在其他玩家的游戏里被服务端纠正 | 往前挪：中间的通知会触发，**Montage Notify** 点除外。往回挪：都不会再次触发 |
 

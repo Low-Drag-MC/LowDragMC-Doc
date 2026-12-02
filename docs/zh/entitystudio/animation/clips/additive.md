@@ -19,7 +19,7 @@ flowchart LR
 
 ## 把片段设成叠加
 
-随模型导入的片段是只读的：先复制一份（片段编辑器里的 **Make Copy**（创建副本），或右键片段 → **Create Editable Copy**（创建可编辑副本），见[只读片段和副本](./index.md#只读片段和副本)）。然后在副本的 **Basic Settings** 里设好这四行，再 **Save**（保存）。
+随模型导入的片段是只读的：先复制一份（片段编辑器里的 **Create Editable Copy**（创建可编辑副本），或右键片段 → **Create Editable Copy**，见[只读片段和副本](./index.md#只读片段和副本)）。然后在副本的 **Basic Settings** 里设好这四行，再 **Save**（保存）。
 
 <figure style="max-width: 420px">
 <img src="/assets/entitystudio/animation/clip-additive-rows.webp" alt="hurt 的可编辑副本 hurt_additive 的 Basic Settings：Additive 设为 Local space，Base Pose 设为 Frame of this animation，Base Animation 为空，Base Frame 为 0">
@@ -80,7 +80,7 @@ flowchart LR
 | --- | --- |
 | 片段不驱动的骨骼 | 在片段和基础里一样，所以差值为无 |
 | 曲线 | 也变成差值：片段的值减去基础里同名曲线的值。基础里没有的曲线保持原样。见[曲线](./curves.md#曲线怎么混合) |
-| 根骨骼 | 它的高度和朝向按做好的样子比较，所以髋部下沉或扭转会体现在差值里。它的位移永远不算进差值 |
+| 根骨骼 | 它的高度和朝向按做好的样子比较，所以髋部下沉或扭转会体现在差值里。它的位移也算进差值，除非像普通片段那样被拿走，见[谁移动什么](./root-motion.md#谁移动什么) |
 | **Force Root Lock**（强制锁定根骨骼） | 在片段或它的基础上开着时，比较之前先把那一边的根骨骼定在第一帧 |
 | 权重 | 部分权重时，差值从「无变化」平滑地缩小：一半的 40° 转动就是 20° |
 

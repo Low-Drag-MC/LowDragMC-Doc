@@ -181,6 +181,7 @@
 | --- | --- | --- |
 | **Blend Mode**（混合模式） | **Branch Filter**（分支过滤器） | **Branch Filter**：每层列出骨骼。**Blend Mask**（混合遮罩）：每层指定骨架上的一个混合遮罩 |
 | **Layers**（层） | 一个 | 各层，1 到 8：**+** 添加，**−** 删除，拖动调整顺序。每层是 **Layer N Bones**，每行一个 **Bone**（骨骼）和一个 **Depth**（深度）；或者是 **Layer N Mask** |
+| **Curve Blend Option**（曲线混合方式） | **Override**（覆盖） | 基础和各层的曲线怎么合在一起：默认层的值取代基础的。见[按骨骼分层混合](./blending.md#按骨骼分层混合) |
 
 完整说明见 [Layered Blend Per Bone](./blending.md#按骨骼分层混合)。
 
@@ -347,7 +348,7 @@
 
 ## 姿势 › 骨骼控制 {#pose-skeletal-controls}
 
-在片段混合之后直接移动骨骼的节点。几乎所有节点都有下面这些引脚和设置。**Observe Bone** 没有 alpha（它什么都不写）；**Anim Dynamics** 只有一个普通的 **Alpha** 引脚，没有 **Alpha Input Type**，也没有 **Performance**（性能）。
+在片段混合之后直接移动骨骼的节点。所有节点都有下面这些引脚和设置，只有 **Observe Bone** 没有 alpha（它什么都不写）。
 
 | 引脚 | 类型 | 说明 |
 | --- | --- | --- |
@@ -358,7 +359,7 @@
 | 设置分组 | 说明 |
 | --- | --- |
 | **Alpha** | **Alpha Input Type** 及其各行，见 [Alpha](./index.md#alpha) |
-| **Performance** › **LOD Threshold**（LOD 阈值） | 这个控制节点还会运行的最后一个屏幕尺寸档位；-1（默认）表示所有档位 |
+| **Performance**（性能）› **LOD Threshold**（LOD 阈值） | 这个控制节点还会运行的最后一个屏幕尺寸档位；-1（默认）表示所有档位 |
 
 每个节点自己的设置在[骨骼控制](./skeletal-controls.md)（Modify Bone、Look At、Apply Limits、Observe Bone）、[IK](./ik.md)、[脚部与扭曲](./feet-and-warping.md)（Foot Placement、Stride Warping 和 Orientation Warping）和[物理节点](./physics-nodes.md)（Anim Dynamics、Rigid Body）里。下面是它们的用途和它们自己的引脚。
 
@@ -463,10 +464,10 @@
 | 引脚 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | **Source**（输入） | 姿势 | | 骨骼链挂在上面的那个姿势 |
-| **Alpha**（输入） | 浮点 | 1 | 模拟结果用多少，0 到 1 |
+| **Alpha**（输入） | 浮点 | 1 | 模拟结果用多少，0 到 1。按 **Alpha Input Type**，也可以是 **Enabled**（布尔），或者没有引脚 |
 | **Pose**（输出） | 姿势 | | 骨骼链经过模拟的姿势 |
 
-它只有一个普通的 **Alpha** 引脚，没有 **Alpha Input Type** 那几行。
+它有上面那些共用的 **Alpha** 和 **Performance** 设置。
 
 ::: tip
 骨骼链炸开时，通常要的是更小的步长，而不是更软的弹簧：同一个角弹簧放在短骨骼上，比放在长骨骼上硬得多。

@@ -61,7 +61,7 @@ A dropdown of every mode the movers in the game have, by name; type to search by
 | --- | --- |
 | **(none)** | Anything with legs: it starts falling and lands on the first tick |
 | **Flying** | A body that always flies: a ghost, a drone. Started there by the game, it stays flying without creative permission, even resting on a floor, until something asks for another mode (as with [Queue Next Mode](../moves/instant-effects.md#queue-next-mode)) |
-| **Swimming** | A fish that starts in water. It leaves as soon as no fluid overlaps it |
+| **Swimming** | A fish that starts in water. It leaves the water as any swimmer does, see [Swimming](./modes.md#swimming) |
 
 Only a fresh body reads it. Changing it does not move a body that has already begun.
 

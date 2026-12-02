@@ -16,7 +16,7 @@ The defaults are a vanilla player's, turned from Minecraft's per-tick numbers in
 | **Character Movement Settings** | Every mode. Walking and Falling take their speeds from it, Climbing its **Acceleration** and **Braking**. Every mode reads **Turn Rate**, **Remain Vertical** and the three mode names; every mode but Gliding **Accelerate To Velocity Input** |
 | **Stance Settings** | Walking, and Falling for the speed it steers toward |
 | **Falling Settings** | Falling |
-| **Swimming Settings** | Swimming, and the **Enter Fluid** rule (**Swim Depth**) |
+| **Swimming Settings** | Swimming, the **Enter Fluid** rule (**Swim Depth**) and the **Leave Fluid** rule (**Stop Swimming Depth**) |
 | **Flight Settings** | Flying |
 | **Climbing Settings** | Climbing |
 | **Planar Constraint** | The component itself, whatever mode runs |
@@ -75,6 +75,7 @@ Prone takes the place of crouch; sprint multiplies on top of either, as in Minec
 | **Water Drag** | 4 | 0–40 | How hard the fluid pulls the velocity toward what is asked, per second: 4 closes a fifth of the gap each tick, Minecraft's water. The speed settles exactly on what is asked, so the speeds above mean what they say |
 | **Lava Factor** | 0.35 | 0–1 | Every swimming number above, times this while the fluid is lava |
 | **Swim Depth** | 0.6 | 0–3 | How deep fluid must overlap the body, in blocks up from the bottom of its box, for it to swim. Measured against its own box: ankle-deep on something tall and waist-deep on something short are the same number |
+| **Stop Swimming Depth** | −0.5 | −1–3 | How deep a swimming body must stay to go on swimming, in blocks, measured as **Swim Depth** is. Below 0, how far its feet may come up out of the fluid and still swim: held at **Jump** at the surface, a body bobs out and back and stays swimming, falling meanwhile as in the air. Keep it under **Swim Depth**: above it, **Swim Depth** is used. Standing on something out of the fluid ends the swim at once |
 | **Out of Water Speed** | 6 | 0–20 | The upward speed given to a swimmer pushed against something with room 0.6 higher and out of the water, every tick it is still pushed: enough for a bank level with the water, not one a block higher. 0 never climbs out |
 
 ## Flight Settings

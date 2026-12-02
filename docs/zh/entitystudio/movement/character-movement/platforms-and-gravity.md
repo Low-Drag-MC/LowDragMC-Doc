@@ -56,15 +56,15 @@
 | --- | --- |
 | **Get Movement Base**（获取移动基座） | 身体站在什么上、被什么带着走。在普通地面上和在空中时没有：从平台跳下后，落地前都没有 |
 | **Get Movement Base Part** | 它的哪个部件：−1 表示整体，或者没有平台 |
-| **Get Movement Base Velocity**（获取移动基座速度，移动组件上的） | 平台在身体站的地方移动得多快，包括它的转动：跳下去时带走的就是这个 |
+| **Get Movement Base Velocity At Body**（获取身体处的移动基座速度） | 平台在身体站的地方移动得多快，包括它的转动：跳下去时带走的就是这个 |
 | **Get World Velocity**（获取世界速度） | 身体自己的速度加上平台的速度：在移动的甲板上射击、要给目标留提前量时就按这个瞄。**Get Velocity**（获取速度）不算平台 |
 | **Is A Dynamic Base**（是否为动态基座）、**Is Base Simulating Physics**（基座是否在模拟物理） | 平台能不能动（这里的每个平台都能），以及是不是由物理移动它 |
 | **Get Movement Base Transform**（获取移动基座变换） | 平台在哪、转成什么样 |
-| **Get Movement Base Velocity**（某个基座的）、**Get Movement Base Velocity At Point**（获取移动基座某点的速度） | 平台在它自己的原点、或者在它上面某个世界坐标点移动得多快 |
+| **Get Movement Base Velocity**（获取移动基座速度）、**Get Movement Base Velocity At Point**（获取移动基座某点的速度） | 平台在它自己的原点、或者在它上面某个世界坐标点移动得多快 |
 | **Get Movement Base Entity**（获取移动基座实体）、**Get Movement Base Kind**（获取移动基座种类） | 平台是哪个实体（刚体没有），以及它的种类：`es:entity` 或 `minebox3d:body` |
 | **Transform Based Location To World**（基座位置转世界）、**Transform World Location To Based**（世界位置转基座），以及 **Direction** 和 **Rotator** 的同样节点 | 把位置、方向和旋转换算到平台上，再换算回来 |
 
-有两个节点都叫 **Get Movement Base Velocity**：移动组件自己的那个（身体站的那个点），和一个有基座引脚的那个（平台的原点）。
+**Get Movement Base Velocity At Body** 是移动组件自己的，取身体站的那个点。**Get Movement Base Velocity** 有基座引脚，给的是平台在它原点的速度。
 
 要让什么东西和身体骑着的东西保持同步，用 **On Based Movement Applied** 事件，见[标签和事件](../moves/tags-and-events.md#on-based-movement-applied)。
 

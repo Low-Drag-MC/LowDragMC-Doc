@@ -19,7 +19,7 @@ flowchart LR
 | 导入 | **Extract Root Motion**（提取根运动） | 开 | 到底要不要把位移从片段里提出来 |
 | 导入 | **Extract Vertical Root Motion**（提取竖直根运动） | 开 | 高度要不要也提出来 |
 | 导入 | **Extract Root Motion Turn**（提取根运动转向） | 开 | 转向要不要也提出来 |
-| 片段 | **Enable Root Motion**（启用根运动） | 关 | 播放这个片段的蒙太奇是否移动实体 |
+| 片段 | **Enable Root Motion**（启用根运动） | 关 | 这个片段的位移是否移动实体：在蒙太奇里，以及在 **Root Motion from Everything**（来自所有动画的根运动）下的动画图表里 |
 | 片段 | **Force Root Lock**（强制锁定根骨骼） | 关 | 根骨骼是否钉在第一帧 |
 | 动画蓝图 | **Root Motion Mode** | **Root Motion from Montages Only**（仅来自蒙太奇的根运动） | 哪些片段可以移动实体 |
 
@@ -69,7 +69,7 @@ flowchart LR
 
 | 设置 | 作用 | 注意 |
 | --- | --- | --- |
-| **Enable Root Motion** | 播放这个片段的蒙太奇按它的位移移动实体，并在播放期间接管实体的移动。片段完全没有位移时，实体会被定在原地：姿态就是这样播的 | 导入时关了 **Extract Root Motion** 的片段，或根关键帧是三次插值的片段，位移仍在姿势里。勾上它，实体被定住，网格体却走开了。先开着提取重新导入 |
+| **Enable Root Motion** | 播放这个片段的蒙太奇按它的位移移动实体，并在播放期间接管实体的移动。**Root Motion from Everything** 下的动画图表也按它移动实体。在这个模式和 **Ignore Root Motion**（忽略根运动）下，位移是否从姿势里拿掉也由它决定：不勾，根骨骼按做好的样子在姿势里移动。片段完全没有位移时，实体会被定在原地：姿态就是这样播的 | 导入时关了 **Extract Root Motion** 的片段，或根关键帧是三次插值的片段，位移仍在姿势里。勾上它，实体被定住，网格体却走开了。先开着提取重新导入 |
 | **Force Root Lock** | 不管片段在哪播放，都把根骨骼钉在第一帧的位置，即使它的位移没被用上。位置（包括高度）和朝向被固定；前倾照样播放 | 下蹲本身就是重点的片段（比如着地）别开它。在没有提取出位移的片段上它不起作用 |
 
 **Force Root Lock** 用在做成带位移的片段上（每一轮都往前走的走路、把根骨骼抬起来的跳跃），且这个片段由状态机在默认模式下播放，而默认模式按做好的样子播放根骨骼：不开它，网格体会走到实体前面去，每一轮又弹回来。锁定只改姿势显示出来的样子：把片段位移当作移动来用的蒙太奇照样会用。
@@ -83,8 +83,8 @@ flowchart LR
 | **Root Motion Mode** | 图表播放的片段 | 开了 **Enable Root Motion** 的蒙太奇片段 | 用在 |
 | --- | --- | --- | --- |
 | **Root Motion from Montages Only**（这是默认值） | 位移留在姿势里：带位移的走路会走开 | 移动实体 | 大多数角色：移动代码移动它们，蒙太奇负责特殊动作（带位移的攻击和闪避）。让走路片段原地播放；`es_player.glb` 的片段就是这样 |
-| **Root Motion from Everything**（来自所有动画的根运动） | 原地播放；它们的位移按各片段在混合里的权重混合起来，在每个玩家的游戏里移动动画蓝图组件所在的对象 | 移动实体 | 每一步都决定它往哪走的生物 <!-- check: graph travel is added to owner.transform().localPosition on players' games only (AnimationBlueprintComponent.applyRootMotion), not handed to the movement component; confirm in game what this does to an entity before recommending the mode --> |
-| **Ignore Root Motion**（忽略根运动） | 原地播放；位移被扔掉 | 在玩家的游戏里原地播放；但服务端仍会移动实体，见下文 | 展示动作，但不让它们真的移动 |
+| **Root Motion from Everything** | 开了 **Enable Root Motion** 的原地播放；它们的位移按各片段在混合里的权重混合起来，在每个玩家的游戏里移动动画蓝图组件所在的对象。没开的把位移留在姿势里，什么也不移动 | 移动实体 | 每一步都决定它往哪走的生物 <!-- check: graph travel is added to owner.transform().localPosition on players' games only (AnimationBlueprintComponent.applyRootMotion), not handed to the movement component; confirm in game what this does to an entity before recommending the mode --> |
+| **Ignore Root Motion** | 开了 **Enable Root Motion** 的原地播放，位移被扔掉。没开的把位移留在姿势里 | 在玩家的游戏里原地播放；但服务端仍会移动实体，见下文 | 展示动作，但不让它们真的移动 |
 | **No Root Motion Extraction**（不提取根运动） | 根骨骼按做好的样子播放 | 在玩家的游戏里，根骨骼按做好的样子播放；但服务端仍会移动实体，见下文 | 完全按做好的样子播放片段，连位移一起 |
 
 「原地播放」是说位移曲线不放回去：根骨骼停在第一帧的位置、高度和朝向（或者保持导入时留在姿势里的高度和转向）。
@@ -102,11 +102,11 @@ flowchart LR
 | 播放者 | 它的位移 |
 | --- | --- |
 | **Animation**（动画）组件 | 高度和转向在姿势里播放；水平位移不播。对象从不移动。带位移的走路会原地走，按做好的样子上下起伏和转向 |
-| 动画图表里的 **Sequence Player**（序列播放器）或 **Blend Space**（混合空间） | 按上面 **Root Motion Mode** 说的。混合空间按样本的权重混合它们的位移 |
+| 动画图表里的 **Sequence Player**（序列播放器）或 **Blend Space**（混合空间） | 按上面 **Root Motion Mode** 和片段自己的 **Enable Root Motion** 说的。混合空间按样本的权重混合它们的位移 |
 | 蒙太奇的第一条槽位轨道，片段开了 **Enable Root Motion** | 移动实体：在玩家的游戏里，限于名字带「from」的两个模式；在服务端，不管什么模式。见[蒙太奇根运动](../montages/root-motion.md) |
 | 蒙太奇的其他槽位轨道 | 留在姿势里：只有第一条槽位轨道会移动实体 |
 | 任何播放者，片段开了 **Force Root Lock** | 不管什么模式，姿势都保持第一帧的根骨骼 |
-| Apply Additive（片段是[叠加](./additive.md)的） | 从不放进姿势：加在差值上的位移会让基础姿势的根骨骼再移动一次 |
+| Apply Additive，或叠加蒙太奇（片段是[叠加](./additive.md)的） | 和上面任何片段一样：它的位移（相对基础的差值）留在姿势里，除非被拿走；只有开了 **Enable Root Motion** 才移动实体。以某个基础动画为基准的，只按比基础动画多走的那部分移动 |
 | 片段编辑器的预览 | 按下文 **RM** 的选择 |
 
 ## 在蒙太奇里
@@ -144,9 +144,9 @@ flowchart LR
 | **RM: Reset**（根运动：重置，默认） | 模型沿位移移动，每转一圈跳回原处。拖动播放头会把它放到位移在播放头处的位置 |
 | **RM: Loop**（根运动：循环） | 模型一圈接一圈一直往前走，片段怎么转它就怎么转 |
 | **RM: Ignore**（根运动：忽略） | 去掉水平位移的片段。高度和转向仍在姿势里显示，除非开了 **Force Root Lock** |
-| **Path: on**（路径：开） | 沿根骨骼的路径把位移画成一条线，高度在根关节（髋部）那里，不在地面上，播放头处有一个十字。每种 **RM** 选择下都会画，包括 **RM: Ignore** |
+| **Path: on**（路径：开） | 沿根骨骼的路径把位移画成一条线，从地面开始，只随片段本身的上下（比如跳）起伏，播放头处有一个十字。每种 **RM** 选择下都会画，包括 **RM: Ignore** |
 
-原地走的片段，比如 `es_player.glb` 的那些，没有向前的位移：**Path** 只在髋部画出一个小线团（髋部的摇摆和起伏），三种 **RM** 选择看起来几乎一样。这是判断片段到底带不带根运动最快的办法。
+原地走的片段，比如 `es_player.glb` 的那些，没有向前的位移：**Path** 只在地面上画出一个小线团（髋部的摇摆和起伏），三种 **RM** 选择看起来几乎一样。这是判断片段到底带不带根运动最快的办法。
 
 混合空间编辑器和蒙太奇编辑器也有同样的 **RM** 选择，动画蓝图编辑器的预览也有；它们都不随资产保存。
 
@@ -156,9 +156,9 @@ flowchart LR
 
 ## 例子：这个片段带位移吗？
 
-1. 从 `es_player` 的 cache 里打开 `walk_forward`。**Path: on** 只在髋部画出一个小线团，**RM: Reset** 和 **RM: Ignore** 看起来几乎一样：没有向前的位移。蓝图在任何模式下都能播它。
+1. 从 `es_player` 的 cache 里打开 `walk_forward`。**Path: on** 只在地面上画出一个小线团，**RM: Reset** 和 **RM: Ignore** 看起来几乎一样：没有向前的位移。蓝图在任何模式下都能播它。
 2. 打开一个你自己的、播放时会往前走的片段。**Path: on** 画出它的路线；**RM: Ignore** 让它原地播放。
-3. 要把它做成由蒙太奇带着走的突刺：**Make Copy**（创建副本），在副本上勾 **Enable Root Motion**，**Save**（保存），再把副本放到一个蒙太奇的第一条槽位轨道上。
+3. 要把它做成由蒙太奇带着走的突刺：**Create Editable Copy**（创建可编辑副本），在副本上勾 **Enable Root Motion**，**Save**（保存），再把副本放到一个蒙太奇的第一条槽位轨道上。
 4. 要在状态机里播它，又不让网格体跑到实体前面：改为在副本上勾 **Force Root Lock**，让移动来移动实体。
 
 ## 常见问题

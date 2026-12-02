@@ -65,7 +65,7 @@
 | 阻力 | **Water Drag**（水中阻力）把速度拉向请求的速度，身体越快拉得越狠：快速入水和慢慢入水不一样 |
 | 岸边 | 顶着某个东西、而它上方 0.6 格高处有空间并且出了水面时，身体以 **Out of Water Speed**（出水速度）被抬上去：爬上和水面齐平的岸 |
 | 浅水池 | 站在池底时仍然在游泳；**Is Grounded**（是否着地）为真 |
-| 离开 | 只有完全没有流体和它重叠时（**Leave Fluid**（离开液体））：进入 **Air Mode**。进和出用两个深度，这样在水面上的身体不会每个 tick 进进出出 |
+| 离开 | 在流体里的深度小于 **Stop Swimming Depth**（停止游泳深度）时（**Leave Fluid**（离开液体））：进入 **Air Mode**。默认值 −0.5 让它的脚离开流体半格以内都还在游泳（期间像在空中一样下落），这样在水面上一沉一浮的身体不会进进出出。站到了流体外的东西上，立刻离开 |
 
 ### Climbing
 
@@ -133,7 +133,7 @@
 | **Enter Glide** | Gliding | 鞘翅张开了 |
 | **Levitation**（飘浮） | **Air Mode** | 身体有飘浮效果，站没站在地面上都一样 |
 | **Enter Climbable** | Climbing | 脚在可攀爬的方块里，并且没有飘浮 |
-| **Leave Fluid** | **Air Mode** | 完全没有流体和身体重叠 |
+| **Leave Fluid** | **Air Mode** | 身体在流体里的深度小于 **Stop Swimming Depth**，或者站到了流体外的东西上 |
 | **Leave Climbable** | **Air Mode** | 脚不在可攀爬的方块里 |
 | **Leave Glide** | **Ground Mode** 或 **Air Mode** | 鞘翅收起了。站在东西上时去地面模式 |
 | **Leave Flight** | **Ground Mode** 或 **Air Mode** | 不再允许飞行，或者飞行被关掉了。对由游戏放进 Flying 的身体不起作用 |
@@ -175,7 +175,7 @@
 | Walking | 从边缘走下去 | **Air Mode** |
 | Walking | 跳起来 | **Air Mode** |
 | Falling | 落地 | **Ground Mode** |
-| Swimming | 移动途中流体没了 | **Air Mode** |
+| Swimming | 移动之后，**Leave Fluid** 的条件成立 | **Air Mode** |
 | Climbing | 移动途中离开了可攀爬方块 | **Air Mode** |
 | Flying | 落地，或者飞行被关掉了 | **Ground Mode**，不在地面上就是 **Air Mode** |
 | Gliding | 鞘翅收起了 | **Ground Mode**，不在地面上就是 **Air Mode** |

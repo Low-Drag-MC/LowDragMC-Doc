@@ -92,7 +92,7 @@ flowchart LR
 | 什么让它结束 | 被打断 | 按什么混出 |
 | --- | --- | --- |
 | 播到一个不通向任何分段的分段结尾 | 否 | 它自己的 **Blend Out**，时机如上表 |
-| **Montage Stop**（停止蒙太奇） | 是 | 它自己 **Blend Out** 的形状和配置，持续 **In Blend Out Time**（混出时间）秒（-1：它自己的时间） |
+| **Montage Stop**（停止蒙太奇） | 是 | 它自己 **Blend Out** 的形状和配置，持续 **Blend Out Time**（混出时间）秒（-1：它自己的时间） |
 | 同组的另一个蒙太奇开始 | 是 | 新来者的 **Blend In**：它的时间、形状和配置。两者交叉淡化 |
 | 另一个带根运动的蒙太奇开始 | 是 | 新来者的 **Blend In** |
 | 播放它的技能结束或被取消，或者技能调用了 **Montage Stop** | 是 | 它自己的 **Blend Out**（或技能的 Montage Stop 要求的时间） |
@@ -121,7 +121,7 @@ flowchart LR
 | **Montage Stop**（技能） | 技能正在播放的那个蒙太奇，只在它仍是这个身体当前的蒙太奇时 |
 | `MontagePlayer.stop` / `stopInstance`（Java） | 一个蒙太奇、所有蒙太奇，或按 id 停一次播放。见 [Java API](./playing.md#java-api) |
 
-| **In Blend Out Time** | |
+| **Blend Out Time** | |
 | --- | --- |
 | -1（默认） | 蒙太奇自己的 **Blend Out** 时间 |
 | 0 | 切断：下一次更新就没了 |

@@ -36,7 +36,7 @@ Without markers, a follower in a sync group only keeps the leader's pace: each f
 
 ## Adding and Editing Markers
 
-Markers go on an editable clip: a clip imported with a model is read only, so **Make Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
+Markers go on an editable clip: a clip imported with a model is read only, so **Create Editable Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
 
 | To | Do |
 | --- | --- |

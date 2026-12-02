@@ -19,7 +19,7 @@ flowchart LR
 
 ## Making a Clip Additive
 
-Clips imported with a model are read only: make a copy first (**Make Copy** in the clip editor, or right-click the clip → **Create Editable Copy**, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies)). Then set the four rows in the copy's **Basic Settings** and **Save**.
+Clips imported with a model are read only: make a copy first (**Create Editable Copy** in the clip editor, or right-click the clip → **Create Editable Copy**, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies)). Then set the four rows in the copy's **Basic Settings** and **Save**.
 
 <figure style="max-width: 420px">
 <img src="/assets/entitystudio/animation/clip-additive-rows.webp" alt="Basic Settings of hurt_additive, an editable copy of hurt: Additive set to Local space, Base Pose to Frame of this animation, Base Animation empty, Base Frame 0">
@@ -80,7 +80,7 @@ Each frame, bone by bone:
 | --- | --- |
 | A bone the clip does not animate | Is the same in the clip and the base, so its difference is none |
 | Curves | Become differences too: the clip's value minus the base's value of the same name. A curve the base does not have is kept as it is. See [Curves](./curves.md#how-curves-blend) |
-| The root | Its height and heading are compared as made, so a dip of the hips or a twist shows in the difference. Its travel is never part of the difference |
+| The root | Its height and heading are compared as made, so a dip of the hips or a twist shows in the difference. Its travel is part of the difference too, unless it is taken out as any clip's is, see [Who Moves What](./root-motion.md#who-moves-what) |
 | **Force Root Lock** | On the clip or on its base, holds that side's root at its first frame before comparing |
 | Weight | At part weight, the difference is scaled down from "no change" smoothly: half a 40° turn is a 20° turn |
 

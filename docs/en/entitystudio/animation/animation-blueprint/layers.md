@@ -19,7 +19,7 @@ flowchart LR
 
 ## Declaring a Layer
 
-Click **+** on **Animation Layers** in the Blueprint tab, or right-click it → **Add Animation Layer**. The layer is named `NewLayer` (then `NewLayer1`…), takes one input called `In Pose`, and opens in a tab of its own holding an **Input Pose** and an **Output Pose**, not yet wired together.
+Click **+** on **Animation Layers** in the Blueprint tab, or right-click it → **Add Animation Layer**. The layer is named `NewLayer` (then `NewLayer1`…), takes one input called `In Pose`, and opens in a tab of its own holding an **Input Pose** wired to an **Output Pose**: until you build something between them, the layer hands back the pose it was given.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -32,14 +32,14 @@ Together, the name and the input poses are the layer's **signature**: another bl
 | --- | --- |
 | Open its graph | Double-click its row, or right-click → **Open Layer** |
 | Rename it | Its **Name** in the Inspector, or right-click → **Rename Layer**. Every **Linked Anim Layer** calling it follows |
-| Rename an input | Change that name in **Input Poses**: the list is read in order, so the first name replaces the first input. **Input Pose** nodes reading it follow |
+| Rename an input | Change that name in **Input Poses**. **Input Pose** nodes reading it, and the wires into it on each **Linked Anim Layer**, follow |
 | Add an input | Add a name at the end: each **Linked Anim Layer** grows a pin for it |
 | Delete it | Right-click → **Delete Layer**. Its tab closes; calls to it show `Error: unknown animation layer: '…'` |
 
 The layer's row shows its signature: `UpperBody  (In Pose)`.
 
-::: warning The input list is matched by position
-Each name replaces the one that was in its place. Removing a name from the front of `Base, Aim` leaves `Aim` in first place: the **Input Pose** nodes that read `Base` now read `Aim`, the wires into each **Linked Anim Layer**'s first pin now feed `Aim`, and the wires that fed `Aim` lose their pin. To drop an input, remove it from the end, or check the wires after.
+::: warning The input list is matched by name
+A name that stays in the list keeps its **Input Pose** nodes and its wires on each **Linked Anim Layer**, wherever it moves in the list. The names that are gone are paired, in order, with the new names that appeared: each pair is a rename. A name gone with no new name to pair with is deleted, and the wires that fed it are dropped. So changing `Base, Aim` to `Look` renames `Base` to `Look` and deletes `Aim`: rename and delete in two separate edits when that is not what you mean.
 :::
 
 ::: warning Renaming does not reach other blueprints
@@ -69,9 +69,7 @@ Several **Input Pose** nodes may read the same input: the caller works it out on
 | `Input Pose 0 is out of range: this layer declares 0 input pose(s)` | The layer's **Input Poses** is empty: it has nothing to give. Delete the node |
 | `Input Pose cannot be read inside a Save Cached Pose subtree` | Move it out from under the **Save Cached Pose** |
 
-**Add Node** offers it in the layer's own tab only: not in the Main Anim Graph, and not inside the states of a state machine in the layer. To use the input together with a state machine, combine the two at the layer's top level, for instance with a [Layered Blend Per Bone](./anim-graph/blending.md#layered-blend-per-bone).
-
-<!-- check: Input Pose is not in Add Node inside a state of a machine in a layer (state bodies are AnimGraph, the node is registered for AnimLayerGraph only); the compiler would accept one pasted there (LayerInputPoseEditorNode.layer walks out through nested graphs) — confirm whether pasting works before mentioning it -->
+**Add Node** offers it in the layer's tab and inside the states of a state machine in the layer, not in the Main Anim Graph.
 
 ## Calling a Layer
 
@@ -170,7 +168,7 @@ Changing **Layer Overlay** while the entity runs never restarts the base bluepri
 | Same name | Exactly: `upperBody` does not fill `UpperBody` |
 | Same input poses | The same names in the same order. `In Pose` and `Base` are different layers even though both take one pose |
 | Called | Only a layer some **Linked Anim Layer** calls can be filled. A layer declared but never called is never asked for |
-| Two overlays declaring the same layer | The one lower in the **Layer Overlay** list fills it. The list cannot be reordered: remove the one that should lose |
+| Two overlays declaring the same layer | The one lower in the **Layer Overlay** list fills it. Drag the rows to reorder the list |
 | Blank rows, the same overlay twice | Ignored |
 
 ### The Overlay's Own Variables
@@ -222,7 +220,7 @@ When an overlay is taken off, its Event Graph is stopped: its waits, timers and 
 | An overlay taken off | Let go: the layers it filled return to the base's own bodies. Added again later, it starts afresh, with its variables at their defaults |
 | Another overlay now fills a layer | Its body takes over from the next frame; the base's state machines and playheads are untouched |
 
-<!-- check: changing Layer Overlay from the Runtime inspector while playing is under investigation; describe it here once settled -->
+Editing **Layer Overlay** in the **Runtime** tab while simulating does the same: the change is linked and sent to every player.
 
 ### Editing an Overlay While in Game
 
@@ -240,7 +238,7 @@ Saving `my_anim` itself rebuilds the whole blueprint: the base starts over, with
 | An overlay's asset cannot be found | The layers keep their own bodies; the log says once `layer overlay '…' was not found, or has no compiled graph; the layers it would fill keep their own bodies`. It is linked as soon as the asset turns up |
 | An overlay has errors | Not linked; the log says it failed to compile, or failed to load |
 | An overlay's clips are made for another rig | It is linked and played on this rig: the bones this rig lacks are left out, one log line each (`layer overlay '…': clip …: joint not in skeleton: …`) |
-| The layer's own **Output Pose** is not wired | The rest pose, with a warning in the layer's tab. A new layer starts like this: its **Input Pose** is not wired to its **Output Pose** |
+| The layer's own **Output Pose** is not wired | The rest pose, with a warning in the layer's tab |
 
 ## Event Linked Animation Layers Initialized
 

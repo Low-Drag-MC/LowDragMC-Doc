@@ -81,12 +81,11 @@ ES 导入的骨架里，长度的单位是格：导入时已经把模型的缩�
 
 ## 共用设置
 
-每个骨骼控制节点最后都有两个分类：**Alpha** 和 **Performance**。有两个例外：
+每个骨骼控制节点最后都有两个分类：**Alpha** 和 **Performance**。有一个例外：
 
 | 节点 | 有 |
 | --- | --- |
 | **Observe Bone** | 没有 Alpha：它什么都不写。只有 Performance |
-| **Anim Dynamics** | 一个普通的 **Alpha** 引脚，两个分类都没有 |
 
 ### Alpha
 

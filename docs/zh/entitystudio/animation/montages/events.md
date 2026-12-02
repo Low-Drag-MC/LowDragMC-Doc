@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | **On Montage Started**（蒙太奇开始时） | 一个蒙太奇开始，不管是谁播放的 | |
 | **On Montage Blended In**（蒙太奇混入完成时） | 它到达满权重（没有混入时，在它开始之后的那次更新上） | |
-| **On Montage Section Changed**（蒙太奇分段切换时） | 它进入另一个分段：通过链接、跳转，或者循环回到同一个分段。开始时所在的分段不算 | **Section**（分段）、**Looped**（已循环） |
+| **On Montage Section Changed**（蒙太奇分段切换时） | 它进入另一个分段：通过链接、跳转、用 **Montage Set Position**（蒙太奇设置位置）挪进另一个分段，或者循环回到同一个分段。开始时所在的分段不算 | **Section**（分段）、**Looped**（已循环） |
 | **On Montage Blending Out**（蒙太奇混出时） | 它开始混出，因为到了结尾，或者有东西停止了它。交还控制的地方 | **Interrupted**（被打断） |
 | **On Montage Ended**（蒙太奇结束时） | 它混出完毕、已经没了。比 Blending Out 晚：用它来做清理 | **Interrupted** |
 | **On Montage Notify Begin** | 一个 **Montage Notify**（蒙太奇通知）触发，或者一个 **Montage Notify Window**（蒙太奇通知窗口）或 **Attack Window**（攻击窗口）打开 | **Name**（名称） |
@@ -45,7 +45,7 @@
 | **Any montage** | 空 | 身体上的一切 |
 | **This montage** | 从资源面板选的一个蒙太奇 | 只有那个资产，按它的引用。最稳妥：改它的 Name、在别处复制一份都不会改变它 |
 | **By tag** | 一个标签，显示为 `#ability.attack` | 每个带 `ability.attack`、`ability.attack.light`……标签的蒙太奇。见[标签](./slots-and-groups.md#标签) |
-| **By name** | 文本 | 每个 **Name** 是这个的蒙太奇。每个停在默认 Name `Montage` 的蒙太奇都匹配 `Montage` |
+| **By name** | 文本 | 每个 **Name** 是这个的蒙太奇：Name 相同的两个蒙太奇都会匹配。新蒙太奇的 Name 是建它时的文件名，见[基本设置](./editor.md#基本设置) |
 
 在通知事件上，两个过滤器同时生效：**Notify** `Hit` 加上 **Which montage** **By tag** `ability.attack`，只收到攻击上的 `Hit`，收不到闪避上的 `Hit`。
 
@@ -124,7 +124,7 @@ flowchart LR
 
 | 现象 | 原因 |
 | --- | --- |
-| 某个入口从来不运行 | 过滤器按 **Name** 指定蒙太奇，而蒙太奇的 Name 还是 `Montage`；或者蒙太奇上没有那个标签。试试 **This montage** |
+| 某个入口从来不运行 | 过滤器按 **Name** 指定蒙太奇，而蒙太奇的 Name 不是这段文字（给文件改名不会改 Name）；或者蒙太奇上没有那个标签。试试 **This montage** |
 | 某个入口为错误的蒙太奇运行 | 用了 **By name**，而两个蒙太奇共用一个 Name；或者通知事件上没设 **Which montage**，另一个蒙太奇有同名的通知 |
 | 多人游戏中伤害应用了两次 | 入口在服务端和玩家的游戏里都运行。在前面放一个 **Switch Has Authority** |
 | 只在服务端的测试里，事件图表什么都没收到 | 事件图表从来不在服务端运行 |

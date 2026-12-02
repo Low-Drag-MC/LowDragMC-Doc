@@ -8,7 +8,7 @@
 | 持续 | 它的 **Duration**（持续时间）：秒，0 是一个 tick，小于零则直到被取消 |
 | 存在哪 | 身体的移动状态里：会被预测、检查、重放，发给每个玩家 |
 | 同时 | 一个身体上最多 16 个 |
-| 由谁排入 | 服务端上的 **Queue Movement Modifier**。技能系统的移动速度属性用的是它自己的一个，见技能一章 <!-- check: link the GAS chapter's attributes page once it exists --> |
+| 由谁排入 | 服务端上的 **Queue Movement Modifier**。技能系统的移动速度属性用的是它自己的一个，见[属性与属性集](../../gameplay/attributes.md#关联到-minecraft) |
 
 ## Queue Movement Modifier
 
@@ -95,7 +95,7 @@ Add Node → **Movement**（移动）→ **Queue Movement Modifier**。在它的
 
 按住鼠标右键时，`my_character` 减速到 40 %，并得到标签 `my.aiming`，它的动画蓝图可以读这个标签来播放瞄准姿势。按键去请求服务端，由服务端排入减速：减速在按下之后一个来回才到，而不是按下的那一刻。
 
-1. 在一个 Tags 资产里定义标签 `my.aiming`（资源面板 → **Tags**（标签）；见技能一章）。<!-- check: link the GAS chapter's tags page once it exists -->
+1. 在一个 Tags 资产里定义标签 `my.aiming`（资源面板 → **Tags**（标签）；见[标签表](../../gameplay/tags.md#标签表)）。
 2. 新建一个 Input Action `my_aim`（**Digital (Bool)**（数字，布尔），没有触发器），在你的上下文 `my_keys` 里绑定到原始按键 `key.mouse.right`。如果瞄准时手不应该使用物品，就在那里屏蔽原版的右键，见[输入上下文](../input/input-contexts.md)。
 3. 在 `my_controls` 里，为 `my_aim` 加一个 **Input Action**（输入动作）入口：
    - **Started**（已开始）→ **Call Server RPC** `aim_start`。

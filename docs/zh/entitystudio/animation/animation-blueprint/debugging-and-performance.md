@@ -241,7 +241,7 @@
 | **FABRIK**、**CCDIK** | 在骨骼链上来回迭代，直到够到目标 | **Max Iterations**（最大迭代次数，10），更大的 **Precision**（精度） |
 | **Leg IK**（腿部 IK） | 两节骨骼的腿一步；更长的腿要迭代 | **Max Iterations**（12） |
 | **Foot Placement**（脚部放置） | 每帧在每只脚下探测地面，每只脚探五列方块 | 关掉 **Trace Settings**（追踪设置）› **Enabled**（启用）：不探测，地面就是角色站着的那个平面。见 [Foot Placement](./anim-graph/feet-and-warping.md#脚部放置) |
-| **Anim Dynamics**（动画动力学） | 一个小模拟，每秒步进 **Substep Rate**（子步频率）次 | **Num Solver Iterations Pre Update**（更新前求解器迭代次数）；关掉 **Do Update**（执行更新）。它没有 **LOD Threshold**：用它的 **Alpha** 淡出。见[高级](./anim-graph/physics-nodes.md#高级) |
+| **Anim Dynamics**（动画动力学） | 一个小模拟，每秒步进 **Substep Rate**（子步频率）次 | **Num Solver Iterations Pre Update**（更新前求解器迭代次数）；关掉 **Do Update**（执行更新）；和每个骨骼控制节点一样，**Alpha** 为 0 和 **LOD Threshold** 都能让它停下。见[高级](./anim-graph/physics-nodes.md#高级) |
 | **Rigid Body** | 每个节点、每个实体一个模拟：它的刚体，以及收集在它们周围的世界 | **Simulation Timing** 设成 **Deferred**（慢一帧）；关掉 **Enable World Geometry**（启用世界几何）；关掉 **Allow CCD**（允许 CCD）。见 [Rigid Body](./anim-graph/physics-nodes.md#刚体) |
 | **Control Rig** | 每帧运行绑定的图表 | **Alpha** 为 0 和 **LOD Threshold** 能让它完全停下；别把 **Construction**（构造）放进它的 **Event Queue**（事件队列），放在那里它每帧都会重建绑定。见[事件队列](./anim-graph/control-rig-node.md#事件队列) |
 

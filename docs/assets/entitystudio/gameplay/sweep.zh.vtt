@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.133 --> 00:00:04.267
+my_attack 还是 Gameplay Cues 那页留下的样子，打一条射线。对着并排的两只僵尸挥一下……
+
+00:00:04.267 --> 00:00:06.600
+……只打伤准星下的那一只。
+
+00:00:07.600 --> 00:00:13.300
+回到编辑器：my_sweep（Gameplay Abilities → Targeting Presets）。Select: AOE：Sphere，Radius 1.5，Source Offset 0, 1, 1.5，打开 Relative Offset 和 Ignore Source Actor；然后 Filter: Alive。
+
+00:00:13.733 --> 00:00:19.500
+my_attack：删掉 Line Trace By Channel、给它供数据的四个节点和 Ability Target Data From Hit Result；换成 Perform Targeting Request（选 my_sweep）。快进。
+
+00:00:19.500 --> 00:00:24.233
+它的 On Target Ready 接应用节点，Target Data 接两个应用节点。
+
+00:00:24.233 --> 00:00:28.967
+火花前面的 Branch 换成遍历 Hit Results 的 For Each：每个目标一次火花。
+
+00:00:28.967 --> 00:00:33.200
+保存。
+
+00:00:33.633 --> 00:00:37.300
+回到游戏，my_attack 改用 my_sweep。对着它们挥一下……
+
+00:00:37.300 --> 00:00:39.633
+……两条血条都掉了。

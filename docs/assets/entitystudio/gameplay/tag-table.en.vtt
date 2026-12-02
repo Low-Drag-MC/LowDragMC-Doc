@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.033 --> 00:00:19.300
+Resources, Tags: in global, right-click, Add a New Resource, and rename it my_tags. Double-click it.
+
+00:00:19.300 --> 00:00:34.667
+Tags, +: type the tag, then its comment.
+
+00:00:34.667 --> 00:00:47.167
+The other two the same way: cooldown.my.dash and my.aiming, each with its comment. Sped up.
+
+00:00:47.167 --> 00:00:51.000
+Save: the three are declared at once.
+
+00:00:51.000 --> 00:00:57.833
+Any tag field now offers them: open my_attack, Details, Costs and Cooldown, Cooldown Tags, +, and click the new row.
+
+00:00:57.833 --> 00:01:09.967
+Search my: the three come up. Select one: its comment, and Declared by, beside the list.

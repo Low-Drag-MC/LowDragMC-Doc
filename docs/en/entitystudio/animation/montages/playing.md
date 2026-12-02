@@ -79,7 +79,7 @@ The ability system's version, an ability task. It plays the montage as the abili
 | --- | --- | --- |
 | **Task Instance Name** | Empty | A name to end or cancel the task by |
 | **Montage To Play** | | The montage |
-| **Rate** | 1 | How fast |
+| **Play Rate** | 1 | How fast |
 | **Start Section** | Empty | The section to start at |
 | **Stop When Ability Ends** | On | Stop the montage if the ability ends first, while it is still the ability's |
 | **Start Time Seconds** | 0 | Where to start, when no section is named |
@@ -109,7 +109,7 @@ The ability's own montage functions act on the montage it is playing, only while
 | **Montage Set Next Section Name** | Relinks a section; from a player's game, also asks the server. A next name the montage has not got unlinks |
 | **Montage Stop** | Stops it (**Override Blend Out Time**, -1: its own). Not asked of the other side |
 
-Abilities are covered in the gameplay chapter. <!-- check: link the gameplay chapter's ability task page once it exists -->
+What this task does inside an ability is on [Ability Tasks](../../gameplay/abilities/tasks.md#montages); abilities themselves are on [Abilities](../../gameplay/abilities/index.md).
 
 ## Component Functions
 
@@ -119,8 +119,8 @@ A **Montage** pin left empty means every montage, or the one playing. One naming
 
 | Function | Inputs | Returns | Does |
 | --- | --- | --- | --- |
-| **Montage Play** | **Montage To Play**; **In Play Rate** (1); **Return Value Type** (**Montage Length** or **Duration**); **In Time To Start Montage At** (0); **Stop All Montages** (on) | Number | Plays the montage, with no callbacks: what a notify's script uses, where a task cannot be held. Returns its length, or with **Duration** the length over the rate. 0 when nothing played |
-| **Montage Stop** | **In Blend Out Time** (-1: the montage's own); **Montage** | | Blends the montage out, or every playing one when empty. Counts as interrupted |
+| **Montage Play** | **Montage To Play**; **Play Rate** (1); **Return Value Type** (**Montage Length** or **Duration**); **Start Time** (0); **Stop All Montages** (on) | Number | Plays the montage, with no callbacks: what a notify's script uses, where a task cannot be held. Returns its length, or with **Duration** the length over the rate. 0 when nothing played |
+| **Montage Stop** | **Blend Out Time** (-1: the montage's own); **Montage** | | Blends the montage out, or every playing one when empty. Counts as interrupted |
 | **Montage Jump To Section** | **Section Name**; **Montage** | | Jumps to the section's start, or its end when playing backwards |
 | **Montage Set Next Section** | **Section Name To Change**; **Next Section**; **Montage** | | Changes which section plays after another, for this play. Empty Next Section unlinks; a name that is no section is refused and the link kept |
 | **Montage Is Playing** | **Montage** | Yes / no | Playing and not blending out. Empty: whether any is |
@@ -252,6 +252,6 @@ The Java API chapter covers writing mods against ES in full. <!-- link: Java API
 | --- | --- |
 | **On Interrupted** at once, nothing plays | See the warning under [Play Montage](#play-montage); the log says which |
 | It plays (events fire) but nothing shows | No Slot node of that name in the graph, see [When a Montage Does Not Show](./slots-and-groups.md#when-a-montage-does-not-show) |
-| **Montage Stop** on one montage stops another | Both still have the default **Name** `Montage`, see [Give every montage its own Name](./editor.md#basic-settings) |
+| **Montage Stop** on one montage stops another | One of them was played from Java without a reference, and the two share a **Name**: the Name is then all that tells them apart, see [Basic Settings](./editor.md#basic-settings) |
 | A second press restarts the attack instead of continuing it | Each run of Play Montage is a new play. Check **Montage Is Playing** first, and steer the running one with sections |
 | Played from Java, no root motion and other players do not see it | Played without a reference |

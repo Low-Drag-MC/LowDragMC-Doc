@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.067 --> 00:00:04.567
+打开 my_character，选中根对象。
+
+00:00:04.567 --> 00:00:13.967
+Add Component：输入 ability，双击 Ability System。
+
+00:00:13.967 --> 00:00:23.433
+展开它：九行。Attribute Sets 一开始就有三套：Vitals、Combat 和 Vanilla Rules（es:vitals、es:combat、es:vanilla）。

@@ -59,11 +59,10 @@ The preview plays what is in the editor, saved or not: move a sample and the pre
 
 | To | Do |
 | --- | --- |
-| Save | **Save** above the grid, or **Ctrl+S** in the Layout pane |
+| Save | **Save** above the grid, or **Ctrl+S** anywhere in the blend space's tab |
+| Undo | **Ctrl+Z**: each edit is one step, a whole drag included |
 | See whether there are unsaved changes | The tab's name ends in `*` |
 | Throw changes away | Close the tab and choose not to save |
-
-<!-- check: the blend space editor seems to have no undo history (nothing in gui/editor/blendspace registers one); confirm Ctrl+Z does nothing there, then add a tip saying so -->
 
 Blueprints refer to a blend space by its path, so a saved change reaches every blueprint that uses it: none of them has to be saved again.
 
@@ -93,7 +92,7 @@ Both axes have the same rows.
 | **Minimum** | 0 on X, -1 on Y | The smallest value. An input below it is clamped to it, or comes back in at the other end with **Wrap Input** | Changing it does not move samples |
 | **Maximum** | 1 on both | The largest value, clamped or wrapped the same way | Must be above **Minimum**: if it is not, the asset is saved with it just above |
 | **Grid Divisions** | 4 | How many cells the grid has along this axis, 1 to 64. Only for placing samples: the blend ignores it | Make the lines fall where samples go: 8 on a -180 to 180 axis gives a line every 45° |
-| **Snap to Grid** | On | A sample dropped or dragged on the grid lands on the nearest line | Off for values between lines. Numbers typed in [Samples](#samples) are never snapped |
+| **Snap to Grid** | On | A sample dropped or dragged on the grid lands on the nearest line | Off for values between lines. It also snaps numbers typed in [Samples](#samples) |
 | **Wrap Input** | Off | The axis is a circle: an input past one end comes back in at the other, and smoothing goes the short way round instead of back across the grid | On for a direction from -180 to 180, where both ends mean straight back. Put the **same clip at both ends**: wrapping changes how the input moves, not which samples blend |
 | **Smoothing Time** | 0 | Seconds the input takes to settle after it changes. 0 is no smoothing. Above 0, more rows appear | See [Smoothing](#smoothing) |
 
@@ -148,7 +147,7 @@ The built-in player's `locomotion` uses **Exponential**: 0.3 s on its speed axis
 | **Y** | Where it sits on the vertical axis (2D only) |
 | **Delete Sample** | Removes it |
 
-Numbers typed here are used as they are: not snapped, and not kept inside the axis range.
+A number typed here is kept inside the axis range, and snapped to the nearest line while the axis has **Snap to Grid** on, when the field loses the focus.
 
 A sample whose clip cannot be found keeps its place, so the samples around it still blend across the right ranges, but it adds no pose. The blueprint using the blend space reports `clip not found` for it.
 

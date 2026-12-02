@@ -8,7 +8,7 @@ A **movement modifier** changes the numbers a body moves by for a while, without
 | Lasts | Its **Duration**: seconds, 0 for one tick, below zero until cancelled |
 | Lives in | The body's movement state: predicted, checked, replayed, sent to every player |
 | At once | Up to 16 on one body |
-| Queued by | **Queue Movement Modifier**, on the server. The ability system's movement-speed attribute uses one of its own, see the abilities chapter <!-- check: link the GAS chapter's attributes page once it exists --> |
+| Queued by | **Queue Movement Modifier**, on the server. The ability system's movement-speed attribute uses one of its own, see [Linked to Minecraft](../../gameplay/attributes.md#linked-to-minecraft) |
 
 ## Queue Movement Modifier
 
@@ -95,7 +95,7 @@ The body moves only within the plane while it runs: a side-scrolling section, a 
 
 Holding the right mouse button slows `my_character` to 40 % and gives it the tag `my.aiming`, which its Animation Blueprint can read to play an aiming pose. The key asks the server, which queues the slow: it arrives a round trip after the press, not on the press itself.
 
-1. Define the tag `my.aiming` in a Tags asset (Resources → **Tags**; see the abilities chapter). <!-- check: link the GAS chapter's tags page once it exists -->
+1. Define the tag `my.aiming` in a Tags asset (Resources → **Tags**; see [Tag Tables](../../gameplay/tags.md#tag-tables)).
 2. A new Input Action `my_aim` (**Digital (Bool)**, no triggers), bound in your context `my_keys` to the raw key `key.mouse.right`. Suppress the vanilla right-click there if the hand should not use items while aiming, see [Input Contexts](../input/input-contexts.md).
 3. In `my_controls`, an **Input Action** entry for `my_aim`:
    - **Started** → **Call Server RPC** `aim_start`.

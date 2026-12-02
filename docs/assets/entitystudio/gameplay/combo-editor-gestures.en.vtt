@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.400 --> 00:00:06.733
+A new combo graph holds only the Entry pill. Drag a montage from Resources onto it: a move named after it, selected.
+
+00:00:06.733 --> 00:00:08.900
+Right-click empty space, Add Move: a move with no montage.
+
+00:00:08.900 --> 00:00:13.333
+Drag from a box's dark outer frame, lit green under the mouse, to another box: a way on, grey and marked ? until it has an Input.
+
+00:00:13.333 --> 00:00:17.200
+The same from the Entry pill's frame.
+
+00:00:17.200 --> 00:00:20.367
+Drag a box by its lighter inside to move it.
+
+00:00:20.367 --> 00:00:24.833
+Right-click a marker: Delete Way On. Right-click a box: Delete Move, and its ways go with it.
+
+00:00:24.833 --> 00:00:31.300
+The mouse wheel zooms; dragging empty space pans.

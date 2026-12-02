@@ -52,4 +52,4 @@ The editor has one document open at a time. **File â†’ New** makes one; **File â
 | 1 | The centre's tabs: the Scene, the Game view, and an editor for each asset you open |
 | 2 | An asset in Resources: double-click it to open its editor |
 
-Materials, animation clips, animation blueprints and the other assets each have an editor of their own. Assets that come from an imported file or from ES itself are read-only; their editor offers **Create Editable Copy** (or **Make Copy**) to get one you can change.
+Materials, animation clips, animation blueprints and the other assets each have an editor of their own. Assets that come from an imported file or from ES itself are read-only; their editor offers **Create Editable Copy** to get one you can change.

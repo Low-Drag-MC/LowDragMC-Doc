@@ -75,6 +75,7 @@ The travel is read from the section the playhead is in, from where it was when t
 | The play starts at a **Starting Section** | Starts at that section: the first frame already carries that section's travel |
 | A link leads to another section, or loops | Starts again at the new section |
 | **Montage Jump To Section** | Starts again where the jump landed |
+| **Montage Set Position** into another section | Starts again where the playhead was put. Within the same section it does not start again |
 | **Montage Set Play Rate** | Starts again at the new rate, so the body and the animation keep the same pace |
 
 A dodge whose backward roll is the montage's second section carries the body backwards from the moment that section is entered, wherever it sits on the timeline.

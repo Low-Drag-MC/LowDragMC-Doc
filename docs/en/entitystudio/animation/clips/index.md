@@ -33,8 +33,8 @@ A clip belongs to no model. It finds its bones by name when it is played, so one
 | --- | --- | --- |
 | Import a model as a **Source Model** | Every clip in the file, in the model's **cache** folder | No: read only, see [below](#read-only-clips-and-copies) |
 | Import a model as **Separate Assets**, or drop the file on the **Animation Clip** page | The clips you tick, written into a folder you pick | Yes |
-| Press **Make Copy** in the clip editor, or right-click a clip → **Create Editable Copy** | A copy of one clip, in a file you pick | Yes |
-| Press **+** on the **Animation Clip** page | An empty clip called `Animation`: no keys, 1/60 s long, looping | Yes |
+| Press **Create Editable Copy** in the clip editor, or right-click a clip → **Create Editable Copy** (both read **Duplicate** on a clip you can edit) | A copy of one clip, in a file you pick | Yes |
+| Press **+** on the **Animation Clip** page | An empty clip whose **Name** is its file's name (`new_res`, then `new_res_1`…): no keys, 1/60 s long, looping | Yes |
 | Bake a sequence with **Bake to a New Clip...** in the Sequence editor | A clip of what a body does in the sequence | Yes |
 
 <!-- check: link the Sequence chapter's baking section once it exists -->
@@ -69,15 +69,16 @@ The clips of a source model live in its **cache** folder, which is deleted and r
 
 To change one, make a copy:
 
-1. In the clip editor, press **Make Copy**. Or right-click the clip in Resources → **Create Editable Copy**.
+1. In the clip editor, press **Create Editable Copy**. Or right-click the clip in Resources → **Create Editable Copy**.
 2. Pick a folder and a name. The dialog starts in your library folder (**global**) with the clip's own name; folders inside the cache are hidden.
 3. If a file of that name exists, it asks: **A file of that name already exists. Overwrite it?**
 4. The copy opens in a tab of its own. The read-only original stays open as it was.
 
 | The copy | |
 | --- | --- |
-| Has | The keys, travel, notifies, curves, sync markers and settings, as the original is saved |
-| Has not | Unsaved changes of the original. Its corrections are folded into the copy's keys, so the copy has no correction rows |
+| Has | The keys, travel, notifies, curves, sync markers and settings |
+| Made from the clip editor | The clip as it is in the tab: unsaved changes and correction rows included |
+| Made from the Resources right-click | The clip as it is saved. Its corrections are folded into the copy's keys, so the copy has no correction rows |
 | Follows the original | No. Importing the model again changes only the original |
 
 ::: warning Copies cannot go into the cache
@@ -106,7 +107,7 @@ The first rows belong to the clip and are saved with it. The rows from **Preview
 | --- | --- | --- | --- |
 | **Name** | The name in the model file | The clip's own name, stored inside it. Resources and the tab show the file's name instead | |
 | **Loop** | On (import setting **Clips Loop**) | Whether playback wraps from the end to the start. A player node in an Anim Graph can override it for that one use | [Where a Clip Plays](#where-a-clip-plays) |
-| **Enable Root Motion** | Off | A montage playing this clip moves the entity by the clip's travel, and owns its movement while it plays | [Root Motion](./root-motion.md#on-the-clip) |
+| **Enable Root Motion** | Off | A montage playing this clip moves the entity by the clip's travel, and owns its movement while it plays. An Anim Graph under **Root Motion from Everything** moves it too | [Root Motion](./root-motion.md#on-the-clip) |
 | **Force Root Lock** | Off | Holds the root where the first frame has it, wherever the clip plays | [Root Motion](./root-motion.md#on-the-clip) |
 | **Additive** | **Not additive** | Whether the clip's poses are differences to add on top of another pose | [Additive Clips](./additive.md) |
 | **Base Pose** | **Skeleton reference pose** | What an additive clip's differences are measured from | [Base Pose](./additive.md#base-pose) |
