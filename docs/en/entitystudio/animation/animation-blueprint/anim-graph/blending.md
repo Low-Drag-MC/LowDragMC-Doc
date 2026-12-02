@@ -161,6 +161,7 @@ Blends poses with a different weight per bone: the legs keep walking while the a
 | --- | --- | --- |
 | **Layers** | One layer | The layers, one row each: **+** adds one (and a **Blend N** / **Weight N** pair), **−** removes the selected one, drag a row's grip to reorder. Wires move with their layer. 1 to 8 layers; the last one cannot be removed |
 | **Blend Mode** | **Branch Filter** | **Branch Filter**: each layer lists bones on the node. **Blend Mask**: each layer names a blend mask of the skeleton |
+| **Curve Blend Option** | **Override** | How the curves the base and the layers play are put together. **Override**: a layer that plays a curve sets it to its own value, and the last such layer wins; the base keeps the curves no layer plays. **Do Not Override**: the base keeps its curves, and a layer only adds the ones nothing before it plays. **Blend By Weight**: the base plus each layer at its weight, so a curve both play is summed. **Normalize By Weight**: the same, divided by the sum of the weights. **Use Base Pose**: the base's curves only. **Use Max Value** / **Use Min Value**: the largest / smallest value any of them plays. A curve that comes in through a **Use Cached Pose** or a **Linked Anim Layer** is not combined here: it was already counted once |
 
 Switching **Blend Mode** keeps both the bone lists and the masks, so changing your mind loses nothing. Each layer's row shows only what the current mode reads.
 
@@ -229,7 +230,7 @@ flowchart LR
 
 | Updated at | |
 | --- | --- |
-| **Base** | The node's whole weight, even where layers cover every bone: its notifies fire and its curves count in full |
+| **Base** | The node's whole weight, even where layers cover every bone: its notifies fire and its curves count in full, except where a layer's take their place (see **Curve Blend Option**) |
 | Layer N | **Weight N**, not by how many bones it covers. Below 0.0001 it is not updated at all |
 
 ::: warning

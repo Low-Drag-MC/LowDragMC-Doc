@@ -181,6 +181,7 @@ How an upper-body animation is played over a walk. The per-bone weights come fro
 | --- | --- | --- |
 | **Blend Mode** | **Branch Filter** | **Branch Filter**: each layer lists bones. **Blend Mask**: each layer names a blend mask of the skeleton |
 | **Layers** | One | The layers, 1 to 8: **+** adds, **−** removes, drag to reorder. Each is **Layer N Bones** (a **Bone** and a **Depth** per row) or **Layer N Mask** |
+| **Curve Blend Option** | **Override** | How the base's and the layers' curves are put together: a layer's value replaces the base's by default. See [Layered Blend Per Bone](./blending.md#layered-blend-per-bone) |
 
 Full detail in [Layered Blend Per Bone](./blending.md#layered-blend-per-bone).
 
@@ -347,7 +348,7 @@ See [State Machines](./state-machines.md).
 
 ## Pose › Skeletal Controls {#pose-skeletal-controls}
 
-Nodes that move bones directly, after the clips are blended. Nearly all share these pins and settings. **Observe Bone** has no alpha (it writes nothing); **Anim Dynamics** has a plain **Alpha** pin, with no **Alpha Input Type** and no **Performance**.
+Nodes that move bones directly, after the clips are blended. All share these pins and settings, except that **Observe Bone** has no alpha (it writes nothing).
 
 | Pin | Type | Is |
 | --- | --- | --- |
@@ -463,10 +464,10 @@ Runs a physical simulation on a chain of bones: hair, a skirt, a scabbard, a rib
 | Pin | Type | Default | Is |
 | --- | --- | --- | --- |
 | **Source** (in) | Pose | | The pose the chain hangs off |
-| **Alpha** (in) | Float | 1 | How much of the simulated result to use, 0 to 1 |
+| **Alpha** (in) | Float | 1 | How much of the simulated result to use, 0 to 1. **Enabled** (Bool), or none, by **Alpha Input Type** |
 | **Pose** (out) | Pose | | The pose with the chain simulated |
 
-It has a plain **Alpha** pin, without the **Alpha Input Type** rows.
+It has the shared **Alpha** and **Performance** settings, as above.
 
 ::: tip
 A chain that explodes usually needs a smaller step, not a softer spring: an angular spring on a short bone is far stiffer than the same spring on a long one.

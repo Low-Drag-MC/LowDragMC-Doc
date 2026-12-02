@@ -57,10 +57,6 @@ Inside a machine, the graph is boxes and arrows:
 
 A state cannot have a transition to itself, and nothing can point at **Entry**. Two states share one line however many transitions run between them; each transition is a round marker on that line, pointing the way it goes, the two directions on opposite sides.
 
-::: info
-**Add State**, **Add State Machine** and dropping an asset to make a state are not in the undo history. To take one back, delete it.
-:::
-
 ### State Settings
 
 Select a state:
@@ -68,7 +64,7 @@ Select a state:
 | Row | Default | Is |
 | --- | --- | --- |
 | **Name** | `State` | The state's name: shown on the box, in the debugger and on **F3+E** |
-| **Color**, **Min Width** | | General node rows. The state machine draws every state at one size and colour, so they change nothing here |
+| **Color** | | Fills the state's box once set; left unset, the box stays grey. Every state is drawn at one size |
 | **Notifies** › **Entered Notify** | blank | A notify name fired when the machine goes into this state |
 | **Notifies** › **Left Notify** | blank | Fired when the machine leaves this state for another |
 | **Notifies** › **Fully Blended Notify** | blank | Fired when the crossfade into this state has finished |
@@ -244,7 +240,7 @@ The rule is asked every frame its source state is the machine's current state, i
 | Rule | Has Exit Time | Fires |
 | --- | --- | --- |
 | Wired | Off | On any frame the rule is true |
-| Wired | On | On the frame the animation passes the exit point, if the rule is true on that frame |
+| Wired | On | Once the animation has reached the exit point, on a frame the rule is true. For a looping animation, only the frame it passes the point, see below |
 | Not wired | On | On the frame the animation passes the exit point: "play to the end, then move on" |
 | Not wired | Off | Never (the bar warns) |
 
@@ -258,16 +254,18 @@ A state with no player at all never passes its exit point.
 
 "Passes" means the playhead crossed the point during this frame's update:
 
-| The animation | Passes the exit point |
+| The animation | Counts as at the exit point |
 | --- | --- |
-| Loops | Once every loop, at the same point of each loop |
-| Plays once (**Loop** set to **Once**, or the clip does not loop) | Once. After that it rests on its last frame and never crosses again |
+| Loops | On the frame each loop passes it, at the same point of each loop |
+| Plays once (**Loop** set to **Once**, or the clip does not loop) | From the frame it passes it on: every frame after, its last frame included. A rule false on the crossing frame can still fire the transition later |
+
+The point is measured in time played. A Sequence Player running backwards (**Play Rate** below 0) starts at the clip's end, so an **Exit Time** of 0.9 is reached near the clip's start. A Blend Space's cycle always wraps round, so it counts as looping.
 
 ::: warning
-With **Has Exit Time** on, the rule must be true on the very frame the exit point is passed. With an animation that plays once, that is a single frame: if the rule is false then, the transition never fires from that state. Either leave the rule unwired, or turn **Has Exit Time** off and test the time in the rule instead: **Playback Ratio** ≥ 0.9 **AND** the condition holds on every frame after that point, not just one.
+With **Has Exit Time** on and a looping animation, the rule must be true on the very frame a loop passes the exit point; if it is false then, the next chance is the next loop. To fire on any frame past a point of the loop, turn **Has Exit Time** off and test the time in the rule instead: **Playback Ratio** ≥ 0.9 **AND** the condition.
 :::
 
-One exception: a state the machine comes back to while it is still fading out (see below) is not restarted, and its playhead may already be past the exit point. Then standing past it counts, so the state does not hold its last frame for ever.
+The same goes for a state the machine comes back to while it is still fading out (see below): it is not restarted, and its playhead may already be past the exit point. If its animation plays once, standing past the point counts, so the state does not hold its last frame for ever.
 
 ### Order of Checks
 
@@ -275,7 +273,7 @@ Each frame, after the current state's graph has played its frame, every transiti
 
 1. A transition into the state the machine is already in: skipped.
 2. **Min Time Before Re-entry** not yet elapsed: skipped.
-3. **Has Exit Time** on and the exit point not passed this frame: skipped.
+3. **Has Exit Time** on and the animation not at the exit point (a looping one: not passed this frame): skipped.
 4. No rule: fires if **Has Exit Time** is on, otherwise skipped.
 5. The rule is true: fires.
 

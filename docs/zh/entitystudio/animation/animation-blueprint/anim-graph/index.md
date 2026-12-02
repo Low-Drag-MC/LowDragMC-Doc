@@ -343,6 +343,7 @@ flowchart LR
 | `transition has no rule and no exit time: it will never fire` | 一个没有任何东西能让它触发的过渡 | 见[退出时间](./state-machines.md#退出时间) |
 | `blend type is Custom but its curve was never drawn, so the blend is linear` | 设成 **Custom** 却没画曲线的混合列表 | 画好曲线，或者换一种 **Blend Type**（混合类型） |
 | `layer … has no branch filter (layer has no effect)`、`… has no blend mask …` | 一个不取任何骨骼的 **Layered Blend Per Bone** 层 | 见[按骨骼分层混合](./blending.md#按骨骼分层混合) |
+| `another Slot node already plays slot '…'` | 同一个槽位有两个 **Slot** 节点：两个都在姿势里时，上面的蒙太奇会被算两遍 | 只留一个，见[Slot 放在哪](../../montages/slots-and-groups.md#slot-放在哪) |
 
 ### 对照骨架检查
 

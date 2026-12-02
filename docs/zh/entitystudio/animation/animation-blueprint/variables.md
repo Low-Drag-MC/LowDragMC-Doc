@@ -161,10 +161,10 @@ flowchart LR
 
 | 命令 | 设 |
 | --- | --- |
-| `/es param <name> <value>` | 一个 `float` 变量 |
-| `/es flag <name> true`、`/es flag <name> false` | 一个 `bool` 变量 |
+| `/es param <name> <value> [targets]` | 一个 `float` 变量 |
+| `/es flag <name> true [targets]`、`/es flag <name> false [targets]` | 一个 `bool` 变量 |
 
-两个都作用于 256 格内最近的、用 `/es spawn` 生成的实体，在服务端上设，所以变量必须勾 **Replicate** 才能显示出来。它们对 `/es spawn alive` 生成的实体和玩家都不起作用。在世界里试状态机很方便：`/es flag Armed true`。
+两个都作用于 `[targets]` 里每个播放动画蓝图的实体：用 `/es spawn` 或 `/es spawn alive` 生成的实体，或者穿着预制体的玩家。不写 `[targets]` 时，作用于 256 格内除你以外最近的这种实体（`@s` 设你自己的）。它们在服务端上设，所以变量必须勾 **Replicate** 才能显示出来；没勾时回复里会写 `(not replicated: …)`。在世界里试状态机很方便：`/es flag Armed true`。
 
 ## 蓝图覆盖
 

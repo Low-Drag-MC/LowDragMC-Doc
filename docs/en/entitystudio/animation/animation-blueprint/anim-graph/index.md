@@ -343,6 +343,7 @@ The bar under the graph lists problems as you edit: errors in red (the blueprint
 | `transition has no rule and no exit time: it will never fire` | A transition with nothing to make it fire | See [Exit Time](./state-machines.md#exit-time) |
 | `blend type is Custom but its curve was never drawn, so the blend is linear` | A blend list set to **Custom** with no curve | Draw the curve, or pick another **Blend Type** |
 | `layer … has no branch filter (layer has no effect)`, `… has no blend mask …` | A **Layered Blend Per Bone** layer that takes no bones | See [Layered Blend Per Bone](./blending.md#layered-blend-per-bone) |
+| `another Slot node already plays slot '…'` | Two **Slot** nodes for one slot: where both are in the pose, a montage on it counts twice | Keep one, see [Where to Put the Slot](../../montages/slots-and-groups.md#where-to-put-the-slot) |
 
 ### Checked against the Rig
 

@@ -8,7 +8,7 @@
 | 设置在哪 | 全在节点上：刚体、限制、力 | 在物理资产里；节点只决定怎么运行 |
 | 会碰到 | 它自己的限制球和限制平面 | 资产里的刚体，还可以选择碰方块和实体 |
 | 用来做 | 辫子、尾巴、腰包、耳环 | 由多个刚体组成的头发和布料、松动的部件、整个布娃娃 |
-| 共用设置 | 只有一个普通的 **Alpha** 引脚 | **Alpha** 和 **Performance**（性能），见[共用设置](./skeletal-controls.md#共用设置) |
+| 共用设置 | **Alpha** 和 **Performance**（性能），见[共用设置](./skeletal-controls.md#共用设置) | **Alpha** 和 **Performance**，见[共用设置](./skeletal-controls.md#共用设置) |
 
 ## 动画动力学
 
@@ -19,10 +19,10 @@
 | 引脚 | 类型 | 未连线时 | 作用 |
 | --- | --- | --- | --- |
 | **Source**（源） | 姿势 | | 骨骼链挂在上面的那个姿势 |
-| **Alpha** | 数值 | 1 | 模拟结果用多少，0 到 1 |
+| **Alpha** | 数值 | 1 | 模拟结果用多少，0 到 1。按 **Alpha Input Type**（Alpha 输入类型），它也可以换成一个 **Enabled**（启用）开关，或者根本没有引脚 |
 | **Pose**（姿势，输出） | 姿势 | | |
 
-Anim Dynamics 没有 **Alpha Input Type**（Alpha 输入类型），也没有 **LOD Threshold**（LOD 阈值）：要淡入淡出，就像对待任何数值一样，用变量驱动 **Alpha**。
+Anim Dynamics 有每个骨骼控制节点都有的 **Alpha** 和 **Performance** 两个分类：**Alpha Input Type** 选择由什么驱动它的强度（一个数、一个带淡入淡出的开关，或者一条曲线），**LOD Threshold**（LOD 阈值）让它在超过某个屏幕大小档位后停下（默认 -1，每一档都运行）。见[共用设置](./skeletal-controls.md#共用设置)。
 
 选中节点时，两根骨骼在检视面板的最上面；节点的标题写着第一根：在带尾巴的模型上是 `Anim Dynamics: tail_01`。
 
@@ -258,7 +258,7 @@ flowchart LR
 | | **Anim Dynamics** | **Rigid Body** |
 | --- | --- | --- |
 | 运行在 | 计算姿势的地方：每个玩家自己的游戏，以及编辑器的预览 | 一样：每个玩家自己的游戏，以及编辑器的预览。从不在服务端运行 |
-| 关掉它的方式 | **Alpha** 0、**Do Update** 关（冻住）、**Do Eval** 关（让姿势原样通过） | **Alpha** 0 和 **LOD Threshold**；组件的 **Disable Rigid Body Anim Node**（禁用刚体动画节点）；每个玩家自己在 `config/es-client.toml` 里设 `rigidBodyNodes = false` |
+| 关掉它的方式 | **Alpha** 0 和 **LOD Threshold**、**Do Update** 关（冻住）、**Do Eval** 关（让姿势原样通过） | **Alpha** 0 和 **LOD Threshold**；组件的 **Disable Rigid Body Anim Node**（禁用刚体动画节点）；每个玩家自己在 `config/es-client.toml` 里设 `rigidBodyNodes = false` |
 | 重新开始 | 它的分支重新开始时，比如进入它的状态、混合的 **Reset Child On Activation**（激活时重置子节点）生效；以及骨骼链离动画位置超过 **Reset Distance** 时 | 身体在一个 tick 里移动超过 8 格、或它的移动报告了一次传送时，刚体跟着身体一起带过去。物理资产改变时、超过 **Evaluation Reset Time** 没被求值后、以及脚本调用 **Reset Anim Instance Dynamics** 时，重新开始 |
 
 **Disable Rigid Body Anim Node** 见[组件](../component.md#骨架)，各自的开销见[调试与性能](../debugging-and-performance.md#每个节点的开销)。

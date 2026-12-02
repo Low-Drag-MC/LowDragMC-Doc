@@ -81,12 +81,11 @@ For `es_player` in Component Space, roughly: `hips` at (0, 0.70, 0), `chest` at 
 
 ## Shared Settings
 
-Every skeletal control ends with two categories, **Alpha** and **Performance**. Two exceptions:
+Every skeletal control ends with two categories, **Alpha** and **Performance**. One exception:
 
 | Node | Has |
 | --- | --- |
 | **Observe Bone** | No Alpha: it writes nothing. Performance only |
-| **Anim Dynamics** | A plain **Alpha** pin, and neither category |
 
 ### Alpha
 

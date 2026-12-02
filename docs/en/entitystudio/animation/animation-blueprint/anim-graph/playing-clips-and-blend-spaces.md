@@ -102,7 +102,7 @@ A clip that cannot be found when the entity loads plays the rest pose, and the g
 
 ### Additive Clips
 
-A clip whose **Additive** is set holds differences, not a pose. A Sequence Player playing one outputs that difference: on its own it would fold the character up. Wire it into the **Additive** pin of an **Apply Additive** or **Apply Mesh Space Additive**, see [Additive Animation](./blending.md#additive-animation). Its curves come out as differences too, and its travel is not put back on the root. Making a clip additive: [Additive Clips](../../clips/additive.md).
+A clip whose **Additive** is set holds differences, not a pose. A Sequence Player playing one outputs that difference: on its own it would fold the character up. Wire it into the **Additive** pin of an **Apply Additive** or **Apply Mesh Space Additive**, see [Additive Animation](./blending.md#additive-animation). Its curves come out as differences too, and so does its travel, unless the travel is taken out as any clip's is (see [Who Moves What](../../clips/root-motion.md#who-moves-what)). Making a clip additive: [Additive Clips](../../clips/additive.md).
 
 ### Choosing the Clip with a Variable
 

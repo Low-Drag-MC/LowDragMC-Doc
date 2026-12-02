@@ -188,7 +188,7 @@ Two small panels float over each graph:
 | Panel | Corner | Shows |
 | --- | --- | --- |
 | **Inspector** | Top right | The settings of the selected node, state or transition |
-| **Preview** | Bottom right | A map of the whole graph. Click or drag in it to move the view. Hidden inside a state machine |
+| **Preview** | Bottom right | A map of the whole graph. Click or drag in it to move the view. Starts folded to its title bar. Hidden inside a state machine |
 
 Fold a panel with the arrow on its title bar, drag the title bar to move it, drag its edge to resize it. Folding them gives room on a small screen, where they can cover **Output Pose**.
 
@@ -238,7 +238,7 @@ Copy and paste work inside one graph: each tab, and each level you go into (a st
 **Output Pose** and **Event Update** cannot be deleted: every graph has exactly one.
 
 ::: warning Some additions are not on the Undo list
-A node made by dropping a variable or an asset onto the graph, or by **Add State Machine** (or **Add State** inside a state machine), is not an Undo step of its own. **Undo** right after it takes back the edit before it as well. Delete the node instead.
+A node made by dropping a variable or an asset onto the graph is not an Undo step of its own (a state made by dropping an asset into a state machine is). **Undo** right after it takes back the edit before it as well. Delete the node instead.
 :::
 
 ### The Right-Click Menu

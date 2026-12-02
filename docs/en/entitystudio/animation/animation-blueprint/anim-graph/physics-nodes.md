@@ -8,7 +8,7 @@ Two skeletal controls simulate bones instead of solving them: the bones swing, l
 | Set up | Entirely on the node: bodies, limits, forces | In the Physics Asset; the node says how it runs |
 | Meets | Its own limit spheres and planes | The asset's bodies, and optionally blocks and entities |
 | Use it for | A braid, a tail, a pouch, an earring | Hair and cloth made of several bodies, loose parts, a whole ragdoll |
-| Shared settings | A plain **Alpha** pin only | **Alpha** and **Performance**, see [Shared Settings](./skeletal-controls.md#shared-settings) |
+| Shared settings | **Alpha** and **Performance**, see [Shared Settings](./skeletal-controls.md#shared-settings) | **Alpha** and **Performance**, see [Shared Settings](./skeletal-controls.md#shared-settings) |
 
 ## Anim Dynamics
 
@@ -19,10 +19,10 @@ Every length on this node is in blocks, whatever units the model was exported in
 | Pin | Type | Unwired | What |
 | --- | --- | --- | --- |
 | **Source** | Pose | | The pose the chain hangs off |
-| **Alpha** | Number | 1 | How much of the simulated result to use, 0 to 1 |
+| **Alpha** | Number | 1 | How much of the simulated result to use, 0 to 1. By **Alpha Input Type** it is an **Enabled** switch instead, or no pin at all |
 | **Pose** (out) | Pose | | |
 
-Anim Dynamics has no **Alpha Input Type** and no **LOD Threshold**: drive **Alpha** from a variable to fade it, as you would any number.
+Anim Dynamics has the **Alpha** and **Performance** categories every skeletal control has: **Alpha Input Type** picks what drives its strength (a number, a switch with a fade, or a curve), and **LOD Threshold** stops it past a screen-size bracket (-1, the default, runs it at every one). See [Shared Settings](./skeletal-controls.md#shared-settings).
 
 The two bones are at the top of the Inspector when the node is selected; the node's title names the first: `Anim Dynamics: tail_01` on a model with a tail.
 
@@ -258,7 +258,7 @@ What the bodies meet besides each other. Which kinds of thing each body meets is
 | | **Anim Dynamics** | **Rigid Body** |
 | --- | --- | --- |
 | Runs | Where the pose is worked out: each player's game, and the editor's preview | The same: each player's game, and the editor's preview. Never on the server |
-| Switched off by | **Alpha** 0, **Do Update** off (frozen), **Do Eval** off (passes the pose through) | **Alpha** 0 and **LOD Threshold**; the component's **Disable Rigid Body Anim Node**; each player's own `rigidBodyNodes = false` in `config/es-client.toml` |
+| Switched off by | **Alpha** 0 and **LOD Threshold**, **Do Update** off (frozen), **Do Eval** off (passes the pose through) | **Alpha** 0 and **LOD Threshold**; the component's **Disable Rigid Body Anim Node**; each player's own `rigidBodyNodes = false` in `config/es-client.toml` |
 | Starts over | When its branch starts again (its state entered, a blend's **Reset Child On Activation**), and when the chain gets further than **Reset Distance** from where the animation has it | Carried along with the body when it moves more than 8 blocks in one tick, or its movement reports a teleport. Starts again when its physics asset changes, after **Evaluation Reset Time** without being evaluated, and on a script's **Reset Anim Instance Dynamics** |
 
 See [The Component](../component.md#the-rig) for **Disable Rigid Body Anim Node** and [Debugging and Performance](../debugging-and-performance.md#per-node-costs) for what each costs.

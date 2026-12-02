@@ -19,7 +19,7 @@ flowchart LR
 
 ## 声明层
 
-点 Blueprint 标签里 **Animation Layers** 上的 **+**，或者右键它 → **Add Animation Layer**（添加动画层）。层的名字是 `NewLayer`（之后是 `NewLayer1`……），接收一个叫 `In Pose` 的输入，并在它自己的标签里打开，里面有一个 **Input Pose** 和一个 **Output Pose**（输出姿势），还没连起来。
+点 Blueprint 标签里 **Animation Layers** 上的 **+**，或者右键它 → **Add Animation Layer**（添加动画层）。层的名字是 `NewLayer`（之后是 `NewLayer1`……），接收一个叫 `In Pose` 的输入，并在它自己的标签里打开，里面有一个 **Input Pose**，已经连到 **Output Pose**（输出姿势）：在你往两者之间搭东西之前，这个层把交给它的姿势原样交回去。
 
 | 设置 | 默认 | 作用 |
 | --- | --- | --- |
@@ -32,14 +32,14 @@ flowchart LR
 | --- | --- |
 | 打开它的图表 | 双击它那一行，或者右键 → **Open Layer**（打开层） |
 | 改名 | 检视面板里的 **Name**，或者右键 → **Rename Layer**（重命名层）。调用它的每个 **Linked Anim Layer** 都会跟着变 |
-| 给一个输入改名 | 在 **Input Poses** 里改那个名字：列表按顺序读，所以第一个名字替换第一个输入。读它的 **Input Pose** 节点会跟着变 |
+| 给一个输入改名 | 在 **Input Poses** 里改那个名字。读它的 **Input Pose** 节点，以及每个 **Linked Anim Layer** 上接到它的连线，都会跟着变 |
 | 加一个输入 | 在末尾加一个名字：每个 **Linked Anim Layer** 都会多出一个对应的引脚 |
 | 删除 | 右键 → **Delete Layer**（删除层）。它的标签会关掉；调用它的地方显示 `Error: unknown animation layer: '…'` |
 
 层那一行显示它的签名：`UpperBody  (In Pose)`。
 
-::: warning 输入列表按位置匹配
-每个名字替换的是原来在它那个位置上的名字。从 `Base, Aim` 里删掉前面的名字，`Aim` 就到了第一位：原来读 `Base` 的 **Input Pose** 节点现在读 `Aim`，接到每个 **Linked Anim Layer** 第一个引脚的连线现在喂给 `Aim`，原来喂给 `Aim` 的连线丢了引脚。要去掉一个输入，就从末尾删，或者删完检查一遍连线。
+::: warning 输入列表按名字匹配
+还留在列表里的名字，不管挪到哪个位置，都保留它的 **Input Pose** 节点和每个 **Linked Anim Layer** 上的连线。不见了的名字和新出现的名字按顺序配对：每一对算一次改名。不见了、又没有新名字可配的，算删除，接到它的连线会被去掉。所以把 `Base, Aim` 改成 `Look`，是把 `Base` 改名为 `Look`、删掉 `Aim`：如果你不是这个意思，就把改名和删除分两次做。
 :::
 
 ::: warning 改名不会传到别的蓝图
@@ -69,9 +69,7 @@ flowchart LR
 | `Input Pose 0 is out of range: this layer declares 0 input pose(s)` | 层的 **Input Poses** 是空的：它没有东西可给。删掉这个节点 |
 | `Input Pose cannot be read inside a Save Cached Pose subtree` | 把它从 **Save Cached Pose**（保存缓存姿势）下面挪出来 |
 
-**Add Node** 只在层自己的标签里提供它：主动画图表里没有，层里状态机的状态里面也没有。要把输入和状态机一起用，就在层的最顶层把两者合起来，比如用 [Layered Blend Per Bone](./anim-graph/blending.md#按骨骼分层混合)（按骨骼分层混合）。
-
-<!-- check: Input Pose is not in Add Node inside a state of a machine in a layer (state bodies are AnimGraph, the node is registered for AnimLayerGraph only); the compiler would accept one pasted there (LayerInputPoseEditorNode.layer walks out through nested graphs) — confirm whether pasting works before mentioning it -->
+**Add Node** 在层的标签里，以及层里状态机的状态里面都提供它，主动画图表里没有。
 
 ## 调用层
 
@@ -105,7 +103,7 @@ flowchart LR
     LL --> OP["输出姿势"]
 ```
 
-`UpperBody` 里面：**Input Pose** → **Layered Blend Per Bone**（基础：输入；层：从脊柱往上的 `hold_right`）→ **Output Pose**。见 [Layered Blend Per Bone](./anim-graph/blending.md#按骨骼分层混合)。
+`UpperBody` 里面：**Input Pose** → **Layered Blend Per Bone**（按骨骼分层混合。基础：输入；层：从脊柱往上的 `hold_right`）→ **Output Pose**。见 [Layered Blend Per Bone](./anim-graph/blending.md#按骨骼分层混合)。
 
 <figure>
 <img src="/assets/entitystudio/animation/abp-layer-main.webp" alt="主动画图表：Get Speed 接到 locomotion 的 Blend Space，经过 Linked Anim Layer: UpperBody，接到 Output Pose">
@@ -170,7 +168,7 @@ flowchart LR
 | 同名 | 完全一样：`upperBody` 填不了 `UpperBody` |
 | 同样的输入姿势 | 同样的名字、同样的顺序。`In Pose` 和 `Base` 是不同的层，尽管都只接收一个姿势 |
 | 被调用 | 只有某个 **Linked Anim Layer** 调用的层才能被填充。声明了但从没被调用的层，从来不会被用到 |
-| 两个覆盖层声明了同一个层 | **Layer Overlay** 列表里靠下的那个填充它。列表不能调整顺序：把应该让出的那个去掉 |
+| 两个覆盖层声明了同一个层 | **Layer Overlay** 列表里靠下的那个填充它。拖动行可以调整列表顺序 |
 | 空行、同一个覆盖层出现两次 | 忽略 |
 
 ### 覆盖层自己的变量
@@ -222,7 +220,7 @@ flowchart LR
 | 去掉了一个覆盖层 | 放掉它：它填充的层回到底层蓝图自己的实现。之后再加回来，它会从头开始，变量回到默认值 |
 | 另一个覆盖层现在填充某个层 | 从下一帧起由它的实现接手；底层蓝图的状态机和播放头不受影响 |
 
-<!-- check: changing Layer Overlay from the Runtime inspector while playing is under investigation; describe it here once settled -->
+仿真时在 **Runtime**（运行时）标签里改 **Layer Overlay** 也一样：改动会被链接，并发给每个玩家。
 
 ### 在游戏里编辑覆盖层
 
@@ -240,7 +238,7 @@ flowchart LR
 | 找不到覆盖层的资产 | 层保留自己的实现；日志写一次 `layer overlay '…' was not found, or has no compiled graph; the layers it would fill keep their own bodies`。资产一出现就会链接上 |
 | 覆盖层有错误 | 不链接；日志说它编译失败，或者加载失败 |
 | 覆盖层的片段是为别的骨架做的 | 照样链接，在这副骨架上播放：这副骨架没有的骨骼会被略过，每根写一行日志（`layer overlay '…': clip …: joint not in skeleton: …`） |
-| 层自己的 **Output Pose** 没连 | 绑定姿势，层的标签里有一条警告。新建的层一开始就是这样：它的 **Input Pose** 没连到 **Output Pose** |
+| 层自己的 **Output Pose** 没连 | 绑定姿势，层的标签里有一条警告 |
 
 ## Event Linked Animation Layers Initialized
 
