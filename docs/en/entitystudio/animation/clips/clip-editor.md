@@ -13,7 +13,7 @@ Double-click a clip in Resources → **Animation** → **Animation Clip** to ope
 
 | Pane | Where | Holds |
 | --- | --- | --- |
-| Toolbar | Top | **Save**, **Make Copy**, **Edit in Sequence** and the status, see [Toolbar](#toolbar) |
+| Toolbar | Top | **Save**, **Create Editable Copy**, **Edit in Sequence** and the status, see [Toolbar](#toolbar) |
 | **Basic Settings** | Left, first tab | The clip's settings and what the preview shows, see [Basic Settings](./index.md#basic-settings) |
 | **Skeleton Tree** | Left, second tab | The bones of the preview model, coloured by what the clip does to them, see [Skeleton Tree](#skeleton-tree) |
 | **Preview** | Centre | The clip playing on a model, with its own toolbar, see [The Preview](#the-preview) |
@@ -26,8 +26,8 @@ Every pane can be dragged elsewhere inside the tab, stacked as a tab beside anot
 
 | Button | Does |
 | --- | --- |
-| **Save** | Writes the clip back to its file (also **Ctrl+S** while the timeline has the focus). Greyed while there is nothing to save, and on a read-only clip |
-| **Make Copy** | Writes the clip to a file you choose and opens the copy, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies) |
+| **Save** | Writes the clip back to its file (also **Ctrl+S** while you work anywhere in the clip's tab). Greyed while there is nothing to save, and on a read-only clip |
+| **Create Editable Copy** | Writes the clip, as it is in the tab with unsaved changes, to a file you choose and opens the copy. Reads **Duplicate** on a clip you can edit. See [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies) |
 | **Edit in Sequence** | Edits the clip's bone keys in a sequence, see [Edit in Sequence](#edit-in-sequence) |
 | Status | **Saved**, **Unsaved changes**, or **Read-only (imported)** in yellow |
 
@@ -246,7 +246,7 @@ Curve rows and correction rows hold keys, and both are edited the same way. Clic
 | Add a key | Double-click empty space in the graph: it lands at that time and value, on the curve nearest the cursor |
 | Select keys | Click one. Drag a box on empty graph space for several. **Shift** or **Ctrl** + click adds or removes one |
 | Move keys | Drag them: sideways changes their time, up and down their value. The whole selection moves together. Keys cannot pass their neighbours or go before 0 |
-| Delete keys | **Delete**, while the timeline has the focus. Or right-click a key: it is removed at once, with no menu |
+| Delete keys | **Delete**, while the timeline has the focus. Or right-click a key → **Delete Key**. The same menu sets the row's **Interpolation**, and on a Cubic row the key's **Tangents** (**Flat** or **Auto**) |
 | Copy and paste | **Ctrl+C**, move the playhead, **Ctrl+V**. Keys land at the playhead with their spacing kept, in this clip or another |
 | Show one curve only | Click its name in the list on the left. Click it again, or the empty space below the list, for all of them |
 | Zoom the values | **Alt** + wheel over the graph |
@@ -382,7 +382,7 @@ If the clip's own tab has unsaved changes, the write back is refused rather than
 
 | | |
 | --- | --- |
-| Save | **Save**, or **Ctrl+S** while the timeline has the focus. The file holds the clip as the game plays it, plus the editor's part: the correction rows, the preview rows, the link to a sequence. The game never reads the editor's part |
+| Save | **Save**, or **Ctrl+S** anywhere in the clip's tab. The file holds the clip as the game plays it, plus the editor's part: the correction rows, the preview rows, the link to a sequence. The game never reads the editor's part |
 | Undo, redo | Every edit: settings, keys, notifies, markers, curves, corrections, bone moves. A drag is one step |
 | Close | A tab with unsaved changes asks whether to save first. If the save fails, the tab stays open |
 | A save that fails | **Save Failed**: **The clip could not be written. See the log for the cause.** The tab stays unsaved |
@@ -400,7 +400,7 @@ If the clip's own tab has unsaved changes, the write back is refused rather than
 | **Delete** | Delete the selected keys, notifies or markers |
 | **Ctrl+C** / **Ctrl+V** | Copy / paste keys, notifies or markers, at the playhead |
 | **Ctrl+Z** / **Ctrl+Y** (or **Ctrl+Shift+Z**) | Undo / redo |
-| **Ctrl+S** | Save, while the timeline has the focus |
+| **Ctrl+S** | Save, anywhere in the clip's tab |
 | **Ctrl** while dragging | No snapping |
 | **Alt** + wheel | Zoom a curve graph's values |
 

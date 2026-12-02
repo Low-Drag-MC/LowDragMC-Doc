@@ -19,7 +19,7 @@ flowchart LR
 | Import | **Extract Root Motion** | On | Whether the travel is taken out of the clip at all |
 | Import | **Extract Vertical Root Motion** | On | Whether height is taken out too |
 | Import | **Extract Root Motion Turn** | On | Whether turning is taken out too |
-| Clip | **Enable Root Motion** | Off | Whether a montage playing this clip moves the entity |
+| Clip | **Enable Root Motion** | Off | Whether this clip's travel moves the entity: in a montage, and in the Anim Graph under **Root Motion from Everything** |
 | Clip | **Force Root Lock** | Off | Whether the root is pinned to its first frame |
 | Animation Blueprint | **Root Motion Mode** | **Root Motion from Montages Only** | Which clips may move the entity |
 
@@ -69,7 +69,7 @@ Both are in the clip's [Basic Settings](./index.md#basic-settings). Each change 
 
 | Setting | What it does | Pitfall |
 | --- | --- | --- |
-| **Enable Root Motion** | A montage playing this clip moves the entity by its travel, and owns the entity's movement while it plays. On a clip with no travel at all, the entity is held where it stands: that is how a stance is played | A clip imported with **Extract Root Motion** off (or with cubic root keys) still has its travel in the pose. Ticked, the entity is held while the mesh walks away. Import it with extraction on first |
+| **Enable Root Motion** | A montage playing this clip moves the entity by its travel, and owns the entity's movement while it plays. An Anim Graph under **Root Motion from Everything** moves the entity by it too. Under that mode and **Ignore Root Motion** it is also what takes the travel out of the pose: without it, the root moves in the pose as made. On a clip with no travel at all, the entity is held where it stands: that is how a stance is played | A clip imported with **Extract Root Motion** off (or with cubic root keys) still has its travel in the pose. Ticked, the entity is held while the mesh walks away. Import it with extraction on first |
 | **Force Root Lock** | Pins the root where the first frame has it, wherever the clip plays, even where its travel is not used. Position (height included) and heading are held; the lean still plays | Leave it off for a clip whose crouch is the point, such as a landing. On a clip with no extracted travel it does nothing |
 
 **Force Root Lock** is for a clip made travelling (a walk that moves forward each loop, a jump that lifts the root) and played by a state machine under the default mode, which plays the root as made: without it, the mesh walks off ahead of the entity and snaps back each loop. Locking changes only what the pose shows: a montage that takes the clip's travel as movement still takes it.
@@ -83,8 +83,8 @@ Set on the Animation Blueprint, in [Basic Settings](../animation-blueprint/edito
 | **Root Motion Mode** | Clips the graph plays | Montage clips with **Enable Root Motion** | Use it for |
 | --- | --- | --- | --- |
 | **Root Motion from Montages Only** (default) | Keep their travel in the pose: a travelling walk walks away | Move the entity | Most characters: movement code moves them, montages do the special moves (attacks and dodges that travel). Make the walk clips play on the spot; the clips of `es_player.glb` do |
-| **Root Motion from Everything** | Play on the spot; their travel, mixed by each clip's weight in the blend, moves the object the Animation Blueprint component is on, on each player's game | Move the entity | A creature whose every step decides where it goes <!-- check: graph travel is added to owner.transform().localPosition on players' games only (AnimationBlueprintComponent.applyRootMotion), not handed to the movement component; confirm in game what this does to an entity before recommending the mode --> |
-| **Ignore Root Motion** | Play on the spot; the travel is thrown away | On players' games, play on the spot; but the server still moves the entity, see below | Showing moves without them going anywhere |
+| **Root Motion from Everything** | Those with **Enable Root Motion** play on the spot; their travel, mixed by each clip's weight in the blend, moves the object the Animation Blueprint component is on, on each player's game. Those without it keep their travel in the pose and move nothing | Move the entity | A creature whose every step decides where it goes <!-- check: graph travel is added to owner.transform().localPosition on players' games only (AnimationBlueprintComponent.applyRootMotion), not handed to the movement component; confirm in game what this does to an entity before recommending the mode --> |
+| **Ignore Root Motion** | Those with **Enable Root Motion** play on the spot, their travel thrown away. Those without it keep their travel in the pose | On players' games, play on the spot; but the server still moves the entity, see below | Showing moves without them going anywhere |
 | **No Root Motion Extraction** | The root plays as made | On players' games, the root plays as made; but the server still moves the entity, see below | Clips played exactly as they were made, travel and all |
 
 "Plays on the spot" means the travel curve is not put back: the root stays at its first frame's place, height and heading (or keeps the height and turn the import left in the pose).
@@ -102,11 +102,11 @@ The same clip, played different ways:
 | Played by | Its travel |
 | --- | --- |
 | An **Animation** component | Height and turn play in the pose; the sideways travel does not. The object never moves. A travelling walk walks on the spot, bobbing and turning as made |
-| A **Sequence Player** or **Blend Space** in an Anim Graph | As **Root Motion Mode** says, above. A blend space mixes its samples' travel by their weights |
+| A **Sequence Player** or **Blend Space** in an Anim Graph | As **Root Motion Mode** and the clip's own **Enable Root Motion** say, above. A blend space mixes its samples' travel by their weights |
 | A montage's first slot track, clip with **Enable Root Motion** | Moves the entity: on players' games under the two "from" modes, on the server whatever the mode. See [Montage Root Motion](../montages/root-motion.md) |
 | A montage's other slot tracks | Stays in the pose: only the first slot track moves the entity |
 | Any player, clip with **Force Root Lock** | The pose holds the first frame's root, whatever the mode |
-| An Apply Additive (the clip is [additive](./additive.md)) | Never put into the pose: travel added to a difference would move the base pose's root a second time |
+| An Apply Additive, or an additive montage (the clip is [additive](./additive.md)) | As any clip above: its travel, the difference against its base, stays in the pose unless it is taken out, and moves the entity only with **Enable Root Motion** on. One measured against a base animation moves only by what it travels beyond that base |
 | The clip editor's preview | As the **RM** choice says, below |
 
 ## In a Montage
@@ -144,9 +144,9 @@ The clip editor's preview has its own switches, so you can look at a clip's trav
 | **RM: Reset** (default) | The model moves along the travel and jumps back each time round. Scrubbing puts it where the travel has it at the playhead |
 | **RM: Loop** | The model keeps going, round after round, turning as the clip turns |
 | **RM: Ignore** | The clip without its sideways travel. Height and turn still show in the pose, unless **Force Root Lock** is on |
-| **Path: on** | The travel drawn as a line along the root's path, at the height of the root joint (the hips), not on the floor, with a cross at the playhead. Drawn under every **RM** choice, **RM: Ignore** included |
+| **Path: on** | The travel drawn as a line along the root's path, starting on the floor and rising and falling only as the clip does (a jump), with a cross at the playhead. Drawn under every **RM** choice, **RM: Ignore** included |
 
-A clip that walks on the spot, like those of `es_player.glb`, has no forward travel: **Path** draws only a small knot at the hips (their sway and bob), and the three **RM** choices look almost the same. That is the quickest way to tell whether a clip carries root motion at all.
+A clip that walks on the spot, like those of `es_player.glb`, has no forward travel: **Path** draws only a small knot on the floor (the hips' sway and bob), and the three **RM** choices look almost the same. That is the quickest way to tell whether a clip carries root motion at all.
 
 The blend space editor and the montage editor have the same **RM** choice, and the Animation Blueprint editor's preview has it too; none of them is saved with the asset.
 
@@ -156,9 +156,9 @@ Tick **Force Root Lock**, then pick **RM: Ignore**: the model shows what a playe
 
 ## Example: Is This Clip Travelling?
 
-1. Open `walk_forward` from the `es_player` cache. **Path: on** draws only a small knot at the hips, and **RM: Reset** and **RM: Ignore** look almost the same: no forward travel. A blueprint can play it under any mode.
+1. Open `walk_forward` from the `es_player` cache. **Path: on** draws only a small knot on the floor, and **RM: Reset** and **RM: Ignore** look almost the same: no forward travel. A blueprint can play it under any mode.
 2. Open a clip of your own that moves forward as it plays. **Path: on** draws its route; **RM: Ignore** shows it on the spot.
-3. To make it a lunge a montage carries: **Make Copy**, tick **Enable Root Motion** on the copy, **Save**, and put the copy on the first slot track of a montage.
+3. To make it a lunge a montage carries: **Create Editable Copy**, tick **Enable Root Motion** on the copy, **Save**, and put the copy on the first slot track of a montage.
 4. To play it in a state machine without the mesh running ahead of the entity: tick **Force Root Lock** on the copy instead, and let the movement move the entity.
 
 ## Pitfalls

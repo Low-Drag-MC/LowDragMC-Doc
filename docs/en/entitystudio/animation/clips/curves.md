@@ -26,7 +26,7 @@ flowchart LR
 <figcaption>A curve added to an editable copy of <code>walk_forward</code>.</figcaption>
 </figure>
 
-1. Open an editable clip. A clip imported with a model is read only: **Make Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
+1. Open an editable clip. A clip imported with a model is read only: **Create Editable Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
 2. On the timeline's **Curves** group, press **+**. An empty curve called `Curve` is added (`Curve 1`, `Curve 2`... if the name is taken).
 3. Select its row. In the **Inspector**, type its real **Name**.
 4. Open the row with the toggle on its header: the row grows a graph.
@@ -60,7 +60,7 @@ Clips imported from a file bring no curves: `es_player.glb`'s clips have none. C
 | Select | Click a key. **Shift**- or **Ctrl**-click adds or removes one. Drag on empty space for a box |
 | Move | Drag a key; everything selected moves together. Sideways moves it in time, up and down its value. A key cannot pass its neighbours |
 | Place exactly | Select one key: **Time** and **Value** in the Inspector. A time another key already has is refused |
-| Delete | **Delete**, or right-click the key |
+| Delete | **Delete**, or right-click the key → **Delete Key** |
 | Copy, paste | **Ctrl+C**, **Ctrl+V**. Works into another clip's curve too |
 | Shape a Cubic curve | Select exactly one key: its two tangent handles appear. Drag them |
 | Zoom the values | **Alt** + mouse wheel. The plain wheel goes to the timeline |
@@ -68,9 +68,7 @@ Clips imported from a file bring no curves: `es_player.glb`'s clips have none. C
 | Remove the curve | The remove button on its header, or right-click the lane → **Remove Curve** |
 | Undo | **Ctrl+Z** |
 
-::: warning Right-click deletes
-Right-clicking a key removes it at once, with no menu. **Ctrl+Z** brings it back.
-:::
+Right-clicking a key opens its menu: **Delete Key**; **Interpolation** (the whole curve's, the same as in the Inspector); and on a **Cubic** curve, **Tangents** › **Flat** (no slope either side of the key) or **Auto** (the slope through its two neighbours). Each is one undo step.
 
 Snapping also catches other keys, notifies, the playhead, 0 and the clip's end within a few pixels: lining a curve key up with a footstep notify above it is one drag.
 
@@ -116,7 +114,8 @@ A clip without the curve contributes nothing, not "no opinion". In a 50/50 blend
 
 | Also | |
 | --- | --- |
-| Additive clips | Under an Apply node, their curves are added as differences from their base pose, as the bones are: the clip's value minus the base's value of the same name. See [Additive Clips](./additive.md#how-the-difference-is-worked-out). An additive montage adds them as keyed |
+| Additive clips | Under an Apply node, their curves are added as differences from their base pose, as the bones are: the clip's value minus the base's value of the same name. See [Additive Clips](./additive.md#how-the-difference-is-worked-out). An additive montage adds them as differences against its base too |
+| A **Layered Blend Per Bone** | Its **Curve Blend Option** decides how the base's and the layers' curves combine. By default a layer's value replaces the base's for a curve both play, rather than adding to it. See [Layered Blend Per Bone](../animation-blueprint/anim-graph/blending.md#layered-blend-per-bone) |
 | Animation layers | A linked layer's curves are added into the graph that calls it |
 | Clips chosen while the game runs | A clip a variable feeds to a player can only carry curves some clip in the blueprint already has; a name no clip in the graph carries is dropped |
 | The Control Rig node | Can change a curve, and write new ones: whatever reads curves after it reads the rig's value |

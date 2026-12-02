@@ -23,7 +23,7 @@ A notify placed on a clip fires wherever that clip plays: alone, in the Anim Gra
 
 ## Adding One
 
-1. Open an editable clip or montage. A clip imported with a model is read only: **Make Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
+1. Open an editable clip or montage. A clip imported with a model is read only: **Create Editable Copy** first, see [Read-Only Clips and Copies](./index.md#read-only-clips-and-copies).
 2. In the timeline, the **Notifies** group always has at least one track, named `1`.
 3. Right-click the track where it should fire → **Add Notify...** (a point) or **Add Notify State...** (a window).
 4. Pick from the submenu:
@@ -105,7 +105,7 @@ Notify tracks are rows for keeping notifies apart: sounds on one, effects on ano
 New tracks are named by their number: `1`, `2`, `3`.
 
 ::: tip
-The **Track** row counts from 0 at the top, while the first track is named `1`: **Track** 0 is the track called `1`.
+The **Track** row counts from 1 at the top, as new tracks are named: **Track** 1 is the first track, whatever it has been renamed to.
 :::
 
 <figure>
@@ -277,7 +277,7 @@ These drive combat and movement rather than sound or sight. Each has many settin
 | **Collision Window** | Window | Clip, montage | Turns some of the prefab's volumes on for the window: a raised shield, a grab volume |
 | **Input Lock Window** | Window | Clip, montage | The body may not walk, jump or crouch inside it; can end the move when the body moves after it |
 | **Turn Window** | Window | Clip, montage | How the body turns inside it: not at all, toward its movement, toward where its controller looks, or toward a warp target |
-| **Combo Window** | Window | Clip, montage | A press inside it goes on to the next move of a combo. A combo reads it only from the montage's own **Notifies** row: on a clip it does nothing for combos. See [Montages for Combos](../../gameplay/combos/montages-for-combos.md) |
+| **Combo Window** | Window | Montage | A press inside it goes on to the next move of a combo. A combo reads it from the montage's own **Notifies** row, so a clip's notify menu does not offer it (one placed on a clip earlier still loads, and does nothing for combos). See [Montages for Combos](../../gameplay/combos/montages-for-combos.md) |
 | **Combo Cancel Point** | Point | Montage | Where a combo move starts the next one, see [Montages for Combos](../../gameplay/combos/montages-for-combos.md) |
 | **Interruptible Window** | Window | Montage | When an ability may cut the move short, see [Cancels and Buffering](../../gameplay/combos/cancels-and-buffering.md) |
 | **Input Context Window** | Window | Clip, montage | Adds an input context to the player's keys for the window |
@@ -304,7 +304,7 @@ Select a notify and the Inspector shows, top to bottom:
 | **Notify Color** | The type's | The bar's colour on the timeline | Colour-code a busy montage |
 | **Time** | Where you placed it | Seconds from the start: of the clip, or of the montage | |
 | **Duration** | | Windows only. Seconds, at least 1/30 | |
-| **Track** | | Which notify track it sits on, 0 at the top | |
+| **Track** | | Which notify track it sits on, 1 at the top | |
 | **Trigger Weight Threshold** | 0.0001 | The animation's share of the final pose below which it does not fire | See [Notifies and Blending](#notifies-and-blending) |
 | **Trigger Chance** | 1 | 0 never, 1 always: rolled each time it is crossed. Points only; a window has no such row | 0.3 for a grunt on some swings only |
 | **Trigger On Dedicated Server** | On | Off skips it on a dedicated server, where nothing is drawn or heard | Off for a **Script** that only makes something visible. Sounds and effects never run on a server anyway |
