@@ -50,7 +50,7 @@ flowchart LR
 | After the skeletal controls, right before **Output Pose** | The montage replaces their result too: no foot placement while it plays |
 | Inside one state of a state machine | It shows montages only while that state plays. In any other state the montage plays, sends its events, and shows nothing |
 | In an animation layer's graph | Works: a layer sees the montages of the body it runs on. See [Animation Layers](../animation-blueprint/layers.md) |
-| Twice, two Slot nodes with the same name | Both show the montage |
+| Twice, two Slot nodes with the same name | Both show the montage, and where both are in the pose it counts twice: an additive montage is added twice, a montage's curves summed twice. The bar under the graph warns: `another Slot node already plays slot '…'`. Keep one |
 
 ## When a Montage Does Not Show
 

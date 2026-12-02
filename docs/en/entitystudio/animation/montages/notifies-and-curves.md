@@ -43,7 +43,7 @@ Offered only in the montage editor's notify menus: they are about a montage bein
 
 | | |
 | --- | --- |
-| **Name** | Empty when added. What **On Notify Begin** / **On Notify End** report as **Notify Name**, what the montage events' **Notify** filter matches, and what the bar shows. Give it one: an empty name is never counted as an open window |
+| **Name** | `Notify` when added. What **On Notify Begin** / **On Notify End** report as **Notify Name**, what the montage events' **Notify** filter matches, and what the bar shows. Give it one: an empty name is never counted as an open window |
 | Heard by | The **Play Montage** (or **Play Montage And Wait**) that started this play, and only that one: two swings in flight each hear their own. Also every **On Montage Notify Begin / End** event entry of the body, see [Montage Events](./events.md) |
 | When | Always a [branching point](#branching-points): on their exact frame, inside the montage's step. They have no **Branching Point** row |
 | **Is Montage Window Open** | True while a **Montage Notify Window** of that name is open on any montage of the body. Two plays with a window of the same name open count separately: the first to close does not close the other. A **Montage Notify** (a point) never counts as open |
@@ -88,9 +88,8 @@ A normal (queued) notify is noted during the update and fired after it, with eve
 **Branching Point** is in the notify's **Trigger Settings**, in the montage editor only: "Fire on its exact frame from inside the montage's step instead of queued to the end of the update - so it can stop or redirect the montage on that same frame."
 
 ::: warning
-A branching point is not filtered by **Trigger Weight Threshold**, **Trigger Chance**, **Trigger On Dedicated Server** or **Trigger On Follower**: it fires whenever the montage's playhead reaches it. **Fire In Editor** still applies.
+A branching point is not filtered by **Trigger Weight Threshold**, **Trigger Chance**, **Trigger On Dedicated Server** or **Trigger On Follower**: it fires whenever the montage's playhead reaches it. The Inspector greys those four rows out while the notify is a branching point. **Fire In Editor** still applies.
 :::
-<!-- check: branching points skip all four Trigger Settings filters (MontageInstance sends them straight to NotifyDispatcher.point/begin, never through NotifyQueue.add), yet the Inspector still shows the rows for them. Confirm this is intended before publishing the warning. -->
 
 | Why it matters | |
 | --- | --- |
@@ -117,7 +116,8 @@ A branching point is not filtered by **Trigger Weight Threshold**, **Trigger Cha
 | Blending out at its end (not interrupted) | Keep firing as the playhead goes on; open windows stay open until it leaves them or the montage ends |
 | Interrupted (stopped, pushed out by another montage, its ability ended) | None fire from the moment of the cut, even while the pose fades. **Montage Notify Window**s and other branching windows close at once, with **Reached End** false; queued windows (a **Notify State**, a **Timed Photon FX**) close on the next update |
 | Frozen by its component (**Speed** 0) | Windows stay open and keep ticking; nothing new fires |
-| At play rate 0 (**Montage Set Play Rate** 0), or paused from Java | **Montage Notify Window**s and other branching windows stay open. Other windows (a **Notify State**, a **Timed Photon FX**) close on the next update and open again when the montage moves on <!-- check: MontageInstance.advance keeps queued windows alive only on a zero-length step (deltaSeconds == 0); at rate 0 or paused nothing is collected, so NotifyDispatcher ends them. Confirm, this reads like a bug (a hit-stop at rate 0 restarts a sword trail) --> |
+| At play rate 0 (**Montage Set Play Rate** 0) | Every window under the playhead stays open, a **Notify State** and a **Timed Photon FX** included: a hit-stop made this way keeps a sword trail going. Nothing new fires |
+| Paused from Java | **Montage Notify Window**s and other branching windows stay open. Other windows (a **Notify State**, a **Timed Photon FX**) close on the next update and open again when the montage moves on. For a hit-stop that keeps them, use play rate 0 or tick **Branching Point** on the window |
 | Played backwards | Points fire as the playhead passes them; a window opens at its end and closes at its start |
 | Corrected by the server on another player's game | Moved forward: the notifies in between fire, a **Montage Notify** point excepted. Moved back: none fire again |
 

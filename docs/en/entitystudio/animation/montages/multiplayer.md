@@ -91,8 +91,8 @@ A montage played on both sides with no key is two plays to the player's game: th
 | Called on the steering player's game | There | The server |
 | --- | --- | --- |
 | **Montage Jump To Section** (component) | Jumps at once. The server's older reports, still naming the section it left, are ignored until one arrives at the new section | Not told: send your own Server RPC and jump there too |
-| **Montage Set Next Section** (component) | Relinks at once, but the server's next report puts the server's links back unless the server made the same change | Not told: relink there too, as early as you can |
-| **Montage Set Play Rate** (component) | Changes at once; pulled back to the server's rate by its next report | Not told: change it there |
+| **Montage Set Next Section** (component) | Relinks at once, and keeps its link against the server's reports until one shows the same link | Not told: relink there too, as early as you can |
+| **Montage Set Play Rate** (component) | Changes at once, and keeps its rate against the server's reports until one shows the same rate | Not told: change it there |
 | **Montage Stop** (component) | Stops it there only. A predicted play stopped this way is not started again by the server's reports | Not told |
 | An ability's **Montage Jump To Section**, **Montage Set Next Section Name** | At once, held against the server's older reports | Asked automatically |
 | An ability's **Montage Stop** | There only | Not asked |

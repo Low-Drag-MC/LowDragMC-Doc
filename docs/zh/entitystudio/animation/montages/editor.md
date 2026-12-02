@@ -22,7 +22,7 @@
 
 | 设置 | 初始值 |
 | --- | --- |
-| **Name**（名称） | `Montage` |
+| **Name**（名称） | 建它时的文件名（`new_res`、`new_res_1`……） |
 | **Group**（组） | `DefaultGroup` |
 | 槽位轨道 | 一条，**DefaultSlot**，空的 |
 | 分段 | 一个，**Default**，位于 0，不通向任何分段 |
@@ -81,14 +81,13 @@
 
 | 设置 | 默认 | 作用 | 用途 / 坑 |
 | --- | --- | --- | --- |
-| **Name** | `Montage` | 蒙太奇的名字：[蒙太奇事件](./events.md)按它报告，它们的 **By name**（按名称）过滤器也按它匹配。文件再次保存之后，指名某个蒙太奇的调用，比如 **Montage Stop**（停止蒙太奇）、**Montage Is Playing**（蒙太奇是否在播放），也靠它认出这个蒙太奇的一次播放 | 不是文件名：给文件改名不会改它。每个新蒙太奇在你改之前都叫 `Montage`：给每个都起自己的名字，见下面的警告 |
+| **Name** | 建它时的文件名 | 日志和警告用这个名字称呼这个蒙太奇；[蒙太奇事件](./events.md)按它报告，它们的 **By name**（按名称）过滤器也按它匹配。播放不按这个名字找 | 不是文件名：给文件改名不会改它，所以建成 `new_res`、再改名为 `swing` 的蒙太奇，在你改之前仍叫 `new_res`。见下面的警告 |
 | **Group** | `DefaultGroup` | 播放一个蒙太奇会停止同组的所有蒙太奇。留空表示 `DefaultGroup` | 见[组](./slots-and-groups.md#组) |
 | **Tags**（标签） | 无 | 这是哪一类蒙太奇，用 Gameplay 标签表示：`ability.attack.light`、`ability.dodge`。每行一个选择器；**+** 加一行 | 不是 Group：标签从不停止任何东西。见[标签](./slots-and-groups.md#标签) |
 | **Blend In** | 0.25 秒，**Hermite Cubic** | 怎样淡入：**Time**（时间）、**Blend Option**（混合选项）、**Custom Curve**（自定义曲线）、**Blend Profile**（混合配置） | 见[混入与混出](./blending.md#blend-in-和-blend-out) |
 | **Blend Out** | 0.25 秒，**Hermite Cubic** | 在结尾，或者按它自己的混合被停止时，怎样淡出 | |
 | **Blend Out Trigger Time** | -1 | 在结尾前多少秒开始自动混出。-1 用 Blend Out 的时间，于是混合正好和蒙太奇一起结束 | 见[蒙太奇怎样结束](./blending.md#蒙太奇怎样结束) |
 | **Auto Blend Out** | 开 | 播到一个不通向任何分段的分段结尾时混出。关掉的话，蒙太奇停在最后一帧，直到被停止 | 要一直保持某个姿势、直到脚本放手时关掉 |
-| **Sync Group**（同步组） | 空 | 随蒙太奇保存，但蒙太奇播放时没有任何东西读它 <!-- check: Montage.syncGroup() has no runtime reader (SlotNode leaves sync groups out) and the row has no tooltip; confirm before documenting a use --> | 留空 |
 | **Link Sections In Order**（按顺序链接分段） | **Create Default**（创建默认） | 把每个分段链接到时间上的下一个，最后一个不链接 | 手动加了分段之后，要一条简单的链。见[分段](./sections.md#一次链接全部分段) |
 | **Unlink All Sections**（取消链接所有分段） | **Clear**（清除） | 取消所有分段的链接：每个都播到结尾然后混出 | 由几个独立招式组成、用 **Starting Section**（起始分段）挑选的蒙太奇 |
 | **Preview Subject** | 无（打开时猜一个） | 预览显示什么：**None**（无）、一个 **Source Model**（源模型），或一个 **Prefab** | 随蒙太奇保存，游戏里从不读取 |
@@ -97,9 +96,8 @@
 | **Frame Rate**（帧率） | 30 | 标尺上的帧号和吸附所用的每秒帧数（1 到 240）。蒙太奇本身用秒记时间 | 编辑器的设置，不保存 |
 | **Snap to Frames**（吸附到帧） | 开 | 拖动时落在帧边界上。和时间轴播放控制栏上的那个开关是同一个。拖动时按住 **Ctrl** 可以忽略一次 | 编辑器的设置，不保存 |
 
-::: warning 给每个蒙太奇起自己的 Name
-指名某个蒙太奇的调用，先按蒙太奇本身找它的播放，找不到再按它的 **Name** 找。两个都停在默认 `Montage` 的蒙太奇 Name 相同：这时对 `swing` 的 **Montage Stop** 可能停掉正在播放的 `combo`，对其中一个的 **Montage Is Playing** 也会替另一个回答。**By name** 事件过滤器同样会两个都匹配。
-<!-- check: MontagePlayer.sameMontage falls back to the Name field, so two montages with the same Name are taken for each other; confirm this is intended -->
+::: warning Name 相同的蒙太奇
+指名某个蒙太奇的调用（**Montage Stop**（停止蒙太奇）、**Montage Is Playing**（蒙太奇是否在播放）……）按蒙太奇本身，或按它在资源面板里的位置找它的播放，所以 **Name** 相同的两个蒙太奇在这里不会被当成同一个。Name 还在两处起作用：**By name** 事件过滤器会匹配所有这个 Name 的蒙太奇；从 Java 不带引用播放的蒙太奇，只能靠 Name 区分。要按名字过滤的蒙太奇，给它们起各自的 Name。
 :::
 
 ## 检视面板

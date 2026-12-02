@@ -22,7 +22,7 @@ A new montage starts as:
 
 | Setting | Starts at |
 | --- | --- |
-| **Name** | `Montage` |
+| **Name** | The file's name when it was made (`new_res`, `new_res_1`…) |
 | **Group** | `DefaultGroup` |
 | Slot tracks | One, **DefaultSlot**, empty |
 | Sections | One, **Default**, at 0, leading nowhere |
@@ -81,14 +81,13 @@ The root motion and **View** choices are the editor's, not the montage's: they a
 
 | Setting | Default | What it does | Use it for / Pitfall |
 | --- | --- | --- | --- |
-| **Name** | `Montage` | The montage's name, as the [montage events](./events.md) report it and their **By name** filter matches. Also how a call that names a montage (**Montage Stop**, **Montage Is Playing**…) recognises a play of it after the file was saved again | Not the file name: renaming the file leaves it alone. Every new montage is called `Montage` until you change it: give each its own, see the warning below |
+| **Name** | The file's name when it was made | What logs and warnings call this montage, what the [montage events](./events.md) report and what their **By name** filter matches. Nothing plays it by this name | Not the file name: renaming the file leaves it alone, so a montage made as `new_res` and renamed `swing` is still called `new_res` until you change it. See the warning below |
 | **Group** | `DefaultGroup` | Playing a montage stops every montage in the same group. Empty means `DefaultGroup` | See [Groups](./slots-and-groups.md#groups) |
 | **Tags** | None | What kind of montage this is, as gameplay tags: `ability.attack.light`, `ability.dodge`. One picker per row; **+** adds a row | Not the Group: tags never stop anything. See [Tags](./slots-and-groups.md#tags) |
 | **Blend In** | 0.25 s, **Hermite Cubic** | How it fades in: **Time**, **Blend Option**, **Custom Curve**, **Blend Profile** | See [Blending In and Out](./blending.md#blend-in-and-blend-out) |
 | **Blend Out** | 0.25 s, **Hermite Cubic** | How it fades out at its end, or when stopped with its own blend | |
 | **Blend Out Trigger Time** | -1 | Seconds before the end at which the automatic blend out starts. -1 uses the Blend Out time, so the blend ends with the montage | See [How a Montage Ends](./blending.md#how-a-montage-ends) |
 | **Auto Blend Out** | On | Blend out on reaching the end of a section that leads nowhere. Off, the montage stays on its last frame until stopped | Off for a pose held until a script lets go |
-| **Sync Group** | Empty | Kept with the montage, but nothing reads it when the montage plays <!-- check: Montage.syncGroup() has no runtime reader (SlotNode leaves sync groups out) and the row has no tooltip; confirm before documenting a use --> | Leave it empty |
 | **Link Sections In Order** | **Create Default** | Links every section to the next one in time, and the last to nothing | A plain chain after you added sections by hand. See [Sections](./sections.md#linking-them-all-at-once) |
 | **Unlink All Sections** | **Clear** | Unlinks every section: each plays to its end and blends out | A montage of separate moves, picked by **Starting Section** |
 | **Preview Subject** | None (guessed on open) | What the preview shows: **None**, a **Source Model**, or a **Prefab** | Saved with the montage, never read in the game |
@@ -97,9 +96,8 @@ The root motion and **View** choices are the editor's, not the montage's: they a
 | **Frame Rate** | 30 | Frames per second for the ruler's frame numbers and for snapping (1 to 240). The montage itself keeps times in seconds | An editor setting, not saved |
 | **Snap to Frames** | On | Drags land on frame boundaries. The same switch as the one on the timeline's transport bar. Hold **Ctrl** while dragging to ignore it once | An editor setting, not saved |
 
-::: warning Give every montage its own Name
-A call that names a montage finds its play by the montage itself, or failing that by its **Name**. Two montages left at the default `Montage` share a Name: **Montage Stop** on `swing` can then stop a playing `combo`, and **Montage Is Playing** on one answers for the other. A **By name** event filter matches both as well.
-<!-- check: MontagePlayer.sameMontage falls back to the Name field, so two montages with the same Name are taken for each other; confirm this is intended -->
+::: warning Montages that share a Name
+A call that names a montage (**Montage Stop**, **Montage Is Playing**…) finds its play by the montage itself, or by its place in Resources, so two montages with the same **Name** are not taken for each other there. The Name still counts in two places: a **By name** event filter matches every montage of that Name, and a montage played from Java without a reference can only be told apart by its Name. Give the montages you filter by name a Name of their own.
 :::
 
 ## The Inspector

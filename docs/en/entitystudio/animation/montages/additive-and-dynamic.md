@@ -44,9 +44,9 @@ The same clip as an ordinary montage (`hurt` on **DefaultSlot**) would stop the 
 | A slot track mixing additive and ordinary segments | Decided segment by segment, by the one under the playhead: the montage switches between replacing and adding as it plays |
 | An additive montage beside an ordinary one on the same slot | Both play. When their weights add up to more than 1, each is divided by the total, the additive one included, so the flinch is diluted |
 | A blend profile on an additive montage | Applied per bone to the added difference; no dividing by the total then |
-| Its root motion | None: a difference carries no travel |
+| Its root motion | As an ordinary segment's: on the first slot track with **Enable Root Motion** on, it moves the body by the difference's travel (one measured against a base animation, only by what it travels beyond that base). Otherwise its travel stays in the difference |
 | Its notifies | As any montage's |
-| Its curves | Added in by the montage's weight, at the values keyed on the clip <!-- check: SlotNode.contributeCurves samples an additive segment's curves as plain values, while clips/additive.md says an additive clip's curves become differences (that is the Apply Additive path); confirm which a montage should do --> |
+| Its curves | Added in by the montage's weight, as differences against its base, as an additive clip's are |
 | Its **Base Animation** clip cannot be found | The difference is measured from the rig's rest pose instead, and the log says so once |
 | On the server, with **Server Pose Evaluation** set to **While a Montage Plays** | The difference is added to the rig's rest pose, since there is no graph pose there |
 
@@ -84,14 +84,14 @@ An ability task: it plays a clip as a montage and waits for it. Like **Play Mont
 | Input | Default | What it does |
 | --- | --- | --- |
 | **Task Instance Name** | Empty | A name to end or cancel the task by |
-| **Anim Sequence** | | The clip |
-| **Slot Name** | Empty | The slot it plays on. **Required**: left empty, nothing plays, the log says `no slot named — name the Slot node it is to play on`, and the task says **On Cancelled** |
+| **Clip To Play** | | The clip |
+| **Slot Name** | `DefaultSlot` (on a node placed earlier, it may be empty) | The slot it plays on. **Required**: left empty, nothing plays, the log says `no slot named — name the Slot node it is to play on`, and the task says **On Cancelled** |
 | **Blend In Time** | 0.25 | Seconds |
 | **Blend Out Time** | 0.25 | Seconds |
-| **In Play Rate** | 1 | How fast |
+| **Play Rate** | 1 | How fast |
 | **Start Time Seconds** | 0 | Where to start |
 | **Stop When Ability Ends** | On | Stop the montage if the ability ends first, while it is still the ability's |
-| **In Play Count** | 1 | How many times the clip plays; 2.5 plays it two and a half times; above 0 |
+| **Play Count** | 1 | How many times the clip plays; 2.5 plays it two and a half times; above 0 |
 
 | Output | Fires |
 | --- | --- |
