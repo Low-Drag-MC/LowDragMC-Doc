@@ -109,7 +109,7 @@ flowchart LR
 | **Montage Set Next Section Name**（设置下一分段名） | 重新链接一个分段；从玩家的游戏调用时，也会请求服务端。如果下一分段名是蒙太奇里没有的，就取消链接 |
 | **Montage Stop**（停止蒙太奇） | 停止它（**Override Blend Out Time**（覆盖混出时间），-1：它自己的）。不会请求另一端 |
 
-这个任务在技能里怎么用，见[技能任务](../../../../en/entitystudio/gameplay/abilities/tasks.md#montages)；技能本身见[技能](../../../../en/entitystudio/gameplay/abilities/index.md)。<!-- check: point these two links at the zh chapter 7 pages once they are translated -->
+这个任务在技能里怎么用，见[技能任务](../../gameplay/abilities/tasks.md#蒙太奇)；技能本身见[技能](../../gameplay/abilities/index.md)。
 
 ## 组件函数
 

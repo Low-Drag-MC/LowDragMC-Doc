@@ -7,7 +7,7 @@ WEBVTT
 勾上 Finisher。Cooldown Seconds 填 3，Cooldown Tags 点 +，选 cooldown.my.heavy。
 
 00:00:24.000 --> 00:00:32.667
-从 Entry 拉一条路线到 Heavy：Input 选 input.attack.heavy。
+从 Entry 拉一条接法到 Heavy：Input 选 input.attack.heavy。
 
 00:00:32.667 --> 00:00:44.700
 再从 Light1 拉一条：Input 选 input.attack.heavy，Window 选 next。

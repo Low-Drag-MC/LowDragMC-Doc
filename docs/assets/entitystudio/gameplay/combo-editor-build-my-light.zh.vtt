@@ -10,10 +10,10 @@ WEBVTT
 选中方块，在 Details 里改 Name：Light1。Light2、Light3 同样操作（快进）。
 
 00:00:43.133 --> 00:00:52.400
-从 Entry 的外框拖到 Light1，再从每个方块的深色外框拖到下一个：灰色的路线，标着 ?。
+从 Entry 的外框拖到 Light1，再从每个方块的深色外框拖到下一个：灰色的接法，标着 ?。
 
 00:00:52.400 --> 00:01:09.033
-点标记，选 Input：input.attack。挥砍之间的路线，Window 还要选 next。
+点标记，选 Input：input.attack。挥砍之间的接法，Window 还要选 next。
 
 00:01:09.033 --> 00:01:11.667
 Light2 → Light3 同样设置（快进）。

@@ -13,7 +13,7 @@ my_attack 还是 Gameplay Cues 那页留下的样子，打一条射线。对着�
 my_attack：删掉 Line Trace By Channel、给它供数据的四个节点和 Ability Target Data From Hit Result；换成 Perform Targeting Request（选 my_sweep）。快进。
 
 00:00:19.500 --> 00:00:24.233
-它的 On Target Ready 接施加节点，Target Data 接两个施加节点。
+它的 On Target Ready 接应用节点，Target Data 接两个应用节点。
 
 00:00:24.233 --> 00:00:28.967
 火花前面的 Branch 换成遍历 Hit Results 的 For Each：每个目标一次火花。

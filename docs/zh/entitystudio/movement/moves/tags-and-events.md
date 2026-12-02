@@ -64,7 +64,7 @@
 
 要让身体暂时不着地，排入一个带 `mover.disable_landing` 的修饰器或分层移动，而不是添加一个标签。
 
-你自己的标签（比如 `my.aiming`）在一个 Tags 资产里声明，这样它就有说明，也会出现在标签选择器里；见[标签表](../../../../en/entitystudio/gameplay/tags.md#tag-tables)。<!-- check: point this at the zh chapter 7 page once it is translated -->
+你自己的标签（比如 `my.aiming`）在一个 Tags 资产里声明，这样它就有说明，也会出现在标签选择器里；见[标签表](../../gameplay/tags.md#标签表)。
 
 ## 事件
 

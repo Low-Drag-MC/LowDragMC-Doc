@@ -110,7 +110,7 @@
 | 哪个蒙太奇算“它自己的” | 用同一个片段做的任何一个：同一个技能里较早的任务，可能停掉这个片段较新的一次播放 |
 | 组、预测键、根运动混合 | 不能选：`DefaultGroup`、技能自己的键、**Override All**（全部覆盖） |
 
-这个任务在技能里怎么用，见[技能任务](../../../../en/entitystudio/gameplay/abilities/tasks.md#montages)；技能本身见[技能](../../../../en/entitystudio/gameplay/abilities/index.md)。<!-- check: point these two links at the zh chapter 7 pages once they are translated -->
+这个任务在技能里怎么用，见[技能任务](../../gameplay/abilities/tasks.md#蒙太奇)；技能本身见[技能](../../gameplay/abilities/index.md)。
 
 ### 其他把片段当蒙太奇播放的地方
 

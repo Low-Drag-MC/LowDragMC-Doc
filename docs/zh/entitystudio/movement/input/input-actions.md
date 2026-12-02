@@ -67,7 +67,7 @@ Digital 动作仍然带着键或轴动了多少，所以触发器的 **Actuation
 
 选 `input.attack` 这样的标签。动作开始触发时，玩家操控的那个身体的技能系统会得知每个标签按下了：用这个输入标签授予的技能会启动，已经在运行的会听到这次按下。动作停止触发时，不管是 **Completed**（已完成）还是回到 **Ongoing**（持续中），技能系统都会得知这个标签松开了。两个动作带同一个标签时只按下一次，最后一个停下时才松开。
 
-下面的八个战斗动作自带各自的标签。技能怎么响应输入标签，见[授予与激活](../../../../en/entitystudio/gameplay/abilities/granting-and-activation.md#input-tags)。<!-- check: point this at the zh chapter 7 page once it is translated -->
+下面的八个战斗动作自带各自的标签。技能怎么响应输入标签，见[授予与激活](../../gameplay/abilities/granting-and-activation.md#输入标签)。
 
 ## 内置动作
 
