@@ -48,7 +48,7 @@ They only cover up and down, so the aim offset for one hand is a one-axis space 
 
 ## Make the Samples Additive
 
-Imported clips are read only. For each of `bow_aim_up_right`, `bow_aim_right` and `bow_aim_down_right`, right-click it in Resources → **Create Editable Copy** (or open it and press **Make Copy**; see [Read-Only Clips and Copies](../clips/index.md#read-only-clips-and-copies)). Name the copies so you can tell them from the originals, for instance `bow_aim_up_add`, `bow_aim_level_add` and `bow_aim_down_add`.
+Imported clips are read only. For each of `bow_aim_up_right`, `bow_aim_right` and `bow_aim_down_right`, right-click it in Resources → **Create Editable Copy** (or open it and press **Create Editable Copy** on its toolbar; see [Read-Only Clips and Copies](../clips/index.md#read-only-clips-and-copies)). Name the copies so you can tell them from the originals, for instance `bow_aim_up_add`, `bow_aim_level_add` and `bow_aim_down_add`.
 
 In each copy's **Basic Settings**:
 
