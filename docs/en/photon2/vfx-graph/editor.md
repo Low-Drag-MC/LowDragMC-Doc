@@ -46,6 +46,8 @@ Select an emitter, a stage or a module and this panel lists all of its settings.
 
 When something is wrong, the log below says why and marks the module. Click an entry to go there. Besides errors, it points out what runs but is hardly meant that way: not enough capacity, no output, a trigger that is not connected to any emitter.
 
+Select the emitter or module, and its parameters on the right start with the same message. Where the editor knows what helps there is a button for it, such as "Set Capacity to 1300". One click does it, and undo takes it back.
+
 ## Computation Canvas
 
 Double-click a module to see its canvas: where values come from on the left, the module on the right, and the nodes in between. It works like the shader graph: right-click to add nodes, drag from ports to connect, and drop a wire on an empty spot to list the nodes that fit.
