@@ -62,7 +62,6 @@ Connect Event to an Initialize or an Output Event. Particles born of it can read
 | Setting | Default | What it does |
 | --- | --- | --- |
 | When | On Death | When it goes off.<br>**On Death**<br>**On Birth**<br>**On Collision**<br>**Over Time**: Rate times a second.<br>**Over Distance**: Rate times for each block it moves. For trails.<br>**Every Step** |
-| Condition | on | Only while this is true. |
 | Count | 1 | How many births each time. |
 | Rate |  | How often: each second, or for each block it moves. |
 
@@ -1246,7 +1245,7 @@ Ends the particle when the condition is true.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Condition | off | When it ends. |
+| Only When | off | When it ends. |
 
 ### Kill in Blocks {#vfx-kill-blocks}
 

@@ -30,7 +30,7 @@ A card appears and the preview at the lower right begins to play: glowing streak
 From top to bottom, a card is the life of a particle: **Spawn** decides how many are born, **Initialize** sets how they begin, **Update** runs in every step, and **Output** draws them. Each line is a module, with its most important value at the end.
 
 - Click the value at the end of a line to change it right on the card.
-- Select a line to see all of its settings in the **Parameters** panel.
+- Select a line to see all of its settings in the **Graph Inspector**.
 
 Try these:
 
@@ -44,26 +44,25 @@ The preview follows while you drag a value. Nothing needs to compile for that.
 
 ## 4. Give a Value Another Source
 
-Fixed values tend to look stiff. Every input has a coloured dot beside it that says where its value comes from.
+Fixed values tend to look stiff. Every input has a coloured circle at its right end that says where its value comes from.
 
 1. Select **Collide with Blocks** in the Update stage.
-2. Click the dot left of **Bounce** and choose **Random per Particle**.
-3. Set **From** to `0.2` and **To** to `0.9`.
+2. Click the circle at the end of **Bounce** and choose **Random per Particle**.
+3. Set **Min** to `0.2` and **Max** to `0.9`.
 
 Now some sparks bounce high and others stop soon. The same way you can choose **Curve over Life**, **Particle Attribute**, **Exposed Variable** or any operator node, see [Where Values Come From](./modules-and-values.md#sources).
 
 <figure>
-<img src="/assets/photon2/vfx/value-source.webp" alt="The value source menu in the Parameters panel">
+<img src="/assets/photon2/vfx/value-source.webp" alt="The value source menu in the Graph Inspector">
 <figcaption>The menu of value sources. What you choose is nested below the input, and its own inputs can have other sources again.</figcaption>
 </figure>
 
 ## 5. Smoke from Dying Sparks
 
-1. Right-click an empty spot, choose **+ Emitter**, and this time **Templates → Smoke Puffs**.
-2. The new card smokes all by itself. Select its **Spawn Rate** and press <kbd>Delete</kbd>: it now waits to be triggered.
-3. On the card of the sparks, click the **+** of **Update** and add a **Trigger**.
-4. Drag the dot at the end of the trigger's line onto the smoke card. Set **When** to **On Death** and **Count** to `1`.
-5. There are many sparks and we want less smoke: set **Only When → By Chance** on the trigger, with `0.15`.
+1. On the card of the sparks, click the **+** of **Update** and add a **Trigger**. As it is, it goes off once **On Death**.
+2. Drag the arrow at the end of its line to an empty spot on the right. The panel for adding an emitter opens again; this time choose **Templates → Smoke Puffs**.
+3. The new emitter is already connected, and it has no Spawn stage: all of its particles come from the sparks.
+4. There are many sparks and we want less smoke: right-click the eye of the trigger, choose **Only When → By Chance** and change the chance to `0.15`.
 
 <figure>
 <img src="/assets/photon2/vfx/trigger.webp" alt="Two emitter cards with a wire from the trigger of the sparks to the smoke">
@@ -76,7 +75,7 @@ A puff is born where the spark that triggered it is. To take over its colour or 
 
 To let whoever uses the effect choose the colour:
 
-1. Select **Set Color** of the sparks, click the dot of **Color**, choose **Exposed Variable → Make a New One** and call it `sparkColor`.
+1. Select **Set Color** of the sparks, click the circle of **Color**, choose **Exposed Variable → Make a New One** and call it `sparkColor`.
 2. Save the graph (<kbd>Ctrl</kbd>+<kbd>S</kbd>).
 3. Go back to the effect and select the VFX graph object. `sparkColor` is now under **Exposed Variables** in the inspector. A change here only affects this object.
 

@@ -34,6 +34,7 @@ Photon 是一套直接在 Minecraft 客户端内使用的实时 VFX 工具。它
 | 在编辑器中制作第一个效果 | [快速开始](./getting-started.md) |
 | 学习粒子发射器和模块 | [Particle System](./particle-system/) |
 | 在一个效果中复用另一个效果 | [FX 实例](./fx-instances.md) |
+| 用节点图制作十万级的 GPU 粒子、烟雾和液体 | [VFX 图](./vfx-graph/) |
 | 编排效果和属性动画 | [Timeline](./timeline/) |
 | 制作材质与 GPU 效果 | [Shader 与 GPU](./shaders-and-gpu/) |
 | 用效果照亮世界 | [动态光照](./dynamic-lights/) |
@@ -69,6 +70,7 @@ flowchart LR
 ## 主要功能
 
 - **粒子制作：** Particle、Trail、Beam 和 AraTrail 发射器，支持曲线、渐变、Sub Emitter、UV Animation、自定义 Renderer 和 Simulation Space。
+- **VFX 图：** 在 GPU 上模拟的粒子系统，用发射器卡片和模块搭建：数十万粒子、烟雾、液体、栅格、粒子间的相互作用。见 [VFX 图](./vfx-graph/)。<VersionBadge version="下个版本" label="自" icon="tag" />
 - **碰撞：** 粒子可以与方块、流体表面、实体和 Collider 对象碰撞；Trigger 让粒子穿过，并报告粒子进入和离开。见[粒子碰撞](./particle-system/collision.md)。<VersionBadge version="2.2.9" label="自" icon="tag" />
 - **模型：** 使用 OBJ、JSON 和 glTF / glb 模型制作 Mesh 粒子，包括带动画的 glTF。见 [glTF 模型](./particle-system/gltf-models.md)。<VersionBadge version="2.2.5" label="自" icon="tag" />
 - **动态光照：** 带柔和体素阴影的点光源和聚光灯、体积光、Fog Volume，以及能发光或被照亮的粒子。见[动态光照](./dynamic-lights/)。<VersionBadge version="2.2.8" label="自" icon="tag" />

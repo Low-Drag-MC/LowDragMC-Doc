@@ -63,9 +63,13 @@ A strip is put together from modules that each do one thing, in any combination:
 <figcaption>What strips can be: chain lightning, a beam, sea anemones and a glowing curtain.</figcaption>
 </figure>
 
-## Triggers
+## Triggers {#triggers}
 
-A **Trigger** module has particles of one emitter bring to life particles of another. Add it, then drag the dot at the end of its line onto the other card.
+A **Trigger** module has particles of one emitter bring to life particles of another. Add it, then drag a wire from the arrow at the end of its line:
+
+- Drop it anywhere on another card to set that emitter off.
+- Drop it on an empty spot to add a new emitter that is connected at once.
+- Or tick emitters under **Sets Off** in the Graph Inspector. One trigger can set off several.
 
 | When | Meaning |
 | --- | --- |
@@ -74,7 +78,7 @@ A **Trigger** module has particles of one emitter bring to life particles of ano
 | On Collision | When it touches anything |
 | Over Time | So many times per second, such as smoke along the way |
 | Over Distance | So many times per block moved, evenly spaced |
-| Condition | Whenever something you say is true |
+| Every Step | In each step. Use it with [Only When](./modules-and-values.md#conditions), for example above a certain speed |
 
 Triggered particles are born where the one that triggered them is. **Inherit from Source** also hands over colour, velocity, size or any custom attribute. An emitter that is triggered needs no Spawn stage.
 

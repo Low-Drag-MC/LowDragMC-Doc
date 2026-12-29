@@ -34,6 +34,7 @@ The original video remains available. It focuses on the foundational particle wo
 | Create a first effect in the editor | [Getting Started](./getting-started.md) |
 | Learn particle emitters and modules | [Particle System](./particle-system/) |
 | Reuse an effect inside another one | [FX Instances](./fx-instances.md) |
+| Make GPU particles by the hundred thousand, smoke and liquids with a graph | [VFX Graph](./vfx-graph/) |
 | Sequence effects and properties | [Timeline](./timeline/) |
 | Build materials and GPU effects | [Shaders and GPU](./shaders-and-gpu/) |
 | Light the world with effects | [Dynamic Lights](./dynamic-lights/) |
@@ -69,6 +70,7 @@ An exported `.fx` stores the authored object tree and Timeline. FX instances are
 ## Main Features
 
 - **Particle authoring:** particle, trail, beam, and AraTrail emitters with curves, gradients, sub-emitters, UV animation, custom renderers, and simulation spaces.
+- **VFX graph:** particle systems simulated on the GPU and built from emitter cards and modules: hundreds of thousands of particles, smoke, liquids, grids, and particles that react to each other. See [VFX Graph](./vfx-graph/). <VersionBadge version="next release" label="Since" icon="tag" />
 - **Collision:** particles collide with blocks, fluid surfaces, entities, and Collider objects; triggers let particles pass and report them entering and leaving. See [Particle Collision](./particle-system/collision.md). <VersionBadge version="2.2.9" label="Since" icon="tag" />
 - **Models:** mesh particles from OBJ, JSON, and glTF / glb models, including animated glTF. See [glTF models](./particle-system/gltf-models.md). <VersionBadge version="2.2.5" label="Since" icon="tag" />
 - **Dynamic lights:** point and spot lights with soft voxel shadows, volumetric light, fog volumes, and particles that emit or receive light. See [Dynamic Lights](./dynamic-lights/). <VersionBadge version="2.2.8" label="Since" icon="tag" />

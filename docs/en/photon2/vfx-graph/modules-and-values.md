@@ -42,7 +42,7 @@ To have particles remember something else, choose **Custom** as the attribute of
 
 ## Where Values Come From {#sources}
 
-The dot at the left of every input decides where its value comes from.
+The circle at the right end of every input decides where its value comes from.
 
 | Source | What you get |
 | --- | --- |
@@ -84,7 +84,7 @@ Click the picture of a curve or gradient to open its window.
 
 ## Conditions: When a Module Works {#conditions}
 
-Every module has an **Only When**. Click the eye at the end of its line to set it. It is decided for each particle by itself.
+Every module has an **Only When**. Right-click the eye at the end of its line to set it. It is decided for each particle by itself.
 
 <figure>
 <img src="/assets/photon2/vfx/only-when.webp" alt="The menu that says when a module works">

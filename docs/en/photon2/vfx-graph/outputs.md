@@ -15,7 +15,7 @@ An output decides how particles are drawn. An emitter can have several, for exam
 
 ## Look
 
-Select an output: **Look** in the Parameters panel holds the material and the render settings, the same as those of a [Particle Emitter](../particle-system/rendering-materials-and-meshes.md). These materials work:
+Select an output: **Look** in the Graph Inspector holds the material and the render settings, the same as those of a [Particle Emitter](../particle-system/rendering-materials-and-meshes.md). These materials work:
 
 - Texture and Sprite materials
 - The [Kila Material](../shaders-and-gpu/kila-material.md), with decals, dissolve and distortion

@@ -8,6 +8,7 @@ nav:
   - distribution.md
   - particle-system
   - timeline
+  - vfx-graph
   - shaders-and-gpu
   - dynamic-lights
   - post-processing

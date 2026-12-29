@@ -15,7 +15,7 @@
 
 ## 外观
 
-选中输出，参数面板的 **外观** 里是材质和渲染设置，和[粒子发射器的渲染设置](../particle-system/rendering-materials-and-meshes.md)相同。能用的材质有：
+选中输出，图检查器的 **外观** 里是材质和渲染设置，和[粒子发射器的渲染设置](../particle-system/rendering-materials-and-meshes.md)相同。能用的材质有：
 
 - 贴图材质和精灵材质
 - [Kila 材质](../shaders-and-gpu/kila-material.md)，包括贴花、溶解和扭曲

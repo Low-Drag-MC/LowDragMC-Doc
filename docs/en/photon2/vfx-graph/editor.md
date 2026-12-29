@@ -13,12 +13,13 @@ Each emitter is one card. It runs from top to bottom.
 
 | Part | What it does |
 | --- | --- |
-| Title | The name of the emitter; change it in the Parameters panel. The numbers are living particles, capacity and GPU time per frame. They turn orange when the emitter is full. |
+| Title | The name of the emitter; change it in the Graph Inspector. The numbers are living particles, capacity and GPU time per frame. They turn orange when the emitter is full. |
 | **+** of the title | Adds a stage, such as a second output. |
 | **+** of a stage | Adds a module to this stage. |
 | Line | A module, with its most important value at the end. Click the value to unfold all of them on the card. |
 | Node button | Opens the computation canvas of this module, as does a double-click. |
-| Eye | Decides [when the module works](./modules-and-values.md#conditions): always, never, or only under a condition. |
+| Eye | Click it to switch the module off or on. Right-click it to decide [when the module works](./modules-and-values.md#conditions): always, never, or only under a condition. |
+| Arrow of a trigger | Drag it onto another emitter to [set that one off](./emitters.md#triggers). |
 
 Common actions:
 
@@ -26,17 +27,17 @@ Common actions:
 | --- | --- |
 | Move a module | Drag its line, also to another stage or emitter. |
 | Copy a module | Hold <kbd>Ctrl</kbd> while dragging, or <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd>. Pasting works in other graphs too. |
-| Select several | <kbd>Ctrl</kbd>+click. The Parameters panel changes modules of the same kind together. |
-| Switch off | Click the eye and choose **Never (Switched Off)**. |
+| Select several | <kbd>Ctrl</kbd>+click. The Graph Inspector changes modules of the same kind together. |
+| Switch off | Click the eye. Click it again to switch it on. |
 | Arrange the cards | Right-click → **Tidy Up**. |
 | Look at one emitter | Right-click a card → **Preview Only This**. What it depends on is played along. |
 | Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd>. A whole drag or a whole input counts as one step. |
 
-## Parameters
+## Graph Inspector
 
 Select an emitter, a stage or a module and this panel lists all of its settings.
 
-- The **dot** at the left of an input decides where its value comes from, see [Where Values Come From](./modules-and-values.md#sources).
+- The **circle** at the right end of an input decides where its value comes from, see [Where Values Come From](./modules-and-values.md#sources).
 - Hover a name for an explanation.
 - Numbers can be dragged sideways. Hold <kbd>Shift</kbd> for ten times faster, <kbd>Ctrl</kbd> for ten times slower.
 - **Look** of an output holds the material, the blending and the other render settings, the same as those of a Particle Emitter.
@@ -54,7 +55,7 @@ Double-click a module to see its canvas: where values come from on the left, the
 <figcaption>The canvas of one module. Only nodes that belong to it are here. The path at the top leads back to the cards.</figcaption>
 </figure>
 
-Most effects never need the canvas, as the usual sources are in the Parameters panel. Open it when you want to write a formula.
+Most effects never need the canvas, as the usual sources are in the Graph Inspector. Open it when you want to write a formula.
 
 If several modules use the same computation, it gets a line under **Shared Computations** at the bottom of the card. Change it once and it changes everywhere.
 
