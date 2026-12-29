@@ -51,7 +51,7 @@ Select the emitter or module, and its parameters on the right start with the sam
 
 ### Graphs Inside of Graphs
 
-Double-click a module group or a parent emitter to go into that graph. If you changed something there, you are asked whether to save it before you leave. Built-in graphs are read-only: **Make a Copy** at the top left opens one that can be changed.
+Double-click a module group or a parent emitter to go into that graph. If you changed something there, you are asked whether to save it before you leave. Built-in graphs are read-only: **Edit a Copy** at the top left opens one that can be changed.
 
 ## Computation Canvas
 
