@@ -604,6 +604,7 @@ Leaves how far it leans in the custom attribute lean, as a Vec3. Read it to have
 | --- | --- | --- |
 | Gives Way | off | Whether entities push it aside. |
 | Include Owner |  | Whether the entity that plays the effect counts, too. |
+| Parts |  | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range |  | How far from the effect entities are looked for, in blocks. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Stands | On Its First Point | Where its foot is.<br>**On Its First Point**: Where the first point of the strip is: set that one's position to move it.<br>**Where It Began**: Where the strip was born. The fastest, for thousands of blades.<br>**A Place**: The input Place. |
@@ -842,6 +843,7 @@ It only steers. Add a collision module for those that get pushed into a wall all
 | Entities | off | Whether they avoid entities. |
 | Fluids | off | Whether they avoid fluids. |
 | Include Owner |  | Whether the entity that plays the effect counts, too. |
+| Parts |  | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range |  | How far from the effect entities are looked for, in blocks. |
 | Ways Around | Any Way | Which ways they may turn.<br>**Any Way**: Over, under and around it, for what flies or swims.<br>**On the Level**: Only to the left and the right, for what walks. |
 | Who |  | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -864,6 +866,7 @@ For dust, leaves, smoke and grass that someone walks through. What stands still 
 | --- | --- | --- |
 | By | Entities | What passes by.<br>**Entities**: The entities around.<br>**A Point**: A point that you move, with the velocity you give it. |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Space |  | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -1292,6 +1295,7 @@ Particles bounce off entities, which push them along.
 | --- | --- | --- |
 | Kill | off | Whether a particle ends when it touches something. |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Radius From | Size | How far from its position a particle touches things.<br>**Size**: Half of its size.<br>**Thinnest Side**: Half of its thinnest side. For slabs and leaves that are to lie on the ground.<br>**Nothing**: It is a point.<br>**Input**: Particle Radius. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -1401,6 +1405,7 @@ It does the falling itself, so leave out Gravity.
 | Entities | off | Whether they walk on entities. |
 | Fluids | off | Whether they walk on water and lava. |
 | Include Owner |  | Whether the entity that plays the effect counts, too. |
+| Parts |  | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range |  | How far from the effect entities are looked for, in blocks. |
 | Who |  | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Climbs Walls up to | 4 | The highest wall they go up, in blocks. At a higher one they turn. |
@@ -1487,6 +1492,7 @@ Give it Gravity above it, and enough particles: those that come in a second fill
 | Blocks in the Way | on | Blocks are in its way. |
 | Bodies in the Way | on | Creatures and balls are in its way and take it along. |
 | Ground Friction | 0.1 | How much blocks and bodies slow down what runs along them. 0 lets it slide. |
+| Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
 | Material | Liquid | What the particles are together.<br>**Liquid**: Flows and evens out.<br>**Sand**: Piles up and slides off where it gets too steep.<br>**Snow**: Sticks together, breaks in lumps and can be pressed.<br>**Jelly**: Wobbles and goes back to the shape it was born in. |
 | Particles per Cell | 8 | How many particles fill one cell. Tells how much each one holds. |
 | Resolution | 48 | Cells along the longest side of the box. Smaller cells show more detail and need more particles: twice as fine takes eight times as many. |
@@ -1645,6 +1651,7 @@ It changes the velocity of the cells. Shallow Water then piles up in front and r
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Space |  | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Stirred by | Entities | What stirs.<br>**Entities**: Players, mobs and things around the effect.<br>**Colliders**: The collider objects of the effect.<br>**A Point**: A ball at a position of your own. |

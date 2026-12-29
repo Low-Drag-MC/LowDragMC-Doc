@@ -374,10 +374,15 @@ One after the other of the entities around the effect. For what goes to each of 
 
 Give particles the number of the entity they are for, such as Particle ID divided by how many each is to have.
 
+::: tip
+With Parts, each arm, leg or head is one of them: a creature with two hands and two feet takes four numbers.
+:::
+
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Order | Nearest First | What comes first.<br>**Nearest First**: The closest to the effect.<br>**Chain**: The closest to the effect, then the closest to that one, and so on. |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -387,6 +392,8 @@ Give particles the number of the entity they are for, such as Particle ID divide
 
 - **Center**: The middle of its box.
 - **Count**: How many there are, 64 at most.
+- **End**: Where the limb ends: the hand or the foot. The middle for a whole body.
+- **End Velocity**: How that end moves, in blocks per second.
 - **Found**: Whether there are as many.
 - **Size**: The size of its box.
 - **Velocity**: How it moves, in blocks per second.
@@ -438,6 +445,7 @@ The entity closest to a place.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -502,6 +510,7 @@ To scan blocks and entities at once, use this and Raycast Blocks, and take the o
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -535,6 +544,7 @@ Each block it is wired to works it out anew. When several need it, keep it in a 
 | Entities | on | Whether it stops at entities. |
 | Fluids | off | Whether it stops at fluids. |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
+| Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
 | Range | 16 | How far from the effect entities are looked for, in blocks. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
@@ -905,11 +915,45 @@ Use it when flames, trails and debris should all mix in one cloud. The box and t
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Feeds Where | Its Place | Where a particle feeds the gas.<br>**Its Place**: In a ball around it.<br>**Its Way**: All along the way it went since the last step, so that what is fast leaves a line without gaps. It feeds as much as at one place.<br>**A Line**: All along a line from it to End: beams, shots, cracks. Each place of the line gets as much as one ball would.<br>**The Space Around It**: Spreads through the air from the particle until it takes up Volume: round corners and through doors, never through walls. For smoke grenades and gas leaks. |
 | System |  | The name of the emitter with the Smoke Output. Empty for the first that has one. |
 | Carries Along | 4 | How strongly the gas around the particle takes on its velocity. 0 for not at all. |
+| Clear Rate | 0 | How fast smoke is taken away there. At 10 it is gone in a few tenths of a second. For shots and blasts that tear holes. |
+| Density |  | How dense the smoke gets there. |
+| End |  | The other end of the line. |
+| Fill Rate |  | How fast a place that was reached gets dense. |
+| Spread Speed |  | How fast it spreads, in blocks per second. |
+| Flattening |  | 1 for as high as wide. More keeps it low above the ground. |
 | Heat per Second | 3 | How much heat the particle adds in a second. Negative values cool. |
+| Holes Last |  | Seconds until a hole torn by Clear Rate has closed again, from its sides. |
 | Radius | 0.5 | How far around itself the particle feeds the gas, in blocks. |
+| Roughness |  | How bumpy its edge is. |
 | Smoke per Second | 3 | How much density the particle adds in a second, in its own colour. Its opacity multiplies it. |
+| Softness |  | How far the edge fades out, in blocks. |
+| Volume |  | How many blocks of air it fills. |
+
+### Haze Output {#vfx-output-haze}
+
+Whoever is near a particle sees less far: for sandstorms, mist, smoke-filled halls.
+
+It moves the fog of the world itself closer and gives it the colour of the particle. Blocks, creatures, particles and smoke all fade in it alike, and it costs nothing.
+
+::: tip
+It only shows to who is inside. From outside nothing is to be seen of it, so give it some smoke or dust to go with it.
+:::
+
+::: tip
+It shows in the world, not in the editor's scene. Shader packs that make their own fog leave it out.
+:::
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Lighting | World | Whether it gets dark at night and in caves.<br>**World**: As bright as the world is at the camera.<br>**Full Bright**: Always in the full colour of the particle. |
+| Name |  | What the emitter's settings call this output. |
+| Begins | 0 | How far away it begins to hide things. Below 0, even the nearest have some of it. |
+| Edge | 6 | Over how many blocks from there inwards it comes in. |
+| Radius | 16 | How far around the particle it reaches, in blocks. |
+| Sight | 24 | How far one sees: beyond that there is only haze. The opacity of the particle thins it. |
 
 ### Light Output {#vfx-output-light}
 
@@ -1049,6 +1093,10 @@ It costs as much as its box has cells, whatever the number of particles: twice t
 For smoke, have a few particles rise from a small circle. For fire, give them more heat, less smoke, and set the two glow colours.
 :::
 
+::: tip
+Lights of Photon near it shine into the smoke, each from its place, and the smoke shades itself. That costs nothing while there are none.
+:::
+
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Box Center | 0, 2.5, 0 | Where the middle of the box is, from the emitter. Leave room above for what rises. |
@@ -1058,18 +1106,23 @@ For smoke, have a few particles rise from a small circle. For fire, give them mo
 | Cooling | 0.9 | How fast the heat is lost, and with it the lift and the glow. |
 | Dissipation | 0.35 | How fast the smoke fades. At 1, about a third is left after one second. |
 | Expansion | 0 | How much the gas swells where it is heated, for blasts. |
+| Feeds Where | Its Place | Where a particle feeds the gas.<br>**Its Place**: In a ball around it.<br>**Its Way**: All along the way it went since the last step, so that what is fast leaves a line without gaps. It feeds as much as at one place.<br>**A Line**: All along a line from it to End: beams, shots, cracks. Each place of the line gets as much as one ball would.<br>**The Space Around It**: Spreads through the air from the particle until it takes up Volume: round corners and through doors, never through walls. For smoke grenades and gas leaks. |
 | Fire Light | 1 | How brightly the glowing gas lights the smoke around it. 0 for not at all. |
 | Hottest At | 1 | The heat at which it has the hot colour. |
 | Hot Glow |  | What the hottest gas glows like. Black for none. |
-| Lighting | Object | Whether the smoke is as bright as the world at the emitter, or always fully lit.<br>**Object**: The light where the effect object is.<br>**Full Bright**: They are always fully lit. |
+| Dynamic Light | 1 | How brightly the dynamic lights of Photon shine on it. 0 for not at all, and for free. |
+| Lights with Shadow | 4 | How many of the nearest lights the smoke itself holds up, so that it is dark behind. 8 at most. |
+| Lighting | Object | What light of the game falls on the smoke.<br>**Object**: That of where the emitter is, for all of it.<br>**World**: Each place has its own: bright next to a torch, dark in a cave.<br>**Full Bright**: It is always as bright as by day. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Name |  | What the emitter's settings call this output. |
 | Pressure Iterations | 20 | How often the pressure is worked out for each step. With too few the gas looks squashed; most effects need no more than 20. |
 | Resolution | 64 | How many cells the longest side of the box has. More show finer swirls and cost much more. |
+| Forward Scattering | 0.35 | How much light goes on ahead in the smoke. Higher values give a bright rim when a light is behind it. |
 | Self Shadow | 0.8 | How dark the smoke gets where other smoke keeps the light from it. |
 | Blocks in the Way | on | The gas flows around the blocks of the world. |
 | Bodies in the Way | on | The gas flows around entities and the Colliders of the effect, and those that move push it along. |
 | Drag | 0.1 | How fast the gas slows down by itself. |
+| Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
 | Opacity | 5 | How much one block of smoke of density 1 hides. |
 | Weight of the Smoke | 0.2 | How strongly dense smoke sinks. |
 | Ray Step | 1 | How far apart the smoke is looked at along each line of sight, in cells. Smaller is smoother and slower. |
@@ -1080,9 +1133,19 @@ For smoke, have a few particles rise from a small circle. For fire, give them mo
 | Closed Box | off | Keeps the gas inside of the box, as if it were made of glass. |
 | Wind | 0, 0, 0 | Speeds up all of the gas, in blocks per second, every second. |
 | Carries Along | 4 | How strongly the gas around the particle takes on its velocity. 0 for not at all. |
+| Clear Rate | 0 | How fast smoke is taken away there. At 10 it is gone in a few tenths of a second. For shots and blasts that tear holes. |
+| Density |  | How dense the smoke gets there. |
+| End |  | The other end of the line. |
+| Fill Rate |  | How fast a place that was reached gets dense. |
+| Spread Speed |  | How fast it spreads, in blocks per second. |
+| Flattening |  | 1 for as high as wide. More keeps it low above the ground. |
 | Heat per Second | 3 | How much heat the particle adds in a second. Negative values cool. |
+| Holes Last |  | Seconds until a hole torn by Clear Rate has closed again, from its sides. |
 | Radius | 0.5 | How far around itself the particle feeds the gas, in blocks. |
+| Roughness |  | How bumpy its edge is. |
 | Smoke per Second | 3 | How much density the particle adds in a second, in its own colour. Its opacity multiplies it. |
+| Softness |  | How far the edge fades out, in blocks. |
+| Volume |  | How many blocks of air it fills. |
 
 ### Surface Output {#vfx-output-surface}
 
