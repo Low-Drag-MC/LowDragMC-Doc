@@ -115,6 +115,47 @@ For leaves, bubbles and boats. In an Initialize it only puts them on the water o
 | Drag | 3.5 | How quickly they take on the speed of the water. |
 | Lift | 0 | How far above the water they float, in blocks. |
 
+### Follow Source {#vfx-follow-source}
+
+Takes a particle along with the one that set it off, wherever that goes.
+
+For what belongs to a flying particle: a glow around a meteor, flames on debris, sparks circling a bolt. What else moves the particle comes on top.
+
+Its emitter has to be set off by a Trigger. Position is not taken over by itself: put Inherit from Source for Position into Initialize to start where the source is.
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| When Gone | Let Go | What happens once the source is no longer there.<br>**Let Go**: It flies on by itself.<br>**Ends**: It ends as well.<br>**Stays**: It stays where it is. |
+| System |  | Which emitter the source is of. Only needed when several set this one off. |
+| Turns Along | off | Goes around with the source when that turns, as if it was a part of it. |
+| Inherit Velocity | 1 | How much of the speed it had with the source it keeps. |
+| How Much | 1 | How much of the way it goes along: 1 all of it, less leaves it behind. |
+
+### Hold Together {#vfx-hold-together}
+
+Keeps the pieces of a mesh in their places until they are told to come loose, or nothing holds them up any more.
+
+Put it below everything that moves them: while it holds a piece nothing else has a say.
+
+Since Release is below 0 for as long as a piece is held, and counts the seconds after that.
+
+::: tip
+Needs particles that were placed with Position: Pieces of a Mesh.
+:::
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Ages Once Released | on | The age of a piece only begins when it comes loose. |
+| Space | Local | What the velocity is relative to.<br>**Local**, **World** |
+| Stands On | Bottom | What the whole thing rests on. Pieces with no way there from piece to piece fall.<br>**Bottom**: The pieces at its lowest end, as a statue.<br>**Top**: The pieces at its highest end, as a chandelier.<br>**Both Ends**: Either of the two, as a pillar.<br>**Nothing**: Every piece holds by itself, and only comes loose when told to. |
+| Loosen | off | Whether this piece comes loose now. |
+| Mesh |  | The same mesh the pieces were placed with. |
+| Velocity | 0, 0, 0 | What it leaves with. |
+
 ### Jagged {#vfx-jagged}
 
 Moves the points of a strip off their way, in large bends and smaller ones on them.
@@ -264,6 +305,7 @@ Without a mesh, no particles are born.
 | Sampling | Random | How particles share out the places.<br>**Random**: Anywhere, independent of each other.<br>**Even**: Spread out as evenly as possible.<br>**Sequence**: One after the other, Count of them for one round. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Take Color | off | Also takes the colour there: that of the vertices, and of the texture of creatures, blocks and items. |
+| Texels Across |  | How many pixels each way a particle takes together: more than 1 cuts the surface into tiles. |
 | Angles | 0, 0, 0 | How it is turned, in degrees: x tips it forward (pitch), y turns it round (yaw), z tips it sideways (roll). |
 | Blend |  | 0 keeps the old value, 1 takes the new one. |
 | Center | 0, 0, 0 | Where its middle is. |
@@ -272,6 +314,32 @@ Without a mesh, no particles are born.
 | Mesh |  | The mesh to use. |
 | Part | -1 | The number of the part of the mesh to use. -1 for the whole mesh. |
 | Size | 1, 1, 1 | Scales the mesh. |
+
+### Position: Pieces of a Mesh {#vfx-position-piece}
+
+Makes each particle one piece of a mesh, in the place where that belongs. All of them together are the whole mesh.
+
+For a mesh of several parts, such as a Broken Model. It sets position, orientation, size, scale, mass and mesh index, and Direction to lead away from the middle.
+
+The average piece has mass 1, so forces and drag act on it as they do on any other particle.
+
+Draw them with a Mesh Output that has the same mesh and Mesh By set to Piece.
+
+::: tip
+Let as many be born as there are pieces, or more: those that find none left are not born.
+:::
+
+**Goes into**: Initialize
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Space | Local | What the place of the mesh is relative to.<br>**Local**, **World** |
+| Which | In Turn | Which piece a particle becomes.<br>**In Turn**: One after the other.<br>**Random**: Any of them. Some may come twice.<br>**Input**: The one with the number Part. |
+| Angles | 0, 0, 0 | How the mesh is turned, in degrees. |
+| Center | 0, 0, 0 | Where the middle of the mesh is. |
+| Mesh |  | The mesh in pieces. |
+| Part |  | The number of the piece, from 0. There is no particle for a number beyond the last. |
+| Size | 1, 1, 1 | How large the mesh is. |
 
 ### Position (Rows) {#vfx-position-rows}
 
@@ -419,6 +487,7 @@ Put it after the forces.
 | Sampling | Random | How particles share out the places.<br>**Random**: Anywhere, independent of each other.<br>**Even**: Spread out as evenly as possible.<br>**Sequence**: One after the other, Count of them for one round. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Take Color | off | Takes the colour there when the particle is born. |
+| Texels Across |  | How many pixels each way a particle takes together: more than 1 cuts the surface into tiles. |
 | Until | A Moment | When it lets go.<br>**A Moment**: At the age given by When.<br>**Condition**: As soon as Release is true.<br>**Forever**: Never. |
 | Angles | 0, 0, 0 | How it is turned, in degrees: x tips it forward (pitch), y turns it round (yaw), z tips it sideways (roll). |
 | Center | 0, 0, 0 | Where its middle is. |
@@ -1191,7 +1260,7 @@ Works everywhere around the effect, whether it is seen or not.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Kill | off | Whether a particle ends when it touches something. |
-| Radius From | Size | How far from its position a particle touches things.<br>**Size**: Half of its size.<br>**Thinnest Side**: Half of its thinnest side. For slabs and leaves that are to lie on the ground.<br>**Nothing**: It is a point.<br>**Input**: Particle Radius. |
+| Radius From | Size | How far from its position a particle touches things.<br>**Size**: Half of its size.<br>**Thinnest Side**: Half of its thinnest side. For slabs and leaves that are to lie on the ground.<br>**Box**: As far as the box around it reaches that way, however it is turned. For stones and other pieces.<br>**Nothing**: It is a point.<br>**Input**: Particle Radius. |
 | With | Blocks | What stops them.<br>**Blocks**, **Fluids**, **Both** |
 | Bounce | 0.5 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
 | Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
@@ -1243,6 +1312,7 @@ Put it into a Simulation Stage with a few iterations to let piles come to rest.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| As Large as They Are Full | off | Flat and long ones count as a ball with as much room as their box has, not as one around the whole. For stones and debris that pile up. |
 | Bounce | 0.3 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
 | Most | 16 | The most neighbours each particle looks at. Keeps crowded places from getting slow. |
 | Strength | 1 | How much of an overlap is resolved at once. |
@@ -1293,6 +1363,22 @@ Keeps particles out of a shape, or inside of it.
 | Top Radius |  | The radius at the top. |
 | Tube Radius |  | How thick the ring is. |
 | Volume |  | The volume to use. |
+
+### Come to Rest {#vfx-come-to-rest}
+
+Has particles that lie on something and hardly move any more stay exactly where they are.
+
+Goes with collision modules: piles stop creeping. A push or the loss of what it lay on sets a particle moving again.
+
+Resting For counts how many seconds it has not moved.
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| After | 0.4 | For how many seconds it has to be that slow. |
+| Speed | 0.15 | Slower than this counts as standing still, in blocks per second. |
+| Wake Speed | 1.5 | How fast something has to push it to get it going again, in blocks per second. |
 
 ### Crawl {#vfx-crawl}
 
@@ -1639,6 +1725,39 @@ Outputs are named after the attributes they change. Attributes can also be read 
 | Strength | 0 | An input of the example code. |
 
 ## Output {#vfx-output}
+
+### Black Hole Look {#vfx-black-hole-look}
+
+Turns each particle into a black hole with a disk of clouds around it. The world behind it bends.
+
+The particle's size is how far it reaches: nothing bends beyond that. An output that still has its first look gets a cube with the material black_hole along with this module.
+
+Everything but Horizon is measured in horizons, so the whole thing grows with the particle.
+
+::: tip
+It can only show what is on the screen: what lies behind the camera or outside the picture is made up from the edge.
+:::
+
+::: tip
+Effects are only bent if their output has Composite Mode set to Vanilla.
+:::
+
+**Goes into**: Mesh Output
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Bending | 1 | How strongly light is bent. 1 is what a real one does, 0 leaves only the disk. |
+| Brightness | 1 | How bright the disk is. |
+| Density | 1 | How much the clouds hide. 0 for no disk. |
+| Disk Begins | 3.6 | Where the disk begins, in horizons from the middle. |
+| Disk Ends | 15 | Where the disk ends, in horizons from the middle. Beyond half the particle's size it is cut off. |
+| Horizon | 0.032 | How large the black ball is, as a share of the particle's size. |
+| Inner Color |  | The colour of the disk at its inner edge. |
+| Middle Color |  | The colour between them. Cannot be brighter than white. |
+| Outer Color |  | The colour of the disk further out. |
+| Ring | 1 | How bright the thin ring of light around the black ball is. |
+| Speed | 1 | How fast the disk turns. Below 0 it turns the other way. |
+| Thickness | 0.8 | How high the clouds rise above the disk, in horizons. |
 
 ### Camera Fade {#vfx-camera-fade}
 

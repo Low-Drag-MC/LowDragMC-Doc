@@ -274,17 +274,19 @@ The index of a particle changes as others die. To stay with one, store its handl
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Attribute | Position | Which attribute. Custom makes one of your own under a name.<br>**Size**, **Color**, **Position**, **Custom** |
-| By | Index | How the particle is found.<br>**Index**: By its number among the living.<br>**Handle**: By a handle this node gave before. |
+| By | Index | How the particle is found.<br>**Index**: By its number among the living.<br>**Handle**: By a handle this node gave before.<br>**Nearest**: The one closest to Position. It looks at the first 64.<br>**Source**: The one that set this one off. Its emitter only has to be named when several do. |
 | Name | Value | The name of the custom attribute. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | System |  | The name of the emitter. |
 | Type | Float | The type of the custom attribute. |
 | Handle |  | The stored handle. |
 | Index | 0 | Which one. Beyond the last it starts over. |
+| Position |  | What it has to be close to. |
 
 **Outputs**
 
 - **Count**: How many particles that emitter has.
+- **Distance**: How far it is from there, in blocks. Very large when there is none.
 - **Exists**: Whether the particle is alive.
 - **Handle**: Finds this particle again as long as it lives.
 - **Value**: The attribute, or its usual value when there is no such particle.
@@ -984,11 +986,12 @@ Particles are sorted among those with the same mesh.
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Draw Distance | 0 | Nor are particles from this many blocks on. 0 for no limit. |
-| Choose Mesh By | Weight or Index | How particles choose among several meshes.<br>**Weight or Index**: By luck and the weights, or by their Mesh Index if anything sets that.<br>**Screen Size**: By how large they are in the picture: the finest mesh first, for levels of detail. |
+| Choose Mesh By | Weight or Index | How particles choose among several meshes.<br>**Weight or Index**: By luck and the weights, or by their Mesh Index if anything sets that.<br>**Screen Size**: By how large they are in the picture: the finest mesh first, for levels of detail.<br>**Piece**: Each is one part of the mesh, as Position: Pieces of a Mesh has placed them. |
 | Smallest Sizes |  | The share of the picture's height a particle takes up at least with the first, the second, the third and the fourth mesh. Smaller ones than that are not drawn. |
 | Drawn From | 0 | Particles closer to the camera than this many blocks are not drawn. With two outputs, one can take over from the other. |
 | Name |  | What the emitter's settings call this output. |
 | Sort | Auto | In which order they are drawn. Matters where they cover each other.<br>**Auto**: Far to near if the material needs it, otherwise not at all.<br>**Off**<br>**Far First**<br>**Near First**<br>**Old First**<br>**Young First** |
+| Mesh |  | Another mesh than the model of its look, so that a variable can say which. |
 
 ### Quad Output {#vfx-output-quad}
 
@@ -1133,6 +1136,7 @@ A system without an Update still moves and ages its particles.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Age | on | Makes particles older after the blocks. |
+| Linger After End | 1.5 | In seconds. Only for particles without a lifetime, which would keep the effect there for ever: once the effect has ended they shrink away within this time. Whoever has a lifetime lives it out. |
 | Move | on | Moves particles by their velocity after the blocks. |
 | Dies of Age | on | Ends particles whose age has passed their lifetime. |
 | Turn | on | Turns particles by their angular velocity after the blocks. |
@@ -1144,12 +1148,13 @@ A system without an Update still moves and ages its particles.
 How much of a mesh there is: its parts, its area and the box around it.
 
 ::: tip
-Connect Texels to the count of a Spawn Burst to have one particle per pixel.
+Connect Texels or Pieces to the count of a Spawn Burst to have one particle for each.
 :::
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Space | Local | Where Center and Size are measured.<br>**Local**, **World** |
+| Texels Across | 1 | Counts tiles of so many pixels each way instead of single ones. |
 | Mesh |  | The mesh to use. |
 | Part | -1 | The number of the part of the mesh to use. -1 for the whole mesh. |
 
@@ -1158,6 +1163,7 @@ Connect Texels to the count of a Spawn Burst to have one particle per pixel.
 - **Area**: Its surface in square blocks, all parts of it.
 - **Center**: The middle of the box around all of it.
 - **Faces**: Its triangles.
+- **Pieces**: How many pieces it falls into: as many as Position: Pieces of a Mesh needs.
 - **Size**: How large that box is.
 - **Texels**: Pixels of the texture on it, those that are see-through included.
 - **Vertices**: Its vertices.
@@ -1171,6 +1177,7 @@ A place on a mesh. Each particle has its own unless you choose one.
 | One for Each | Particle | What gets a value of its own: every particle, or every strip with all of its particles together.<br>**Particle**: Every particle.<br>**Strip**: All particles with the same Strip Index share one. |
 | Place | Surface | What of the mesh to use.<br>**Surface**, **Edge**, **Vertex**, **Texel** |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
+| Texels Across |  | How many pixels each way a particle takes together: more than 1 cuts the surface into tiles. |
 | Angles | 0, 0, 0 | How it is turned, in degrees: x tips it forward (pitch), y turns it round (yaw), z tips it sideways (roll). |
 | Center | 0, 0, 0 | Where its middle is. |
 | Mesh |  | The mesh to use. |

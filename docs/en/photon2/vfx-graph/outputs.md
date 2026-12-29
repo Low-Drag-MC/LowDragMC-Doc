@@ -63,3 +63,8 @@ To have particles lit by [Photon's dynamic lights](../dynamic-lights/lit-particl
 ## Mesh Output
 
 One output can have several meshes, and each particle takes one at random, by a number, or by its size on the screen for levels of detail. **Position (Mesh)** puts particles onto the surface of a model, which can also be a [creature](./world.md#entities).
+
+- **A mesh by variable**: wire a mesh variable to **Mesh** of the output and it takes the place of the model in the look. One graph can then show a different model for each object.
+- **The model's own texture**: pick **The Model's Own** in the material library, and creatures have their skin and blocks look like themselves. The texture of any material can be set to it, to add dissolve or glow on top.
+- **Solid models**: set the blend to **Opaque** and turn on **Depth Write**. With the **Layer** of the render settings set to **Opaque** as well, they are drawn before water and glass and look right behind them.
+- **One piece each**: set **Choose Mesh By** to **Piece** for [things that break](./world.md#breaking).

@@ -10,7 +10,7 @@ Most effects take several emitters: an explosion has a flash, smoke, debris and 
 | --- | --- |
 | **Empty** | A spawner and an output, nothing else |
 | **Grid** | Particles are cells that stay in place, see [Grids](./smoke-liquids-grids.md#grids) |
-| **Templates** | Fountain, burst, sparks, flames, smoke puffs, dust, falling, swirl, debris, glow, shock ring, trail, beam, lightning, surface glitter, flickering light, simulated smoke, water and sand |
+| **Templates** | Fountain, burst, sparks, flames, smoke puffs, dust, falling, swirl, debris, breaking apart, glow, shock ring, trail, beam, lightning, surface glitter, flickering light, simulated smoke, water and sand |
 | **Copy from Library** | A copy of an emitter from any graph |
 | **Inherit From** | Follows an emitter of another graph, see [Inheritance](#inherit) |
 
@@ -36,6 +36,8 @@ The option **Runs** of the **Spawn** stage says when particles are born:
 **Delay Before** lets emitters begin one after another. It is easier to drag the bars in the [Timing](./editor.md#timing) panel.
 
 An emitter can have several Spawn stages, for example a burst first and steady smoke after it.
+
+Once the effect has ended no more are born, and those that are there live out their lifetime. Particles without a lifetime shrink away; **Update → Linger After End** says how fast.
 
 ## How Particles Are Arranged
 
@@ -81,6 +83,8 @@ A **Trigger** module has particles of one emitter bring to life particles of ano
 | Every Step | In each step. Use it with [Only When](./modules-and-values.md#conditions), for example above a certain speed |
 
 Triggered particles are born where the one that triggered them is. **Inherit from Source** also hands over colour, velocity, size or any custom attribute. An emitter that is triggered needs no Spawn stage.
+
+That happens once, at birth. To stay with the particle that set it off, use the module **Follow Source**: for the glow of a missile or the crumbs around a meteor. When the source is gone, its followers can stay, fly on or go with it. For other attributes of the source, use the node **Other Particle** with **By** set to **Source**.
 
 Triggers can form a chain, and the last of them can lead to an **Output Event** that tells the game: to play a sound, to play another effect or to call your code, see [Playing and Controlling](./playing.md#output-events).
 

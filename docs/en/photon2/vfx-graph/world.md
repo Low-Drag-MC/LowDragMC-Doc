@@ -16,6 +16,8 @@ VFX graphs know the world around them, and work all of it out on the graphics ca
 - **Collide with Blocks** uses the true collision boxes, so slabs, fences and trapdoors are exact. Water and lava can count as well.
 - **Place on Ground** puts particles onto the ground below; for rings, footprints and grass.
 - **Kill in Blocks** is for rain that ends where it lands.
+- **Crawl** has particles walk on the surface of blocks, up walls and over edges; for swarms of insects. The built-in graph **Silverfish Horde** uses it.
+- **Steer Clear** looks ahead and turns particles away before they hit something; for fish and birds. It also avoids entities and colliders.
 - The nodes **Block at Position** and **Light at Position** ask about any place.
 
 This data covers a cube of 128 blocks around the effect object. Beyond it, particles see neither blocks nor light.
@@ -39,6 +41,23 @@ It can be the owner of the effect, the nearest creature or the nearest player. A
 
 To test this in the editor, turn on **Creatures** in the options of the preview.
 
+## Things That Break {#breaking}
+
+A model can stand there whole and then fall to pieces. The template **Breaking Apart** is the quickest way to begin. It is made of these parts:
+
+| Part | What it does |
+| --- | --- |
+| The model source **Broken Model** | Cuts any model into as many pieces as you say and closes the cuts. The model can be a block, blocks of the world, a creature or a file. |
+| **Position: Pieces of a Mesh** | Each particle becomes one piece, in the place where that belongs |
+| **Mesh Info → Pieces** | Wired to the count of a **Spawn Burst**, so that as many are born as there are pieces |
+| **Hold Together** (optional) | Keeps everything in place until it is hit or nothing holds it up. What stands on pieces that are gone comes down. |
+| **Come to Rest** (optional) | Has pieces lie still where they landed, without trembling and without the cost of collisions |
+| A mesh output with **Choose Mesh By** set to **Piece** | Each particle draws only its own piece |
+
+All of them need the same mesh. Make it an **exposed variable** and wire that to **Position: Pieces of a Mesh**, to **Mesh Info** and to the **Mesh** of the output: then there is one place to change it, and every object that plays the graph can have a model of its own.
+
+The built-in graph **Breaking Statue** shows all of it: send it the event `hit` and the statue breaks where it was hit.
+
 ## The Scene
 
 **Collide with Scene** uses the depth of the picture, so particles hit whatever can be seen, also things that are no blocks. Where nothing can be seen there is no collision.
@@ -55,7 +74,10 @@ Rays are expensive. If one ray in Initialize will do, do not cast one in every s
 
 All modules with a shape – Position (Shape), Conform to Shape, Collide with Shape, Kill in Shape and so on – share the same ones: sphere, box, cone, torus, circle, line, plane, cylinder, and patterns such as rings, rows, stars, spiral arms and honeycombs.
 
+**Follow a Path** carries particles through a list of places like a current. The list can come from a variable, so the route may change at any time.
+
 You can also use:
 
 - **Meshes**: any model of the library.
 - **Volumes**: vector fields from `.vf` and `.fga` files, or distance fields baked from a mesh. Those are worked out in the background and have no effect until they are ready.
+- **Point clouds**: `.ply` files as scanners, Blender and CloudCompare write them. The node **Point of a Cloud** gives position and colour by number, so particles can form a scanned thing or turn from one into another. See the built-in graph **Scan Turning into Another**.
