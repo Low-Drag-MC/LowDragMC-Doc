@@ -27,6 +27,17 @@ A new output has a look right away: soft dots for quads and a soft trail for rib
 
 The object that plays a graph can use other materials without touching other objects, see [Playing and Controlling](./playing.md#outputs).
 
+### Which Way a Ribbon Faces
+
+**Facing** of the **Ribbon Output** decides where the flat side of the band looks:
+
+| Option | Good for |
+| --- | --- |
+| Camera | Beams, lightning and trails; the default |
+| Axis | Slashes, flags and bands that lie on the ground. **Axis** can differ from particle to particle. |
+| Particle | The particles' own *Orientation* |
+| Least Twist | Bodies and cloth that loop and climb, such as dragons and scarves. Only the first point follows the axis; from there the band turns as little as its way allows and never flips over. |
+
 ## Modules That Only Change the Look
 
 These belong into an output and leave the particle as it is:
@@ -67,5 +78,6 @@ One output can have several meshes, and each particle takes one at random, by a 
 
 - **A mesh by variable**: wire a mesh variable to **Mesh** of the output and it takes the place of the model in the look. One graph can then show a different model for each object.
 - **The model's own texture**: pick **The Model's Own** in the material library, and creatures have their skin and blocks look like themselves. The texture of any material can be set to it, to add dissolve or glow on top.
+- **Going away by dissolving**: with the material **Dissolving Model**, a model burns away from small holes with a glowing edge as the alpha of its particle goes from 1 to 0. Solid models cannot simply fade, so use this instead.
 - **Solid models**: set the blend to **Opaque** and turn on **Depth Write**. With the **Layer** of the render settings set to **Opaque** as well, they are drawn before water and glass and look right behind them.
 - **One piece each**: set **Choose Mesh By** to **Piece** for [things that break](./world.md#breaking).

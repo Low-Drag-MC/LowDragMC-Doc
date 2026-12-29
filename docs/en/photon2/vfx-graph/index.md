@@ -5,7 +5,7 @@
 A VFX graph is a particle system that lives entirely on the graphics card. Spawning, motion, collision and drawing all happen on the GPU, so hundreds of thousands of particles stay smooth, and effects become possible that CPU particles cannot do: smoke and water that flow, grains that push each other, particles that cling to a creature, patterns that spread.
 
 <figure>
-<img src="/assets/photon2/vfx/gallery.webp" alt="Built-in VFX graphs: guardian, hammer strike, sea shore, floodgate, missile swarm, LiDAR, mycelium and lightning">
+<img src="/assets/photon2/vfx/gallery.webp" alt="Built-in VFX graphs: hammer strike, sea shore, floodgate, missile swarm, frost prison, portal of sparks, meteor impact, LiDAR scanner, breaking statue, haunted bookshelf, mycelium and holy swords">
 <figcaption>Some of the built-in graphs. Drag one from the resource panel into the scene to play it, or make a copy to take it apart.</figcaption>
 </figure>
 

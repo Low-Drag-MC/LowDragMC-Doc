@@ -31,6 +31,7 @@ Common actions:
 | Switch off | Click the eye. Click it again to switch it on. |
 | Arrange the cards | Right-click → **Tidy Up**. |
 | Look at one emitter | Right-click a card → **Preview Only This**. What it depends on is played along. |
+| Find what is selected | <kbd>F</kbd> brings the selected cards or nodes into the middle, or shows everything when nothing is selected. |
 | Undo | <kbd>Ctrl</kbd>+<kbd>Z</kbd>. A whole drag or a whole input counts as one step. |
 
 ## Graph Inspector
@@ -47,6 +48,10 @@ Select an emitter, a stage or a module and this panel lists all of its settings.
 When something is wrong, the log below says why and marks the module. Click an entry to go there. Besides errors, it points out what runs but is hardly meant that way: not enough capacity, no output, a trigger that is not connected to any emitter.
 
 Select the emitter or module, and its parameters on the right start with the same message. Where the editor knows what helps there is a button for it, such as "Set Capacity to 1300". One click does it, and undo takes it back.
+
+### Graphs Inside of Graphs
+
+Double-click a module group or a parent emitter to go into that graph. If you changed something there, you are asked whether to save it before you leave. Built-in graphs are read-only: **Make a Copy** at the top left opens one that can be changed.
 
 ## Computation Canvas
 
@@ -71,7 +76,8 @@ The preview plays the real effect and follows every change.
 | Go to a moment | Drag the time slider. If you change the graph while paused, it is worked out again up to the same moment. |
 | Slow motion, repeat | The options button at the right |
 | Move or turn the object | Options → **Movement**. Trails and the like only show on something that moves. |
-| Add some creatures | Options → **Creatures**. One of them can be the owner of the effect. |
+| Add some creatures | Options → **Creatures**. They can walk around, and you can choose who has the effect. |
+| Other surroundings | Options → **Floor**, **Room with a Door**, **Night**. The room shows how smoke and debris meet walls, the night how things glow and light. |
 | Send an event | Options → **Send Event**. Only there if the graph waits for one. |
 | Other random numbers | Options → **Another Random Seed** |
 | Framing | The whole effect is kept in view by itself. After looking around, **Keep the Effect in View** goes back to that. |

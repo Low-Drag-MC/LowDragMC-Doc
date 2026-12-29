@@ -27,6 +27,8 @@ The table shows whole frames on an RTX 4080 SUPER, where an empty scene takes 1.
 | 100,000 | – | 2.0 ms | 2.5 ms |
 | 1,000,000 | – | 5.6 ms | 7.0 ms |
 
+Emitters without particles take nothing from the graphics card: those that have not begun, are over or wait for a trigger rest by themselves. An effect can therefore have many emitters that take turns.
+
 Simulating is usually cheap. Most trouble comes from drawing:
 
 | What you see | Why, and what helps |
@@ -58,6 +60,8 @@ On the VFX graph object:
 | Particle budget | `budget` | 2000000 | About how many particles can be alive at once. Beyond it, the effects farthest away stop spawning first. |
 | Smoke detail | `smoke_detail` | 1.0 (0.25–1) | The share of its cells along each side that smoke gets |
 | Smoke time | `smoke_time` | 5.0 (0–100) | How many milliseconds per frame all smoke may take before it gets less detail by itself. 0 for no limit. |
+
+How much effects may shake the view is set by **Camera shake** (`camera_shake`, 0–1, at the top level of the same file). 0 turns it off.
 
 ## Known Limits
 

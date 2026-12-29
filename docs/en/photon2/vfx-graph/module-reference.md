@@ -142,7 +142,7 @@ Put it below everything that moves them: while it holds a piece nothing else has
 Since Release is below 0 for as long as a piece is held, and counts the seconds after that.
 
 ::: tip
-Needs particles that were placed with Position: Pieces of a Mesh.
+Needs particles that were placed with Position: Pieces of a Mesh, and knows their mesh from there.
 :::
 
 **Goes into**: Update, Simulation Stage
@@ -153,7 +153,6 @@ Needs particles that were placed with Position: Pieces of a Mesh.
 | Space | Local | What the velocity is relative to.<br>**Local**, **World** |
 | Stands On | Bottom | What the whole thing rests on. Pieces with no way there from piece to piece fall.<br>**Bottom**: The pieces at its lowest end, as a statue.<br>**Top**: The pieces at its highest end, as a chandelier.<br>**Both Ends**: Either of the two, as a pillar.<br>**Nothing**: Every piece holds by itself, and only comes loose when told to. |
 | Loosen | off | Whether this piece comes loose now. |
-| Mesh |  | The same mesh the pieces were placed with. |
 | Velocity | 0, 0, 0 | What it leaves with. |
 
 ### Jagged {#vfx-jagged}
@@ -323,7 +322,7 @@ For a mesh of several parts, such as a Broken Model. It sets position, orientati
 
 The average piece has mass 1, so forces and drag act on it as they do on any other particle.
 
-Draw them with a Mesh Output that has the same mesh and Mesh By set to Piece.
+Draw them with a Mesh Output that has Mesh By set to Piece. It takes the mesh from here.
 
 ::: tip
 Let as many be born as there are pieces, or more: those that find none left are not born.
@@ -333,6 +332,7 @@ Let as many be born as there are pieces, or more: those that find none left are 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Composition | Overwrite | How the result goes together with the value the particle already has.<br>**Overwrite**: Replaces it.<br>**Add**: Is added to it. |
 | Space | Local | What the place of the mesh is relative to.<br>**Local**, **World** |
 | Which | In Turn | Which piece a particle becomes.<br>**In Turn**: One after the other.<br>**Random**: Any of them. Some may come twice.<br>**Input**: The one with the number Part. |
 | Angles | 0, 0, 0 | How the mesh is turned, in degrees. |
@@ -525,7 +525,7 @@ Particles need a velocity to start with. It only turns it.
 | Turn Speed | 700 | How fast they turn, in degrees per second. |
 | Wander | 40 | How far they stray by chance, in degrees within a second. |
 
-### Inherit Velocity {#vfx-inherit-velocity}
+### Add Object Velocity {#vfx-inherit-velocity}
 
 Adds some of the object's own velocity.
 

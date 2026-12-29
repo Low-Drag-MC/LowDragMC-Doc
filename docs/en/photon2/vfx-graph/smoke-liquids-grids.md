@@ -7,8 +7,8 @@ These three are real simulations: gas is stopped by walls and curls up, water fl
 The quickest way is the template **Simulated Smoke**, or a copy of the built-in graphs **Smoke Column** and **Burning Gas**.
 
 <figure>
-<img src="/assets/photon2/vfx/smoke.webp" alt="Smoke turning a corner, burning gas and missile trails">
-<figcaption>Simulated smoke and fire. It flows around blocks, pours out of openings, and is lit by its own flames.</figcaption>
+<img src="/assets/photon2/vfx/smoke.webp" alt="Smoke spreading through rooms, smoke with holes shot into it, and the blast of a meteor">
+<figcaption>Simulated smoke and fire. It goes round walls and through doors, shots tear holes in it, and flames light it from within.</figcaption>
 </figure>
 
 **Smoke Output** does not draw particles. They are only the sources: each one gives off smoke and heat where it is, and pushes the gas the way it moves. The gas flows in a box that goes along with the effect.
@@ -25,6 +25,8 @@ The quickest way is the template **Simulated Smoke**, or a copy of the built-in 
 | Blocks / Bodies in the Way | Whether it flows around walls, entities and colliders |
 | Limbs in the Way | Creatures are in the way with their arms, legs and heads as they move, instead of one box. A wave of the hand stirs the smoke. |
 | Wind | A wind in the whole box |
+
+The color, the wind, the buoyancy, the glow and the like are one for the whole body of smoke. They take a fixed value or an [exposed variable](./modules-and-values.md#sources), but nothing that is computed for each particle. With a variable they can change at any time while it plays, for example from white to black smoke along a timeline. The same goes for the look of a Liquid Output.
 
 To have other particles drift with the smoke, give them **Carried by Smoke**. It suits embers and ash.
 

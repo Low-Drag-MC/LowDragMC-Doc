@@ -41,7 +41,9 @@ All of them have **Parts**. By default the whole body is one box; pick **Head**,
 
 It can be the owner of the effect, the nearest creature or the nearest player. An effect can also hide the real creature for a while and show particles in its place, so that it really falls apart into petals.
 
-To test this in the editor, turn on **Creatures** in the options of the preview.
+You also decide when: **Hidden After** keeps the real one a little longer, until the particles cover it, and after **Hidden For** it comes back.
+
+To test this in the editor, turn on **Creatures** in the options of the preview. They can walk, too, and you can choose which kind has the effect.
 
 ## Things That Break {#breaking}
 
@@ -50,6 +52,8 @@ A model can stand there whole and then fall to pieces. The template **Breaking A
 | Part | What it does |
 | --- | --- |
 | The model source **Broken Model** | Cuts any model into as many pieces as you say and closes the cuts. The model can be a block, blocks of the world, a creature or a file. |
+| **Smaller Near** and **Place of the Blow** of the Broken Model | Splinters where it was hit, large pieces farther away |
+| **Inside** of the Broken Model | What the cuts look like: as outside, a block, or a whole texture. With **Nothing, Hollow** only a shell is left, like glass or porcelain. |
 | **Position: Pieces of a Mesh** | Each particle becomes one piece, in the place where that belongs |
 | **Mesh Info → Pieces** | Wired to the count of a **Spawn Burst**, so that as many are born as there are pieces |
 | **Hold Together** (optional) | Keeps everything in place until it is hit or nothing holds it up. What stands on pieces that are gone comes down. |

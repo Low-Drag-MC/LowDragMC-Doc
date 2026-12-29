@@ -896,6 +896,8 @@ Tells the outside what a Trigger reports: for sounds, other effects or code.
 
 What happens then is set in the emitter's Reactions, or by a listener in code.
 
+Its own Reactions belong to the graph, so whoever plays the effect gets them. The ones of the emitter come on top.
+
 ::: tip
 It has to come back from the GPU, which takes one to three frames.
 :::
@@ -904,6 +906,7 @@ It has to come back from the GPU, which takes one to three frames.
 | --- | --- | --- |
 | Capacity | 64 | The most reports between two frames. |
 | Name | OnOutput | The name it is heard under. |
+| Reactions |  | What happens by itself when a report arrives: a sound, another effect, a shaking camera, a post effect. |
 
 ### Feed Smoke {#vfx-output-feed-smoke}
 
@@ -928,7 +931,7 @@ Use it when flames, trails and debris should all mix in one cloud. The box and t
 | Holes Last |  | Seconds until a hole torn by Clear Rate has closed again, from its sides. |
 | Radius | 0.5 | How far around itself the particle feeds the gas, in blocks. |
 | Roughness |  | How bumpy its edge is. |
-| Smoke per Second | 3 | How much density the particle adds in a second, in its own colour. Its opacity multiplies it. |
+| Smoke per Second | 3 | How much density the particle adds in a second, in its own colour. Its opacity multiplies it. With two dozen particles 3 makes a plume, a single one needs about 30. |
 | Softness |  | How far the edge fades out, in blocks. |
 | Volume |  | How many blocks of air it fills. |
 
@@ -989,30 +992,30 @@ Their Color colours it, their Foam covers it. What is behind shows through, bent
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Absorption | 1 | How quickly it takes on its colour with depth. |
 | Flattening | 0.8 | How flat drops at the surface are drawn. Makes calm water smooth. |
+| Half Resolution | off | Works the surface out at half the size of the picture. Much cheaper, a little softer. |
+| Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
+| Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
+| Reflect the Scene | on | Reflects blocks and creatures in the picture, too, not only the sky. |
+| Name |  | What the emitter's settings call this output. |
+| Kind of Surface | Clear Liquid | What the surface looks like.<br>**Clear Liquid**: A smooth liquid to look through. For lava or paint, raise Murkiness.<br>**Grains**: Covered with fine grains, for sand, snow and dirt. |
+| Absorption | 1 | How quickly it takes on its colour with depth. |
+| Drop Size | 1 | How large each drop is drawn, as a share of what it should be. |
+| Foam Amount | 1 | Multiplies the Foam of the particle. |
 | Foam Softness | 0.3 | How softly foam fades into the liquid. 0 gives hard edges. |
 | Foam Colour |  | The colour of the foam. |
 | Froth | 1 | How much foam looks made of bubbles. 0 is even and flat. |
+| Glow | 0 | How much it glows by itself, for lava and magic. |
 | Grain Relief | 0.5 | How strongly grains catch the light. |
 | Grain Size | 0.015 | The size of one grain, in blocks. |
-| Half Resolution | off | Works the surface out at half the size of the picture. Much cheaper, a little softer. |
-| Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
 | Liquid Colour |  | What white light becomes on its way through one block of it. |
-| Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Reflection | 1 | How strongly it reflects. |
-| Reflect the Scene | on | Reflects blocks and creatures in the picture, too, not only the sky. |
 | Murkiness | 0.25 | How much it hides what is behind. 0 is clear. |
-| Name |  | What the emitter's settings call this output. |
 | Refraction | 1 | How much it bends what is behind. |
 | Roughness | 0.12 | How wide the glint is. |
 | Shine | 1 | How bright the sun glints on it. |
 | Smoothing | 1 | How far single drops are evened out into one surface. 0 shows them. |
 | Sparkle | 0.15 | How many grains glint. |
-| Kind of Surface | Clear Liquid | What the surface looks like.<br>**Clear Liquid**: A smooth liquid to look through. For lava or paint, raise Murkiness.<br>**Grains**: Covered with fine grains, for sand, snow and dirt. |
-| Drop Size | 1 | How large each drop is drawn, as a share of what it should be. |
-| Foam Amount | 1 | Multiplies the Foam of the particle. |
-| Glow | 0 | How much it glows by itself, for lava and magic. |
 
 ### Mesh Output {#vfx-output-mesh}
 
@@ -1062,7 +1065,7 @@ All particles with the same Strip Index form one band. For trails, let a Trigger
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Connect | In Birth Order | Which particle comes next.<br>**In Birth Order**: The one born next.<br>**By Strip Position**: The one with the next higher Strip Position. |
-| Facing | Camera | Which way its front is turned. On a tube the seam of the texture is on the far side.<br>**Camera**: To the camera.<br>**Axis**: Along an axis: up for a band that lies on the ground.<br>**Particle**: The way the particles face, by their Orientation. |
+| Facing | Camera | Which way its front is turned. On a tube the seam of the texture is on the far side.<br>**Camera**: To the camera.<br>**Axis**: Along an axis: up for a band that lies on the ground.<br>**Particle**: The way the particles face, by their Orientation.<br>**Least Twist**: As the axis says at the first particle, and from there on turned as little as its way allows. For bodies and cloth that loop and climb, where a fixed axis would make them flip over. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Name |  | What the emitter's settings call this output. |
@@ -1070,7 +1073,7 @@ All particles with the same Strip Index form one band. For trails, let a Trigger
 | Shape | Plane | What the ribbon looks like where it is cut across. Planes can be seen from both sides.<br>**Plane**: A flat band.<br>**Crossed Planes**: Several bands through the same middle, so that it is never seen edge-on.<br>**Tube**: Round all the way, as thick as the particles are large. |
 | Sides |  | How many sides the tube has. |
 | Texture | Stretch | How the texture runs along the band.<br>**Stretch**: Once from one end to the other.<br>**Per Segment**: Once between two particles.<br>**Over Life**: By the age of each particle.<br>**By Strip Coordinate**: By each particle's Strip Coordinate. |
-| Axis |  | Where the front is turned to, in the space of the particles. Each particle can have its own. |
+| Axis |  | Where the front is turned to, in the space of the particles. Each particle can have its own; with Least Twist only the first one's counts. |
 | Twist |  | Turns it about its own middle, in degrees. Give each particle a different one to twist the ribbon. |
 
 ### Smoke Output {#vfx-output-smoke}
@@ -1101,51 +1104,51 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 | --- | --- | --- |
 | Box Center | 0, 2.5, 0 | Where the middle of the box is, from the emitter. Leave room above for what rises. |
 | Box Size | 5, 6, 5 | How large the box is that the gas is simulated in, in blocks. Gas that leaves it is gone. |
-| Buoyancy | 4 | How strongly heat makes the gas rise. |
-| Cool Glow |  | What gas glows like that has nearly cooled down. |
-| Cooling | 0.9 | How fast the heat is lost, and with it the lift and the glow. |
-| Dissipation | 0.35 | How fast the smoke fades. At 1, about a third is left after one second. |
-| Expansion | 0 | How much the gas swells where it is heated, for blasts. |
 | Feeds Where | Its Place | Where a particle feeds the gas.<br>**Its Place**: In a ball around it.<br>**Its Way**: All along the way it went since the last step, so that what is fast leaves a line without gaps. It feeds as much as at one place.<br>**A Line**: All along a line from it to End: beams, shots, cracks. Each place of the line gets as much as one ball would.<br>**The Space Around It**: Spreads through the air from the particle until it takes up Volume: round corners and through doors, never through walls. For smoke grenades and gas leaks. |
-| Fire Light | 1 | How brightly the glowing gas lights the smoke around it. 0 for not at all. |
-| Hottest At | 1 | The heat at which it has the hot colour. |
-| Hot Glow |  | What the hottest gas glows like. Black for none. |
-| Dynamic Light | 1 | How brightly the dynamic lights of Photon shine on it. 0 for not at all, and for free. |
 | Lights with Shadow | 4 | How many of the nearest lights the smoke itself holds up, so that it is dark behind. 8 at most. |
 | Lighting | Object | What light of the game falls on the smoke.<br>**Object**: That of where the emitter is, for all of it.<br>**World**: Each place has its own: bright next to a torch, dark in a cave.<br>**Full Bright**: It is always as bright as by day. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Name |  | What the emitter's settings call this output. |
 | Pressure Iterations | 20 | How often the pressure is worked out for each step. With too few the gas looks squashed; most effects need no more than 20. |
 | Resolution | 64 | How many cells the longest side of the box has. More show finer swirls and cost much more. |
-| Forward Scattering | 0.35 | How much light goes on ahead in the smoke. Higher values give a bright rim when a light is behind it. |
-| Self Shadow | 0.8 | How dark the smoke gets where other smoke keeps the light from it. |
 | Blocks in the Way | on | The gas flows around the blocks of the world. |
 | Bodies in the Way | on | The gas flows around entities and the Colliders of the effect, and those that move push it along. |
-| Drag | 0.1 | How fast the gas slows down by itself. |
 | Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
-| Opacity | 5 | How much one block of smoke of density 1 hides. |
-| Weight of the Smoke | 0.2 | How strongly dense smoke sinks. |
 | Ray Step | 1 | How far apart the smoke is looked at along each line of sight, in cells. Smaller is smoother and slower. |
-| Turbulence | 1 | How strongly the smoke is stirred at random. |
-| Turbulence Size | 1.2 | How large those random swirls are, in blocks. |
-| Turbulence Speed | 0.6 | How fast they change. |
-| Swirl Strength | 0.5 | Makes small swirls stronger that the grid would smooth out. Too much of it shows as ripples. |
 | Closed Box | off | Keeps the gas inside of the box, as if it were made of glass. |
-| Wind | 0, 0, 0 | Speeds up all of the gas, in blocks per second, every second. |
+| Buoyancy | 4 | How strongly heat makes the gas rise. |
 | Carries Along | 4 | How strongly the gas around the particle takes on its velocity. 0 for not at all. |
 | Clear Rate | 0 | How fast smoke is taken away there. At 10 it is gone in a few tenths of a second. For shots and blasts that tear holes. |
+| Cool Glow |  | What gas glows like that has nearly cooled down. |
+| Cooling | 0.9 | How fast the heat is lost, and with it the lift and the glow. |
 | Density |  | How dense the smoke gets there. |
+| Dissipation | 0.35 | How fast the smoke fades. At 1, about a third is left after one second. |
 | End |  | The other end of the line. |
+| Expansion | 0 | How much the gas swells where it is heated, for blasts. |
 | Fill Rate |  | How fast a place that was reached gets dense. |
 | Spread Speed |  | How fast it spreads, in blocks per second. |
+| Fire Light | 1 | How brightly the glowing gas lights the smoke around it. 0 for not at all. |
 | Flattening |  | 1 for as high as wide. More keeps it low above the ground. |
 | Heat per Second | 3 | How much heat the particle adds in a second. Negative values cool. |
 | Holes Last |  | Seconds until a hole torn by Clear Rate has closed again, from its sides. |
+| Hottest At | 1 | The heat at which it has the hot colour. |
+| Hot Glow |  | What the hottest gas glows like. Black for none. |
+| Dynamic Light | 1 | How brightly the dynamic lights of Photon shine on it. 0 for not at all, and for free. |
 | Radius | 0.5 | How far around itself the particle feeds the gas, in blocks. |
 | Roughness |  | How bumpy its edge is. |
-| Smoke per Second | 3 | How much density the particle adds in a second, in its own colour. Its opacity multiplies it. |
+| Forward Scattering | 0.35 | How much light goes on ahead in the smoke. Higher values give a bright rim when a light is behind it. |
+| Self Shadow | 0.8 | How dark the smoke gets where other smoke keeps the light from it. |
+| Drag | 0.1 | How fast the gas slows down by itself. |
+| Opacity | 5 | How much one block of smoke of density 1 hides. |
+| Smoke per Second | 3 | How much density the particle adds in a second, in its own colour. Its opacity multiplies it. With two dozen particles 3 makes a plume, a single one needs about 30. |
+| Weight of the Smoke | 0.2 | How strongly dense smoke sinks. |
 | Softness |  | How far the edge fades out, in blocks. |
+| Turbulence | 1 | How strongly the smoke is stirred at random. |
+| Turbulence Size | 1.2 | How large those random swirls are, in blocks. |
+| Turbulence Speed | 0.6 | How fast they change. |
 | Volume |  | How many blocks of air it fills. |
+| Swirl Strength | 0.5 | Makes small swirls stronger that the grid would smooth out. Too much of it shows as ripples. |
+| Wind | 0, 0, 0 | Speeds up all of the gas, in blocks per second, every second. |
 
 ### Surface Output {#vfx-output-surface}
 
@@ -1202,6 +1205,7 @@ A system without an Update still moves and ages its particles.
 | Linger After End | 1.5 | In seconds. Only for particles without a lifetime, which would keep the effect there for ever: once the effect has ended they shrink away within this time. Whoever has a lifetime lives it out. |
 | Move | on | Moves particles by their velocity after the blocks. |
 | Dies of Age | on | Ends particles whose age has passed their lifetime. |
+| Shrink Away | on | Once the effect has ended, they shrink one after the other. When this is off, all of them stay as they are until the time is over: for particles whose end you draw yourself. |
 | Turn | on | Turns particles by their angular velocity after the blocks. |
 
 ## Shapes {#vfx-shapes}

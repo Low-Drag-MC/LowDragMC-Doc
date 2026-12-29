@@ -10,7 +10,7 @@ Most effects take several emitters: an explosion has a flash, smoke, debris and 
 | --- | --- |
 | **Empty** | A spawner and an output, nothing else |
 | **Grid** | Particles are cells that stay in place, see [Grids](./smoke-liquids-grids.md#grids) |
-| **Templates** | Fountain, burst, sparks, flames, smoke puffs, dust, falling, swirl, debris, breaking apart, glow, shock ring, trail, beam, lightning, surface glitter, flickering light, simulated smoke, water and sand |
+| **Templates** | Fountain, burst, sparks, sparks with trails, flames, smoke puffs, dust, falling, swirl, debris, breaking apart, glow, shock ring, trail, beam, lightning, surface glitter, flickering light, simulated smoke, water and sand |
 | **Copy from Library** | A copy of an emitter from any graph |
 | **Inherit From** | Follows an emitter of another graph, see [Inheritance](#inherit) |
 
@@ -37,7 +37,7 @@ The option **Runs** of the **Spawn** stage says when particles are born:
 
 An emitter can have several Spawn stages, for example a burst first and steady smoke after it.
 
-Once the effect has ended no more are born, and those that are there live out their lifetime. Particles without a lifetime shrink away; **Update → Linger After End** says how fast.
+Once the effect has ended no more are born, and those that are there live out their lifetime. Particles without a lifetime shrink away; **Update → Linger After End** says how fast. If they should go in their own way, such as dissolving, turn off **Shrink Away** next to it: they then stay as they are until that time is over.
 
 ## How Particles Are Arranged
 
@@ -87,6 +87,15 @@ Triggered particles are born where the one that triggered them is. **Inherit fro
 That happens once, at birth. To stay with the particle that set it off, use the module **Follow Source**: for the glow of a missile or the crumbs around a meteor. When the source is gone, its followers can stay, fly on or go with it. For other attributes of the source, use the node **Other Particle** with **By** set to **Source**.
 
 Triggers can form a chain, and the last of them can lead to an **Output Event** that tells the game: to play a sound, to play another effect or to call your code, see [Playing and Controlling](./playing.md#output-events).
+
+### A Trail Behind Each Particle {#trails}
+
+A trail is an emitter of its own. The flying particle leaves a point behind for every bit of its way, and a **Ribbon Output** joins the points that come from the same particle.
+
+- From the start: the template **Sparks with Trails** brings the sparks and their trails.
+- For particles you already have: add **Trail Behind Each Particle** to their **Update**. The trigger and the emitter of the trail come connected.
+
+The **Lifetime** of the points decides how long the trail is, and the trigger's **Over Distance** how close together they are.
 
 ## Reading Other Emitters
 

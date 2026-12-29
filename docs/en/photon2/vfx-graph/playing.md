@@ -38,9 +38,23 @@ An **Output Event** is the way out of the graph and into the game: connect a tri
 | --- | --- |
 | **Play Sound** | Plays a sound where the particle is, with random volume and pitch if you like |
 | **Play Effect** | Plays another effect where the particle is, turned the way it was going if you like |
+| **Shake the Camera** | Shakes the view, weaker the farther away. Players can turn it down or off in the config. |
+| **Post Effect** | Plays a post effect once, such as a shock wave, a white flash or black and white impact frames |
 | **Send Signal** | Tells other systems, like a signal of the timeline |
 
 The data has to be read back from the graphics card, so a reaction comes 1–3 frames late. Thousands of particles may report the same at once; each reaction says how many it answers per tick.
+
+There are two places for reactions. Those in **Reactions** of the **Output Event** come with the graph, in every effect that plays it; those on the object are for this object only. What belongs to the graph itself, such as its sound and its shaking, is best kept in the graph: then it works as soon as you drop the graph into a scene.
+
+### Post Effects as Reactions {#post-effects}
+
+A **Post Effect** reaction has the same settings as a [post process clip of the timeline](../timeline/signals-audio-groups-and-post.md): choose an effect, and let curves decide its strength and its parameters. A few more belong to the reaction:
+
+- **Place Parameter** and **Direction Parameter** tell the effect where on the screen it happens, and which way the particle was flying across it. A shock wave runs outward from the hit, and a blur follows the blade.
+- **Weaker Far Away** fades it with the distance. When off, it is all there up to **Distance**.
+- **Hide the Hand**: the hand in first person is drawn after all post effects. Turn this on for effects that fill the screen.
+
+**Entities in the Mask** writes creatures nearby, the owner of the effect or an entity from a variable into the [custom mask](../post-processing/built-in-effects-blending-and-masks.md). The effect can then treat them differently from the background, for example as white figures before black. The built-in graph **Impact Frames** shows all of it.
 
 ## Simulation Cache
 

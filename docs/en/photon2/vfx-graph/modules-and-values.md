@@ -56,6 +56,8 @@ The circle at the right end of every input decides where its value comes from.
 | **Already Computed** | A result from elsewhere in the graph, used in several places |
 | **Other Nodes…** | Any operator, see the [Node Reference](./node-reference.md) |
 
+A few inputs have one value for the whole emitter, such as the look of smoke and liquids. They take only a fixed value or an exposed variable.
+
 The source you choose is nested below the input, and its own inputs have dots again, as deep as you like. Without opening the canvas you can say "the faster, the brighter": color → gradient → at the particle attribute *speed*.
 
 ::: tip Changing the source keeps the value

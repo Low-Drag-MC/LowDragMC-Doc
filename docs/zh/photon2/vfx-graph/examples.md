@@ -27,9 +27,9 @@
 | <img src="/assets/photon2/vfx/graphs/explosion.webp" alt="爆炸" width="96"> | **爆炸** | 闪光、火球、冲击波、火花、烟和石块，各是一个发射器。演示怎样安排它们的先后。 |
 | <img src="/assets/photon2/vfx/graphs/meteor_impact.webp" alt="陨石撞击" width="96"> | **陨石撞击** | 燃烧的陨石从天而降，炸出一根根烟刺。烟是模拟的，并被侧面的灯照亮。<br>**变量**：`comesFrom`、`fallsFor`、`size`、`coldLight` |
 | <img src="/assets/photon2/vfx/graphs/cartoon_blasts.webp" alt="卡通爆炸" width="96"> | **卡通爆炸** | 卡通爆炸：烟团是实心网格，褶皱里透着火光。每次爆炸都会推开之前留下的烟团。<br>**变量**：`secondsBetween`、`reach`、`boltColor`、`smokeColor`、`push`、`stoneColor` |
-| <img src="/assets/photon2/vfx/graphs/smoke.webp" alt="烟柱" width="96"> | **烟柱** | 一柱模拟的烟。用到“烟雾输出”的最简单的图，适合作为起点。 |
+| <img src="/assets/photon2/vfx/graphs/smoke.webp" alt="烟柱" width="96"> | **烟柱** | 一柱模拟的烟。用到“烟雾输出”的最简单的图，适合作为起点。<br>**变量**：`color`、`wind`、`thickness` |
 | <img src="/assets/photon2/vfx/graphs/tactical_smoke.webp" alt="战术烟雾弹" width="96"> | **战术烟雾弹** | 烟雾弹落地后，烟会填满周围的空间，遇墙停下、从门口漫出。发送事件 shot、blast 可以在烟里打出空洞。<br>**变量**：`thrownFrom`、`lasts`、`smokeColor`、`volume`、`ownShots`、`shotFrom`、`ownBlasts`、`blastAt`<br>**事件**：`shot`、`blast` |
-| <img src="/assets/photon2/vfx/graphs/burning_gas.webp" alt="燃烧的气体" width="96"> | **燃烧的气体** | 模拟的火：发光的热气上升，冷却后变成烟。 |
+| <img src="/assets/photon2/vfx/graphs/burning_gas.webp" alt="燃烧的气体" width="96"> | **燃烧的气体** | 模拟的火：发光的热气上升，冷却后变成烟。<br>**变量**：`fireColor`、`dyingFireColor`、`wind` |
 | <img src="/assets/photon2/vfx/graphs/missile_swarm.webp" alt="导弹雨" width="96"> | **导弹雨** | 炮弹在头顶炸开，上百块燃烧的碎片落下。它们的烟都汇入同一团气体。 |
 | <img src="/assets/photon2/vfx/graphs/fire_ribbons.webp" alt="火焰条带" width="96"> | **火焰条带** | 火焰条带卷曲、下落，再贴着地面滑行。演示每个点都会自己运动的条带。<br>**变量**：`ribbons`、`from`、`turns`、`speed`、`lasts`、`falls`、`fire`、`wide` |
 | <img src="/assets/photon2/vfx/graphs/rotor_wash.webp" alt="旋翼扬尘" width="96"> | **旋翼扬尘** | 旋翼或巨大翅膀把地面的尘土吹起。用变量 radius 配合上方旋翼的大小。<br>**变量**：`radius` |
@@ -41,8 +41,8 @@
 | <img src="/assets/photon2/vfx/graphs/pond.webp" alt="水池" width="96"> | **水池** | 一汪水池，有谁走过，水面就有反应。演示用栅格计算水波。 |
 | <img src="/assets/photon2/vfx/graphs/sea_shore.webp" alt="海岸" width="96"> | **海岸** | 海浪涌来，在变浅的地方破碎，冲上沙滩，留下泡沫和湿沙。<br>**变量**：`waves`、`tide` |
 | <img src="/assets/photon2/vfx/graphs/water_jet.webp" alt="水柱" width="96"> | **水柱** | 一股真正的液体射流，撞到东西就四散飞溅。<br>**变量**：`speed`、`color` |
-| <img src="/assets/photon2/vfx/graphs/force_field.webp" alt="力场分流" width="96"> | **力场分流** | 急流在生物身边分开，好像有一面护盾。<br>**变量**：`force`、`radius`、`color`、`showSpeed` |
-| <img src="/assets/photon2/vfx/graphs/floodgate.webp" alt="水闸溪流" width="96"> | **水闸溪流** | 水从闸门涌出、落下，再顺着地势流走。<br>**变量**：`colors` |
+| <img src="/assets/photon2/vfx/graphs/force_field.webp" alt="力场分流" width="96"> | **力场分流** | 急流在生物身边分开，好像有一面护盾。<br>**变量**：`force`、`radius`、`color`、`depthColor`、`showSpeed` |
+| <img src="/assets/photon2/vfx/graphs/floodgate.webp" alt="水闸溪流" width="96"> | **水闸溪流** | 水从闸门涌出、落下，再顺着地势流走。<br>**变量**：`colors`、`depthColor` |
 | <img src="/assets/photon2/vfx/graphs/sand.webp" alt="流沙" width="96"> | **流沙** | 沙子会堆积、滑落，走过的地方会留下痕迹。<br>**变量**：`pours`、`colors` |
 
 ## 自然 {#nature}
@@ -77,15 +77,31 @@
 | | 名称 | 内容 |
 | --- | --- | --- |
 | <img src="/assets/photon2/vfx/graphs/guardian.webp" alt="守护者" width="96"> | **守护者** | 尘暴聚成人形，用闪电攻击附近的生物，然后崩塌。一张有许多发射器的大型图。<br>**变量**：`figure`、`glow` |
-| <img src="/assets/photon2/vfx/graphs/hammer_strike.webp" alt="战锤砸地" width="96"> | **战锤砸地** | 地面裂开、发光，石板飞起，四周升起火柱。演示裂缝、贴地图案和多个发射器的统一开场。 |
 | <img src="/assets/photon2/vfx/graphs/chain_lightning.webp" alt="连锁闪电" width="96"> | **连锁闪电** | 闪电从特效处劈向最近的生物，再一个接一个传下去。 |
-| <img src="/assets/photon2/vfx/graphs/smoke_portal.webp" alt="烟雾传送门" width="96"> | **烟雾传送门** | 燃烧的圆环，浓烟绕着它转动，被环里的光照亮。<br>**变量**：`radius`、`turningSpeed`、`lightColor`、`light` |
+| <img src="/assets/photon2/vfx/graphs/smoke_portal.webp" alt="烟雾传送门" width="96"> | **烟雾传送门** | 燃烧的圆环，浓烟绕着它转动，被环里的光照亮。<br>**变量**：`radius`、`turningSpeed`、`fireColor`、`dyingFireColor`、`wind`、`lightColor`、`light` |
 | <img src="/assets/photon2/vfx/graphs/reactive_smoke.webp" alt="手脚生烟" width="96"> | **手脚生烟** | 生物的手和脚拖出烟雾，身体穿过时会把空中的烟拨开。<br>**变量**：`smokeOfHands`、`smokeOfFeet`、`wispRadius`、`reach`、`amount` |
 | <img src="/assets/photon2/vfx/graphs/haunted_shelf.webp" alt="闹鬼的书架" width="96"> | **闹鬼的书架** | 有人靠近时，书从书架上飞出，绕着人打转，之后各回原位。<br>**变量**：`wakesFrom`、`calmsAfter`、`whirl`、`covers` |
-| <img src="/assets/photon2/vfx/graphs/breaking_statue.webp" alt="碎裂的雕像" width="96"> | **碎裂的雕像** | 雕像从被击中的地方碎开，碎块留在地上。发送带位置的事件 hit。变量 mesh 可以换成任何模型。<br>**变量**：`radius`、`hitsPerSecond`、`rubbleLasts`、`mesh`<br>**事件**：`hit` |
-| <img src="/assets/photon2/vfx/graphs/frost_prison.webp" alt="冰霜囚笼" width="96"> | **冰霜囚笼** | 冰霜沿地面蔓延，把生物冻进冰里，四周长出冰刺，最后全部炸碎。<br>**变量**：`from`、`holds`、`body` |
+| <img src="/assets/photon2/vfx/graphs/breaking_statue.webp" alt="碎裂的雕像" width="96"> | **碎裂的雕像** | 雕像从被击中的地方碎开，碎块留在地上。发送带位置的事件 hit。变量 mesh 可以换成任何模型。<br>**变量**：`radius`、`hitsPerSecond`、`mesh`、`rubbleLasts`<br>**事件**：`hit` |
+| <img src="/assets/photon2/vfx/graphs/frost_prison.webp" alt="冰霜囚笼" width="96"> | **冰霜囚笼** | 冰霜沿地面蔓延，把生物冻进冰里，四周长出冰刺，最后全部炸碎。<br>**变量**：`from`、`holds`、`body`、`ice` |
 | <img src="/assets/photon2/vfx/graphs/black_hole.webp" alt="黑洞" width="96"> | **黑洞** | 黑洞扭曲身后的画面，云盘绕着它旋转。演示读取场景画面的材质。<br>**变量**：`lasts`、`height`、`size`、`brightness`、`innerColor`、`middleColor`、`outerColor` |
 | <img src="/assets/photon2/vfx/graphs/incinerator_beam.webp" alt="焚化光束" width="96"> | **焚化光束** | 能量在手中聚集，随后射出手绘风格的巨大光束。用变量 from、to 决定起点和终点。<br>**变量**：`from`、`hot`、`rim`、`lasts`、`to`、`width` |
+| <img src="/assets/photon2/vfx/graphs/holy_swords.webp" alt="圣剑天降" width="96"> | **圣剑天降** | 法阵、光墙、落进阵中的剑雨，最后一柄巨剑击碎地面。演示用特效时间编排长镜头，并带镜头震动和后处理。<br>**变量**：`radius`、`gold`、`light`、`swordsPerSecond` |
+| <img src="/assets/photon2/vfx/graphs/breaking_shield.webp" alt="冰火护盾" width="96"> | **冰火护盾** | 火焰护盾被击中处结冰，第三击时碎裂。碎块由护盾本身切出，离击中处越近越碎。<br>**变量**：`radius`、`fire`、`struckFrom`、`ice` |
+| <img src="/assets/photon2/vfx/graphs/water_storm.webp" alt="水龙卷" width="96"> | **水龙卷** | 水泡把人托起，随后水龙卷收拢再炸开。水全部靠贴图和曲面画出来，没有流体模拟。<br>**变量**：`first`、`second`、`third`、`water`、`foam`、`bubbleSize`、`radius` |
+| <img src="/assets/photon2/vfx/graphs/spark_portal.webp" alt="火花传送门" width="96"> | **火花传送门** | 火花绕成的圆环，里面是另一个地方。门里看到的是从远处取来的方块。<br>**变量**：`radius`、`glow`、`hot`、`sparksPerSecond`、`spin`、`cool`、`sky` |
+| <img src="/assets/photon2/vfx/graphs/spirit_serpent.webp" alt="光之灵蛇" width="96"> | **光之灵蛇** | 光之灵蛇游来、盘起、吐出光息。身体是一条沿路径滑动、不会翻转的条带。<br>**变量**：`strike`、`way`、`thickness`、`glow`、`eyes`、`breath` |
+| <img src="/assets/photon2/vfx/graphs/ward_orb.webp" alt="光之结界" width="96"> | **光之结界** | 从地面升起、把施法者包住的光球，盛着半球水，周围游着小蛇。<br>**变量**：`radius`、`light`、`color` |
+| <img src="/assets/photon2/vfx/graphs/boiling_dome.webp" alt="沸腾穹顶" width="96"> | **沸腾穹顶** | 黑色笔触织成的穹顶，里面翻滚着岩浆，直到特效被停止。演示用互相滑动的贴图镂空表面。<br>**变量**：`radius`、`glow`、`fire` |
+| <img src="/assets/photon2/vfx/graphs/dark_whirlwind.webp" alt="黑暗旋风" width="96"> | **黑暗旋风** | 同样笔触卷成的旋风，会甩出触手。演示沿运动路径铺开的条带。<br>**变量**：`height`、`fire`、`glow` |
+
+## 近战 {#melee}
+
+| | 名称 | 内容 |
+| --- | --- | --- |
+| <img src="/assets/photon2/vfx/graphs/hammer_strike.webp" alt="战锤砸地" width="96"> | **战锤砸地** | 地面裂开、发光，石板飞起，四周升起火柱。演示裂缝、贴地图案和多个发射器的统一开场。 |
+| <img src="/assets/photon2/vfx/graphs/great_sword.webp" alt="巨剑" width="96"> | **巨剑** | 巨剑蓄力、斩击、再被点燃，被击中的人化为火星。演示泼墨痕迹和屏幕边缘的烟雾后处理。<br>**变量**：`gathers`、`gold`、`fire`、`target`、`shoulder`、`red`、`body`、`ink` |
+| <img src="/assets/photon2/vfx/graphs/water_slash.webp" alt="水之斩" width="96"> | **水之斩** | 剑刃带着水的三段斩击。演示在剑身两点之间拉出条带，以及继承剑速的水滴。<br>**变量**：`draws`、`blade`、`raises`、`firstCut`、`water`、`foam`、`stream`、`dash`、`first`、`second`、`above`、`leap`、`otherSideOfTheLeap`、`lands`、`strikes` |
+| <img src="/assets/photon2/vfx/graphs/impact_frames.webp" alt="冲击帧" width="96"> | **冲击帧** | 半秒钟的水墨定格：速度线、墨点，附近的人变成黑白剪影。演示能单独处理生物的后处理。<br>**变量**：`first`、`every`、`place`、`towards`、`sparks`、`dust` |
 
 ## 科技 {#tech}
 
