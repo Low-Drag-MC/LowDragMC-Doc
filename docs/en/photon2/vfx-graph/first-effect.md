@@ -10,8 +10,10 @@ This page builds a fountain of sparks that bounce on the ground, then lets each 
 
 The graph is saved under **VFX Graph** in the resource panel and opens in the editor. To open it again later, double-click the resource or use the edit button of that row.
 
+It also works the other way round: drag a graph from the resource panel into the scene or the hierarchy, and an object that plays it is made for you. Dropped on the **VFX Graph** row of the inspector, it replaces the graph of that object.
+
 ::: tip Built-in graphs are read-only
-The resource panel has many finished graphs. To change one you need a copy: the edit button in the object's **VFX Graph** row makes one for you and opens it.
+The resource panel has many [finished graphs](./examples.md). To change one you need a copy: the edit button in the object's **VFX Graph** row makes one for you and opens it.
 :::
 
 ## 2. Add an Emitter

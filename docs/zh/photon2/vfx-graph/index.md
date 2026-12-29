@@ -6,7 +6,7 @@ VFX 图是一套完全运行在显卡上的粒子系统。粒子的生成、运�
 
 <figure>
 <img src="/assets/photon2/vfx/gallery.webp" alt="内置 VFX 图：守护者、战锤砸地、海岸、水闸、导弹雨、激光雷达、菌丝画和闪电">
-<figcaption>内置图的一部分。它们都能在资源面板的 VFX 图里找到，复制一份就可以拆开研究。</figcaption>
+<figcaption>内置图的一部分。从资源面板拖到场景里就能播放，复制一份就可以拆开研究。</figcaption>
 </figure>
 
 如果用过 Unreal 的 Niagara，会觉得很熟悉：特效由若干**发射器**组成，发射器由从上到下执行的**模块**组成，每个模块的数值可以写死，也可以来自曲线、随机数、粒子属性或任意计算。
@@ -60,4 +60,5 @@ flowchart LR
 | 在游戏里播放，用时间轴和代码控制 | [播放与控制](./playing.md) |
 | 控制开销，了解光影兼容性 | [性能与兼容性](./performance-and-compatibility.md) |
 | 用 Java 添加自己的模块 | [扩展](./extending.md) |
+| 看看自带的图都有什么 | [内置图](./examples.md) |
 | 查某个模块或节点 | [模块参考](./module-reference.md)、[节点参考](./node-reference.md) |

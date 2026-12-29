@@ -11,5 +11,6 @@ nav:
   - playing.md
   - performance-and-compatibility.md
   - extending.md
+  - examples.md
   - module-reference.md
   - node-reference.md

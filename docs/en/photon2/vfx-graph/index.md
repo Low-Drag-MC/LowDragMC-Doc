@@ -6,7 +6,7 @@ A VFX graph is a particle system that lives entirely on the graphics card. Spawn
 
 <figure>
 <img src="/assets/photon2/vfx/gallery.webp" alt="Built-in VFX graphs: guardian, hammer strike, sea shore, floodgate, missile swarm, LiDAR, mycelium and lightning">
-<figcaption>Some of the built-in graphs. All of them are in the resource panel under VFX Graph; make a copy to take one apart.</figcaption>
+<figcaption>Some of the built-in graphs. Drag one from the resource panel into the scene to play it, or make a copy to take it apart.</figcaption>
 </figure>
 
 If you know Niagara from Unreal, this will feel familiar: an effect is made of **emitters**, an emitter is a stack of **modules** that run from top to bottom, and every value of a module can be fixed or come from a curve, a random number, a particle attribute or any computation.
@@ -60,4 +60,5 @@ flowchart LR
 | Play it in the game, drive it from a timeline or code | [Playing and Controlling](./playing.md) |
 | Keep the cost down, use shader packs | [Performance and Compatibility](./performance-and-compatibility.md) |
 | Add your own modules in Java | [Extending](./extending.md) |
+| See what the built-in graphs are | [Built-in Graphs](./examples.md) |
 | Look up a module or node | [Module Reference](./module-reference.md), [Node Reference](./node-reference.md) |
