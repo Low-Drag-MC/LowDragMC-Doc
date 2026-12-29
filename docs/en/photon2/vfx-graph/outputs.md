@@ -22,7 +22,7 @@ Select an output: **Look** in the Graph Inspector holds the material and the ren
 - [Shader graphs](../shaders-and-gpu/shader-graph-getting-started.md)
 - Hand-written shader materials that read particle data the way Photon offers it, see [Additional GPU Data](../shaders-and-gpu/additional-gpu-data.md)
 
-A new output starts with a look of the material library, which has the common textures: fire, smoke, drops, glows, cracks and magic, with flipbooks among them.
+A new output has a look right away: soft dots for quads and a soft trail for ribbons, the model's own texture for meshes, and shaded white for surfaces. Pick another one from the material library, which has the common textures: fire, smoke, drops, glows, cracks and magic, with flipbooks among them.
 
 The object that plays a graph can use other materials without touching other objects, see [Playing and Controlling](./playing.md#outputs).
 
