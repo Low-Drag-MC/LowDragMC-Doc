@@ -1103,7 +1103,7 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Box Center | 0, 2.5, 0 | Where the middle of the box is, from the emitter. Leave room above for what rises. |
-| Box Size | 5, 6, 5 | How large the box is that the gas is simulated in, in blocks. Gas that leaves it is gone. |
+| Box Size | 5, 6, 5 | How large the box is that the gas is simulated in, in blocks. Gas that leaves it is gone. For an emitter in the world it lies along the axes of the world, however the object is turned. |
 | Feeds Where | Its Place | Where a particle feeds the gas.<br>**Its Place**: In a ball around it.<br>**Its Way**: All along the way it went since the last step, so that what is fast leaves a line without gaps. It feeds as much as at one place.<br>**A Line**: All along a line from it to End: beams, shots, cracks. Each place of the line gets as much as one ball would.<br>**The Space Around It**: Spreads through the air from the particle until it takes up Volume: round corners and through doors, never through walls. For smoke grenades and gas leaks. |
 | Lights with Shadow | 4 | How many of the nearest lights the smoke itself holds up, so that it is dark behind. 8 at most. |
 | Lighting | Object | What light of the game falls on the smoke.<br>**Object**: That of where the emitter is, for all of it.<br>**World**: Each place has its own: bright next to a torch, dark in a cave.<br>**Full Bright**: It is always as bright as by day. |

@@ -1486,7 +1486,7 @@ Give it Gravity above it, and enough particles: those that come in a second fill
 | --- | --- | --- |
 | Outside the Box | End | What becomes of particles that leave the box.<br>**End**: They are gone.<br>**Stay Inside**: The box is closed, like a tank.<br>**Fly On**: They go on as ordinary particles, without the others. |
 | Box Center | 0, 2, 0 | Where the middle of the box is, seen from the object. |
-| Box Size | 6, 5, 6 | The size of the box it is simulated in, in blocks. |
+| Box Size | 6, 5, 6 | The size of the box it is simulated in, in blocks. For an emitter in the world it lies along the axes of the world, however the object is turned. |
 | Cohesion | 0 | How much it draws together: into beads for a liquid, into lumps for sand. From 0 to 1. |
 | Colour Mixing | 0 | How quickly neighbours take on each other's colour. 0 keeps every particle's own. |
 | Ground Grip |  | How firmly it holds on to blocks and bodies. With little of it, heaps slide apart. |

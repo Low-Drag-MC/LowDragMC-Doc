@@ -11,7 +11,7 @@ The quickest way is the template **Simulated Smoke**, or a copy of the built-in 
 <figcaption>Simulated smoke and fire. It goes round walls and through doors, shots tear holes in it, and flames light it from within.</figcaption>
 </figure>
 
-**Smoke Output** does not draw particles. They are only the sources: each one gives off smoke and heat where it is, and pushes the gas the way it moves. The gas flows in a box that goes along with the effect.
+**Smoke Output** does not draw particles. They are only the sources: each one gives off smoke and heat where it is, and pushes the gas the way it moves. The gas flows in a box that goes along with the effect. For an emitter in the world the box lies along the axes of the world, however the object is turned: give an effect that can face any way a square floor, or put it in local space.
 
 | Setting | What it does |
 | --- | --- |
@@ -73,7 +73,7 @@ The **Material** of the module decides how it behaves:
 
 **Liquid Output** draws in two ways: **Clear Liquid** bends the picture behind it and gets darker with depth; **Grains** is for sand and snow.
 
-- A liquid only exists inside its box. **Box Size** and **Resolution** decide its reach and its finest streams.
+- A liquid only exists inside its box. **Box Size** and **Resolution** decide its reach and its finest streams. As with smoke, a box in the world does not turn with the object.
 - It takes enough particles to make one body: spawn as many as fill the opening at their speed, about 8 to a cell.
 - It flows around blocks, entities and colliders, and feels ordinary forces: attraction, turbulence and force fields can all push it.
 - Fast water gets foam, controlled by **Liquid Foam**.
