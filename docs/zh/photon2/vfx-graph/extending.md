@@ -51,7 +51,7 @@ public class HoverBlock extends VFXBlock {
 `VFXSystemBuilder` 可以用代码搭出完整的图，适合根据数据生成特效：
 
 ```java
-var graph = new VFXGraph();
+var graph = new VFXGraph(false);
 var sparks = graph.system().named("sparks").world().capacity(1024);
 sparks.spawn(SpawnRateBlock.class).input("rate", 160f);
 sparks.start(SpeedBlock.class).input("min", 2f).input("max", 6f);

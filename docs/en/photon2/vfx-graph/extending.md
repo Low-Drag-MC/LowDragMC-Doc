@@ -51,7 +51,7 @@ Names and descriptions come from the language files: `mymod_hover`, `mymod_hover
 `VFXSystemBuilder` builds complete graphs, which helps to make effects from data:
 
 ```java
-var graph = new VFXGraph();
+var graph = new VFXGraph(false);
 var sparks = graph.system().named("sparks").world().capacity(1024);
 sparks.spawn(SpawnRateBlock.class).input("rate", 160f);
 sparks.start(SpeedBlock.class).input("min", 2f).input("max", 6f);

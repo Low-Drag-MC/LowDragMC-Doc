@@ -8,7 +8,7 @@ The **VFX Graph (GPU)** object of an effect plays a graph. Effects are played as
 | --- | --- |
 | **VFX Graph** | Which graph it plays. You can also create and edit one here. |
 | **Exposed Variables** | The exposed variables of the graph. Changes here only affect this object. |
-| **Outputs** | Material and render settings of each output. What you change gets a button to go back. {#outputs} |
+| **Outputs** | Material and render settings of each output. What you change gets a button to go back. <a id="outputs"></a> |
 | **Duration, Looping, Start Delay, Prewarm** | As for the Particle Emitter. Prewarming simulates at most 200 steps. |
 | **Random Seed** | With a fixed one, it plays the same every time |
 | **Steps per Second** | 0 for one step per frame. With a fixed rate the result does not depend on the frame rate. |
@@ -50,7 +50,7 @@ A simulation cache records what the particles do into a file and plays that inst
 - The timeline can be moved back and forth without working anything out again.
 - It saves the cost of simulating, not that of drawing.
 
-Click **Simulation Cache → Record…** and choose a length and a frame rate. Recorded particles move and turn with the object, but no longer react to variables and events. Smoke and liquids are not recorded and are simulated as usual.
+Click **Simulation Cache → Record…** and choose a length and a frame rate. Recorded particles move and turn with the object, but no longer react to variables and events. The drops of a liquid are particles and are recorded, too, but many of them make a large file. Smoke is not recorded: the recorded particles make it again.
 
 ## Java API
 
