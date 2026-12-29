@@ -10,13 +10,13 @@
 
 | | 名称 | 内容 |
 | --- | --- | --- |
-| <img src="/assets/photon2/vfx/graphs/fountain.webp" alt="喷泉" width="96"> | **喷泉** | 粒子呈锥形喷出再落回地面。新建的图就是从它开始的。 |
+| <img src="/assets/photon2/vfx/graphs/fountain.webp" alt="喷泉" width="96"> | **喷泉** | 向上喷出的光点，下落时慢慢变色。新建的图就是从它开始的。 |
 | <img src="/assets/photon2/vfx/graphs/sparks.webp" alt="火花" width="96"> | **火花** | 一阵阵火花，会从地面弹起，并随速度拉长。 |
-| <img src="/assets/photon2/vfx/graphs/fireworks.webp" alt="烟花" width="96"> | **烟花** | 向四周炸开的碎片，每个都拖着尾迹。演示“按距离”触发和条带。 |
+| <img src="/assets/photon2/vfx/graphs/fireworks.webp" alt="烟花" width="96"> | **烟花** | 拖着火星升空的烟花弹，炸开后变成同色的星点。演示“随时间”和“死亡时”触发。 |
 | <img src="/assets/photon2/vfx/graphs/vortex.webp" alt="漩涡" width="96"> | **漩涡** | 被卷进漩涡的粒子。演示几种力一起作用。 |
 | <img src="/assets/photon2/vfx/graphs/ribbons.webp" alt="条带" width="96"> | **条带** | 四处游走的头部在身后留下条带。演示怎样用触发给条带添加点。 |
 | <img src="/assets/photon2/vfx/graphs/mesh_dust.webp" alt="模型化尘" width="96"> | **模型化尘** | 粒子贴在模型表面，再慢慢飘散。修改变量 mesh 就能换成别的模型。<br>**变量**：`mesh` |
-| <img src="/assets/photon2/vfx/graphs/flock.webp" alt="鸟群" width="96"> | **鸟群** | 每只鸟都会看身边的同伴：聚拢、保持距离、朝同一方向飞。 |
+| <img src="/assets/photon2/vfx/graphs/flock.webp" alt="鸟群" width="96"> | **鸟群** | 会看身边同伴的鹦鹉：聚拢、保持距离、朝同一方向飞。演示把粒子画成带动画的生物。 |
 | <img src="/assets/photon2/vfx/graphs/colliding_balls.webp" alt="碰撞的小球" width="96"> | **碰撞的小球** | 五万个小球互相推挤，会堆起来，也会滚动。 |
 
 ## 火与烟 {#fire}
@@ -24,7 +24,7 @@
 | | 名称 | 内容 |
 | --- | --- | --- |
 | <img src="/assets/photon2/vfx/graphs/fire.webp" alt="火焰" width="96"> | **火焰** | 火焰、烟、火星和随之闪烁的光，不用气体模拟。这是开销较低的做火方法。 |
-| <img src="/assets/photon2/vfx/graphs/explosion.webp" alt="爆炸" width="96"> | **爆炸** | 一次爆发里的闪光、火球、火花、烟和冲击波。演示怎样安排多个发射器的先后。 |
+| <img src="/assets/photon2/vfx/graphs/explosion.webp" alt="爆炸" width="96"> | **爆炸** | 闪光、火球、冲击波、火花、烟和石块，各是一个发射器。演示怎样安排它们的先后。 |
 | <img src="/assets/photon2/vfx/graphs/meteor_impact.webp" alt="陨石撞击" width="96"> | **陨石撞击** | 燃烧的陨石从天而降，炸出一根根烟刺。烟是模拟的，并被侧面的灯照亮。<br>**变量**：`comesFrom`、`fallsFor`、`size`、`coldLight` |
 | <img src="/assets/photon2/vfx/graphs/cartoon_blasts.webp" alt="卡通爆炸" width="96"> | **卡通爆炸** | 卡通爆炸：烟团是实心网格，褶皱里透着火光。每次爆炸都会推开之前留下的烟团。<br>**变量**：`secondsBetween`、`reach`、`boltColor`、`smokeColor`、`push`、`stoneColor` |
 | <img src="/assets/photon2/vfx/graphs/smoke.webp" alt="烟柱" width="96"> | **烟柱** | 一柱模拟的烟。用到“烟雾输出”的最简单的图，适合作为起点。 |
@@ -49,7 +49,7 @@
 
 | | 名称 | 内容 |
 | --- | --- | --- |
-| <img src="/assets/photon2/vfx/graphs/rain.webp" alt="雨" width="96"> | **雨** | 落到方块上会溅起水花的雨。演示“碰撞时”触发。 |
+| <img src="/assets/photon2/vfx/graphs/rain.webp" alt="雨" width="96"> | **雨** | 落到方块上会溅起水花、留下涟漪的雨。演示“碰撞时”触发。 |
 | <img src="/assets/photon2/vfx/graphs/snow.webp" alt="雪" width="96"> | **雪** | 雪花随风飘落，落到方块上就融化。 |
 | <img src="/assets/photon2/vfx/graphs/wind_field.webp" alt="风场" width="96"> | **风场** | 草、落叶和羽毛处在会流动的空气里，有人走过就跟着动。发送事件 blast、slash 可以搅动空气。<br>**变量**：`showWind`<br>**事件**：`blast`、`slash` |
 | <img src="/assets/photon2/vfx/graphs/sandstorm.webp" alt="沙尘暴" width="96"> | **沙尘暴** | 四面八方的沙尘暴：雾霾遮住远处，尘柱四处游走，沙子贴地飞驰。演示“雾霾输出”。<br>**变量**：`columns`、`sandColor`、`dust`、`airColor`、`sight`、`wind` |

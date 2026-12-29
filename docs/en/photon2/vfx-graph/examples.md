@@ -10,13 +10,13 @@ Variables can be set on the object that plays the graph, or by the [timeline and
 
 | | Name | What it shows |
 | --- | --- | --- |
-| <img src="/assets/photon2/vfx/graphs/fountain.webp" alt="Fountain" width="96"> | **Fountain** | Particles shot up in a cone that fall back to the ground. This is also what a new graph starts with. |
+| <img src="/assets/photon2/vfx/graphs/fountain.webp" alt="Fountain" width="96"> | **Fountain** | Glowing dots shot up that change their color as they fall. This is also what a new graph starts with. |
 | <img src="/assets/photon2/vfx/graphs/sparks.webp" alt="Sparks" width="96"> | **Sparks** | Bursts of sparks that bounce off the ground and stretch with their speed. |
-| <img src="/assets/photon2/vfx/graphs/fireworks.webp" alt="Fireworks" width="96"> | **Fireworks** | Pieces that fly apart, each with a trail behind it. Shows a trigger over distance and particles on strips. |
+| <img src="/assets/photon2/vfx/graphs/fireworks.webp" alt="Fireworks" width="96"> | **Fireworks** | Shells that rise with a tail of sparks and burst into stars of their own color. Shows triggers over time and at death. |
 | <img src="/assets/photon2/vfx/graphs/vortex.webp" alt="Vortex" width="96"> | **Vortex** | Particles drawn into a whirl. Shows forces that work together. |
 | <img src="/assets/photon2/vfx/graphs/ribbons.webp" alt="Ribbons" width="96"> | **Ribbons** | Wandering heads that leave ribbons behind. Shows how a trigger feeds the points of a ribbon. |
 | <img src="/assets/photon2/vfx/graphs/mesh_dust.webp" alt="Mesh Dissolve" width="96"> | **Mesh Dissolve** | Particles that sit on the surface of a model and drift off it. Set the variable "mesh" to use another model.<br>**Variables**: `mesh` |
-| <img src="/assets/photon2/vfx/graphs/flock.webp" alt="Flock" width="96"> | **Flock** | A flock in which each looks at its neighbours: keep together, keep apart, fly the same way. |
+| <img src="/assets/photon2/vfx/graphs/flock.webp" alt="Flock" width="96"> | **Flock** | Parrots that look at their neighbours: keep together, keep apart, fly the same way. Shows particles as creatures with their own animation. |
 | <img src="/assets/photon2/vfx/graphs/colliding_balls.webp" alt="Colliding Balls" width="96"> | **Colliding Balls** | Fifty thousand balls that push each other and the blocks, stack up and roll. |
 
 ## Fire, Smoke {#fire}
@@ -24,7 +24,7 @@ Variables can be set on the object that plays the graph, or by the [timeline and
 | | Name | What it shows |
 | --- | --- | --- |
 | <img src="/assets/photon2/vfx/graphs/fire.webp" alt="Fire" width="96"> | **Fire** | Flames, smoke, embers and a light that flickers with them, without any simulation of gas. The cheap way to make fire. |
-| <img src="/assets/photon2/vfx/graphs/explosion.webp" alt="Explosion" width="96"> | **Explosion** | A flash, a ball of fire, sparks, smoke and a shock wave, all from one burst. Shows how several emitters are timed. |
+| <img src="/assets/photon2/vfx/graphs/explosion.webp" alt="Explosion" width="96"> | **Explosion** | A flash, a ball of fire, a shock wave, sparks, smoke and pieces of stone, each an emitter of its own. Shows how they are timed. |
 | <img src="/assets/photon2/vfx/graphs/meteor_impact.webp" alt="Meteor Impact" width="96"> | **Meteor Impact** | Something burning falls out of the sky and bursts into spikes of smoke. The gas is simulated and lit by a lamp from the side.<br>**Variables**: `comesFrom`, `fallsFor`, `size`, `coldLight` |
 | <img src="/assets/photon2/vfx/graphs/cartoon_blasts.webp" alt="Cartoon Blasts" width="96"> | **Cartoon Blasts** | Drawn explosions: puffs that are solid meshes with fire in their folds. Each blast pushes away what is left of the earlier ones.<br>**Variables**: `secondsBetween`, `reach`, `boltColor`, `smokeColor`, `push`, `stoneColor` |
 | <img src="/assets/photon2/vfx/graphs/smoke.webp" alt="Smoke Column" width="96"> | **Smoke Column** | A column of simulated smoke. The simplest graph with a Smoke output, and a good one to start from. |
@@ -49,7 +49,7 @@ Variables can be set on the object that plays the graph, or by the [timeline and
 
 | | Name | What it shows |
 | --- | --- | --- |
-| <img src="/assets/photon2/vfx/graphs/rain.webp" alt="Rain" width="96"> | **Rain** | Rain that splashes where it hits blocks. Shows a trigger at a collision. |
+| <img src="/assets/photon2/vfx/graphs/rain.webp" alt="Rain" width="96"> | **Rain** | Rain that splashes and leaves ripples where it hits blocks. Shows triggers at a collision. |
 | <img src="/assets/photon2/vfx/graphs/snow.webp" alt="Snow" width="96"> | **Snow** | Snow that drifts down in the wind and melts where it lands. |
 | <img src="/assets/photon2/vfx/graphs/wind_field.webp" alt="Wind Field" width="96"> | **Wind Field** | Grass, leaves and feathers in air that moves along with whoever walks through it. The events "blast" and "slash" stir it up.<br>**Variables**: `showWind`<br>**Events**: `blast`, `slash` |
 | <img src="/assets/photon2/vfx/graphs/sandstorm.webp" alt="Sandstorm" width="96"> | **Sandstorm** | A storm all around: haze that hides the distance, wandering columns of dust, and sand along the ground. Shows the Haze output.<br>**Variables**: `columns`, `sandColor`, `dust`, `airColor`, `sight`, `wind` |
