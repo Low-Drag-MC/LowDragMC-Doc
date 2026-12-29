@@ -1040,6 +1040,7 @@ In an output it only changes what is drawn, so the original value stays. Multipl
 | Composition | Multiply | How the result goes together with the value the particle already has.<br>**Multiply**: Multiplies it.<br>**Overwrite**: Replaces it.<br>**Add**: Is added to it.<br>**Blend**: Mixes the two by Blend. |
 | One for Each |  | What gets a value of its own: every particle, or every strip with all of its particles together.<br>**Particle**: Every particle.<br>**Strip**: All particles with the same Strip Index share one. |
 | Repeat |  | Begins again at the end of the curve. |
+| Space |  | What a velocity is relative to.<br>**Local**, **World** |
 | Blend |  | 0 keeps the old value, 1 takes the new one. |
 | Curve |  | Where between From and To it is. |
 | Duration |  | Seconds for the whole curve. |
