@@ -995,7 +995,7 @@ Their Color colours it, their Foam covers it. What is behind shows through, bent
 | Flattening | 0.8 | How flat drops at the surface are drawn. Makes calm water smooth. |
 | Half Resolution | off | Works the surface out at half the size of the picture. Much cheaper, a little softer. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
-| Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
+| Drawing Order |  | In which order it is drawn among other see-through things. An object that plays the graph can have its own instead. |
 | Reflect the Scene | on | Reflects blocks and creatures in the picture, too, not only the sky. |
 | Name |  | What the emitter's settings call this output. |
 | Kind of Surface | Clear Liquid | What the surface looks like.<br>**Clear Liquid**: A smooth liquid to look through. For lava or paint, raise Murkiness.<br>**Grains**: Covered with fine grains, for sand, snow and dirt. |
@@ -1107,7 +1107,7 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 | Feeds Where | Its Place | Where a particle feeds the gas.<br>**Its Place**: In a ball around it.<br>**Its Way**: All along the way it went since the last step, so that what is fast leaves a line without gaps. It feeds as much as at one place.<br>**A Line**: All along a line from it to End: beams, shots, cracks. Each place of the line gets as much as one ball would.<br>**The Space Around It**: Spreads through the air from the particle until it takes up Volume: round corners and through doors, never through walls. For smoke grenades and gas leaks. |
 | Lights with Shadow | 4 | How many of the nearest lights the smoke itself holds up, so that it is dark behind. 8 at most. |
 | Lighting | Object | What light of the game falls on the smoke.<br>**Object**: That of where the emitter is, for all of it.<br>**World**: Each place has its own: bright next to a torch, dark in a cave.<br>**Full Bright**: It is always as bright as by day. |
-| Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
+| Drawing Order |  | In which order it is drawn among other see-through things. An object that plays the graph can have its own instead. |
 | Name |  | What the emitter's settings call this output. |
 | Pressure Iterations | 20 | How often the pressure is worked out for each step. With too few the gas looks squashed; most effects need no more than 20. |
 | Resolution | 64 | How many cells the longest side of the box has. More show finer swirls and cost much more. |

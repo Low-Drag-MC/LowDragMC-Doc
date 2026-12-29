@@ -61,7 +61,7 @@ Connect Event to an Initialize or an Output Event. Particles born of it can read
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| When | On Death | When it goes off.<br>**On Death**<br>**On Birth**<br>**On Collision**<br>**Over Time**: Rate times a second.<br>**Over Distance**: Rate times for each block it moves. For trails.<br>**Every Step** |
+| When | On Death | When it goes off.<br>**On Death**: When its life ends, whatever ends it.<br>**On Birth**: In its first step.<br>**On Collision**: When it hits something. What lies on the ground or slides along it does not go off again.<br>**Over Time**: Rate times a second.<br>**Over Distance**: Rate times for each block it moves. For trails.<br>**Every Step**: In every step, which soon adds up. |
 | Count | 1 | How many births each time. |
 | Rate |  | How often: each second, or for each block it moves. |
 
@@ -1267,7 +1267,7 @@ Works everywhere around the effect, whether it is seen or not.
 | With | Blocks | What stops them.<br>**Blocks**, **Fluids**, **Both** |
 | Bounce | 0.5 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
 | Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
-| Lifetime Loss | 0 | How much of its lifetime a contact costs, from 0 to 1. |
+| Lifetime Loss | 0 | How much of its lifetime a hit costs, from 0 to 1. Lying there costs nothing. |
 | Particle Radius |  | The radius of the particle in blocks. |
 
 ### Collide with Colliders {#vfx-collide-colliders}
@@ -1282,7 +1282,7 @@ Particles bounce off the collider objects of the effect.
 | Radius From | Size | How far from its position a particle touches things.<br>**Size**: Half of its size.<br>**Thinnest Side**: Half of its thinnest side. For slabs and leaves that are to lie on the ground.<br>**Nothing**: It is a point.<br>**Input**: Particle Radius. |
 | Bounce | 0.5 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
 | Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
-| Lifetime Loss | 0 | How much of its lifetime a contact costs, from 0 to 1. |
+| Lifetime Loss | 0 | How much of its lifetime a hit costs, from 0 to 1. Lying there costs nothing. |
 | Particle Radius |  | The radius of the particle in blocks. |
 
 ### Collide with Entities {#vfx-collide-entities}
@@ -1301,7 +1301,7 @@ Particles bounce off entities, which push them along.
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Bounce | 0.5 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
 | Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
-| Lifetime Loss | 0 | How much of its lifetime a contact costs, from 0 to 1. |
+| Lifetime Loss | 0 | How much of its lifetime a hit costs, from 0 to 1. Lying there costs nothing. |
 | Particle Radius |  | The radius of the particle in blocks. |
 
 ### Collide with Particles {#vfx-collide-particles}
@@ -1337,7 +1337,7 @@ What is hidden or behind the camera does not stop them. Use Collide with Blocks 
 | Radius From | Size | How far from its position a particle touches things.<br>**Size**: Half of its size.<br>**Thinnest Side**: Half of its thinnest side. For slabs and leaves that are to lie on the ground.<br>**Nothing**: It is a point.<br>**Input**: Particle Radius. |
 | Bounce | 0.5 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
 | Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
-| Lifetime Loss | 0 | How much of its lifetime a contact costs, from 0 to 1. |
+| Lifetime Loss | 0 | How much of its lifetime a hit costs, from 0 to 1. Lying there costs nothing. |
 | Particle Radius |  | The radius of the particle in blocks. |
 | Thickness | 1 | How thick things are taken to be, in blocks. Particles further behind them pass. |
 
@@ -1360,7 +1360,7 @@ Keeps particles out of a shape, or inside of it.
 | Center | 0, 0, 0 | Where its middle is. |
 | Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
 | Height |  | The height in blocks. |
-| Lifetime Loss | 0 | How much of its lifetime a contact costs, from 0 to 1. |
+| Lifetime Loss | 0 | How much of its lifetime a hit costs, from 0 to 1. Lying there costs nothing. |
 | Particle Radius |  | The radius of the particle in blocks. |
 | Radius | 1 | The radius in blocks. |
 | Size |  | The full size along each axis. |

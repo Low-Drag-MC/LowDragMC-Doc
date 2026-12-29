@@ -77,7 +77,7 @@ A **Trigger** module has particles of one emitter bring to life particles of ano
 | --- | --- |
 | On Birth | In the step it is born |
 | On Death | When its life is over or it is killed |
-| On Collision | When it touches anything |
+| On Collision | When it hits something. What lies on the ground or slides along it does not go off again |
 | Over Time | So many times per second, such as smoke along the way |
 | Over Distance | So many times per block moved, evenly spaced |
 | Every Step | In each step. Use it with [Only When](./modules-and-values.md#conditions), for example above a certain speed |
