@@ -23,11 +23,31 @@ The quickest way is the template **Simulated Smoke**, or a copy of the built-in 
 | Expansion | Hot gas pushes outward; for explosions |
 | Hot / Cool Glow | The colours of the fire. Black for no fire. |
 | Blocks / Bodies in the Way | Whether it flows around walls, entities and colliders |
+| Limbs in the Way | Creatures are in the way with their arms, legs and heads as they move, instead of one box. A wave of the hand stirs the smoke. |
 | Wind | A wind in the whole box |
 
 To have other particles drift with the smoke, give them **Carried by Smoke**. It suits embers and ash.
 
 Several emitters can share one body of smoke: one of them has the **Smoke Output**, the others **Feed Smoke**. That is how the trails of many missiles take just one simulation.
+
+### Where It Comes From
+
+**Feeds Where** says where each particle puts its smoke:
+
+| Option | Effect | Use |
+| --- | --- | --- |
+| Its Place | In a ball around the particle | Camp fires, chimneys |
+| Its Way | Along the way it went in this step, without gaps however fast it is | Trails of meteors and splinters |
+| A Line | All along a line from the particle to **End** | Beams, cracks, shots |
+| The Space Around It | Spreads from the particle round corners and through doors, never through walls, until it takes up **Volume** | Smoke grenades, gas leaks |
+
+**Clear Rate** does the opposite and takes smoke away. With no smoke and no heat, and a clear rate of 10 or more, shots and blasts tear holes in it. In smoke that fills a space, those close from their sides within **Holes Last**. The built-in graph **Smoke Grenade** works this way.
+
+### Lighting
+
+- [Dynamic lights of Photon](../dynamic-lights/index.md) nearby shine into the smoke, each from its place, and the smoke shades itself. **Lights with Shadow** is how many of the nearest it holds up. All of this costs nothing while there are no lights.
+- With a higher **Forward Scattering** the rim gets brighter when a light is behind the smoke.
+- With **Lighting** set to **World**, each part of the smoke is as bright as the world is there: more so next to a torch.
 
 **Cost**: a box of 64 cells along each side takes about 0.6 ms per frame, 128 cells about 1.8 ms (RTX 4080 SUPER). Players can limit the time of all smoke together in Photon's config; it gets less detail by itself when it takes longer.
 

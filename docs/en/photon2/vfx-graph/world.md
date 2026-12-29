@@ -28,6 +28,8 @@ This data covers a cube of 128 blocks around the effect object. Beyond it, parti
 - **Entity by Number** gives the entities around one by one, from near to far or as a chain. The built-in graph **Chain Lightning** uses it.
 - **Collide with Entities** lets particles bounce off creatures.
 
+All of them have **Parts**. By default the whole body is one box; pick **Head**, **Hands**, **Feet** or **Every Limb** instead. **Entity by Number** also gives the **End** of a limb and how fast that moves, for flames from hands or dust under feet. The built-in graph **Smoke of Hands and Feet** uses it. A creature whose model is not made of boxes stays whole.
+
 ### Models of Creatures
 
 **Position (Mesh)** and other modules can use an **Entity Model**: particles are placed on the surface of a creature, take the colour there and follow its movement.
@@ -63,6 +65,14 @@ The built-in graph **Breaking Statue** shows all of it: send it the event `hit` 
 **Collide with Scene** uses the depth of the picture, so particles hit whatever can be seen, also things that are no blocks. Where nothing can be seen there is no collision.
 
 **Position (Scene)** puts particles onto visible surfaces. The built-in graph **LiDAR Scanner** is made that way.
+
+## Haze {#haze}
+
+**Haze Output** moves the fog of the world closer and gives it the colour of the particle: for sandstorms, mist and halls full of smoke. Blocks, creatures and particles fade in it alike, at next to no cost.
+
+- The place of the particle and **Radius** say where the haze is, **Sight** how far one sees in it, and **Edge** how quickly it thickens on the way in.
+- Only players inside of it see it. Give it some smoke or dust to be seen from outside, as the built-in graph **Sandstorm** does.
+- It does not show in the scene of the editor. Shader packs with a fog of their own may leave it out.
 
 ## Rays
 

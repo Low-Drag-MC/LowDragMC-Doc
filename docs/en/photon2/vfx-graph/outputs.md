@@ -12,6 +12,7 @@ An output decides how particles are drawn. An emitter can have several, for exam
 | **Smoke Output** | Simulated smoke and fire | See [Smoke](./smoke-liquids-grids.md#smoke) |
 | **Liquid Output** | Particles as one body of liquid, sand or snow | See [Liquids](./smoke-liquids-grids.md#liquids) |
 | **Feed Smoke** | Nothing; its particles add to smoke that is simulated elsewhere | Many missile trails in one body of smoke |
+| **Haze Output** | Nothing; players near a particle see less far | Sandstorms and mist, see [Haze](./world.md#haze) |
 
 ## Look
 
