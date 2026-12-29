@@ -1,0 +1,65 @@
+# Outputs
+
+An output decides how particles are drawn. An emitter can have several, for example to draw its particles as quads and have them give off light.
+
+| Output | Draws | Used for |
+| --- | --- | --- |
+| **Quad Output** | A flat square for each particle | Sparks, smoke, glows, rain and snow |
+| **Mesh Output** | A model for each particle | Debris, petals, missiles, fish |
+| **Ribbon Output** | Particles joined to a band or tube | Trails, lightning, beams, ropes |
+| **Surface Output** | A grid joined to one sheet | Water, cloth, holographic terrain |
+| **Light Output** | A dynamic light for each particle | Sparks that light the blocks around |
+| **Smoke Output** | Simulated smoke and fire | See [Smoke](./smoke-liquids-grids.md#smoke) |
+| **Liquid Output** | Particles as one body of liquid, sand or snow | See [Liquids](./smoke-liquids-grids.md#liquids) |
+| **Feed Smoke** | Nothing; its particles add to smoke that is simulated elsewhere | Many missile trails in one body of smoke |
+
+## Look
+
+Select an output: **Look** in the Parameters panel holds the material and the render settings, the same as those of a [Particle Emitter](../particle-system/rendering-materials-and-meshes.md). These materials work:
+
+- Texture and Sprite materials
+- The [Kila Material](../shaders-and-gpu/kila-material.md), with decals, dissolve and distortion
+- [Shader graphs](../shaders-and-gpu/shader-graph-getting-started.md)
+- Hand-written shader materials that read particle data the way Photon offers it, see [Additional GPU Data](../shaders-and-gpu/additional-gpu-data.md)
+
+A new output starts with a look of the material library, which has the common textures: fire, smoke, drops, glows, cracks and magic, with flipbooks among them.
+
+The object that plays a graph can use other materials without touching other objects, see [Playing and Controlling](./playing.md#outputs).
+
+## Modules That Only Change the Look
+
+These belong into an output and leave the particle as it is:
+
+| Module | What it does |
+| --- | --- |
+| **Attribute over Life** | Size, colour and alpha change over life, by speed or along a strip |
+| **Orient** | Faces the camera, along the velocity, around an axis, or looks at a point |
+| **Stretch by Speed** | The faster, the longer; for sparks and rain |
+| **Flipbook** | Plays the frames of a texture, with smooth steps if you like |
+| **Camera Fade** | Fades out very close to and very far from the camera |
+| **Screen Size** | Keeps a minimum of pixels, so that small particles far away do not flicker |
+| **Show** | Hides some of the particles. With two outputs, the same particles can be drawn in different ways. |
+| **Shade** | Makes the side turned away from the light darker |
+
+## Lighting
+
+Quads, meshes and ribbons have an option **Lighting**:
+
+| Option | Meaning |
+| --- | --- |
+| Full Bright | Always fully lit; for what glows |
+| Object | The light where the effect object is |
+| World | Each particle has the light where it is |
+| Particle | The particle's *Light* attribute |
+
+To have particles lit by [Photon's dynamic lights](../dynamic-lights/lit-particles-and-shaders.md), turn on **Lit by Dynamic Lights** in the material.
+
+## Order and Transparency
+
+- **Sort** is automatic: only translucent materials are sorted from far to near.
+- Outputs are drawn in the order of the cards and of the layers in their render settings.
+- Many translucent particles on top of each other are expensive. Use fewer and larger ones where you can.
+
+## Mesh Output
+
+One output can have several meshes, and each particle takes one at random, by a number, or by its size on the screen for levels of detail. **Position (Mesh)** puts particles onto the surface of a model, which can also be a [creature](./world.md#entities).

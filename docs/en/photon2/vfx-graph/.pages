@@ -1,0 +1,15 @@
+title: VFX Graph (GPU Particles)
+nav:
+  - index.md
+  - first-effect.md
+  - editor.md
+  - modules-and-values.md
+  - emitters.md
+  - outputs.md
+  - smoke-liquids-grids.md
+  - world.md
+  - playing.md
+  - performance-and-compatibility.md
+  - extending.md
+  - module-reference.md
+  - node-reference.md
