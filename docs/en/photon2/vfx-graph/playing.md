@@ -44,6 +44,8 @@ An **Output Event** is the way out of the graph and into the game: connect a tri
 
 The data has to be read back from the graphics card, so a reaction comes 1–3 frames late. Thousands of particles may report the same at once; each reaction says how many it answers per tick.
 
+Sounds, shaking, post effects and effects can be heard and seen in the preview of the editor already, and stand still while it is paused. Dragging the time line to another moment does not set off the reactions on the way there.
+
 There are two places for reactions. Those in **Reactions** of the **Output Event** come with the graph, in every effect that plays it; those on the object are for this object only. What belongs to the graph itself, such as its sound and its shaking, is best kept in the graph: then it works as soon as you drop the graph into a scene.
 
 ### Post Effects as Reactions {#post-effects}
