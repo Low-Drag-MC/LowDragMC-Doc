@@ -396,6 +396,7 @@ How bright the world is at a place.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
+| Which Way | off | Also says which way it gets brighter, for what is drawn to light or shuns it. |
 | Position | 0, 0, 0 | The place to look at. The particle itself when nothing is connected. |
 
 **Outputs**
@@ -404,6 +405,8 @@ How bright the world is at a place.
 - **Brightness**: The brighter of the two, 0 to 1.
 - **Light**: Block and sky light, as the Light attribute takes it.
 - **Sky Light**: Sky light, 0 to 15.
+- **Toward Lamps**: Where block light gets brighter. As long as the light rises over a block, about 1 by a torch, 0 where it is even.
+- **Toward Sky**: Where sky light gets brighter, out of a cave for example.
 
 ### Liquid at Position {#vfx-liquid-at}
 
@@ -1184,6 +1187,32 @@ A place on a mesh. Each particle has its own unless you choose one.
 - **Rotation**: Lies flat on the surface, with the top of the texture up.
 - **Texel Size**: How wide and high a pixel of the texture is there, in blocks. 0 without a texture.
 - **UV**: Its texture coordinate.
+
+### Point of a Cloud {#vfx-point-of-cloud}
+
+Reads where one of the points of a scan is, and its colour.
+
+The points come from a .ply file, as scanners, Blender and CloudCompare write them. Give each particle its own number to show all of a cloud, or go from a point of one cloud to a point of another.
+
+::: tip
+While the file is still being read there are no points yet, and Found is false.
+:::
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Beyond | Repeat | What is read before the first and after the last.<br>**Repeat**: The cloud starts over, so that more particles than points share them evenly.<br>**Nothing**: Zero, and Found is false. |
+| Angles | 0, 0, 0 | How it is turned, in degrees: x tips it forward (pitch), y turns it round (yaw), z tips it sideways (roll). |
+| Center | 0, 0, 0 | Where its middle is. |
+| Point Cloud |  | The point cloud. |
+| Index | 0 | Which point, from 0. Without a connection each particle takes the one with its own number. |
+| Size | 1, 1, 1 | How large it is. A cloud that is made to fit is one block along its longest side at 1. |
+
+**Outputs**
+
+- **Color**: Its colour, white if the file has none.
+- **Count**: How many points the cloud has.
+- **Found**: Whether there is such a point, and the file was read.
+- **Position**: Where the point is.
 
 ### Distance to Shape {#vfx-shape-distance}
 

@@ -474,7 +474,9 @@ Slows down particles that are too fast.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Keeps Moving | off | Also speeds up those that are too slow, as for something that never stops swimming. |
 | Damping | 1 | How much of the excess is gone after a second. 1 cuts it off at once. |
+| Least |  | The lowest speed that is left alone, in blocks per second. What stands still stays so. |
 | Limit | 1 | The highest speed that is left alone, in blocks per second. |
 
 ### Speed {#vfx-speed}
@@ -628,6 +630,32 @@ Keeps particles together like a flock of birds.
 | Radius | 1 | How far each one sees, in blocks. |
 | Separation | 4 | How strongly it keeps its distance. |
 
+### Follow a Path {#vfx-follow-path}
+
+A current through a list of places that takes particles along, as water in a pipe.
+
+It pushes them to where the way goes next to them, turns them about it, and brings those back that stray too far. Past the end they go on straight ahead.
+
+The fourth number of a place is how wide the way is there, as a share of the radius. 0 counts as 1.
+
+::: tip
+It carries particles that move by themselves. To put them on the way once, use Path.
+:::
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Closed | off | Goes back from the last place to the first, for ever. |
+| Rounded | on | Round at the places of the list instead of with corners. |
+| Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
+| Around | 0 | How fast it turns about the way at its edge, in blocks per second. |
+| Drag | 2 | How quickly they take on the speed of the current. |
+| List |  | The places it goes through, at least two. |
+| Pull | 3 | How fast those come back that are a block or more too far out, in blocks per second. |
+| Radius | 1 | How far from the way they may be, in blocks. |
+| Speed | 4 | How fast it flows, in blocks per second. |
+
 ### Force {#vfx-force}
 
 Pushes all particles the same way. Heavier ones give in less.
@@ -725,6 +753,35 @@ It gives way less with more iterations of the stage: 8 are enough for most.
 | Bend Resistance | 0 | How much it wants to be straight. 0 is a rope, 1 a rod. |
 | Length | 0.1 | How far one particle is from the next, in blocks. |
 | Stiffness | 1 | 1 for a rope that does not stretch, less for a rubber band. |
+
+### Steer Clear {#vfx-steer-clear}
+
+Looks ahead and turns particles away before they run into something.
+
+They keep their speed and take whichever way is the most open. For flocks, fish, crowds and missiles.
+
+::: tip
+It only steers. Add a collision module for those that get pushed into a wall all the same.
+:::
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Blocks | on | Whether they avoid blocks. |
+| Colliders | off | Whether they avoid the colliders of the project. |
+| Entities | off | Whether they avoid entities. |
+| Fluids | off | Whether they avoid fluids. |
+| Include Owner |  | Whether the entity that plays the effect counts, too. |
+| Range |  | How far from the effect entities are looked for, in blocks. |
+| Ways Around | Any Way | Which ways they may turn.<br>**Any Way**: Over, under and around it, for what flies or swims.<br>**On the Level**: Only to the left and the right, for what walks. |
+| Who |  | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
+| Ahead | 3 | How far they look ahead, in blocks. |
+| Brake | 0 | How much they slow down where every way is blocked. |
+| Feelers | 9 | How many ways they try once something is ahead. More find narrow gaps and cost more. |
+| Radius | 0.3 | How much room they need to each side. |
+| Steps |  | Anything lower than this is no obstacle, in blocks. |
+| Strength | 2 | How sharply they turn. They turn harder the closer it is. |
 
 ### Take Along {#vfx-take-along}
 
@@ -1236,6 +1293,34 @@ Keeps particles out of a shape, or inside of it.
 | Top Radius |  | The radius at the top. |
 | Tube Radius |  | How thick the ring is. |
 | Volume |  | The volume to use. |
+
+### Crawl {#vfx-crawl}
+
+Keeps particles on the surface of blocks and walks them over it: up walls, round edges and down again.
+
+Whatever moves them moves them along the surface. Where there is nothing under them they fall.
+
+The Direction attribute points away from what they are on. Give it to Orient as the up of Forward And Up, with the velocity as forward.
+
+::: tip
+It does the falling itself, so leave out Gravity.
+:::
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Blocks | on | Whether they walk on blocks. |
+| Colliders | off | Whether they walk on the colliders of the project. |
+| Entities | off | Whether they walk on entities. |
+| Fluids | off | Whether they walk on water and lava. |
+| Include Owner |  | Whether the entity that plays the effect counts, too. |
+| Range |  | How far from the effect entities are looked for, in blocks. |
+| Who |  | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
+| Climbs Walls up to | 4 | The highest wall they go up, in blocks. At a higher one they turn. |
+| Falls | 20 | How fast they pick up speed when they fall. |
+| Reach of the Grip | 0.2 | How far they reach for the surface before they fall off, in blocks. |
+| Radius | 0.05 | How far above the surface their middle is, in blocks. 0 for models that stand on their origin. |
 
 ### Kill {#vfx-kill}
 
