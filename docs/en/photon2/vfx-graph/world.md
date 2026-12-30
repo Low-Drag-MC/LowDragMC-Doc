@@ -20,7 +20,7 @@ VFX graphs know the world around them, and work all of it out on the graphics ca
 - **Steer Clear** looks ahead and turns particles away before they hit something; for fish and birds. It also avoids entities and colliders.
 - The nodes **Block at Position** and **Light at Position** ask about any place.
 
-This data covers a cube of 128 blocks around the effect object. Beyond it, particles see neither blocks nor light.
+This data covers a cube of 256 blocks around the effect object. Beyond it, particles see neither blocks nor light.
 
 ## Entities {#entities}
 
