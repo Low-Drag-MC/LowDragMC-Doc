@@ -1030,6 +1030,7 @@ Particles are sorted among those with the same mesh.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Cull Off-Screen | off | Skips particles outside of the picture. Worth it for many particles or heavy meshes. |
+| Gradual Change | 0 | How gradually particles come and go at these distances and change over to another mesh of Smallest Sizes, from 0 for all at once to 1. With 0.5 each has a distance of its own that is up to a quarter nearer or farther. Two outputs that share a distance hand particles over one by one if both have the same value here. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Draw Distance | 0 | Nor are particles from this many blocks on. 0 for no limit. |
@@ -1048,6 +1049,7 @@ Draws a flat square for each particle, facing the camera unless something turns 
 | --- | --- | --- |
 | Columns | 1 | Columns of the sprite sheet. |
 | Cull Off-Screen | off | Skips particles outside of the picture. Worth it for many particles or heavy meshes. |
+| Gradual Change | 0 | How gradually particles come and go at these distances, from 0 for all at once to 1. With 0.5 each has a distance of its own that is up to a quarter nearer or farther. Two outputs that share a distance hand particles over one by one if both have the same value here. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Draw Distance | 0 | Nor are particles from this many blocks on. 0 for no limit. |

@@ -50,6 +50,12 @@ On the VFX graph object:
 
 **Fewer Far Away** of a Spawn stage can be turned off for particles the effect cannot do without, such as those that form a bolt of lightning.
 
+Particles far away can be drawn in a cheaper way:
+
+- With two outputs, one with a **Draw Distance** and the other with the same distance as **Drawn From**: meshes close by and quads far away, for example.
+- With one mesh output that has **Choose Mesh By** set to **Screen Size**, and several meshes, each simpler than the one before.
+- **Gradual Change** lets particles change over one by one rather than all at the same distance. Two outputs that hand over to one another need the same value.
+
 ## Settings for Players
 
 **Mods → Photon → Config → GPU Particles**, stored in `config/photon-client.toml` under `[gpu_particles]`.
