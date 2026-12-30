@@ -1485,8 +1485,7 @@ Give it Gravity above it, and enough particles: those that come in a second fill
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Outside the Box | End | What becomes of particles that leave the box.<br>**End**: They are gone.<br>**Stay Inside**: The box is closed, like a tank.<br>**Fly On**: They go on as ordinary particles, without the others. |
-| Box Center | 0, 2, 0 | Where the middle of the box is, seen from the object. |
-| Box Size | 6, 5, 6 | The size of the box it is simulated in, in blocks. For an emitter in the world it lies along the axes of the world, however the object is turned. |
+| Box Turns | Like The Object | How a box in the world turns with the object. What is already in it stays where it is.<br>**Like The Object**: In every way, as an emitter in local space does.<br>**About The Vertical**: About the vertical only, so that what rises keeps its room above. |
 | Cohesion | 0 | How much it draws together: into beads for a liquid, into lumps for sand. From 0 to 1. |
 | Colour Mixing | 0 | How quickly neighbours take on each other's colour. 0 keeps every particle's own. |
 | Ground Grip |  | How firmly it holds on to blocks and bodies. With little of it, heaps slide apart. |
@@ -1498,6 +1497,8 @@ Give it Gravity above it, and enough particles: those that come in a second fill
 | Particles per Cell | 8 | How many particles fill one cell. Tells how much each one holds. |
 | Resolution | 48 | Cells along the longest side of the box. Smaller cells show more detail and need more particles: twice as fine takes eight times as many. |
 | Steps per Second | 240 | How often a second it is worked out. Fast or stiff matter needs more, slow matter gets by with less and costs less. |
+| Box Center | 0, 2, 0 | Where the middle of the box is, seen from the object. A variable can move it while the effect plays. |
+| Box Size | 6, 5, 6 | The size of the box it is simulated in, in blocks. When a variable changes it, there are more cells or fewer, each as large as before. |
 | Firmness |  | How hard it is to press and to break, from 0 to 1. |
 | Angle of Repose |  | The steepest slope it can lie on, in degrees. |
 | Stiffness |  | How strongly it goes back to its shape, from 0 to 1. |

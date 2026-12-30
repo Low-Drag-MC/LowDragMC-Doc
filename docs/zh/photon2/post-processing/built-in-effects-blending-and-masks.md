@@ -16,7 +16,7 @@ Photon 内置了一组可由 Render Graph Pass 直接选择的 Core Shader。它
 
 | 分类 | Pass |
 | --- | --- |
-| 颜色 | grayscale、sepia、brightness_contrast、hue_saturation、tint、posterize |
+| 颜色 | soft_highlights、grayscale、sepia、brightness_contrast、hue_saturation、tint、posterize |
 | 镜头/屏幕 | vignette、rgb_shift、pixelate、dot_screen、film、glitch、lens_distortion |
 | Filter | blur_h、blur_v、sharpen、radial_blur |
 | Composite | bright、add_mix、dof_composite |
@@ -27,6 +27,17 @@ Pass Node 会读取 Core Shader JSON：Sampler 变为 Texture Port，Float/Vecto
 ## 请求合并
 
 同一 Effect Path 的普通请求会合并并只执行一次。Stack 以 `1 - Π(1 - wᵢ)` 合并 Weight，并按请求模型解析参数覆盖。两个实例需要保留不同参数或 Mask Group 时，Timeline Clip 开启 **Independent**；代价是额外一次全屏执行。
+
+### 特效太亮、变成一片白 {#soft-highlights}
+
+屏幕上最亮只能显示白色。许多发光粒子叠在一起会超过这个上限，颜色和细节就丢了。**soft_highlights** 把过亮的部分压回可显示的范围，同时保留颜色和层次：
+
+| 参数 | 作用 |
+| --- | --- |
+| Knee | 比它暗的画面不变，0.8 表示只处理最亮的部分 |
+| Whitening | 很亮的地方多快变白。0 表示始终保留原来的颜色。 |
+
+它不会自动启用。请在时间轴或 VFX 图的 **后处理效果** 反应中选择它，优先级填 1 以上，这样 Bloom 之后的画面也会被处理。
 
 Effect 按 Priority 围绕内置 Bloom（`0`）排序。希望结果参与 Bloom，例如先增加发光亮度时，用负 Priority；希望处理 Bloom 后的最终画面时，用正 Priority。
 

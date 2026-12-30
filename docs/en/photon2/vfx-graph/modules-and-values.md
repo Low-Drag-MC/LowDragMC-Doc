@@ -54,6 +54,7 @@ The circle at the right end of every input decides where its value comes from.
 | **Each Number by Itself** | Every number of a vector gets a source of its own |
 | **Exposed Variable** | A value that whoever uses the graph can change |
 | **Already Computed** | A result from elsewhere in the graph, used in several places |
+| **A Function** | A function of the library, see [Functions](#functions) |
 | **Other Nodes…** | Any operator, see the [Node Reference](./node-reference.md) |
 
 A few inputs have one value for the whole emitter, such as the look of smoke and liquids. They take only a fixed value or an exposed variable.
@@ -83,6 +84,20 @@ Click the picture of a curve or gradient to open its window.
 - They come from the particle's own number and the random seed of the effect. The same seed gives the same result.
 - The random numbers of two modules have nothing to do with each other. To use one in two places, make it a shared computation or store it in a custom attribute.
 - The **Random** node can also change at a rate, which makes things flicker, and can give a whole strip the same number.
+
+### Functions {#functions}
+
+When you need a computation in several places, turn it into a function. A function has inputs and outputs of its own. All operators work in it, and meshes, volumes and lists can go in as well.
+
+- Select nodes on the canvas and right-click → **Turn into a Function**. Wires that come in become inputs, wires that go out become outputs.
+- Right-click → **Use a Function** and choose one of the library. The menu of an input's dot has them too.
+- Double-click a function to edit it. Add inputs and outputs in the variables panel.
+- Right-click → **Save to the Library** to use it in other graphs. When you change a function of the library, all graphs that use it follow.
+- Right-click → **Copy into This Graph** for a copy that belongs to this graph alone.
+
+The particle nodes in a function read the particle it is used for. Where you use a function twice, the two have different random numbers.
+
+Three come with Photon: **Orbit**, **Wobble** and **From Mesh to Mesh**. Shader functions work here as well.
 
 ## Conditions: When a Module Works {#conditions}
 

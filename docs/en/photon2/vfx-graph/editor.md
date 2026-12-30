@@ -49,6 +49,8 @@ When something is wrong, the log below says why and marks the module. Click an e
 
 Select the emitter or module, and its parameters on the right start with the same message. Where the editor knows what helps there is a button for it, such as "Set Capacity to 1300". One click does it, and undo takes it back.
 
+When an effect cannot be drawn in the game, the chat says why, with the file and the line. In a game players have installed this is off, and **Effect errors in the chat** in Photon's configuration turns it on. The log has it in any case.
+
 ### Graphs Inside of Graphs
 
 Double-click a module group or a parent emitter to go into that graph. If you changed something there, you are asked whether to save it before you leave. Built-in graphs are read-only: **Edit a Copy** at the top left opens one that can be changed.

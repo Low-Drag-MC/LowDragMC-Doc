@@ -11,11 +11,12 @@ The quickest way is the template **Simulated Smoke**, or a copy of the built-in 
 <figcaption>Simulated smoke and fire. It goes round walls and through doors, shots tear holes in it, and flames light it from within.</figcaption>
 </figure>
 
-**Smoke Output** does not draw particles. They are only the sources: each one gives off smoke and heat where it is, and pushes the gas the way it moves. The gas flows in a box that goes along with the effect. For an emitter in the world the box lies along the axes of the world, however the object is turned: give an effect that can face any way a square floor, or put it in local space.
+**Smoke Output** does not draw particles. They are only the sources: each one gives off smoke and heat where it is, and pushes the gas the way it moves. The gas flows in a box that goes along with the effect. For an emitter in the world the box turns with the object about the vertical only, and the smoke already in it stays where it is. For an effect that can also face up or down, set **Box Turns** to **Like The Object**.
 
 | Setting | What it does |
 | --- | --- |
-| Box Size, Resolution | How far it reaches and how fine it is. These two decide the cost. |
+| Box Size, Box Center | How far it reaches. With an exposed variable it can grow or move while the effect plays: the smoke goes on in the new box. |
+| Resolution | Cells along the longest side of the box, so how fine it is. It decides the cost together with the shape of the box. |
 | Smoke / Heat per Second | How much each particle gives off. Heat makes smoke rise, and glow. |
 | Buoyancy, Weight of the Smoke | Hot gas rises, cold smoke sinks. For dry ice, use a negative buoyancy. |
 | Dissipation, Cooling | How fast smoke and heat fade |
@@ -24,7 +25,7 @@ The quickest way is the template **Simulated Smoke**, or a copy of the built-in 
 | Hot / Cool Glow | The colours of the fire. Black for no fire. |
 | Blocks / Bodies in the Way | Whether it flows around walls, entities and colliders |
 | Limbs in the Way | Creatures are in the way with their arms, legs and heads as they move, instead of one box. A wave of the hand stirs the smoke. |
-| Wind | A wind in the whole box |
+| Wind, Wind's Space | A wind in the whole box. In **Local** space it turns with the object, in **World** space it always blows the same way, such as east. |
 
 The color, the wind, the buoyancy, the glow and the like are one for the whole body of smoke. They take a fixed value or an [exposed variable](./modules-and-values.md#sources), but nothing that is computed for each particle. With a variable they can change at any time while it plays, for example from white to black smoke along a timeline. The same goes for the look of a Liquid Output.
 
@@ -73,7 +74,7 @@ The **Material** of the module decides how it behaves:
 
 **Liquid Output** draws in two ways: **Clear Liquid** bends the picture behind it and gets darker with depth; **Grains** is for sand and snow.
 
-- A liquid only exists inside its box. **Box Size** and **Resolution** decide its reach and its finest streams. As with smoke, a box in the world does not turn with the object.
+- A liquid only exists inside its box. **Box Size** and **Resolution** decide its reach and its finest streams. As with smoke, a variable can move the box or make it larger, and **Box Turns** says how it follows the object.
 - It takes enough particles to make one body: spawn as many as fill the opening at their speed, about 8 to a cell.
 - It flows around blocks, entities and colliders, and feels ordinary forces: attraction, turbulence and force fields can all push it.
 - Fast water gets foam, controlled by **Liquid Foam**.

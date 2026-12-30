@@ -1102,8 +1102,7 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Box Center | 0, 2.5, 0 | Where the middle of the box is, from the emitter. Leave room above for what rises. |
-| Box Size | 5, 6, 5 | How large the box is that the gas is simulated in, in blocks. Gas that leaves it is gone. For an emitter in the world it lies along the axes of the world, however the object is turned. |
+| Box Turns | About The Vertical | How a box in the world turns with the object. What is already in it stays where it is.<br>**About The Vertical**: About the vertical only, so that what rises keeps its room above.<br>**Like The Object**: In every way, as an emitter in local space does. |
 | Feeds Where | Its Place | Where a particle feeds the gas.<br>**Its Place**: In a ball around it.<br>**Its Way**: All along the way it went since the last step, so that what is fast leaves a line without gaps. It feeds as much as at one place.<br>**A Line**: All along a line from it to End: beams, shots, cracks. Each place of the line gets as much as one ball would.<br>**The Space Around It**: Spreads through the air from the particle until it takes up Volume: round corners and through doors, never through walls. For smoke grenades and gas leaks. |
 | Lights with Shadow | 4 | How many of the nearest lights the smoke itself holds up, so that it is dark behind. 8 at most. |
 | Lighting | Object | What light of the game falls on the smoke.<br>**Object**: That of where the emitter is, for all of it.<br>**World**: Each place has its own: bright next to a torch, dark in a cave.<br>**Full Bright**: It is always as bright as by day. |
@@ -1116,6 +1115,9 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 | Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
 | Ray Step | 1 | How far apart the smoke is looked at along each line of sight, in cells. Smaller is smoother and slower. |
 | Closed Box | off | Keeps the gas inside of the box, as if it were made of glass. |
+| Wind's Space | Local | Which way the wind counts: along the axes of the object, so that it turns with it, or along those of the world.<br>**Local**, **World** |
+| Box Center | 0, 2.5, 0 | Where the middle of the box is, from the object. Leave room above for what rises. A variable can move it while the effect plays. |
+| Box Size | 5, 6, 5 | How large the box is that the gas is simulated in, in blocks. Gas that leaves it is gone. When a variable changes it, the smoke goes on in the new box. |
 | Buoyancy | 4 | How strongly heat makes the gas rise. |
 | Carries Along | 4 | How strongly the gas around the particle takes on its velocity. 0 for not at all. |
 | Clear Rate | 0 | How fast smoke is taken away there. At 10 it is gone in a few tenths of a second. For shots and blasts that tear holes. |
