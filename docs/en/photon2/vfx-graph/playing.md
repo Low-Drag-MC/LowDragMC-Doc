@@ -68,6 +68,16 @@ A simulation cache records what the particles do into a file and plays that inst
 
 Click **Simulation Cache → Record…** and choose a length and a frame rate. Recorded particles move and turn with the object, but no longer react to variables and events. The drops of a liquid are particles and are recorded, too, but many of them make a large file. Smoke is not recorded: the recorded particles make it again. When you skip to a moment, it shows what the last three seconds before it left.
 
+## Bake a Flipbook {#flipbook}
+
+Smoke far away, or a small explosion that happens all the time, need not be simulated each time. **File → Export → Flipbook Texture…** draws the effect that is open into one texture, any effect, not only VFX graphs. A single particle can play all of it then.
+
+- **Fit** frames all there is to see in this time. **Scene View** looks at it the way the scene does.
+- **Length** is how many ticks all frames together span. For a loop, take one whole turn.
+- **Motion Vectors** also saves an `_mv` texture that says where everything moves until the next frame, and puts a Kila material that uses it into the material library. Frames then flow into each other instead of fading, without showing double even when there are few of them.
+
+The less moves between two frames, the better the vectors. If things jump several times their own size from one to the next, use more frames or a shorter length.
+
 ## Java API
 
 `VFXEmitter` is an object of the effect. Find it with `FXRuntime`:
