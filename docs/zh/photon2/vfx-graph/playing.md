@@ -88,6 +88,24 @@ if (runtime.findObjects("sparks").getFirst() instanceof VFXEmitter vfx) {
 
 这些都只在客户端存在。需要由服务端触发时，用自己的网络包，或通过[命令和时间轴信号](../commands.md)。
 
+### 更换模型 {#models}
+
+图里类型为 **网格** 的暴露变量就是模型的插口。制作时在图里放一个默认模型；播放它的物体可以在检查器里另选一个，代码也可以在运行时传入任何模型来源：
+
+```java
+var runtime = vfx.getRuntime();
+// 抹煞：换成这个生物，原来的身体隐藏
+runtime.setVariable("creature", new EntityModelSource(entity).setHides(true));
+// 碎裂的雕像：换成铁砧，切成 300 块
+runtime.setVariable("mesh", new BrokenModelSource(new JsonModelSource(ResourceLocation.parse("minecraft:block/anvil")), 300));
+// 恢复为物体上的设置
+runtime.setVariable("mesh", null);
+```
+
+- 在特效开始后立刻设置，从第一刻起就生效。之后再改也可以，但已有的粒子仍记着自己在旧模型上的位置。
+- 需要碎块的图要传入 `BrokenModelSource`。切割只在第一次进行，300 块的生物大约需要 0.1 秒；反复使用时保留同一个对象。
+- 每一帧由代码生成的模型用 `DynamicMeshSource` 传入。它没有贴图，所以取贴图颜色的图（如 **抹煞**）用不了它的颜色。
+
 ### 列表变量
 
 图里类型为 **列表** 的变量可以一次传入许多位置或数值，最多 4096 项，例如一条路径上的所有点。用 `ListValue.of(...)` 创建，再交给 `setVariable`。

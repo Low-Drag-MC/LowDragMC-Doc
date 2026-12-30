@@ -88,6 +88,24 @@ if (runtime.findObjects("sparks").getFirst() instanceof VFXEmitter vfx) {
 
 All of this is client only. To set it off from the server, use your own packets, or [commands and timeline signals](../commands.md).
 
+### Other Models {#models}
+
+An exposed variable of the type **Mesh** is where a model plugs into a graph. The graph has one to begin with, each object that plays it can pick another in the inspector, and code can hand over any model source while the game runs:
+
+```java
+var runtime = vfx.getRuntime();
+// Gommage: this creature, whose own body is hidden
+runtime.setVariable("creature", new EntityModelSource(entity).setHides(true));
+// Breaking Statue: an anvil instead, cut into 300 pieces
+runtime.setVariable("mesh", new BrokenModelSource(new JsonModelSource(ResourceLocation.parse("minecraft:block/anvil")), 300));
+// back to the object's setting
+runtime.setVariable("mesh", null);
+```
+
+- Set right after the start of the effect, it counts from the very beginning. It can change later too, but particles that are there keep the places they had on the old model.
+- Graphs that work with pieces need a `BrokenModelSource`. The model is cut only once, which takes about 0.1 seconds for a creature in 300 pieces: keep the object if you need it again.
+- `DynamicMeshSource` is for models that code makes anew each frame. It has no texture, so graphs that take colours from the texture, such as **Gommage**, find none.
+
 ### List Variables
 
 A variable of the type **List** takes up to 4096 places or values at once, such as the points of a path. Create one with `ListValue.of(...)` and pass it to `setVariable`.
