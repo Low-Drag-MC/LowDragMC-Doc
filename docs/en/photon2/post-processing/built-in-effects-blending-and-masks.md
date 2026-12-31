@@ -16,7 +16,7 @@ Photon ships Core Shader passes that can be selected directly by a Render Graph 
 
 | Category | Passes |
 | --- | --- |
-| Color | soft_highlights, grayscale, sepia, brightness_contrast, hue_saturation, tint, posterize |
+| Color | grayscale, sepia, brightness_contrast, hue_saturation, tint, posterize |
 | Lens/screen | vignette, rgb_shift, pixelate, dot_screen, film, glitch, lens_distortion |
 | Filtering | blur_h, blur_v, sharpen, radial_blur |
 | Composition | bright, add_mix, dof_composite |
@@ -27,17 +27,6 @@ The Pass node inspects each Core Shader JSON: samplers become texture ports and 
 ## Merging Requests
 
 Ordinary requests for the same effect path are merged and executed once. The stack combines weight as `1 - Π(1 - wᵢ)` and resolves parameter overrides by the request model. Use an **Independent** Timeline clip when two instances must retain different parameters or mask groups; it costs another full-screen execution.
-
-### Effects That Turn All White {#soft-highlights}
-
-A screen shows nothing brighter than white. Where many glowing particles overlap they go past that, and their colour and detail are gone. **soft_highlights** brings what is too bright back into range and keeps its hue and shape:
-
-| Parameter | What it does |
-| --- | --- |
-| Knee | What is darker stays as it is: at 0.8 only the brightest parts change |
-| Whitening | How fast very bright parts turn white. At 0 they always keep their colour. |
-
-It is never on by itself. Pick it in a post process clip of a timeline or in the **Post Effect** reaction of a VFX graph, with a priority of 1 or more so that it also covers what Bloom adds.
 
 Effects are sorted by priority around built-in Bloom (`0`). Use a negative priority when the effect should feed Bloom—for example, an emissive brightening pass. Use a positive priority for presentation effects that should process the already-bloomed image.
 
