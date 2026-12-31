@@ -93,8 +93,8 @@ All modules with a shape – Position (Shape), Conform to Shape, Collide with Sh
 You can also use:
 
 - **Meshes**: any model of the library.
-- **Volumes**: vector fields from `.vf` and `.fga` files, or distance fields baked from a mesh. Those are worked out in the background and have no effect until they are ready.
-- **Models that move**: take a creature or an animated model as the shape, and its distances follow every movement. Particles can keep clear of a walking zombie, cling to a swinging arm or vanish inside of a body. The effect waits for the first of them before it begins.
+- **Volumes**: vector fields from `.vf` and `.fga` files, or distance fields baked from a mesh. Those are worked out in the background, and the effect waits for them before it begins.
+- **Models that move**: take a creature or an animated model as the shape, and its distances follow every movement. Particles can keep clear of a walking zombie, cling to a swinging arm or vanish inside of a body.
 - **Point clouds**: `.ply` files as scanners, Blender and CloudCompare write them. The node **Point of a Cloud** gives position and colour by number, so particles can form a scanned thing or turn from one into another. See the built-in graph **Scan Turning into Another**.
 
 **Resolution** of the shape sets how fine the distances are. A model that moves needs new ones for every pose, and 32 to 64 is enough: a zombie takes 0.14 ms at 32, 0.43 ms at 64 and 1.8 ms at 128 on an RTX 4080 SUPER.
