@@ -41,7 +41,7 @@ Source 暂时损坏时，编辑器会保留最后一次有效 Port 集合，因�
 
 ## Output、Priority 与 Auto Blend
 
-- **Priority** 决定全局轴位置。内置 Bloom 为 `0`，负值在 Bloom 前执行，正值在 Bloom 后执行；相同值按 Effect Path 稳定排序。
+- **Priority** 决定全局轴位置。数值小的先执行；相同值按 Effect Path 稳定排序。与内置 Bloom 的先后取决于特效合成方式，见[请求合并](./built-in-effects-blending-and-masks.md#请求合并)。
 - **Auto Blend** 最终执行 `mix(scene, effect, Weight)`。只有 Graph 故意读取 Effect Weight 并自己混合时才关闭。
 
 ## 依赖规则

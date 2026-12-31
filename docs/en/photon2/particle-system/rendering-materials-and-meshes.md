@@ -145,3 +145,29 @@ Instanced rendering uploads per-particle records and draws many particles in one
 ## Transparency and Depth
 
 Depth test prevents particles behind geometry from showing. Depth mask writes particle depth and can cause later translucent effects to disappear if used carelessly. Blend mode must match the shader's color convention; HDR/bloom paths use premultiplied-aware composition.
+
+## Brighter than White: Bloom and White Heat {#brighter-than-white}
+
+<VersionBadge version="next release" label="Since" icon="tag" />
+
+The colour of an effect may have an intensity above 1, while a screen shows 1 at the most. When Photon puts effects into the picture:
+
+1. **Colours up to 1 stay as they are.**
+2. **Colours above 1 come closer to white the brighter they are.** Orange fire first turns a brighter orange, then yellow, and white in its middle, rather than a flat patch of one colour.
+3. **What is above the bloom threshold glows.** The brightest colour channel counts, so blue and violet glow as well. The glow lies softly over the picture and does not wash the sky out to white.
+
+The editor's scene, the world and effects over the finished frame of a shader pack are all treated the same, so they look alike.
+
+The mod config has these settings, for all effects:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Enable Bloom | on | Without it nothing glows; colours are treated the same |
+| Bloom Threshold | 1.001 | How bright something has to be to glow |
+| Bloom Intensity | 0.7 | How strong the glow is, from 0 to 3 |
+| Bloom mip level | 5 | How wide the glow is; larger screens take more levels by themselves, so that it looks as wide |
+| White Heat | 2 | How fast colours brighter than white turn white. Low: fire stays orange however bright it is. High: its middle soon goes white |
+
+To have the middle of a single effect whiter, raise the intensity of its own colour.
+
+Where effects are set to become part of a shader pack's own picture, the pack's tone mapping decides about colours, and White Heat does nothing.

@@ -43,7 +43,7 @@ Temporary render targets come from a pool and live only as long as the compiled 
 
 Effect Output has two effect-level settings:
 
-- **Priority** places the effect on the global axis. Built-in Bloom is at `0`; negative effects run before it and positive effects after it. Equal priority is ordered stably by effect path.
+- **Priority** places the effect on the global axis. Lower ones run first; equal priority is ordered stably by effect path. Whether they run before or after built-in Bloom depends on the composite mode of effects, see [Merging Requests](./built-in-effects-blending-and-masks.md#merging-requests).
 - **Auto Blend** applies `mix(scene, effect, Weight)` at the end. Disable it only when the graph intentionally consumes Effect Weight and performs its own blend.
 
 ## Dependency Rules

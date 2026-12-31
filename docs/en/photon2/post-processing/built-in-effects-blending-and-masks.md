@@ -28,7 +28,7 @@ The Pass node inspects each Core Shader JSON: samplers become texture ports and 
 
 Ordinary requests for the same effect path are merged and executed once. The stack combines weight as `1 - Π(1 - wᵢ)` and resolves parameter overrides by the request model. Use an **Independent** Timeline clip when two instances must retain different parameters or mask groups; it costs another full-screen execution.
 
-Effects are sorted by priority around built-in Bloom (`0`). Use a negative priority when the effect should feed Bloom—for example, an emissive brightening pass. Use a positive priority for presentation effects that should process the already-bloomed image.
+Effects run in the order of their priority, lowest first. With the default composite mode **Late**, Photon's effects and their Bloom are in the picture by then: what an effect reads are the colours on the screen, none above 1. Only with the composite mode **Vanilla** built-in Bloom takes its turn at `0`: what a negative priority makes feeds Bloom, and a positive one processes the image after it.
 
 ## Custom Mask and Depth
 

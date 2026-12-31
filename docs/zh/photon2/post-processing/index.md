@@ -19,9 +19,7 @@ flowchart LR
     TL["Timeline Clip"] --> ST["PostEffectStack"]
     JA["Java 请求"] --> ST
     ST --> RG
-    RG --> HDR["HDR Effect Chain"]
-    HDR --> B["Priority 0 的内置 Bloom"]
-    B --> OUT["屏幕"]
+    RG --> OUT["屏幕"]
 ```
 
 ## 各资源的职责

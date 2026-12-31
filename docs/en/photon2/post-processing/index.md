@@ -19,9 +19,7 @@ flowchart LR
     TL["Timeline clips"] --> ST["PostEffectStack"]
     JA["Java requests"] --> ST
     ST --> RG
-    RG --> HDR["HDR effect chain"]
-    HDR --> B["Built-in Bloom at priority 0"]
-    B --> OUT["Screen"]
+    RG --> OUT["Screen"]
 ```
 
 ## Resource Roles

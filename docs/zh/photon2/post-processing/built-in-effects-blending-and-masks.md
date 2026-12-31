@@ -28,7 +28,7 @@ Pass Node 会读取 Core Shader JSON：Sampler 变为 Texture Port，Float/Vecto
 
 同一 Effect Path 的普通请求会合并并只执行一次。Stack 以 `1 - Π(1 - wᵢ)` 合并 Weight，并按请求模型解析参数覆盖。两个实例需要保留不同参数或 Mask Group 时，Timeline Clip 开启 **Independent**；代价是额外一次全屏执行。
 
-Effect 按 Priority 围绕内置 Bloom（`0`）排序。希望结果参与 Bloom，例如先增加发光亮度时，用负 Priority；希望处理 Bloom 后的最终画面时，用正 Priority。
+Effect 按 Priority 从小到大执行。默认的 **Late** 合成方式下，执行时特效和 Bloom 已经在画面里，读到的就是屏幕上显示的颜色，不会大于 1。只有把特效合成方式设为 **Vanilla** 时，内置 Bloom 才排在 `0`：负 Priority 的结果会参与 Bloom，正 Priority 处理 Bloom 后的画面。
 
 ## Custom Mask 与 Depth
 
