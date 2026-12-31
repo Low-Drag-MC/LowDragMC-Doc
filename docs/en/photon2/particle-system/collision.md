@@ -54,6 +54,7 @@ The group needs Has Collision. Its options are split into the targets at the top
 | Fluid Surfaces | off | Land on water and lava surfaces from above. Particles that start under a surface pass through it. |
 | Entities | off | Entities near the particles. Client-side only; see [Triggers and Entities](#triggers-and-entities). |
 | Colliders | on | [Collider objects](#collider-objects) in the same FX. |
+| Rigid Bodies | off | The rigid bodies of [MineBox3D](https://github.com/Low-Drag-MC/MineBox3D), see [which shapes](../vfx-graph/world.md#rigid-bodies). Does nothing without that mod. |
 | Particle Shape | `Box` | `Box` uses the particle's size. `Point` uses its centre only. |
 | Size Scale | 1 (0–16) | Scales the collision box against the particle size. |
 | Kill On Trigger Enter | off | Remove particles as they enter a trigger: a trigger collider, or an entity in Trigger mode. |
@@ -116,7 +117,7 @@ The defaults suit almost every effect.
 
 ### Timeline Properties
 
-The Timeline can animate `physics.collision.blocks`, `physics.collision.fluids`, `physics.collision.entities`, `physics.collision.colliders`, `physics.collision.response.dampen`, and `physics.collision.response.lifetimeLoss`, next to the existing `physics.*` fields. See [Animation Tracks and Record Mode](../timeline/animation-and-recording.md).
+The Timeline can animate `physics.collision.blocks`, `physics.collision.fluids`, `physics.collision.entities`, `physics.collision.colliders`, `physics.collision.rigidBodies`, `physics.collision.response.dampen`, and `physics.collision.response.lifetimeLoss`, next to the existing `physics.*` fields. See [Animation Tracks and Record Mode](../timeline/animation-and-recording.md).
 
 ## Collider Objects
 

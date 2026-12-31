@@ -844,7 +844,8 @@ It only steers. Add a collision module for those that get pushed into a wall all
 | Fluids | off | Whether they avoid fluids. |
 | Include Owner |  | Whether the entity that plays the effect counts, too. |
 | Parts |  | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
-| Range |  | How far from the effect entities are looked for, in blocks. |
+| Range |  | How far from the effect entities and rigid bodies are looked for, in blocks. |
+| Rigid Bodies | off | Whether they avoid the rigid bodies of MineBox3D. |
 | Ways Around | Any Way | Which ways they may turn.<br>**Any Way**: Over, under and around it, for what flies or swims.<br>**On the Level**: Only to the left and the right, for what walks. |
 | Who |  | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Ahead | 3 | How far they look ahead, in blocks. |
@@ -864,10 +865,10 @@ For dust, leaves, smoke and grass that someone walks through. What stands still 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| By | Entities | What passes by.<br>**Entities**: The entities around.<br>**A Point**: A point that you move, with the velocity you give it. |
+| By | Entities | What passes by.<br>**Entities**: The entities around.<br>**Rigid Bodies**: The rigid bodies of MineBox3D around.<br>**A Point**: A point that you move, with the velocity you give it. |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
 | Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
-| Range | 16 | How far from the effect entities are looked for, in blocks. |
+| Range | 16 | How far from the effect entities and rigid bodies are looked for, in blocks. |
 | Space |  | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Along | 1 | How much of its speed the air takes on. |
@@ -1322,6 +1323,28 @@ Put it into a Simulation Stage with a few iterations to let piles come to rest.
 | Most | 16 | The most neighbours each particle looks at. Keeps crowded places from getting slow. |
 | Strength | 1 | How much of an overlap is resolved at once. |
 
+### Collide with Rigid Bodies {#vfx-collide-rigid}
+
+Particles bounce off the rigid bodies of the MineBox3D mod: balls, capsules, boxes, hulls and meshes.
+
+The nearest 64 shapes count. Particles never push them.
+
+::: tip
+Without MineBox3D it does nothing. The effect plays all the same.
+:::
+
+**Goes into**: Update, Simulation Stage
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Kill | off | Whether a particle ends when it touches something. |
+| Radius From | Size | How far from its position a particle touches things.<br>**Size**: Half of its size.<br>**Thinnest Side**: Half of its thinnest side. For slabs and leaves that are to lie on the ground.<br>**Nothing**: It is a point.<br>**Input**: Particle Radius. |
+| Range | 16 | How far from the effect rigid bodies are looked for, in blocks. |
+| Bounce | 0.5 | How much of its speed towards the surface comes back. 0 stops it there, 1 loses nothing. |
+| Friction | 0.1 | How much of its speed along the surface is lost with each contact. |
+| Lifetime Loss | 0 | How much of its lifetime a hit costs, from 0 to 1. Lying there costs nothing. |
+| Particle Radius |  | The radius of the particle in blocks. |
+
 ### Collide with Scene {#vfx-collide-scene}
 
 Particles bounce off everything solid that is on the screen.
@@ -1407,7 +1430,8 @@ It does the falling itself, so leave out Gravity.
 | Fluids | off | Whether they walk on water and lava. |
 | Include Owner |  | Whether the entity that plays the effect counts, too. |
 | Parts |  | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
-| Range |  | How far from the effect entities are looked for, in blocks. |
+| Range |  | How far from the effect entities and rigid bodies are looked for, in blocks. |
+| Rigid Bodies | off | Whether they walk on the rigid bodies of MineBox3D. |
 | Who |  | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Climbs Walls up to | 4 | The highest wall they go up, in blocks. At a higher one they turn. |
 | Falls | 20 | How fast they pick up speed when they fall. |
@@ -1494,6 +1518,7 @@ Give it Gravity above it, and enough particles: those that come in a second fill
 | Ground Friction | 0.1 | How much blocks and bodies slow down what runs along them. 0 lets it slide. |
 | Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
 | Material | Liquid | What the particles are together.<br>**Liquid**: Flows and evens out.<br>**Sand**: Piles up and slides off where it gets too steep.<br>**Snow**: Sticks together, breaks in lumps and can be pressed.<br>**Jelly**: Wobbles and goes back to the shape it was born in. |
+| Rigid Bodies in the Way | off | The rigid bodies of MineBox3D are in its way. |
 | Particles per Cell | 8 | How many particles fill one cell. Tells how much each one holds. |
 | Resolution | 48 | Cells along the longest side of the box. Smaller cells show more detail and need more particles: twice as fine takes eight times as many. |
 | Steps per Second | 240 | How often a second it is worked out. Fast or stiff matter needs more, slow matter gets by with less and costs less. |
@@ -1654,9 +1679,9 @@ It changes the velocity of the cells. Shallow Water then piles up in front and r
 | --- | --- | --- |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
 | Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
-| Range | 16 | How far from the effect entities are looked for, in blocks. |
+| Range | 16 | How far from the effect entities and rigid bodies are looked for, in blocks. |
 | Space |  | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
-| Stirred by | Entities | What stirs.<br>**Entities**: Players, mobs and things around the effect.<br>**Colliders**: The collider objects of the effect.<br>**A Point**: A ball at a position of your own. |
+| Stirred by | Entities | What stirs.<br>**Entities**: Players, mobs and things around the effect.<br>**Colliders**: The collider objects of the effect.<br>**Rigid Bodies**: The rigid bodies of MineBox3D around the effect.<br>**A Point**: A ball at a position of your own. |
 | Also When Still | on | Whether something that stands still holds up what flows against it. Off, only what moves counts. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Carries Along | 1 | How much of its velocity they get. 1 for all of it, 0 to only slow them down. |

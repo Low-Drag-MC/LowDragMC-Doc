@@ -7,6 +7,7 @@ VFX graphs know the world around them, and work all of it out on the graphics ca
 | **Blocks, fluids** | Collide, stand on the ground, ask what is somewhere, get the light, cast rays |
 | **Entities** | Collide, find the nearest, connect one after another, read their models and textures |
 | **Photon colliders** | Collide, cast rays |
+| **Rigid bodies** | Collide, cast rays, be in the way of smoke and liquids. Needs MineBox3D |
 | **Photon force fields** | Feel the same fields as CPU particles do |
 | **The scene** | Collide with everything visible, take colours and positions from the picture |
 | **Shapes and meshes** | Be born on the surface, cling to it, collide, measure the distance |
@@ -17,7 +18,7 @@ VFX graphs know the world around them, and work all of it out on the graphics ca
 - **Place on Ground** puts particles onto the ground below; for rings, footprints and grass.
 - **Kill in Blocks** is for rain that ends where it lands.
 - **Crawl** has particles walk on the surface of blocks, up walls and over edges; for swarms of insects. The built-in graph **Silverfish Horde** uses it.
-- **Steer Clear** looks ahead and turns particles away before they hit something; for fish and birds. It also avoids entities and colliders.
+- **Steer Clear** looks ahead and turns particles away before they hit something; for fish and birds. It also avoids entities, colliders and rigid bodies.
 - The nodes **Block at Position** and **Light at Position** ask about any place.
 
 This data covers a cube of 256 blocks around the effect object. Beyond it, particles see neither blocks nor light.
@@ -78,9 +79,29 @@ The built-in graph **Breaking Statue** shows all of it: send it the event `hit` 
 - Only players inside of it see it. Give it some smoke or dust to be seen from outside, as the built-in graph **Sandstorm** does.
 - It does not show in the scene of the editor. Shader packs with a fog of their own may leave it out.
 
+## Rigid bodies {#rigid-bodies}
+
+With [MineBox3D](https://github.com/Low-Drag-MC/MineBox3D) installed, effects meet its rigid bodies: crates, boulders, debris, ragdolls. Without it these settings do nothing, the effect plays all the same, and the editor says so at the modules that ask for them.
+
+| Where | How |
+| --- | --- |
+| **Collide with Rigid Bodies** | Particles bounce off them, and are pushed aside by those that move |
+| **Raycast Rigid Bodies**, **Raycast World** | Rays end at them |
+| **Crawl**, **Steer Clear** | Turn on **Rigid Bodies** |
+| **Stir**, **Take Along** | Choose **Rigid Bodies** as the source |
+| Smoke and liquids | Turn on **Rigid Bodies in the Way** |
+| CPU Particle Emitter | **Physics → Collision → Rigid Bodies** |
+
+- Balls, capsules, boxes, hulls, meshes and height fields count. The first four are exact. Meshes and height fields are turned into distance fields in the background, which takes a second or two at most; until then particles pass through. Up to 8 blocks in size they are off by a few hundredths of a block, larger ones by more.
+- Each module looks at the nearest 64 shapes. Particles never push them.
+- Sensors, bodies that stand for creatures and the terrain made of blocks are left out: use the collision with entities and blocks for those.
+- There are none in the preview of the editor. Play the effect in the world to see them.
+
+On an RTX 4080 SUPER a million particles among 64 boxes and hulls take about 4 ms a step, among 64 meshes about 7 ms.
+
 ## Rays
 
-**Raycast World** tests blocks, fluids, entities and colliders at once and returns the nearest hit, its normal and what it hit. Use it for lasers that end at a wall and shock waves that follow the terrain.
+**Raycast World** tests blocks, fluids, entities, colliders and rigid bodies at once and returns the nearest hit, its normal and what it hit. Use it for lasers that end at a wall and shock waves that follow the terrain.
 
 Rays are expensive. If one ray in Initialize will do, do not cast one in every step of Update. When several modules need the same ray, store its result in a custom attribute.
 

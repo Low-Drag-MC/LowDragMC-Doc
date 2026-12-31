@@ -54,6 +54,7 @@ flowchart LR
 | 流体表面（Fluid Surfaces） | 关 | 从上方落到水面和岩浆面上。从液面以下出发的粒子会直接穿过。 |
 | 实体（Entities） | 关 | 粒子附近的实体。仅客户端表现，见 [触发器与实体](#triggers-and-entities)。 |
 | 碰撞体（Colliders） | 开 | 同一 FX 中的 [碰撞体对象](#collider-objects)。 |
+| 物理刚体（Rigid Bodies） | 关 | [MineBox3D](https://github.com/Low-Drag-MC/MineBox3D) 的物理刚体，支持哪些形状见 [物理刚体](../vfx-graph/world.md#rigid-bodies)。没有安装该模组时不起作用。 |
 | 粒子形状（Particle Shape） | `Box` | `Box` 使用粒子自身大小，`Point` 只使用粒子中心点。 |
 | 尺寸缩放（Size Scale） | 1（0–16） | 碰撞盒相对粒子尺寸的缩放。 |
 | 进入触发器时移除（Kill On Trigger Enter） | 关 | 粒子进入触发器时移除。触发器指触发器碰撞体，或触发器模式下的实体。 |
@@ -116,7 +117,7 @@ flowchart LR
 
 ### Timeline 属性
 
-Timeline 可以动画 `physics.collision.blocks`、`physics.collision.fluids`、`physics.collision.entities`、`physics.collision.colliders`、`physics.collision.response.dampen` 和 `physics.collision.response.lifetimeLoss`，原有的 `physics.*` 字段也照常可用。详见 [Animation Track 与 Record Mode](../timeline/animation-and-recording.md)。
+Timeline 可以动画 `physics.collision.blocks`、`physics.collision.fluids`、`physics.collision.entities`、`physics.collision.colliders`、`physics.collision.rigidBodies`、`physics.collision.response.dampen` 和 `physics.collision.response.lifetimeLoss`，原有的 `physics.*` 字段也照常可用。详见 [Animation Track 与 Record Mode](../timeline/animation-and-recording.md)。
 
 ## 碰撞体对象 {#collider-objects}
 

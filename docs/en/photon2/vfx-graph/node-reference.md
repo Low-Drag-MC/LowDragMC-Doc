@@ -527,6 +527,31 @@ To scan blocks and entities at once, use this and Raycast Blocks, and take the o
 - **Point**: Where it was hit.
 - **Velocity**: How it moves, in blocks per second.
 
+### Raycast Rigid Bodies {#vfx-raycast-rigid}
+
+Finds the first rigid body of the MineBox3D mod in one direction.
+
+::: tip
+Without MineBox3D it hits nothing.
+:::
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Range | 16 | How far from the effect rigid bodies are looked for, in blocks. |
+| Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
+| Direction | 0, -1, 0 | Which way to look. |
+| Distance | 16 | How far to look, in blocks. |
+| Position | 0, 0, 0 | The place to look at. The particle itself when nothing is connected. |
+| Radius | 0 | 0 for a thin ray, more for a ball on its way. |
+
+**Outputs**
+
+- **Away**: How far away it is.
+- **Hit**: Whether there is one.
+- **Normal**: Which way the surface faces.
+- **Point**: Where it was hit.
+- **Velocity**: How it moves, in blocks per second.
+
 ### Raycast World {#vfx-raycast-world}
 
 Looks from a place in a direction for the first thing in the way: blocks, fluids, entities and the project's colliders.
@@ -545,7 +570,8 @@ Each block it is wired to works it out anew. When several need it, keep it in a 
 | Fluids | off | Whether it stops at fluids. |
 | Include Owner | off | Whether the entity that plays the effect counts, too. |
 | Parts | Whole Body | Which part of the creatures counts.<br>**Whole Body**: One box around all of it, as in the game.<br>**Every Limb**: A box for each arm, leg and other part of its model, that moves and turns as it is drawn. A creature whose model is not made of boxes stays whole.<br>**Head**: Only its head.<br>**Hands**: Its arms and hands, or its front legs.<br>**Feet**: Its legs and feet.<br>**Hands and Feet**: Both, in the order right hand, left hand, right foot, left foot. |
-| Range | 16 | How far from the effect entities are looked for, in blocks. |
+| Range | 16 | How far from the effect entities and rigid bodies are looked for, in blocks. |
+| Rigid Bodies | off | Whether it stops at the rigid bodies of MineBox3D. |
 | Space | Local | What the positions and directions of this node are relative to.<br>**Local**: The object that plays the effect.<br>**World**: The world. |
 | Who | All | Which entities count.<br>**All**, **Living**, **Mobs**, **Players** |
 | Direction | 0, -1, 0 | Which way it looks. |
@@ -557,7 +583,7 @@ Each block it is wired to works it out anew. When several need it, keep it in a 
 
 - **Away**: How far away that is, in blocks.
 - **Hit**: Whether there is something.
-- **Kind**: What it hits: 1 a block, 2 a fluid, 3 an entity, 4 a collider, 0 nothing.
+- **Kind**: What it hits: 1 a block, 2 a fluid, 3 an entity, 4 a collider, 5 a rigid body, 0 nothing.
 - **Normal**: Which way what it hits faces.
 - **On Entity**: Whether that is an entity.
 - **Point**: Where it hits, or the end of the ray.
@@ -1140,6 +1166,7 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 | Blocks in the Way | on | The gas flows around the blocks of the world. |
 | Bodies in the Way | on | The gas flows around entities and the Colliders of the effect, and those that move push it along. |
 | Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
+| Rigid Bodies in the Way | off | The gas flows around the rigid bodies of MineBox3D, and those that move push it along. |
 | Ray Step | 1 | How far apart the smoke is looked at along each line of sight, in cells. Smaller is smoother and slower. |
 | Closed Box | off | Keeps the gas inside of the box, as if it were made of glass. |
 | Wind's Space | Local | Which way the wind counts: along the axes of the object, so that it turns with it, or along those of the world.<br>**Local**, **World** |
