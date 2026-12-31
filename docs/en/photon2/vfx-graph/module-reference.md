@@ -773,7 +773,7 @@ It only holds what is near. Let particles begin around its foot.
 | Height | 5 | How high it is, in blocks. |
 | Pull | 3 | How strongly it draws particles to its wall. |
 | Radius | 0.5 | The radius of its wall at the foot. |
-| Rise | 4 | How fast it goes up, in blocks per second. |
+| Rise Speed | 4 | How fast it goes up, in blocks per second. |
 | Sway | 0.3 | How far it bends to and fro at the top, in blocks. |
 | Top Radius | 1.5 | The radius of its wall at the top. |
 
