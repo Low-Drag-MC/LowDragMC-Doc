@@ -19,14 +19,14 @@ The outputs of a VFX graph are drawn the same way as Photon's other particles, a
 
 The title of each card shows the GPU time of its emitter per frame. Hover it to see how much of that is simulating and how much is drawing. This number is better than any rule of thumb.
 
-The table shows whole frames on an RTX 4080 SUPER, where an empty scene takes 1.9 ms.
+The table shows whole frames on an RTX 4080 SUPER, where an empty scene takes 1.0 ms.
 
 | Particles | Particle Emitter (CPU) | VFX graph | VFX graph, sorted |
 | --- | --- | --- | --- |
-| 10,000 | 3.5 ms | 1.6 ms | 1.7 ms |
-| 50,000 | 9.0 ms | – | – |
-| 100,000 | – | 2.0 ms | 2.5 ms |
-| 1,000,000 | – | 5.6 ms | 7.0 ms |
+| 10,000 | 2.6 ms | 1.3 ms | 1.4 ms |
+| 50,000 | 9.6 ms | – | – |
+| 100,000 | – | 1.3 ms | 1.4 ms |
+| 1,000,000 | – | 2.7 ms | 3.9 ms |
 
 Emitters without particles take nothing from the graphics card: those that have not begun, are over or wait for a trigger rest by themselves. An effect can therefore have many emitters that take turns.
 
