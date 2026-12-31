@@ -617,6 +617,28 @@ It is as the latest step left it.
 - **Inside**: Whether the place is in the box the smoke is simulated in.
 - **Velocity**: How fast the gas moves there.
 
+### Sound {#vfx-sound}
+
+What the game plays at the moment, for particles that move with the music.
+
+For an equalizer give each bar a pitch from 0 to 1, such as its number divided by how many there are, and use the level as its height.
+
+::: tip
+It is what can be heard where the camera is. The volume settings of the player do not matter, but what they have turned off entirely is not played at all.
+:::
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Kind | All Sounds | Which sounds count. They are the ones the game has a volume slider for.<br>**All Sounds**, **Music**, **Jukebox and Note Blocks**, **Weather**, **Blocks**, **Hostile Creatures**, **Friendly Creatures**, **Players**, **Ambient**, **Voice** |
+| Moment | 1 | Which moment of the wave: 0 is the oldest, about 20 milliseconds ago, 1 the latest. |
+| Pitch | 0 | Which part of the sound: 0 is the deepest bass, 1 the highest treble. |
+
+**Outputs**
+
+- **Loudness**: How loud all of it is together, 0 to 1.
+- **Level**: How loud it is at that pitch, 0 to 1. Rises at once and falls slowly.
+- **Wave**: The wave at that moment, -1 to 1.
+
 ## System {#vfx-system}
 
 ### Change Space {#vfx-change-space}
@@ -1029,6 +1051,7 @@ Particles are sorted among those with the same mesh.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Casts Shadow | off | Has the particles throw shadows, under a shader pack that has shadows. Costs about as much as drawing them once more. What the material's texture leaves out throws none; with a material whose shader is your own, the whole particle does. |
 | Cull Off-Screen | off | Skips particles outside of the picture. Worth it for many particles or heavy meshes. |
 | Gradual Change | 0 | How gradually particles come and go at these distances and change over to another mesh of Smallest Sizes, from 0 for all at once to 1. With 0.5 each has a distance of its own that is up to a quarter nearer or farther. Two outputs that share a distance hand particles over one by one if both have the same value here. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
@@ -1047,6 +1070,7 @@ Draws a flat square for each particle, facing the camera unless something turns 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Casts Shadow | off | Has the particles throw shadows, under a shader pack that has shadows. Costs about as much as drawing them once more. What the material's texture leaves out throws none; with a material whose shader is your own, the whole particle does. |
 | Columns | 1 | Columns of the sprite sheet. |
 | Cull Off-Screen | off | Skips particles outside of the picture. Worth it for many particles or heavy meshes. |
 | Gradual Change | 0 | How gradually particles come and go at these distances, from 0 for all at once to 1. With 0.5 each has a distance of its own that is up to a quarter nearer or farther. Two outputs that share a distance hand particles over one by one if both have the same value here. |
@@ -1066,6 +1090,7 @@ All particles with the same Strip Index form one band. For trails, let a Trigger
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Casts Shadow | off | Has the ribbons throw shadows, under a shader pack that has shadows. Costs about as much as drawing them once more. |
 | Connect | In Birth Order | Which particle comes next.<br>**In Birth Order**: The one born next.<br>**By Strip Position**: The one with the next higher Strip Position. |
 | Facing | Camera | Which way its front is turned. On a tube the seam of the texture is on the far side.<br>**Camera**: To the camera.<br>**Axis**: Along an axis: up for a band that lies on the ground.<br>**Particle**: The way the particles face, by their Orientation.<br>**Least Twist**: As the axis says at the first particle, and from there on turned as little as its way allows. For bodies and cloth that loop and climb, where a fixed axis would make them flip over. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
@@ -1166,6 +1191,7 @@ Normals come from the neighbouring cells, so materials with lighting follow the 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Casts Shadow | off | Has the surface throw shadows, under a shader pack that has shadows. Costs about as much as drawing it once more. |
 | Lighting | Full Bright | Where the light on the particles comes from.<br>**Full Bright**: They are always fully lit.<br>**Object**: The light where the effect object is.<br>**World**: The light where each particle is.<br>**Particle**: Each particle's Light attribute. |
 | Look |  | The material, the layer and the other render settings, and the mesh of a mesh output. An object that plays the graph can have its own instead. |
 | Name |  | What the emitter's settings call this output. |

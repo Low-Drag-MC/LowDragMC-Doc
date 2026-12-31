@@ -113,3 +113,4 @@
 | <img src="/assets/photon2/vfx/graphs/scan_morph.webp" alt="点云变形" width="96"> | **点云变形** | 扫描的物体散成点云，再聚成另一个物体。可以读取 .ply 文件。<br>**变量**：`points`、`from`、`wide`、`holds`、`takes`、`to`、`wideTo`、`scatters`、`bright`、`grain` |
 | <img src="/assets/photon2/vfx/graphs/strand_curtain.webp" alt="发光垂帘" width="96"> | **发光垂帘** | 发光的垂帘，有人穿过就让开，被碰到的地方会亮起来。 |
 | <img src="/assets/photon2/vfx/graphs/living_picture.webp" alt="会愈合的画" width="96"> | **会愈合的画** | 由粒子组成的画。有人穿过会撕开一个洞，然后慢慢愈合。<br>**变量**：`picture` |
+| <img src="/assets/photon2/vfx/graphs/music_ring.webp" alt="音乐环" width="96"> | **音乐环** | 一圈随声音跳动的光柱，每根对应一个音高，中间是声音的波形。放一张唱片试试。<br>**变量**：`radius`、`tall` |

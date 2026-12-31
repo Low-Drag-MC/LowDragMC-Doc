@@ -66,6 +66,16 @@ Quads, meshes and ribbons have an option **Lighting**:
 
 To have particles lit by [Photon's dynamic lights](../dynamic-lights/lit-particles-and-shaders.md), turn on **Lit by Dynamic Lights** in the material.
 
+## Shadows {#shadows}
+
+Quads, meshes, ribbons and surfaces have an option **Casts Shadow**, which is off. With it on, particles throw shadows onto ground and walls like blocks do, under a shader pack that has shadows.
+
+- In the shadow, quads and ribbons that face the camera face the sun, so shadows do not get thin when you look from another side.
+- What the texture leaves out throws no shadow. Texture, Sprite and Kila materials go by the alpha of their main texture; with your own shaders and shader graphs the whole particle does.
+- Additive textures on black have no alpha, and their shadow is a full square. Particles that glow like this rarely need one.
+- It costs about as much as drawing the particles once more: 0.2 ms for 100,000 quads on an RTX 4080 SUPER.
+- At most about 400,000 quads (2.4 million vertices) of an output have a shadow.
+
 ## Order and Transparency
 
 - **Sort** is automatic: only translucent materials are sorted from far to near.

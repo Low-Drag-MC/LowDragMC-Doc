@@ -94,4 +94,20 @@ You can also use:
 
 - **Meshes**: any model of the library.
 - **Volumes**: vector fields from `.vf` and `.fga` files, or distance fields baked from a mesh. Those are worked out in the background and have no effect until they are ready.
+- **Models that move**: take a creature or an animated model as the shape, and its distances follow every movement. Particles can keep clear of a walking zombie, cling to a swinging arm or vanish inside of a body. The effect waits for the first of them before it begins.
 - **Point clouds**: `.ply` files as scanners, Blender and CloudCompare write them. The node **Point of a Cloud** gives position and colour by number, so particles can form a scanned thing or turn from one into another. See the built-in graph **Scan Turning into Another**.
+
+**Resolution** of the shape sets how fine the distances are. A model that moves needs new ones for every pose, and 32 to 64 is enough: a zombie takes 0.14 ms at 32, 0.43 ms at 64 and 1.8 ms at 128 on an RTX 4080 SUPER.
+
+## Sound {#sound}
+
+The **Sound** node reads what is playing. Particles can dance to the music, or react to steps and explosions.
+
+- **Kind** says what to listen to: all sounds, or only one kind such as music, jukeboxes and note blocks, weather or creatures.
+- **Level**: how loud one pitch is, from 0 to 1. **Pitch** 0 is the deepest bass (40 Hz), 1 the highest treble (16000 Hz), with 64 bands in between. A bass drum is near 0.1, voices are at about 0.3 to 0.7.
+- **Loudness**: how loud everything is together, from 0 to 1.
+- **Wave**: the wave of the last 20 milliseconds or so, from -1 to 1. **Moment** 0 is the oldest, 1 is now.
+
+Sounds get quieter with their distance from the camera, the way the player hears them. The volume settings do not matter: with the music turned down the effect still moves. What is turned off entirely is not played by the game, so it is not heard either, and neither are the sounds of other programs.
+
+The analysis runs on the sound thread and takes about 0.02 ms per frame. Nothing is done while no effect asks. The built-in graph **Music Ring** is a complete example.

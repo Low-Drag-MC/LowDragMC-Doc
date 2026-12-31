@@ -12,6 +12,7 @@ The outputs of a VFX graph are drawn the same way as Photon's other particles, a
 
 - Effects behind water and glass, and in front of or behind clouds, are treated as for the [Particle Emitter](../particle-system/rendering-materials-and-meshes.md).
 - Decals blend colours only and take no part in the pack's lighting.
+- Particles can throw shadows once their output is told to, see [Outputs](./outputs.md#shadows). Without a pack the game has no shadow map, and the option does nothing.
 - With temporal anti-aliasing of a pack, fast particles smear a little.
 
 ## Where the Cost Comes From
@@ -72,7 +73,6 @@ How much effects may shake the view is set by **Camera shake** (`camera_shake`, 
 ## Known Limits
 
 - Particles more than 64 blocks from their object see neither blocks nor world light.
-- Particles cast no shadows.
-- An animated model used as a distance field has its resting pose.
+- Smoke, liquids and haze cast no shadows. The other outputs need a shader pack for theirs.
 - Events reported to the game and light outputs come 1–3 frames late.
 - A surface has at most 1024 cells along each side.
