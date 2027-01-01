@@ -13,7 +13,7 @@ Photon 可以导出轻量的 `.fx` 定义，也可以导出自包含的 `.fxpack
 | 格式 | 包含内容 | 适用场景 |
 | --- | --- | --- |
 | `.fx` | FX 对象树和 Timeline；资源和 [FX 实例](./fx-instances.md)的源仍然只是引用 | 目标 Mod 或 Resource Pack 已经包含全部依赖。 |
-| `.fxpack` | 一个或多个 `.fx`，以及收集到的 Material、Graph、Mesh、模型（`.obj`、`.glb`、`.gltf`）、Texture、Shader 和其中 FX 实例放置的源 | 在不同安装之间分享效果，或发布独立效果包。 |
+| `.fxpack` | 一个或多个 `.fx`，以及收集到的 Material、Graph、Mesh、模型（`.obj`、`.glb`、`.gltf`、JSON）、Texture、Shader、模拟缓存、其中 FX 实例放置的源，以及粒子会播放的效果 | 在不同安装之间分享效果，或发布独立效果包。 |
 
 <VersionBadge version="2.2.9" label="自" icon="tag" />
 

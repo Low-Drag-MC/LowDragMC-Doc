@@ -148,7 +148,7 @@ Depth test prevents particles behind geometry from showing. Depth mask writes pa
 
 ## Brighter than White: Bloom and White Heat {#brighter-than-white}
 
-<VersionBadge version="next release" label="Since" icon="tag" />
+<VersionBadge version="3.0.0" label="Since" icon="tag" />
 
 The colour of an effect may have an intensity above 1, while a screen shows 1 at the most. When Photon puts effects into the picture:
 

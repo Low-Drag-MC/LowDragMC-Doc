@@ -148,7 +148,7 @@ Depth Test 防止几何体后的 Particle 透出。Depth Mask 会写入 Particle
 
 ## 比白色更亮的颜色、泛光与白热 {#brighter-than-white}
 
-<VersionBadge version="下个版本" label="自" icon="tag" />
+<VersionBadge version="3.0.0" label="自" icon="tag" />
 
 特效的颜色强度可以大于 1，屏幕最多只能显示到 1。合成到画面时，Photon 这样处理：
 

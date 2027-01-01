@@ -18,18 +18,18 @@ Photon、LDLib2 和 KilaGraph 都发布在 FirstDark Maven 上。播放特效的
 
 ```properties
 minecraft_version=1.21.1
-ldlib2_version=2.2.43
-photon_version=2.2.9
+ldlib2_version=2.2.54
+photon_version=3.0.0
 # 只有对 KilaGraph 编译时才需要（见下文）
-kilagraph_version=21.1.0.15
+kilagraph_version=21.1.0.22
 ```
 
-| 要求 | Photon `2.2.9` |
+| 要求 | Photon `3.0.0` |
 | --- | --- |
 | Minecraft | `1.21.1` |
 | NeoForge | `21.1`（基于 `21.1.217` 构建） |
-| LDLib2 | `2.2.43` 或更高。必需，由玩家与 Photon 一起安装。 |
-| KilaGraph | `21.1.0.15` 或更高。必需，嵌在 Photon 的 `all` jar 中。 |
+| LDLib2 | `2.2.54` 或更高。必需，由玩家与 Photon 一起安装。 |
+| KilaGraph | `21.1.0.22` 或更高。必需，嵌在 Photon 的 `all` jar 中。 |
 | Mod ID | `photon` |
 
 新的 Photon 版本经常需要更新的 LDLib2。升级 Photon 时，请确认它要求的 LDLib2 版本。
@@ -84,8 +84,8 @@ Photon 的每个版本都发布两个 jar：
 
 | Jar | 内容 |
 | --- | --- |
-| `photon-neoforge-1.21.1-2.2.9.jar` | 只有 Photon 自己的类（精简 jar）。 |
-| `photon-neoforge-1.21.1-2.2.9-all.jar` | 同样的类，外加通过 NeoForge Jar-in-Jar 嵌入的 KilaGraph `21.1.0.15`。 |
+| `photon-neoforge-1.21.1-3.0.0.jar` | 只有 Photon 自己的类（精简 jar）。 |
+| `photon-neoforge-1.21.1-3.0.0-all.jar` | 同样的类，外加通过 NeoForge Jar-in-Jar 嵌入的 KilaGraph `21.1.0.22`。 |
 
 CurseForge 和 Modrinth 上发布的也是 `all` jar，所以玩家只需要安装 Photon 和 LDLib2。使用 `all` classifier 后，你的开发环境运行的就是玩家手里的同一个 jar。
 
@@ -97,7 +97,7 @@ Photon 的 Maven 元数据没有列出任何编译依赖，所以上面的配置
 
 ### 什么时候还需要 KilaGraph
 
-Java 无法对嵌套 jar 里的类编译。当你的代码导入 `com.lowdragmc.kilagraph` 下的类型时，例如编写自定义 Shader Graph 节点，或继承基于 KilaGraph 的 Photon 类，就把 KilaGraph 加为 `compileOnly`。版本使用你所用 Photon 版本打包的那个（Photon `2.2.9` 对应 `21.1.0.15`）。玩家仍然从 Photon 中获得 KilaGraph。
+Java 无法对嵌套 jar 里的类编译。当你的代码导入 `com.lowdragmc.kilagraph` 下的类型时，例如编写自定义 Shader Graph 节点，或继承基于 KilaGraph 的 Photon 类，就把 KilaGraph 加为 `compileOnly`。版本使用你所用 Photon 版本打包的那个（Photon `3.0.0` 对应 `21.1.0.22`）。玩家仍然从 Photon 中获得 KilaGraph。
 
 ### 声明依赖
 
@@ -107,13 +107,13 @@ Java 无法对嵌套 jar 里的类编译。当你的代码导入 `com.lowdragmc.
 [[dependencies.yourmodid]]
     modId = "photon"
     type = "required"
-    versionRange = "[2.2.9,)"
+    versionRange = "[3.0.0,)"
     ordering = "AFTER"
     side = "BOTH"
 [[dependencies.yourmodid]]
     modId = "ldlib2"
     type = "required"
-    versionRange = "[2.2.43,)"
+    versionRange = "[2.2.54,)"
     ordering = "AFTER"
     side = "BOTH"
 ```

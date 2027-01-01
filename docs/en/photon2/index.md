@@ -70,7 +70,7 @@ An exported `.fx` stores the authored object tree and Timeline. FX instances are
 ## Main Features
 
 - **Particle authoring:** particle, trail, beam, and AraTrail emitters with curves, gradients, sub-emitters, UV animation, custom renderers, and simulation spaces.
-- **VFX graph:** particle systems simulated on the GPU and built from emitter cards and modules: hundreds of thousands of particles, smoke, liquids, grids, and particles that react to each other. See [VFX Graph](./vfx-graph/). <VersionBadge version="next release" label="Since" icon="tag" />
+- **VFX graph:** particle systems simulated on the GPU and built from emitter cards and modules: hundreds of thousands of particles, smoke, liquids, grids, and particles that react to each other. See [VFX Graph](./vfx-graph/). <VersionBadge version="3.0.0" label="Since" icon="tag" />
 - **Collision:** particles collide with blocks, fluid surfaces, entities, and Collider objects; triggers let particles pass and report them entering and leaving. See [Particle Collision](./particle-system/collision.md). <VersionBadge version="2.2.9" label="Since" icon="tag" />
 - **Models:** mesh particles from OBJ, JSON, and glTF / glb models, including animated glTF. See [glTF models](./particle-system/gltf-models.md). <VersionBadge version="2.2.5" label="Since" icon="tag" />
 - **Dynamic lights:** point and spot lights with soft voxel shadows, volumetric light, fog volumes, and particles that emit or receive light. See [Dynamic Lights](./dynamic-lights/). <VersionBadge version="2.2.8" label="Since" icon="tag" />
@@ -88,7 +88,7 @@ An exported `.fx` stores the authored object tree and Timeline. FX instances are
 
 - Minecraft `1.21.1`
 - NeoForge `21.1+`
-- Photon `2.2.9` needs LDLib2 `2.2.43` or newer. KilaGraph is bundled inside Photon's jar, so it needs no separate install.
+- Photon `3.0.0` needs LDLib2 `2.2.54` or newer. KilaGraph is bundled inside Photon's jar, so it needs no separate install.
 - A client environment: Photon rendering and playback APIs are client-side
 
 ::: warning Photon 1.x

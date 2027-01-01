@@ -70,7 +70,7 @@ flowchart LR
 ## 主要功能
 
 - **粒子制作：** Particle、Trail、Beam 和 AraTrail 发射器，支持曲线、渐变、Sub Emitter、UV Animation、自定义 Renderer 和 Simulation Space。
-- **VFX 图：** 在 GPU 上模拟的粒子系统，用发射器卡片和模块搭建：数十万粒子、烟雾、液体、栅格、粒子间的相互作用。见 [VFX 图](./vfx-graph/)。<VersionBadge version="下个版本" label="自" icon="tag" />
+- **VFX 图：** 在 GPU 上模拟的粒子系统，用发射器卡片和模块搭建：数十万粒子、烟雾、液体、栅格、粒子间的相互作用。见 [VFX 图](./vfx-graph/)。<VersionBadge version="3.0.0" label="自" icon="tag" />
 - **碰撞：** 粒子可以与方块、流体表面、实体和 Collider 对象碰撞；Trigger 让粒子穿过，并报告粒子进入和离开。见[粒子碰撞](./particle-system/collision.md)。<VersionBadge version="2.2.9" label="自" icon="tag" />
 - **模型：** 使用 OBJ、JSON 和 glTF / glb 模型制作 Mesh 粒子，包括带动画的 glTF。见 [glTF 模型](./particle-system/gltf-models.md)。<VersionBadge version="2.2.5" label="自" icon="tag" />
 - **动态光照：** 带柔和体素阴影的点光源和聚光灯、体积光、Fog Volume，以及能发光或被照亮的粒子。见[动态光照](./dynamic-lights/)。<VersionBadge version="2.2.8" label="自" icon="tag" />
@@ -88,7 +88,7 @@ flowchart LR
 
 - Minecraft `1.21.1`
 - NeoForge `21.1+`
-- Photon `2.2.9` 需要 LDLib2 `2.2.43` 或更高版本。KilaGraph 已打包在 Photon 的 jar 中，无需单独安装。
+- Photon `3.0.0` 需要 LDLib2 `2.2.54` 或更高版本。KilaGraph 已打包在 Photon 的 jar 中，无需单独安装。
 - 客户端环境：Photon 的渲染和播放 API 都在客户端运行
 
 ::: warning Photon 1.x

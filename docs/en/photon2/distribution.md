@@ -13,7 +13,7 @@ Photon can export a lightweight `.fx` definition or a self-contained `.fxpack`. 
 | Format | Contains | Use it when |
 | --- | --- | --- |
 | `.fx` | FX object tree and Timeline; resources and the sources of [FX instances](./fx-instances.md) remain references | The target mod/resource pack already ships every dependency. |
-| `.fxpack` | One or more `.fx` files plus collected materials, graphs, meshes, models (`.obj`, `.glb`, `.gltf`), textures, shaders, and the sources its FX instances place | Sharing an effect between installations or shipping a standalone effect pack. |
+| `.fxpack` | One or more `.fx` files plus collected materials, graphs, meshes, models (`.obj`, `.glb`, `.gltf`, JSON), textures, shaders, simulation caches, the sources its FX instances place, and the effects its particles play | Sharing an effect between installations or shipping a standalone effect pack. |
 
 <VersionBadge version="2.2.9" label="Since" icon="tag" />
 

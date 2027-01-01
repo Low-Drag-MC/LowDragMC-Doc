@@ -1,6 +1,6 @@
 # VFX 图（GPU 粒子）
 
-<VersionBadge version="下个版本" label="自" icon="tag" />
+<VersionBadge version="3.0.0" label="自" icon="tag" />
 
 VFX 图是一套完全运行在显卡上的粒子系统。粒子的生成、运动、碰撞和绘制都由 GPU 完成，几十万个粒子也能流畅播放，还能做出 CPU 粒子做不到的效果：流动的烟和水、互相碰撞的颗粒、跟随生物表面的粒子、会扩散的图案。
 

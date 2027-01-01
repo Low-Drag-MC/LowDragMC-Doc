@@ -1,6 +1,6 @@
 # VFX Graph (GPU Particles)
 
-<VersionBadge version="next release" label="Since" icon="tag" />
+<VersionBadge version="3.0.0" label="Since" icon="tag" />
 
 A VFX graph is a particle system that lives entirely on the graphics card. Spawning, motion, collision and drawing all happen on the GPU, so hundreds of thousands of particles stay smooth, and effects become possible that CPU particles cannot do: smoke and water that flow, grains that push each other, particles that cling to a creature, patterns that spread.
 

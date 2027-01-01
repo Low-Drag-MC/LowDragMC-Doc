@@ -18,18 +18,18 @@ Put the versions in `gradle.properties`:
 
 ```properties
 minecraft_version=1.21.1
-ldlib2_version=2.2.43
-photon_version=2.2.9
+ldlib2_version=2.2.54
+photon_version=3.0.0
 # Only needed if you compile against KilaGraph (see below)
-kilagraph_version=21.1.0.15
+kilagraph_version=21.1.0.22
 ```
 
-| Requirement | Photon `2.2.9` |
+| Requirement | Photon `3.0.0` |
 | --- | --- |
 | Minecraft | `1.21.1` |
 | NeoForge | `21.1` (built against `21.1.217`) |
-| LDLib2 | `2.2.43` or later. Required; players install it next to Photon. |
-| KilaGraph | `21.1.0.15` or later. Required; nested inside Photon's `all` jar. |
+| LDLib2 | `2.2.54` or later. Required; players install it next to Photon. |
+| KilaGraph | `21.1.0.22` or later. Required; nested inside Photon's `all` jar. |
 | Mod ID | `photon` |
 
 A newer Photon release often needs a newer LDLib2. When you update Photon, check the LDLib2 version it requires.
@@ -84,8 +84,8 @@ Photon publishes two jars for each version:
 
 | Jar | Contents |
 | --- | --- |
-| `photon-neoforge-1.21.1-2.2.9.jar` | Photon's classes only (the thin jar). |
-| `photon-neoforge-1.21.1-2.2.9-all.jar` | The same classes plus KilaGraph `21.1.0.15`, nested with NeoForge Jar-in-Jar. |
+| `photon-neoforge-1.21.1-3.0.0.jar` | Photon's classes only (the thin jar). |
+| `photon-neoforge-1.21.1-3.0.0-all.jar` | The same classes plus KilaGraph `21.1.0.22`, nested with NeoForge Jar-in-Jar. |
 
 The `all` jar is also the file on CurseForge and Modrinth, so players install only Photon and LDLib2. With the `all` classifier, your development run uses the same jar as players.
 
@@ -97,7 +97,7 @@ Earlier versions of this page used the thin coordinate with `transitive = false`
 
 ### When You Also Need KilaGraph
 
-Java cannot compile against classes inside a nested jar. Add KilaGraph as `compileOnly` when your code imports `com.lowdragmc.kilagraph` types, for example in custom shader graph nodes or in a subclass of a Photon class built on KilaGraph. Use the version that your Photon release bundles (`21.1.0.15` for Photon `2.2.9`). Players still get KilaGraph from Photon.
+Java cannot compile against classes inside a nested jar. Add KilaGraph as `compileOnly` when your code imports `com.lowdragmc.kilagraph` types, for example in custom shader graph nodes or in a subclass of a Photon class built on KilaGraph. Use the version that your Photon release bundles (`21.1.0.22` for Photon `3.0.0`). Players still get KilaGraph from Photon.
 
 ### Declare the Dependency
 
@@ -107,13 +107,13 @@ Add Photon and LDLib2 to your `neoforge.mods.toml`:
 [[dependencies.yourmodid]]
     modId = "photon"
     type = "required"
-    versionRange = "[2.2.9,)"
+    versionRange = "[3.0.0,)"
     ordering = "AFTER"
     side = "BOTH"
 [[dependencies.yourmodid]]
     modId = "ldlib2"
     type = "required"
-    versionRange = "[2.2.43,)"
+    versionRange = "[2.2.54,)"
     ordering = "AFTER"
     side = "BOTH"
 ```
