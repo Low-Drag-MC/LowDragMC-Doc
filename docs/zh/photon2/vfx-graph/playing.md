@@ -30,6 +30,16 @@ VFX 图通过特效里的 **VFX 图（GPU）** 物体播放。特效本身的播
 | `position` | 位置，从物体算起，三个数 |
 | 其他 | 按名字交给粒子的属性，用 **继承来源属性** 读取 |
 
+### 事件的参数 {#event-parameters}
+
+变量对整个特效只有一个值。事件的参数只属于这一次事件，所以同时发生的几次爆炸可以有大有小。
+
+1. 在 **初始化** 里加入 **继承来源属性**，选择一个属性。需要新的参数时选 **自定义**，起个名字并选择类型，例如 `power`。
+2. 在后面的模块里用 **读取属性** 读取它，例如接到大小上。
+3. 展开 **事件**，**可带的参数** 列出了这个事件接受的全部参数。代码和信号里就用那里显示的名字，中文名也可以。
+
+没有传的参数取初始值，自定义的为 0。自定义属性与自带属性同名时，以列表里显示的名字为准，例如 `custom_size`。
+
 ## 输出事件 {#output-events}
 
 **输出事件** 是图和游戏之间的出口：把触发器接到它上面，粒子碰撞、死亡时就会通知物体。物体的 **事件反应** 列表决定接下来做什么，不需要写代码：
@@ -89,7 +99,8 @@ if (runtime.findObjects("sparks").getFirst() instanceof VFXEmitter vfx) {
     vfx.getRuntime().setVariable("strength", 2.5f);
 
     // 触发图里名为 hit 的事件：40 个粒子，出生在给定的世界坐标
-    vfx.send("hit", 40, new Vector3d(x, y, z), Map.of("velocity", new Vector3f(0, 4, 0)));
+    // power 是图里自定义的参数
+    vfx.send("hit", 40, new Vector3d(x, y, z), Map.of("velocity", new Vector3f(0, 4, 0), "power", 6f));
 
     // 监听图的输出事件。在渲染线程上调用，晚几帧
     vfx.listen("landed", event -> spawnMark(event.position(), event.vector("velocity")));

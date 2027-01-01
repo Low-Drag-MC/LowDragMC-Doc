@@ -30,6 +30,16 @@ A signal on a signal track becomes an event in the graph: if its name is that of
 | `position` | Where, seen from the object, as three numbers |
 | others | Attributes for the particles by name, read with **Inherit from Source** |
 
+### Parameters of an Event {#event-parameters}
+
+A variable has one value for the whole effect. The parameters of an event belong to that one event, so several explosions at once can each have a size of their own.
+
+1. Add **Inherit from Source** to **Initialize** and pick an attribute. For a parameter of your own pick **Custom**, give it a name such as `power` and choose its type.
+2. Read it in later modules with **Get Attribute**, for example for the size.
+3. Unfold the **Event** stage: **Parameters** lists everything this event accepts. Code and signals use the names shown there.
+
+What is not sent has its initial value, which is 0 for your own. Where a custom attribute has the name of a built-in one, go by the name in the list, such as `custom_size`.
+
 ## Output Events {#output-events}
 
 An **Output Event** is the way out of the graph and into the game: connect a trigger to it, and the object is told when particles collide or die. The object's **Reactions** decide what happens then, without any code:
@@ -89,7 +99,8 @@ if (runtime.findObjects("sparks").getFirst() instanceof VFXEmitter vfx) {
     vfx.getRuntime().setVariable("strength", 2.5f);
 
     // sends the event "hit" into the graph: 40 particles, born at a place in the world
-    vfx.send("hit", 40, new Vector3d(x, y, z), Map.of("velocity", new Vector3f(0, 4, 0)));
+    // power is a parameter the graph made up
+    vfx.send("hit", 40, new Vector3d(x, y, z), Map.of("velocity", new Vector3f(0, 4, 0), "power", 6f));
 
     // listens to an output event; called on the render thread a few frames later
     vfx.listen("landed", event -> spawnMark(event.position(), event.vector("velocity")));
