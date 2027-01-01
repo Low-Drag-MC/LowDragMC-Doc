@@ -89,7 +89,7 @@ With [MineBox3D](https://github.com/Low-Drag-MC/MineBox3D) installed, effects me
 | **Raycast Rigid Bodies**, **Raycast World** | Rays end at them |
 | **Crawl**, **Steer Clear** | Turn on **Rigid Bodies** |
 | **Stir**, **Take Along** | Choose **Rigid Bodies** as the source |
-| Smoke and liquids | Turn on **Rigid Bodies in the Way** |
+| Smoke and liquids | They go around them by themselves; turn off **Rigid Bodies in the Way** if they should not |
 | CPU Particle Emitter | **Physics → Collision → Rigid Bodies** |
 
 - Balls, capsules, boxes, hulls, meshes and height fields count. The first four are exact. Meshes and height fields are turned into distance fields in the background, which takes a second or two at most; until then particles pass through. Up to 8 blocks in size they are off by a few hundredths of a block, larger ones by more.

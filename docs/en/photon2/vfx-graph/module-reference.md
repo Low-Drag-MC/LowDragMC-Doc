@@ -1518,7 +1518,7 @@ Give it Gravity above it, and enough particles: those that come in a second fill
 | Ground Friction | 0.1 | How much blocks and bodies slow down what runs along them. 0 lets it slide. |
 | Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
 | Material | Liquid | What the particles are together.<br>**Liquid**: Flows and evens out.<br>**Sand**: Piles up and slides off where it gets too steep.<br>**Snow**: Sticks together, breaks in lumps and can be pressed.<br>**Jelly**: Wobbles and goes back to the shape it was born in. |
-| Rigid Bodies in the Way | off | The rigid bodies of MineBox3D are in its way. |
+| Rigid Bodies in the Way | on | The rigid bodies of MineBox3D are in its way. |
 | Particles per Cell | 8 | How many particles fill one cell. Tells how much each one holds. |
 | Resolution | 48 | Cells along the longest side of the box. Smaller cells show more detail and need more particles: twice as fine takes eight times as many. |
 | Steps per Second | 240 | How often a second it is worked out. Fast or stiff matter needs more, slow matter gets by with less and costs less. |

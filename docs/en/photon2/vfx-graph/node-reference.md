@@ -1166,7 +1166,7 @@ Lights of Photon near it shine into the smoke, each from its place, and the smok
 | Blocks in the Way | on | The gas flows around the blocks of the world. |
 | Bodies in the Way | on | The gas flows around entities and the Colliders of the effect, and those that move push it along. |
 | Limbs in the Way | off | Creatures are in the way with each arm, leg and head as it moves, instead of with one box. |
-| Rigid Bodies in the Way | off | The gas flows around the rigid bodies of MineBox3D, and those that move push it along. |
+| Rigid Bodies in the Way | on | The gas flows around the rigid bodies of MineBox3D, and those that move push it along. |
 | Ray Step | 1 | How far apart the smoke is looked at along each line of sight, in cells. Smaller is smoother and slower. |
 | Closed Box | off | Keeps the gas inside of the box, as if it were made of glass. |
 | Wind's Space | Local | Which way the wind counts: along the axes of the object, so that it turns with it, or along those of the world.<br>**Local**, **World** |

@@ -166,7 +166,7 @@ The mod config has these settings, for all effects:
 | Bloom Threshold | 1.001 | How bright something has to be to glow |
 | Bloom Intensity | 0.7 | How strong the glow is, from 0 to 3 |
 | Bloom mip level | 5 | How wide the glow is; larger screens take more levels by themselves, so that it looks as wide |
-| White Heat | 2 | How fast colours brighter than white turn white. Low: fire stays orange however bright it is. High: its middle soon goes white |
+| White Heat | 4 | How fast colours brighter than white turn white. Low: fire stays orange however bright it is. High: its middle soon goes white |
 
 To have the middle of a single effect whiter, raise the intensity of its own colour.
 
