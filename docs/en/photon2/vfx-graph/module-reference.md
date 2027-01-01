@@ -568,7 +568,7 @@ Gives particles a random speed in some direction.
 | Spread | 0 | How far it may be off: 0 not at all, 1 any direction. |
 | Vector |  | The direction. Its length does not matter. |
 
-## Force {#vfx-force}
+## Force {#vfx-force-modules}
 
 ### Attract {#vfx-attract}
 

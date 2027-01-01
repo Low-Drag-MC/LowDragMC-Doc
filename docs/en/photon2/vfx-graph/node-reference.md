@@ -63,7 +63,7 @@ In the grid itself it is the state its section began with. Of other emitters it 
 - **Inside**: Whether the place is in the grid.
 - **Value**: What the grid has there.
 
-## Module Group {#vfx-group}
+## Module Group {#vfx-group-nodes}
 
 ### Group Input {#vfx-group-input}
 
@@ -792,7 +792,7 @@ The clock of the effect. It stands still when the effect does.
 - **Stopped For**: Seconds since the effect was told to stop, 0 before that.
 - **Time**: Seconds since the effect began.
 
-## Noise {#vfx-noise}
+## Noise {#vfx-noise-nodes}
 
 ### Curl Noise {#vfx-curl-noise}
 
@@ -829,7 +829,7 @@ Random values that change smoothly from place to place.
 - **Slope**: The way it grows fastest.
 - **Value**: The noise.
 
-## Make Rotation {#vfx-rotation}
+## Make Rotation {#vfx-rotation-nodes}
 
 ### Directions {#vfx-direction}
 
